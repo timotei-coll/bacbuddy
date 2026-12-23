@@ -2120,6 +2120,534 @@
      "en": "$g(x)=\\frac{1}{x^2}+\\frac{\\ln^2x}{x^2}$; integrate $\\frac{\\ln^2x}{x^2}$ by parts (twice), with $\\frac{1}{x^2}=\\left(-\\frac{1}{x}\\right)'$."
     }
    }
+  },
+  "1ca14ef45e0b": {
+   "ref": "matematica/05_2025_iunie/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$2z_1+iz_2=2(1-i)+i(2+i)=2-2i+2i+i^2=$",
+     "en": "$2z_1+iz_2=2(1-i)+i(2+i)=2-2i+2i+i^2=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=2-1=1$",
+     "en": "$=2-1=1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "I.1",
+    "problem": {
+     "ro": "Se consideră numerele complexe $z_1=1-i$ și $z_2=2+i$. Arătați că $2z_1+iz_2=1$.",
+     "en": "Consider the complex numbers $z_1=1-i$ and $z_2=2+i$. Show that $2z_1+iz_2=1$."
+    },
+    "hint": {
+     "ro": "Înlocuiește, desfă parantezele și folosește $i^2=-1$.",
+     "en": "Substitute, expand and use $i^2=-1$."
+    }
+   }
+  },
+  "c02cd42ad230": {
+   "ref": "matematica/05_2025_iunie/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(a)=a+3$, $(f\\circ f)(a)=a+6$, pentru orice număr real $a$",
+     "en": "$f(a)=a+3$, $(f\\circ f)(a)=a+6$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$a+6=9$, de unde obținem $a=3$",
+     "en": "$a+6=9$, which gives $a=3$"
+    }
+   ]
+  },
+  "63827d7f7a3b": {
+   "ref": "matematica/05_2025_iunie/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$2x^2-3x+2=x^2$, de unde obținem $x^2-3x+2=0$",
+     "en": "$2x^2-3x+2=x^2$, which gives $x^2-3x+2=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$x=1$ sau $x=2$, care convin",
+     "en": "$x=1$ or $x=2$, which both satisfy the equation"
+    }
+   ]
+  },
+  "a9346255c97d": {
+   "ref": "matematica/05_2025_iunie/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Mulțimea numerelor naturale de două cifre are $90$ de elemente, deci sunt $90$ de cazuri posibile",
+     "en": "There are $90$ two-digit natural numbers, so there are $90$ possible cases"
+    },
+    {
+     "points": 3,
+     "ro": "În mulțimea numerelor naturale de două cifre sunt $3$ divizori ai numărului $2^6$, deci sunt $3$ cazuri favorabile, de unde obținem $p=\\frac{3}{90}=\\frac{1}{30}$",
+     "en": "Among the two-digit numbers there are $3$ divisors of $2^6$, so there are $3$ favourable cases, which gives $p=\\frac{3}{90}=\\frac{1}{30}$"
+    }
+   ]
+  },
+  "42a86562305d": {
+   "ref": "matematica/05_2025_iunie/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "Mijlocul segmentului $AC$ are coordonatele $(3,2)$ și mijlocul segmentului $BD$ are coordonatele $\\left(\\frac{5+a}{2},\\frac{b}{2}\\right)$",
+     "en": "The midpoint of $AC$ is $(3,2)$ and the midpoint of $BD$ is $\\left(\\frac{5+a}{2},\\frac{b}{2}\\right)$"
+    },
+    {
+     "points": 2,
+     "ro": "$a=1$ și $b=4$",
+     "en": "$a=1$ and $b=4$"
+    }
+   ]
+  },
+  "3b818e1b47d8": {
+   "ref": "matematica/05_2025_iunie/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\mathrm{tg}B=\\frac{AC}{AB}$, de unde obținem $AC=6$",
+     "en": "$\\tan B=\\frac{AC}{AB}$, which gives $AC=6$"
+    },
+    {
+     "points": 2,
+     "ro": "$BC^2=2^2+6^2$, de unde obținem $BC=2\\sqrt{10}$",
+     "en": "$BC^2=2^2+6^2$, which gives $BC=2\\sqrt{10}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, dreptunghic în $A$, cu $AB=2$ și $\\mathrm{tg}B=3$. Arătați că $BC=2\\sqrt{10}$.",
+     "en": "Consider the triangle $ABC$, right-angled at $A$, with $AB=2$ and $\\tan B=3$. Show that $BC=2\\sqrt{10}$."
+    },
+    "hint": {
+     "ro": "$\\mathrm{tg}B=\\frac{AC}{AB}$ dă $AC$, apoi teorema lui Pitagora.",
+     "en": "$\\tan B=\\frac{AC}{AB}$ gives $AC$, then Pythagoras' theorem."
+    }
+   }
+  },
+  "71ea1773d7e6": {
+   "ref": "matematica/05_2025_iunie/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(1)=\\begin{pmatrix}-1&0&1\\\\ 0&2&0\\\\ -9&0&5\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}-1&0&1\\\\ 0&2&0\\\\ -9&0&5\\end{vmatrix}=$",
+     "en": "$A(1)=\\begin{pmatrix}-1&0&1\\\\ 0&2&0\\\\ -9&0&5\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}-1&0&1\\\\ 0&2&0\\\\ -9&0&5\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=-10+0+0+18-0-0=8$",
+     "en": "$=-10+0+0+18-0-0=8$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricea $A(x)=\\begin{pmatrix}2-3x&0&x\\\\ 0&2&0\\\\ -9x&0&2+3x\\end{pmatrix}$, unde $x$ este număr real. Arătați că $\\det\\left(A(1)\\right)=8$.",
+     "en": "Consider the matrix $A(x)=\\begin{pmatrix}2-3x&0&x\\\\ 0&2&0\\\\ -9x&0&2+3x\\end{pmatrix}$, where $x$ is a real number. Show that $\\det\\left(A(1)\\right)=8$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=1$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $x=1$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "69daefdd2f91": {
+   "ref": "matematica/05_2025_iunie/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$A(x)\\cdot A(y)=\\begin{pmatrix}4-6x-6y&0&2x+2y\\\\ 0&4&0\\\\ -18x-18y&0&4+6x+6y\\end{pmatrix}=$",
+     "en": "$A(x)\\cdot A(y)=\\begin{pmatrix}4-6x-6y&0&2x+2y\\\\ 0&4&0\\\\ -18x-18y&0&4+6x+6y\\end{pmatrix}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=2\\begin{pmatrix}2-3(x+y)&0&x+y\\\\ 0&2&0\\\\ -9(x+y)&0&2+3(x+y)\\end{pmatrix}=2A(x+y)$, pentru orice numere reale $x$ și $y$",
+     "en": "$=2\\begin{pmatrix}2-3(x+y)&0&x+y\\\\ 0&2&0\\\\ -9(x+y)&0&2+3(x+y)\\end{pmatrix}=2A(x+y)$, for all real numbers $x$ and $y$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricea $A(x)=\\begin{pmatrix}2-3x&0&x\\\\ 0&2&0\\\\ -9x&0&2+3x\\end{pmatrix}$, unde $x$ este număr real. Arătați că $A(x)\\cdot A(y)=2A(x+y)$, pentru orice numere reale $x$ și $y$.",
+     "en": "Consider the matrix $A(x)=\\begin{pmatrix}2-3x&0&x\\\\ 0&2&0\\\\ -9x&0&2+3x\\end{pmatrix}$, where $x$ is a real number. Show that $A(x)\\cdot A(y)=2A(x+y)$, for all real numbers $x$ and $y$."
+    },
+    "hint": {
+     "ro": "Înmulțește matricele; termenii cu $xy$ se reduc. Apoi scoate factorul comun $2$.",
+     "en": "Multiply the matrices; the $xy$ terms cancel. Then factor out $2$."
+    }
+   }
+  },
+  "e3fe224d5978": {
+   "ref": "matematica/05_2025_iunie/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$A(x)+A(3x)=2A(2x)$, $\\left(A(x)+A(3x)\\right)\\cdot A(2x)=4A(4x)$, pentru orice număr real $x$",
+     "en": "$A(x)+A(3x)=2A(2x)$, $\\left(A(x)+A(3x)\\right)\\cdot A(2x)=4A(4x)$, for every real number $x$"
+    },
+    {
+     "points": 2,
+     "ro": "$4A(4x)=4A\\left(x^2\\right)$, de unde obținem $4x=x^2$, deci $x=0$ sau $x=4$",
+     "en": "$4A(4x)=4A\\left(x^2\\right)$, which gives $4x=x^2$, so $x=0$ or $x=4$"
+    }
+   ]
+  },
+  "4c8674c319f2": {
+   "ref": "matematica/05_2025_iunie/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(1)=a\\cdot1^3+3\\cdot1^2-a\\cdot1-6=$",
+     "en": "$f(1)=a\\cdot1^3+3\\cdot1^2-a\\cdot1-6=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=a+3-a-6=-3$, pentru orice număr real nenul $a$",
+     "en": "$=a+3-a-6=-3$, for every nonzero real number $a$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Se consideră polinomul $f=aX^3+3X^2-aX-6$, unde $a$ este număr real nenul. Arătați că $f(1)=-3$, pentru orice număr real nenul $a$.",
+     "en": "Consider the polynomial $f=aX^3+3X^2-aX-6$, where $a$ is a nonzero real number. Show that $f(1)=-3$, for every nonzero real number $a$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $X=1$; termenii cu $a$ se reduc.",
+     "en": "Substitute $X=1$; the terms with $a$ cancel."
+    }
+   }
+  },
+  "5d4400f127cb": {
+   "ref": "matematica/05_2025_iunie/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f=X\\left(X^2+3X-1\\right)-6$ și câtul împărțirii este $X$",
+     "en": "$f=X\\left(X^2+3X-1\\right)-6$ and the quotient is $X$"
+    },
+    {
+     "points": 2,
+     "ro": "Restul este $-6$",
+     "en": "The remainder is $-6$"
+    }
+   ]
+  },
+  "8c4037346761": {
+   "ref": "matematica/05_2025_iunie/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$(1+x_1)(1+x_2)(1+x_3)=-\\frac{f(-1)}{a}$, pentru orice număr real nenul $a$",
+     "en": "$(1+x_1)(1+x_2)(1+x_3)=-\\frac{f(-1)}{a}$, for every nonzero real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$-\\frac{f(-1)}{a}=1$, de unde obținem $a=3$",
+     "en": "$-\\frac{f(-1)}{a}=1$, which gives $a=3$"
+    }
+   ]
+  },
+  "80398373030a": {
+   "ref": "matematica/05_2025_iunie/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=2+\\frac{x+2}{x}\\cdot\\frac{x+2-x}{(x+2)^2}=2+\\frac{2}{x(x+2)}=$",
+     "en": "$f'(x)=2+\\frac{x+2}{x}\\cdot\\frac{x+2-x}{(x+2)^2}=2+\\frac{2}{x(x+2)}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{2x^2+4x+2}{x(x+2)}=\\frac{2(x+1)^2}{x(x+2)}$, $x\\in(0,+\\infty)$",
+     "en": "$=\\frac{2x^2+4x+2}{x(x+2)}=\\frac{2(x+1)^2}{x(x+2)}$, $x\\in(0,+\\infty)$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=2x+\\ln\\frac{x}{x+2}$. Arătați că $f'(x)=\\frac{2(x+1)^2}{x(x+2)}$, $x\\in(0,+\\infty)$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=2x+\\ln\\frac{x}{x+2}$. Show that $f'(x)=\\frac{2(x+1)^2}{x(x+2)}$, $x\\in(0,+\\infty)$."
+    },
+    "hint": {
+     "ro": "$(\\ln u)'=\\frac{u'}{u}$, cu $u=\\frac{x}{x+2}$ (derivează câtul).",
+     "en": "$(\\ln u)'=\\frac{u'}{u}$, with $u=\\frac{x}{x+2}$ (use the quotient rule)."
+    }
+   }
+  },
+  "9e0b58cfe741": {
+   "ref": "matematica/05_2025_iunie/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\lim\\limits_{x\\to+\\infty}\\frac{f(x)}{x}=\\lim\\limits_{x\\to+\\infty}\\left(2+\\frac{1}{x}\\ln\\frac{x}{x+2}\\right)=2$",
+     "en": "$\\lim\\limits_{x\\to+\\infty}\\frac{f(x)}{x}=\\lim\\limits_{x\\to+\\infty}\\left(2+\\frac{1}{x}\\ln\\frac{x}{x+2}\\right)=2$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)=\\lim\\limits_{x\\to+\\infty}\\ln\\frac{x}{x+2}=0$, deci dreapta de ecuație $y=2x$ este asimptota oblică spre $+\\infty$ la graficul funcției $f$",
+     "en": "$\\lim\\limits_{x\\to+\\infty}\\left(f(x)-2x\\right)=\\lim\\limits_{x\\to+\\infty}\\ln\\frac{x}{x+2}=0$, so the line $y=2x$ is the oblique asymptote at $+\\infty$ to the graph of $f$"
+    }
+   ]
+  },
+  "100bc9fdc26e": {
+   "ref": "matematica/05_2025_iunie/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Pentru orice $x\\in(0,+\\infty)$, $f'(x)>0\\Rightarrow f$ este strict crescătoare, deci $f$ este injectivă",
+     "en": "For every $x\\in(0,+\\infty)$, $f'(x)>0\\Rightarrow f$ is strictly increasing, so $f$ is injective"
+    },
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to0}f(x)=-\\infty$, $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ și $f$ este continuă, deci $f$ este surjectivă, de unde obținem că $f$ este bijectivă",
+     "en": "$\\lim\\limits_{x\\to0}f(x)=-\\infty$, $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ and $f$ is continuous, so $f$ is surjective, hence $f$ is bijective"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=2x+\\ln\\frac{x}{x+2}$. Demonstrați că funcția $f$ este bijectivă.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=2x+\\ln\\frac{x}{x+2}$. Prove that the function $f$ is bijective."
+    },
+    "hint": {
+     "ro": "Injectivă: $f'>0$ (din a)). Surjectivă: limitele la $0$ și la $+\\infty$ și continuitatea.",
+     "en": "Injective: $f'>0$ (from a)). Surjective: the limits at $0$ and $+\\infty$, plus continuity."
+    }
+   }
+  },
+  "49a2d98c27f0": {
+   "ref": "matematica/05_2025_iunie/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^3 f(x)(x+1)^3dx=\\int_0^3x^2dx=\\left.\\frac{x^3}{3}\\right|_0^3=$",
+     "en": "$\\int_0^3 f(x)(x+1)^3dx=\\int_0^3x^2dx=\\left.\\frac{x^3}{3}\\right|_0^3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=9-0=9$",
+     "en": "$=9-0=9$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 1,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$. Arătați că $\\int_0^3 f(x)(x+1)^3dx=9$.",
+     "en": "Consider the function $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$. Show that $\\int_0^3 f(x)(x+1)^3dx=9$."
+    },
+    "hint": {
+     "ro": "$f(x)(x+1)^3=x^2$.",
+     "en": "$f(x)(x+1)^3=x^2$."
+    }
+   }
+  },
+  "b71da0229f85": {
+   "ref": "matematica/05_2025_iunie/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^1\\sqrt{f(x)(x+1)}\\,dx=\\int_0^1\\frac{x}{x+1}dx=\\int_0^1\\left(1-\\frac{1}{x+1}\\right)dx=\\left.x\\right|_0^1-\\left.\\ln(x+1)\\right|_0^1=$",
+     "en": "$\\int_0^1\\sqrt{f(x)(x+1)}\\,dx=\\int_0^1\\frac{x}{x+1}dx=\\int_0^1\\left(1-\\frac{1}{x+1}\\right)dx=\\left.x\\right|_0^1-\\left.\\ln(x+1)\\right|_0^1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=1-0-\\ln2+\\ln1=1-\\ln2$",
+     "en": "$=1-0-\\ln2+\\ln1=1-\\ln2$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$. Arătați că $\\int_0^1\\sqrt{f(x)(x+1)}\\,dx=1-\\ln2$.",
+     "en": "Consider the function $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$. Show that $\\int_0^1\\sqrt{f(x)(x+1)}\\,dx=1-\\ln2$."
+    },
+    "hint": {
+     "ro": "$\\sqrt{f(x)(x+1)}=\\frac{x}{x+1}=1-\\frac{1}{x+1}$ pe $[0,1]$.",
+     "en": "$\\sqrt{f(x)(x+1)}=\\frac{x}{x+1}=1-\\frac{1}{x+1}$ on $[0,1]$."
+    }
+   }
+  },
+  "3f3022245008": {
+   "ref": "matematica/05_2025_iunie/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/05_2025_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$g(x)=\\frac{e^x}{\\left(e^x+1\\right)^3}$, $x\\in\\mathbb{R}\\Rightarrow\\mathcal{A}=\\int_{-1}^1\\left|g(x)\\right|dx=\\int_{-1}^1\\frac{e^x}{\\left(e^x+1\\right)^3}dx=\\int_{-1}^1\\frac{\\left(e^x+1\\right)'}{\\left(e^x+1\\right)^3}dx=\\left.-\\frac{1}{2\\left(e^x+1\\right)^2}\\right|_{-1}^1=$",
+     "en": "$g(x)=\\frac{e^x}{\\left(e^x+1\\right)^3}$, $x\\in\\mathbb{R}\\Rightarrow\\text{Area}=\\int_{-1}^1\\left|g(x)\\right|dx=\\int_{-1}^1\\frac{e^x}{\\left(e^x+1\\right)^3}dx=\\int_{-1}^1\\frac{\\left(e^x+1\\right)'}{\\left(e^x+1\\right)^3}dx=\\left.-\\frac{1}{2\\left(e^x+1\\right)^2}\\right|_{-1}^1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{e^2-1}{2(e+1)^2}=\\frac{e-1}{2(e+1)}$",
+     "en": "$=\\frac{e^2-1}{2(e+1)^2}=\\frac{e-1}{2(e+1)}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/05_2025_iunie_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$. Arătați că aria suprafeței plane delimitate de graficul funcției $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=\\frac{f\\left(e^x\\right)}{e^x}$, axa $Ox$ și dreptele de ecuații $x=-1$ și $x=1$ este egală cu $\\frac{e-1}{2(e+1)}$.",
+     "en": "Consider the function $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$. Show that the area of the region bounded by the graph of $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=\\frac{f\\left(e^x\\right)}{e^x}$, the $Ox$ axis and the lines $x=-1$ and $x=1$ equals $\\frac{e-1}{2(e+1)}$."
+    },
+    "hint": {
+     "ro": "$g(x)=\\frac{e^x}{\\left(e^x+1\\right)^3}$, iar $e^x=\\left(e^x+1\\right)'$.",
+     "en": "$g(x)=\\frac{e^x}{\\left(e^x+1\\right)^3}$, and $e^x=\\left(e^x+1\\right)'$."
+    }
+   }
   }
  }
 }
