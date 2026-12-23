@@ -7,10 +7,11 @@ import threading
 import time
 from collections import defaultdict, deque
 from pathlib import Path
+from urllib.parse import quote
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, JSONResponse, RedirectResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -338,6 +339,18 @@ async def stats_page(request):
     return FileResponse(STATIC_DIR / "stats.html")
 
 
+EN_DIR = DATA_DIR / "en"
+
+
+async def doc_en(request):
+    """English copy of an official PDF (same pages); falls back to the Romanian original."""
+    rel = request.path_params["path"]
+    target = (EN_DIR / rel).resolve()
+    if rel.endswith(".pdf") and target.is_relative_to(EN_DIR.resolve()) and target.is_file():
+        return FileResponse(target, media_type="application/pdf")
+    return RedirectResponse("/data/" + quote(rel), status_code=302)
+
+
 async def privacy_page(request):
     return FileResponse(STATIC_DIR / "privacy.html")
 
@@ -346,6 +359,7 @@ app = Starlette(routes=[
     Route("/", homepage),
     Route("/stats", stats_page),
     Route("/privacy", privacy_page),
+    Route("/doc/en/{path:path}", doc_en),
     Route("/api/ask", ask, methods=["POST"]),
     Route("/api/quiz", quiz, methods=["POST"]),
     Route("/api/quiz/solution", quiz_solution, methods=["POST"]),

@@ -1,0 +1,285 @@
+{
+ "kind": "barem",
+ "source": "matematica/02_2026_iunie_rezerva_barem.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2026",
+  "Test E. c)",
+  "Mathematics M_mate-info",
+  "MARKING AND GRADING SCHEME (BAREM)"
+ ],
+ "variant": "Variant 7",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "For any correct solution, even if different from the one in the barem, the corresponding points are awarded.",
+  "No fractions of a point are awarded, but intermediate points may be awarded for partial solutions, within the limits of the points shown in the barem.",
+  "Ten points are given ex officio. The final grade is obtained by dividing the total points awarded for the paper by ten."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Marking and grading scheme",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.",
+     "lines": [
+      [
+       "$3i(2+i)+2(2-3i)=6i+3i^2+4-6i=$",
+       "3p"
+      ],
+      [
+       "$=-3+4=1$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.",
+     "lines": [
+      [
+       "$f(a-1)=2a-7$, $f(a+1)=2a-3$, for every real number $a$",
+       "2p"
+      ],
+      [
+       "$a+2a-7+2a-3=0$, which gives $a=2$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "3.",
+     "lines": [
+      [
+       "$\\log_2(6x-8)=\\log_2x^2$, which gives $x^2-6x+8=0$",
+       "2p"
+      ],
+      [
+       "$x=2$ or $x=4$, which both satisfy the equation",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "4.",
+     "lines": [
+      [
+       "The set $A$ has $20$ elements, so there are $20$ possible cases",
+       "2p"
+      ],
+      [
+       "$A$ contains $4$ numbers divisible by $5$, so there are $4$ favourable cases, which gives $p=\\frac{4}{20}=\\frac{1}{5}$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "5.",
+     "lines": [
+      [
+       "$\\overrightarrow{OA}=\\frac{1}{2}\\left(\\overrightarrow{OB}+\\overrightarrow{OC}\\right)$, so $A$ is the midpoint of segment $BC$",
+       "2p"
+      ],
+      [
+       "$\\frac{a+1}{2}=2$, $\\frac{0+b}{2}=2$, which gives $a=3$ and $b=4$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "6.",
+     "lines": [
+      [
+       "$\\tan B=\\frac{AC}{AB}$, so $\\sqrt{3}=\\frac{6}{AB}$, which gives $AB=2\\sqrt{3}$",
+       "3p"
+      ],
+      [
+       "$\\text{Area}_{\\Delta ABC}=\\frac{AB\\cdot AC}{2}=\\frac{2\\sqrt{3}\\cdot6}{2}=6\\sqrt{3}$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$A(3)=\\begin{pmatrix}5&2&1\\\\ 0&-1&-3\\\\ 0&2&6\\end{pmatrix}\\Rightarrow\\det\\left(A(3)\\right)=\\begin{vmatrix}5&2&1\\\\ 0&-1&-3\\\\ 0&2&6\\end{vmatrix}=$",
+       "2p"
+      ],
+      [
+       "$=-30+0+0-0+30-0=0$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$A(a)\\cdot A(a)=\\begin{pmatrix}(2a-1)^2&4a-2&2a-1\\\\ 0&1-2a&a-2a^2\\\\ 0&-2+4a&-2a+4a^2\\end{pmatrix}=$",
+       "3p"
+      ],
+      [
+       "$=\\begin{pmatrix}(2a-1)^2&2(2a-1)&2a-1\\\\ 0&-(2a-1)&-a(2a-1)\\\\ 0&2(2a-1)&2a(2a-1)\\end{pmatrix}=(2a-1)A(a)$, for every real number $a$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$A(n)\\cdot B(n)=(3n-1)A(n)$, for every natural number $n$",
+       "3p"
+      ],
+      [
+       "$(3n-1)A(n)=2n^2A(n)$ and, since $n$ is a natural number, we get $n=1$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$f=X^4-X^3+4X^2-6\\Rightarrow f(-1)=(-1)^4-(-1)^3+4(-1)^2-6=$",
+       "3p"
+      ],
+      [
+       "$=1+1+4-6=0$",
+       "2p"
+      ]
+     ],
+     "page_break": true
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$f=X^4-X^3+X^2+X-6=\\left(X^2-X+1\\right)X^2+X-6$, so the quotient is $X^2$",
+       "3p"
+      ],
+      [
+       "The remainder is $X-6$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$x_2=-x_1$, so $f(x_1)=f(-x_1)=0$, hence $f(x_1)+f(-x_1)=0$ and $f(x_1)-f(-x_1)=0$, which give $x_1^4+ax_1^2-6=0$ and $x_1^3-bx_1=0$",
+       "2p"
+      ],
+      [
+       "Since $x_1\\neq0$, we get $b=x_1^2$, so $b(a+b)=6$ and, since $a$ and $b$ are natural numbers, the pairs are $(1,2)$ and $(5,1)$, which satisfy the condition",
+       "3p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$f'(x)=\\frac{4x}{\\sqrt{2x^2+1}}-3\\cdot\\frac{4x}{2x^2+1}=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{4x\\sqrt{2x^2+1}-12x}{2x^2+1}=\\frac{4x\\left(\\sqrt{2x^2+1}-3\\right)}{2x^2+1}$, $x\\in\\mathbb{R}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$f(0)=2$, $f'(0)=0$",
+       "2p"
+      ],
+      [
+       "The tangent line is $y-f(0)=f'(0)(x-0)$, that is $y=2$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$f'(x)=0\\Leftrightarrow x=-2$ or $x=0$ or $x=2$; $f'<0$ on $(-\\infty,-2)$, so $f$ is strictly decreasing there; $f'\\geq0$ on $[-2,0]$, so $f$ is increasing there; $f'\\leq0$ on $[0,2]$, so $f$ is decreasing there; $f'>0$ on $(2,+\\infty)$, so $f$ is strictly increasing there",
+       "2p"
+      ],
+      [
+       "Since $\\lim_{x\\to-\\infty}f(x)=\\lim_{x\\to+\\infty}f(x)=+\\infty$, $f(0)=2$ and $f$ is continuous, the equation $f(x)=m$ has exactly two solutions for every $m\\in(2,+\\infty)$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$\\int_1^2\\left(f(x)-\\frac{1}{x+2}\\right)dx=\\int_1^2 4x^3dx=\\left.x^4\\right|_1^2=$",
+       "3p"
+      ],
+      [
+       "$=16-1=15$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\int_1^e\\frac{4\\ln x}{f(x)-4x^3}dx=\\int_1^e(4x+8)\\ln x\\,dx=\\int_1^e\\left(2x^2+8x\\right)'\\ln x\\,dx=\\left.\\left(2x^2+8x\\right)\\ln x\\right|_1^e-\\left.\\left(x^2+8x\\right)\\right|_1^e=$",
+       "3p"
+      ],
+      [
+       "$=2e^2+8e-e^2-8e+9=e^2+9$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$g(x)=\\frac{1}{e^x+2}$, $x\\in(-2,+\\infty)\\Rightarrow\\text{Area}=\\int_0^1\\left|g(x)\\right|dx=\\frac{1}{2}\\int_0^1\\left(1-\\frac{e^x}{e^x+2}\\right)dx=\\frac{1}{2}\\left(\\left.x\\right|_0^1-\\left.\\ln\\left(e^x+2\\right)\\right|_0^1\\right)=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{1}{2}\\left(1-\\ln\\frac{e+2}{3}\\right)=\\frac{1}{2}\\ln\\frac{3e}{e+2}$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

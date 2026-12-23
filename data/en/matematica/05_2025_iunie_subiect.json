@@ -1,0 +1,162 @@
+{
+ "kind": "subiect",
+ "source": "matematica/05_2025_iunie_subiect.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2025",
+  "Test E. c)",
+  "Mathematics M_mate-info"
+ ],
+ "variant": "Variant 1",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "All subjects are compulsory. Ten points are given ex officio.",
+  "The actual working time is three hours."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "5p",
+     "n": "1.",
+     "text": "Consider the complex numbers $z_1=1-i$ and $z_2=2+i$. Show that $2z_1+iz_2=1$."
+    },
+    {
+     "p": "5p",
+     "n": "2.",
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x+3$. Determine the real number $a$ for which $(f\\circ f)(a)=9$."
+    },
+    {
+     "p": "5p",
+     "n": "3.",
+     "text": "Solve in the set of real numbers the equation $\\sqrt{2x^2-3x+2}=x$."
+    },
+    {
+     "p": "5p",
+     "n": "4.",
+     "text": "Determine the probability that a number chosen from the set of two-digit natural numbers is a divisor of $2^6$."
+    },
+    {
+     "p": "5p",
+     "n": "5.",
+     "text": "In the Cartesian plane $xOy$ consider the points $A(0,1)$, $B(5,0)$, $C(6,3)$ and $D(a,b)$, where $a$ and $b$ are real numbers. Determine $a$ and $b$, knowing that segments $AC$ and $BD$ have the same midpoint."
+    },
+    {
+     "p": "5p",
+     "n": "6.",
+     "text": "Consider the triangle $ABC$, right-angled at $A$, with $AB=2$ and $\\tan B=3$. Show that $BC=2\\sqrt{10}$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the matrix $A(x)=\\begin{pmatrix}2-3x&0&x\\\\ 0&2&0\\\\ -9x&0&2+3x\\end{pmatrix}$, where $x$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\det\\left(A(1)\\right)=8$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $A(x)\\cdot A(y)=2A(x+y)$, for all real numbers $x$ and $y$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the real numbers $x$ for which $\\left(A(x)+A(3x)\\right)\\cdot A(2x)=4A(x^2)$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the polynomial $f=aX^3+3X^2-aX-6$, where $a$ is a nonzero real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f(1)=-3$, for every nonzero real number $a$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "For $a=1$, determine the quotient and the remainder of the division of $f$ by $g=X^2+3X-1$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the nonzero real number $a$ for which $(1+x_1)(1+x_2)(1+x_3)=1$, where $x_1,x_2,x_3$ are the roots of $f$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=2x+\\ln\\frac{x}{x+2}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f'(x)=\\frac{2(x+1)^2}{x(x+2)}$, $x\\in(0,+\\infty)$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Determine the equation of the oblique asymptote towards $+\\infty$ of the graph of $f$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Prove that the function $f$ is bijective."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the function $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2}{(x+1)^3}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\int_0^3 f(x)(x+1)^3dx=9$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\int_0^1\\sqrt{f(x)(x+1)}\\,dx=1-\\ln2$.",
+     "page_break": true
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Show that the area of the region bounded by the graph of $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=\\frac{f\\left(e^x\\right)}{e^x}$, the $Ox$ axis and the lines $x=-1$ and $x=1$ equals $\\frac{e-1}{2(e+1)}$."
+    }
+   ]
+  }
+ ]
+}

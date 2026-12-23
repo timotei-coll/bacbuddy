@@ -1,0 +1,162 @@
+{
+ "kind": "subiect",
+ "source": "matematica/10_2024_august_subiect.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2024",
+  "Test E. c)",
+  "Mathematics M_mate-info"
+ ],
+ "variant": "Variant 3",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "All subjects are compulsory. Ten points are given ex officio.",
+  "The actual working time is three hours."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "5p",
+     "n": "1.",
+     "text": "Determine the term $a_1$ of the arithmetic progression $(a_n)_{n\\ge1}$ with $a_2=14$ and $a_3=18$."
+    },
+    {
+     "p": "5p",
+     "n": "2.",
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x+2$. Show that $(f\\circ f)(5)=9$."
+    },
+    {
+     "p": "5p",
+     "n": "3.",
+     "text": "Solve in the set of real numbers the equation $\\sqrt[3]{x^2+2x+1}=\\sqrt[3]{1-x}$."
+    },
+    {
+     "p": "5p",
+     "n": "4.",
+     "text": "Determine how many odd two-digit natural numbers with distinct digits can be formed with the elements of $A=\\{1,2,3,7,9\\}$."
+    },
+    {
+     "p": "5p",
+     "n": "5.",
+     "text": "In the Cartesian plane $xOy$ consider the point $A(2,1)$. Determine the coordinates of the point $B$ for which $\\overrightarrow{AB}=2\\overrightarrow{OA}$."
+    },
+    {
+     "p": "5p",
+     "n": "6.",
+     "text": "Consider the triangle $ABC$, right-angled at $A$, with $BC=12$ and $AB=\\frac{BC}{2}$. Show that the area of triangle $ABC$ equals $18\\sqrt{3}$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the matrices $A=\\begin{pmatrix}0&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $B(x)=\\begin{pmatrix}2^x&0&0\\\\ 0&1&x\\\\ 0&x&1\\end{pmatrix}$, where $x$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\det\\left(B(1)\\right)=0$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $B(x)\\cdot B(y)-B(x+y)=xyA$, for all real numbers $x$ and $y$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the real numbers $x$ for which $B(x)\\cdot B(x+1)-B(2x)\\cdot B(1)=xA$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the polynomial $f=X^3+aX^2+X+2-a$, where $a$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f(1)=4$, for every real number $a$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "For $a=2$, determine the roots of $f$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the real number $a$ for which $(x_1-x_1^2)(x_2-x_2^2)(x_3-x_3^2)=4$, where $x_1,x_2,x_3$ are the roots of $f$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\left(x^2-2\\right)e^{2x}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f'(x)=2e^{2x}\\left(x^2+x-2\\right)$, $x\\in\\mathbb{R}$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Compute $\\lim\\limits_{x\\to+\\infty}\\frac{f(x)}{f'(x)}$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the image (range) of $f$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\int_{-1}^1\\left(f(x)-6x^2\\right)dx=\\frac{12}{5}$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\int_1^6\\frac{x^3}{f(x)-1}dx=\\frac{\\ln6}{2}$.",
+     "page_break": true
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Show that $\\lim\\limits_{x\\to0}\\left(\\frac{1}{x^3}\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)=6$."
+    }
+   ]
+  }
+ ]
+}

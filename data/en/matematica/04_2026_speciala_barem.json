@@ -1,0 +1,285 @@
+{
+ "kind": "barem",
+ "source": "matematica/04_2026_speciala_barem.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2026",
+  "Test E. c)",
+  "Mathematics M_mate-info",
+  "MARKING AND GRADING SCHEME (BAREM)"
+ ],
+ "variant": "Variant 2",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "For any correct solution, even if different from the one in the barem, the corresponding points are awarded.",
+  "No fractions of a point are awarded, but intermediate points may be awarded for partial solutions, within the limits of the points shown in the barem.",
+  "Ten points are given ex officio. The final grade is obtained by dividing the total points awarded for the paper by ten."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Marking and grading scheme",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.",
+     "lines": [
+      [
+       "$a_2=\\frac{a_1+a_3}{2}=\\frac{6+30}{2}=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{36}{2}=18$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.",
+     "lines": [
+      [
+       "$f(0)=-1$, $(f\\circ f)(0)=-a-1$, for every real number $a$",
+       "3p"
+      ],
+      [
+       "$-a-1=0$, which gives $a=-1$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "3.",
+     "lines": [
+      [
+       "$\\log_2\\left(2x^2-4x+3\\right)=\\log_2x^2$, which gives $x^2-4x+3=0$",
+       "2p"
+      ],
+      [
+       "$x=1$ or $x=3$, which both satisfy the equation",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "4.",
+     "lines": [
+      [
+       "The units digit can be chosen in $3$ ways",
+       "2p"
+      ],
+      [
+       "For each choice of the units digit, the tens digit can be chosen in $3$ ways and, for each choice of those two, the hundreds digit in $2$ ways, so $3\\cdot3\\cdot2=18$ numbers can be formed",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "5.",
+     "lines": [
+      [
+       "$\\overrightarrow{OA}=6\\vec{i}+4\\vec{j}$, $\\overrightarrow{BC}=(x_C-1)\\vec{i}+(y_C-3)\\vec{j}$",
+       "2p"
+      ],
+      [
+       "$\\overrightarrow{BC}=\\frac{1}{2}\\overrightarrow{OA}$, so $(x_C-1)\\vec{i}+(y_C-3)\\vec{j}=3\\vec{i}+2\\vec{j}$, which gives $C(4,5)$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "6.",
+     "lines": [
+      [
+       "$\\frac{AB}{6}=\\frac{1}{3}$, which gives $AB=2$",
+       "2p"
+      ],
+      [
+       "$BC=2\\sqrt{10}$ and, since $R=\\frac{BC}{2}$, we get $R=\\sqrt{10}$",
+       "3p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$A(1)=\\begin{pmatrix}-1&1&0\\\\ 2&0&0\\\\ 0&0&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}-1&1&0\\\\ 2&0&0\\\\ 0&0&-2\\end{vmatrix}=$",
+       "2p"
+      ],
+      [
+       "$=0+0+0-0-0-(-4)=4$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$A(a)\\cdot A(b)=\\begin{pmatrix}1-2a-2b+4ab+2ab&b-2ab+a-ab&0\\\\ 2a-4ab+2b-2ab&2ab+1-a-b+ab&0\\\\ 0&0&1-3a-3b+9ab\\end{pmatrix}=$",
+       "3p"
+      ],
+      [
+       "$=\\begin{pmatrix}1-2(a+b-3ab)&a+b-3ab&0\\\\ 2(a+b-3ab)&1-(a+b-3ab)&0\\\\ 0&0&1-3(a+b-3ab)\\end{pmatrix}=A(a+b-3ab)$, for all real numbers $a$ and $b$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$A(1)\\cdot A(a)=A(1-2a)$, $2A(4)-A(5)=A(3)$",
+       "2p"
+      ],
+      [
+       "$A(1-2a)=A(3)$, which gives $1-2a=3$, so $a=-1$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$f(-1)=m(-1)^4-m(-1)^2+(-1)+1=$",
+       "3p"
+      ],
+      [
+       "$=m-m-1+1=0$, for every nonzero real number $m$",
+       "2p"
+      ]
+     ],
+     "page_break": true
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$f(-2)=12m-1$, for every nonzero real number $m$",
+       "3p"
+      ],
+      [
+       "$12m-1=11$, which gives $m=1$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$x_1+x_2+x_3+x_4=0$, $x_1x_2x_3+x_1x_2x_4+x_1x_3x_4+x_2x_3x_4=-\\frac{1}{m}$, $x_1x_2x_3x_4=\\frac{1}{m}\\neq0$, for every nonzero real number $m$",
+       "3p"
+      ],
+      [
+       "$m\\left(x_1^3+x_2^3+x_3^3+x_4^3\\right)=m\\left(x_1+x_2+x_3+x_4\\right)-4-\\left(\\frac{1}{x_1}+\\frac{1}{x_2}+\\frac{1}{x_3}+\\frac{1}{x_4}\\right)$, so $m=-3$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$f'(x)=\\frac{\\left(e^x+2\\right)(x+1)-\\left(e^x+2x+1\\right)\\cdot1}{(x+1)^2}=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{xe^x+e^x+2x+2-e^x-2x-1}{(x+1)^2}=\\frac{xe^x+1}{(x+1)^2}$, $x\\in(-1,+\\infty)$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$f(0)=2$, $f'(0)=1$",
+       "2p"
+      ],
+      [
+       "The tangent line is $y-f(0)=f'(0)(x-0)$, that is $y=x+2$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "Taking $g:[-1,+\\infty)\\to\\mathbb{R}$, $g(x)=xe^x+1$, we get $g'(x)=(x+1)e^x\\geq0$ for every $x\\in[-1,+\\infty)$, so $g$ is increasing and, since $g(-1)=1-\\frac{1}{e}>0$, $g(x)>0$ for every $x\\in(-1,+\\infty)$",
+       "3p"
+      ],
+      [
+       "Since $(x+1)^2>0$ for every $x\\in(-1,+\\infty)$, $f'(x)>0$ for every $x\\in(-1,+\\infty)$, so $f$ is strictly increasing",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$\\int_1^3\\left(f(x)-\\frac{\\ln^2x}{x}\\right)dx=\\int_1^3\\left(6+\\frac{1}{x}\\right)dx=\\left.(6x+\\ln x)\\right|_1^3=$",
+       "3p"
+      ],
+      [
+       "$=18+\\ln3-6-\\ln1=12+\\ln3$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\int_1^e\\left(f(x)-6-\\frac{1}{x}\\right)dx=\\int_1^e\\frac{\\ln^2x}{x}dx=\\int_1^e(\\ln x)'\\cdot\\ln^2x\\,dx=\\left.\\frac{\\ln^3x}{3}\\right|_1^e=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{\\ln^3e}{3}-\\frac{\\ln^31}{3}=\\frac{1}{3}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$g(x)=\\frac{1}{x^2}+\\frac{\\ln^2x}{x^2}$, $x\\in(0,+\\infty)\\Rightarrow\\text{Area}=\\int_1^e\\left|g(x)\\right|dx=\\left.-\\frac{1}{x}\\right|_1^e-\\int_1^e\\left(\\frac{1}{x}\\right)'\\ln^2x\\,dx=$",
+       "2p"
+      ],
+      [
+       "$=-\\frac{1}{e}+1-\\left.\\frac{1}{x}\\ln^2x\\right|_1^e-\\left.\\frac{2}{x}(1+\\ln x)\\right|_1^e=3-\\frac{6}{e}$, so $m\\left(1-\\frac{2}{e}\\right)=3-\\frac{6}{e}$, which gives $m=3$",
+       "3p"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

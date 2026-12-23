@@ -1,0 +1,162 @@
+{
+ "kind": "subiect",
+ "source": "matematica/08_2025_speciala_subiect.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2025",
+  "Test E. c)",
+  "Mathematics M_mate-info"
+ ],
+ "variant": "Variant 3",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "All subjects are compulsory. Ten points are given ex officio.",
+  "The actual working time is three hours."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "5p",
+     "n": "1.",
+     "text": "Determine the term $b_1$ of the geometric progression $(b_n)_{n\\ge1}$ with $b_2=20$ and $b_3=100$."
+    },
+    {
+     "p": "5p",
+     "n": "2.",
+     "text": "Consider the functions $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=4x+3$ and $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=x-3$. Determine the real number $a$ for which $f(a)=g(a)$."
+    },
+    {
+     "p": "5p",
+     "n": "3.",
+     "text": "Solve in the set of real numbers the equation $9^x\\cdot 3^3=3^{x+2}$."
+    },
+    {
+     "p": "5p",
+     "n": "4.",
+     "text": "Determine the probability that, choosing a number $n$ from the set of two-digit natural numbers, $\\sqrt{n}$ is an even natural number."
+    },
+    {
+     "p": "5p",
+     "n": "5.",
+     "text": "In the Cartesian plane $xOy$ consider the points $A(1,3)$, $B(6,2)$ and $C(4,a)$, where $a$ is a real number. Determine the real number $a$ for which the lines $AC$ and $OB$ are parallel."
+    },
+    {
+     "p": "5p",
+     "n": "6.",
+     "text": "Consider the triangle $ABC$, right-angled at $A$, with area $32$ and $BC=AB\\sqrt{2}$. Show that $AC=8$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $M(x)=\\begin{pmatrix}2x&3x&-3\\\\ -x&-2x&1\\\\ 0&0&x+1\\end{pmatrix}$, where $x$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\det\\left(M(0)\\right)=0$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $M(x)\\cdot M(y)-xyI_3=(x+y+1)M(0)$, for all real numbers $x$ and $y$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the real number $x$ for which $M(1)\\cdot M(x)-M(2)\\cdot M\\!\\left(\\frac{x}{2}\\right)=2M(0)$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "On the set of real numbers the associative operation $x*y=5(x-1)(y-1)+1$ is defined."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $1*3=1$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $e=\\frac{6}{5}$ is the identity element of the operation $*$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the pairs $(m,n)$ of natural numbers for which $\\frac{m}{25}$ is the inverse (symmetric) of $n$ with respect to „$*$”."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{2x-2+\\ln x}{x}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f'(x)=\\frac{3-\\ln x}{x^2}$, $x\\in(0,+\\infty)$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\lim\\limits_{x\\to1}\\frac{f(x)}{\\ln x}=3$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the largest integer $m$ for which the equation $f(x)=m$ has at least one solution."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\int_0^2 f(x)e^xdx=10$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\int_0^1 f(x)\\,dx=5-\\frac{6}{e}$.",
+     "page_break": true
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "For every nonzero natural number $n$ consider $I_n=\\int_0^1\\frac{x^n}{f(x)}dx$. Show that $I_{n+1}+4I_n\\leq\\frac{e}{n+1}$, for every nonzero natural number $n$."
+    }
+   ]
+  }
+ ]
+}

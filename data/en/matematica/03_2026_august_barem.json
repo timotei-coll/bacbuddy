@@ -1,0 +1,285 @@
+{
+ "kind": "barem",
+ "source": "matematica/03_2026_august_barem.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2026",
+  "Test E. c)",
+  "Mathematics M_mate-info",
+  "MARKING AND GRADING SCHEME (BAREM)"
+ ],
+ "variant": "Variant 4",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "For any correct solution, even if different from the one in the barem, the corresponding points are awarded.",
+  "No fractions of a point are awarded, but intermediate points may be awarded for partial solutions, within the limits of the points shown in the barem.",
+  "Ten points are given ex officio. The final grade is obtained by dividing the total points awarded for the paper by ten."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Marking and grading scheme",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.",
+     "lines": [
+      [
+       "$q=\\frac{b_2}{b_1}=5$, where $q$ is the common ratio of the geometric progression",
+       "3p"
+      ],
+      [
+       "$b_3=b_1q^2=50$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.",
+     "lines": [
+      [
+       "$g(2)=2a-1$, $(f\\circ g)(2)=2a-6$, for every real number $a$",
+       "3p"
+      ],
+      [
+       "$2a-6=2$, which gives $a=4$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "3.",
+     "lines": [
+      [
+       "$\\log_8\\left(8x-x^2\\right)=\\log_8(6+x)$, which gives $x^2-7x+6=0$",
+       "2p"
+      ],
+      [
+       "$x=1$ or $x=6$, which both satisfy the equation",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "4.",
+     "lines": [
+      [
+       "The units digit can be chosen in $4$ ways",
+       "2p"
+      ],
+      [
+       "For each choice of the units digit, the tens digit can be chosen in $5$ ways, so $4\\cdot5=20$ numbers can be formed",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "5.",
+     "lines": [
+      [
+       "$m_{AC}=1$, so $m_d=1$",
+       "3p"
+      ],
+      [
+       "The equation of line $d$ is $y-2=x-2$, that is $y=x$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "6.",
+     "lines": [
+      [
+       "$\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt{3}}$, $\\sin\\frac{\\pi}{2}=1$, $\\sin\\frac{\\pi}{3}=\\frac{\\sqrt{3}}{2}$",
+       "3p"
+      ],
+      [
+       "$E\\left(\\frac{\\pi}{2}\\right)=3\\cdot\\frac{1}{\\sqrt{3}}+1-2\\cdot\\frac{\\sqrt{3}}{2}=\\sqrt{3}+1-\\sqrt{3}=1$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$A(2)=\\begin{pmatrix}1&2&-4\\\\ 2&-1&-2\\\\ 1&-2&0\\end{pmatrix}\\Rightarrow\\det\\left(A(2)\\right)=\\begin{vmatrix}1&2&-4\\\\ 2&-1&-2\\\\ 1&-2&0\\end{vmatrix}=$",
+       "2p"
+      ],
+      [
+       "$=0+16-4-4-4-0=4$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\begin{cases}x+y-2z=-1\\\\ 2x-y-z=1\\\\ x-y=1\\end{cases}$ and $\\begin{vmatrix}1&1&-2\\\\ 2&-1&-1\\\\ 1&-1&0\\end{vmatrix}=0$",
+       "2p"
+      ],
+      [
+       "$\\begin{vmatrix}1&1\\\\ 2&-1\\end{vmatrix}\\neq0$ and $\\begin{vmatrix}1&1&-1\\\\ 2&-1&1\\\\ 1&-1&1\\end{vmatrix}=0$, so the system has infinitely many solutions",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$\\det\\left(A(a)\\right)=2a^2-2a$; since $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, $\\det\\left(A(a)\\right)\\neq0$, so the system has a unique solution",
+       "2p"
+      ],
+      [
+       "For $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, $x_0=\\frac{a}{2}$, $z_0=\\frac{1}{2a}$, so $4x_0z_0=1$, for every $a\\in\\mathbb{R}\\setminus\\{0,1\\}$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$f(0)=0^3+0^2+a\\cdot0+8=$",
+       "3p"
+      ],
+      [
+       "$=0+0+0+8=8$, for every real number $a$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$f(-2)=4-2a$, for every real number $a$",
+       "3p"
+      ],
+      [
+       "$4-2a=0$, which gives $a=2$",
+       "2p"
+      ]
+     ],
+     "page_break": true
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "For $\\frac{x_2}{x_1}=2$, since $x_1+x_2+x_3=-1$ and $x_1x_2x_3=-8$, we get $3x_1^3+x_1^2-4=0$",
+       "3p"
+      ],
+      [
+       "$(x_1-1)\\left(3x_1^2+4x_1+4\\right)=0$; since $f$ is a degree-3 polynomial with real coefficients and $x_2=2x_1$, $x_1$ is real, so $x_1=1$ and $f(1)=0$, which gives $a=-10$, which satisfies the condition",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$f'(x)=4x-4-2e^{2x}-(2x-3)\\cdot2e^{2x}=$",
+       "3p"
+      ],
+      [
+       "$=4(x-1)-4(x-1)e^{2x}=4(x-1)\\left(1-e^{2x}\\right)$, $x\\in\\mathbb{R}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=\\lim\\limits_{x\\to0}\\frac{f'(x)}{\\left(x^2\\right)'}=\\lim\\limits_{x\\to0}\\frac{4(x-1)\\left(1-e^{2x}\\right)}{2x}$",
+       "3p"
+      ],
+      [
+       "$\\lim\\limits_{x\\to0}\\frac{1-e^{2x}}{2x}=-1$, which gives $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=4(-1)(-1)=4$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$f'(x)=0\\Leftrightarrow x=0$ or $x=1$; $f'\\leq0$ on $(-\\infty,0]$, so $f$ is decreasing there; $f'\\geq0$ on $[0,1]$, so $f$ is increasing there; $f'<0$ on $(1,+\\infty)$, so $f$ is strictly decreasing there",
+       "3p"
+      ],
+      [
+       "Since $f(0)=0$, $\\lim_{x\\to+\\infty}f(x)=-\\infty$ and $f$ is continuous, the equation $f(x)+n=0$ has a unique solution for every nonzero natural number $n$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$\\int_2^4 f(x)\\sqrt{x^2-4x+5}\\,dx=\\int_2^4(x-2)\\,dx=\\left.\\left(\\frac{x^2}{2}-2x\\right)\\right|_2^4=$",
+       "3p"
+      ],
+      [
+       "$=0-(-2)=2$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\int_1^3 f(x)\\,dx=\\int_1^3\\frac{\\left(x^2-4x+5\\right)'}{2\\sqrt{x^2-4x+5}}dx=\\left.\\sqrt{x^2-4x+5}\\right|_1^3=$",
+       "3p"
+      ],
+      [
+       "$=\\sqrt{2}-\\sqrt{2}=0$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$V=\\pi\\int_2^3 f^2(x)\\,dx=\\pi\\int_2^3\\frac{x^2-4x+4}{x^2-4x+5}dx=\\pi\\int_2^3\\left(1-\\frac{1}{(x-2)^2+1}\\right)dx=\\left.\\pi\\left(x-\\arctan(x-2)\\right)\\right|_2^3=$",
+       "3p"
+      ],
+      [
+       "$=\\pi\\left(1-\\frac{\\pi}{4}\\right)$, so $\\pi\\left(1-\\frac{\\pi}{m}\\right)=\\pi\\left(1-\\frac{\\pi}{4}\\right)$, which gives $m=4$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

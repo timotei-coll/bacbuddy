@@ -1,0 +1,341 @@
+{
+ "source": "informatica/09_2024_iulie_subiect.pdf",
+ "segments": [
+  {
+   "id": 0,
+   "page": 1,
+   "ro": "Ministerul Educației",
+   "en": "Ministry of Education"
+  },
+  {
+   "id": 1,
+   "page": 1,
+   "ro": "Centrul Național de Politici și Evaluare în Educație",
+   "en": "National Centre for Policy and Evaluation in Education"
+  },
+  {
+   "id": 2,
+   "page": 1,
+   "ro": "<b>Examenul național de bacalaureat 2024</b>",
+   "en": "<b>National Baccalaureate Exam 2024</b>"
+  },
+  {
+   "id": 3,
+   "page": 1,
+   "ro": "<b>Proba E. d)</b>",
+   "en": "<b>Test E. d)</b>"
+  },
+  {
+   "id": 4,
+   "page": 1,
+   "ro": "<b>INFORMATICĂ</b>",
+   "en": "<b>INFORMATICS</b>"
+  },
+  {
+   "id": 5,
+   "page": 1,
+   "ro": "<b>Limbajul C/C++</b>",
+   "en": "<b>C/C++ language</b>"
+  },
+  {
+   "id": 6,
+   "page": 1,
+   "ro": "<b>Varianta 3</b>",
+   "en": "<b>Variant 3</b>"
+  },
+  {
+   "id": 7,
+   "page": 1,
+   "ro": "<i><b>Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică Filieră vocațională, profil militar, specializare matematică-informatică</b></i>",
+   "en": "<i><b>Theoretical track, science profile, mathematics-informatics / mathematics-informatics intensive informatics specialisation</b> <b>Vocational track, military profile, mathematics-informatics specialisation</b></i>"
+  },
+  {
+   "id": 8,
+   "page": 1,
+   "ro": "<b>Toate subiectele sunt obligatorii. Se acordă zece puncte din oficiu.</b>",
+   "en": "<b>All subjects are compulsory. Ten points are given ex officio.</b>"
+  },
+  {
+   "id": 9,
+   "page": 1,
+   "ro": "<b>Timpul de lucru efectiv este de trei ore.</b>",
+   "en": "<b>The actual working time is three hours.</b>"
+  },
+  {
+   "id": 10,
+   "page": 1,
+   "ro": "<b>Identificatorii utilizați în rezolvări trebuie să respecte precizările din enunț (bold), iar în lipsa unor precizări explicite, notațiile trebuie să corespundă cu semnificațiile asociate acestora (eventual în formă prescurtată). Datele de intrare se consideră corecte, validarea lor nefiind necesară.</b>",
+   "en": "<b>The identifiers used in the solutions must follow the task statement (bold); where nothing is stated explicitly, names must match their meaning (possibly abbreviated). Input data is assumed correct, so it does not need to be validated.</b>"
+  },
+  {
+   "id": 11,
+   "page": 1,
+   "ro": "<b>În grafurile din cerințe oricare arc/muchie are extremități distincte și oricare două arce/muchii diferă prin cel puțin una dintre extremități.</b>",
+   "en": "<b>In the graphs of the tasks every arc/edge has distinct endpoints and any two arcs/edges differ in at least one endpoint.</b>"
+  },
+  {
+   "id": 12,
+   "page": 1,
+   "ro": "<b>SUBIECTUL I</b>",
+   "en": "<b>SUBJECT I</b>"
+  },
+  {
+   "id": 13,
+   "page": 1,
+   "ro": "<b>(20 de puncte)</b>",
+   "en": "<b>(20 points)</b>"
+  },
+  {
+   "id": 14,
+   "page": 1,
+   "ro": "<b>Pentru fiecare dintre itemii de la 1 la 5, scrieți pe foaia de examen litera corespunzătoare răspunsului corect. Fiecare răspuns corect se notează cu 4 puncte.</b>",
+   "en": "<b>For each of items 1 to 5, write on the exam sheet the letter of the correct answer. Each correct answer is worth 4 points.</b>"
+  },
+  {
+   "id": 15,
+   "page": 1,
+   "ro": "<b>1.</b> Indicați expresia C/C++ care are valoarea <code>1</code> dacă și numai dacă numerele memorate în variabilele întregi",
+   "en": "<b>1.</b> Indicate the C/C++ expression whose value is <code>1</code> if and only if the numbers stored in the integer variables"
+  },
+  {
+   "id": 16,
+   "page": 1,
+   "ro": "<code>x</code> și <code>y</code> sunt pare.",
+   "en": "<code>x</code> and <code>y</code> are even."
+  },
+  {
+   "id": 17,
+   "page": 1,
+   "ro": "<b>2.</b> Subprogramul <code>f</code> este definit alăturat.",
+   "en": "<b>2.</b> The subprogram <code>f</code> is defined alongside."
+  },
+  {
+   "id": 18,
+   "page": 1,
+   "ro": "Indicați ce se afișează în urma apelului de mai jos.",
+   "en": "Indicate what is displayed after the call below."
+  },
+  {
+   "id": 19,
+   "page": 1,
+   "ro": "<b>3.</b> Utilizând metoda backtracking se generează toate permutările elementelor mulțimii ordonate astfel:",
+   "en": "<b>3.</b> Using the backtracking method, all permutations of the elements of the ordered set"
+  },
+  {
+   "id": 20,
+   "page": 1,
+   "ro": "{<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6}</code>; pentru fiecare permutare, pe primele trei poziții sunt doar valori pare, iar pe ultimele trei poziții sunt doar valori impare. Primele șase permutări generate sunt, în această ordine: (<code>2</code>,<code>4</code>,<code>6</code>,<code>1</code>,<code>3</code>,<code>5)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>1</code>,<code>5</code>,<code>3)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>3</code>,<code>1</code>,<code>5)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>3</code>,<code>5</code>,<code>1)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>5</code>,<code>1</code>,<code>3)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>5</code>,<code>3</code>,<code>1)</code>. Indicați a șaptea permutare generată.",
+   "en": "{<code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6}</code> are generated; in each permutation, the first three positions hold only even values and the last three only odd values. The first six permutations generated are, in this order: (<code>2</code>,<code>4</code>,<code>6</code>,<code>1</code>,<code>3</code>,<code>5)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>1</code>,<code>5</code>,<code>3)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>3</code>,<code>1</code>,<code>5)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>3</code>,<code>5</code>,<code>1)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>5</code>,<code>1</code>,<code>3)</code>, (<code>2</code>,<code>4</code>,<code>6</code>,<code>5</code>,<code>3</code>,<code>1)</code>. Indicate the seventh permutation generated."
+  },
+  {
+   "id": 21,
+   "page": 1,
+   "ro": "<b>4.</b> Variabila <code>x</code> memorează, pentru fiecare dintre cele <code>20</code> de sortimente de",
+   "en": "<b>4.</b> The variable <code>x</code> stores, for each of the <code>20</code> kinds of"
+  },
+  {
+   "id": 22,
+   "page": 1,
+   "ro": "ciocolată, următoarele date: tipul (litera <code>N</code> pentru ciocolată neagră și litera <code>L</code> pentru ciocolată cu lapte) și prețul produsului. Indicați o expresie a cărei valoare este egală cu tipul celui de al <code>11</code>-lea sortiment de ciocolată.",
+   "en": "chocolate, the following data: the type (the letter <code>N</code> for dark chocolate and <code>L</code> for milk chocolate) and the price. Indicate an expression whose value equals the type of the <code>11</code>th kind of chocolate."
+  },
+  {
+   "id": 23,
+   "page": 1,
+   "ro": "<b>5.</b> Într-un graf neorientat, cu <code>10</code> muchii, două noduri au gradul <code>0</code>, șase noduri au grade impare, iar celelalte",
+   "en": "<b>5.</b> In an undirected graph with <code>10</code> edges, two nodes have degree <code>0</code>, six nodes have odd degrees, and the other"
+  },
+  {
+   "id": 24,
+   "page": 1,
+   "ro": "noduri au grade pare, nenule. Indicați numărul maxim de noduri ale grafului.",
+   "en": "nodes have nonzero even degrees. Indicate the maximum number of nodes of the graph."
+  },
+  {
+   "id": 25,
+   "page": 1,
+   "ro": "Probă scrisă la INFORMATICĂ Limbajul C/C++ <i>Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică Filieră vocațională, profil militar, specializare matematică-informatică</i>",
+   "en": "Written test in INFORMATICS Language C/C++ <i>Theoretical track, science profile, mathematics-informatics / mathematics-informatics intensive informatics specialisation Vocational track, military profile, mathematics-informatics specialisation</i>"
+  },
+  {
+   "id": 26,
+   "page": 1,
+   "ro": "Varianta 3",
+   "en": "Variant 3"
+  },
+  {
+   "id": 27,
+   "page": 1,
+   "ro": "Pagina <b>1</b> din <b>2</b>",
+   "en": "Page <b>1</b> of <b>2</b>"
+  },
+  {
+   "id": 28,
+   "page": 2,
+   "ro": "Ministerul Educației",
+   "en": "Ministry of Education"
+  },
+  {
+   "id": 29,
+   "page": 2,
+   "ro": "Centrul Național de Politici și Evaluare în Educație",
+   "en": "National Centre for Policy and Evaluation in Education"
+  },
+  {
+   "id": 30,
+   "page": 2,
+   "ro": "<b>SUBIECTUL al II-lea</b>",
+   "en": "<b>SUBJECT II</b>"
+  },
+  {
+   "id": 31,
+   "page": 2,
+   "ro": "<b>(40 de puncte)</b>",
+   "en": "<b>(40 points)</b>"
+  },
+  {
+   "id": 32,
+   "page": 2,
+   "ro": "<b>Algoritmul alăturat este reprezentat în pseudocod.</b> S-a notat cu <code>[c]</code> partea întreagă a numărului real <code>c</code>.",
+   "en": "<b>The algorithm alongside is written in pseudocode.</b> <code>[c]</code> denotes the integer part of the real number <code>c</code>."
+  },
+  {
+   "id": 33,
+   "page": 2,
+   "ro": "<code>(</code>număr natural nenul<code>)</code>",
+   "en": "<code>(</code>nonzero natural number<code>)</code>"
+  },
+  {
+   "id": 34,
+   "page": 2,
+   "ro": "<b>a.</b> Scrieți valoarea afișată dacă se citesc, în această ordine, numerele",
+   "en": "<b>a.</b> Write the value displayed if the following numbers are read, in this order"
+  },
+  {
+   "id": 35,
+   "page": 2,
+   "ro": "<b>b.</b> Dacă pentru <code>n</code> se citește valoarea <code>2</code>, scrieți un set de numere distincte",
+   "en": "<b>b.</b> If the value <code>2</code> is read for <code>n</code>, write a set of distinct numbers"
+  },
+  {
+   "id": 36,
+   "page": 2,
+   "ro": "<code>│</code> <code>(</code>număr natural<code>)</code>",
+   "en": "<code>│</code> <code>(</code>natural number<code>)</code>"
+  },
+  {
+   "id": 37,
+   "page": 2,
+   "ro": "din intervalul <code>[0,103]</code> care pot fi citite în continuare, astfel încât, în urma executării algoritmului, să se afișeze valoarea <code>4</code>.",
+   "en": "in the interval <code>[0,103]</code> that can be read next so that, after the algorithm runs, the value <code>4</code> is displayed."
+  },
+  {
+   "id": 38,
+   "page": 2,
+   "ro": "<b>c.</b> Scrieți programul C/C++ corespunzător algoritmului dat. <b>d.</b> Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind adecvat",
+   "en": "<b>c.</b> Write the C/C++ program for the given algorithm. <b>d.</b> Write in pseudocode an algorithm equivalent to the given one, suitably replacing the"
+  },
+  {
+   "id": 39,
+   "page": 2,
+   "ro": "structura <code>pentru...execută</code> cu o structură repetitivă de tip",
+   "en": "<code>pentru...execută</code> structure with a loop of type"
+  },
+  {
+   "id": 40,
+   "page": 2,
+   "ro": "Un arbore cu <code>8</code> noduri, numerotate de la <code>1</code> la <code>8</code>, este reprezentat prin vectorul de „tați”: (<code>3</code>,<code>0</code>,<code>2</code>,<code>5</code>,<code>2</code>,<code>5</code>,<code>1</code>,<code>5</code>). Enumerați, în ordinea parcurgerii lor, nodurile celui mai lung lanț elementar care are extremitatea inițială în rădăcină.",
+   "en": "A tree with <code>8</code> nodes, numbered from <code>1</code> to <code>8</code>, is given by its “parent” array: (<code>3</code>,<code>0</code>,<code>2</code>,<code>5</code>,<code>2</code>,<code>5</code>,<code>1</code>,<code>5</code>). List, in the order they are visited, the nodes of the longest elementary chain that starts in the root."
+  },
+  {
+   "id": 41,
+   "page": 2,
+   "ro": "Variabilele <code>i</code> și <code>j</code> sunt de tip întreg, iar variabila <code>a</code> memorează un tablou bidimensional cu <code>9</code> linii și <code>9</code> coloane, numerotate începând de la <code>0</code>, având inițial toate elementele nule. Scrieți secvența de instrucțiuni de mai jos, înlocuind punctele de suspensie cu instrucțiuni adecvate, dintre care cel mult patru de atribuire, astfel încât, în urma executării secvenței obținute, variabila <code>a</code> să memoreze tabloul alăturat.",
+   "en": "The variables <code>i</code> and <code>j</code> are integers, and the variable <code>a</code> stores a two-dimensional array with <code>9</code> rows and <code>9</code> columns, numbered from <code>0</code>, with all elements initially zero. Write the sequence of statements below, replacing the dots with suitable statements, at most four of them assignments, so that, after the sequence runs, <code>a</code> stores the array shown alongside."
+  },
+  {
+   "id": 42,
+   "page": 2,
+   "ro": "<b>SUBIECTUL al III-lea</b>",
+   "en": "<b>SUBJECT III</b>"
+  },
+  {
+   "id": 43,
+   "page": 2,
+   "ro": "<b>(30 de puncte)</b>",
+   "en": "<b>(30 points)</b>"
+  },
+  {
+   "id": 44,
+   "page": 2,
+   "ro": "Un număr natural se numește <b>major impar</b> dacă suma divizorilor săi proprii impari este strict mai mare decât suma divizorilor săi proprii pari. Divizorii proprii ai unui număr sunt divizorii săi naturali diferiți de <code>1</code> și de el însuși.",
+   "en": "A natural number is called <b>odd-major</b> if the sum of its odd proper divisors is strictly greater than the sum of its even proper divisors. The proper divisors of a number are its natural divisors other than <code>1</code> and the number itself."
+  },
+  {
+   "id": 45,
+   "page": 2,
+   "ro": "<b>Exemplu:</b> <code>18</code> este număr major impar (divizorii săi proprii pari sunt <code>2</code>, <code>6</code>, cei impari <code>3</code>, <code>9</code>, iar <code>3+9&gt;2+6</code>). Subprogramul <code>majImp</code> are doi parametri, <code>a</code> și <code>b</code>, prin care primește câte un număr natural (<code>2≤a≤b≤104</code>). Subprogramul returnează cel mai mic număr major impar din intervalul <code>[a,b]</code>, sau valoarea <code>0</code>, dacă în interval nu există un astfel de număr. Scrieți în C/C++ definiția completă a subprogramului.",
+   "en": "<b>Example:</b> <code>18</code> is an odd-major number (its even proper divisors are <code>2</code>, <code>6</code>, its odd ones <code>3</code>, <code>9</code>, and <code>3+9&gt;2+6</code>). The subprogram <code>majImp</code> has two parameters, <code>a</code> and <code>b</code>, through which it receives two natural numbers (<code>2≤a≤b≤104</code>). The subprogram returns the smallest odd-major number in the interval <code>[a,b]</code>, or <code>0</code> if there is no such number in the interval. Write in C/C++ the complete definition of the subprogram."
+  },
+  {
+   "id": 46,
+   "page": 2,
+   "ro": "<b>Exemplu:</b> dacă <code>a=16</code>, <code>b=30</code>, atunci subprogramul returnează <code>18</code>.",
+   "en": "<b>Example:</b> if <code>a=16</code>, <code>b=30</code>, the subprogram returns <code>18</code>."
+  },
+  {
+   "id": 47,
+   "page": 2,
+   "ro": "Într-un text, de cel mult <code>100</code> de caractere, cuvintele sunt formate din litere ale alfabetului englez și sunt separate prin câte un spațiu. Textul are cel puțin două cuvinte. Scrieți un program C/C++ care citește de la tastatură un text de tipul precizat mai sus și afișează pe ecran mesajul <code>DA</code> și un număr natural <code>n</code>, separate printr-un spațiu, dacă toate cuvintele din text au câte <code>n</code> litere, sau mesajul <code>NU</code> în cazul în care nu toate cuvintele au același număr de litere.",
+   "en": "In a text of at most <code>100</code> characters, the words are made of letters of the English alphabet and are separated by single spaces. The text has at least two words. Write a C/C++ program that reads from the keyboard a text of this kind and displays the message <code>DA</code> and a natural number <code>n</code>, separated by a space, if all words of the text have <code>n</code> letters, or the message <code>NU</code> if not all words have the same number of letters."
+  },
+  {
+   "id": 48,
+   "page": 2,
+   "ro": "<b>Exemplu</b>: dacă textul citit este <code>Ana are cel mai bun mar</code> se afișează pe ecran <code>DA 3</code> iar dacă textul citit este <code>Ana are cel mai dulce mar</code> se afișează pe ecran <code>NU</code>",
+   "en": "<b>Example</b>: if the text read is <code>Ana are cel mai bun mar</code> the screen shows <code>DA 3</code>, and if the text read is <code>Ana are cel mai dulce mar</code> the screen shows <code>NU</code>"
+  },
+  {
+   "id": 49,
+   "page": 2,
+   "ro": "De-a lungul unui traseu montan este utilizată o succesiune de marcaje turistice, care trebuie urmate în acea ordine. Pentru fiecare marcaj se cunoaște cota (înălțimea, măsurată în metri) la care este plasat. Numim <b>scară</b> într-un traseu o secvență de marcaje aflate pe poziții consecutive în cadrul traseului, care au drept cote numere consecutive, ordonate strict crescător. O scară este formată din cel puțin două marcaje, iar lungimea acesteia este egală cu numărul de marcaje care o compun. Fișierul <code>bac.txt</code> conține un șir de cel mult <code>106</code> numere naturale din intervalul <code>[10,104]</code>, separate prin câte un spațiu, reprezentând cotele marcajelor turistice din cadrul unui traseu, în ordinea în care se succed în acesta. Se cere să se afișeze pe ecran, separate prin câte un spațiu, în ordine strict crescătoare, cotele corespunzătoare marcajelor unei scări de lungime maximă pe acest traseu. Dacă în cadrul traseului există mai multe astfel de scări, se afișează doar cotele corespunzătoare marcajelor uneia dintre ele, iar dacă nu există nicio scară, pe ecran se afișează mesajul <code>nu exista</code>. Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al spațiului de memorie utilizat.",
+   "en": "Along a mountain trail, a sequence of trail markers is used that must be followed in that order. For each marker its altitude (height in metres) is known. We call a <b>staircase</b> of a trail a run of markers on consecutive positions of the trail whose altitudes are consecutive numbers in strictly increasing order. A staircase has at least two markers, and its length is the number of its markers. The file <code>bac.txt</code> contains a sequence of at most <code>106</code> natural numbers in the interval <code>[10,104]</code>, separated by spaces: the altitudes of the markers of a trail, in the order they follow each other. Display on the screen, separated by spaces, in strictly increasing order, the altitudes of the markers of a longest staircase of the trail. If there are several such staircases, display the altitudes of only one of them; if there is no staircase, display the message <code>nu exista</code>. Design an algorithm that is efficient in execution time and memory used."
+  },
+  {
+   "id": 50,
+   "page": 2,
+   "ro": "<b>Exemplu:</b> dacă fișierul conține numerele <code>500 600 601 405 569 570 700 701 625 626 627 520</code> atunci pe ecran se afișează <code>625 626 627</code>",
+   "en": "<b>Example:</b> if the file contains the numbers <code>500 600 601 405 569 570 700 701 625 626 627 520</code> the screen shows <code>625 626 627</code>"
+  },
+  {
+   "id": 51,
+   "page": 2,
+   "ro": "<b>a.</b> Descrieți în limbaj natural algoritmul proiectat, justificând eficiența acestuia.",
+   "en": "<b>a.</b> Describe in natural language the algorithm you designed, justifying its efficiency."
+  },
+  {
+   "id": 52,
+   "page": 2,
+   "ro": "<b>b.</b> Scrieți programul C/C++ corespunzător algoritmului proiectat.",
+   "en": "<b>b.</b> Write the C/C++ program corresponding to the algorithm you designed."
+  },
+  {
+   "id": 53,
+   "page": 2,
+   "ro": "Probă scrisă la INFORMATICĂ Limbajul C/C++ <i>Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică Filieră vocațională, profil militar, specializare matematică-informatică</i>",
+   "en": "Written test in INFORMATICS Language C/C++ <i>Theoretical track, science profile, mathematics-informatics / mathematics-informatics intensive informatics specialisation Vocational track, military profile, mathematics-informatics specialisation</i>"
+  },
+  {
+   "id": 54,
+   "page": 2,
+   "ro": "Varianta 3",
+   "en": "Variant 3"
+  },
+  {
+   "id": 55,
+   "page": 2,
+   "ro": "Pagina <b>2</b> din <b>2</b>",
+   "en": "Page <b>2</b> of <b>2</b>"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "kind": "subiect",
+ "source": "matematica/09_2024_iulie_subiect.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2024",
+  "Test E. c)",
+  "Mathematics M_mate-info"
+ ],
+ "variant": "Variant 10",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "All subjects are compulsory. Ten points are given ex officio.",
+  "The actual working time is three hours."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "5p",
+     "n": "1.",
+     "text": "Show that $2\\lg100+\\lg2+\\lg5=5$ (where $\\lg$ is the base-10 logarithm)."
+    },
+    {
+     "p": "5p",
+     "n": "2.",
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x-6$. Determine the real number $a$ for which $f(a)+f(3a)=0$."
+    },
+    {
+     "p": "5p",
+     "n": "3.",
+     "text": "Solve in the set of real numbers the equation $5^{3x}\\cdot 5^2=5^x$."
+    },
+    {
+     "p": "5p",
+     "n": "4.",
+     "text": "Determine how many two-element subsets, with both elements even, the set $A=\\{1,2,4,6,8,9\\}$ has."
+    },
+    {
+     "p": "5p",
+     "n": "5.",
+     "text": "In the Cartesian plane $xOy$ consider the points $A(3,1)$ and $B(3,0)$. Determine the coordinates of the point $C$ for which $\\overrightarrow{AC}=\\overrightarrow{OB}$."
+    },
+    {
+     "p": "5p",
+     "n": "6.",
+     "text": "Consider the triangle $ABC$, right-angled at $A$, with area $18$ and $B=\\frac{\\pi}{4}$. Show that $AB=6$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the matrix $M(x)=\\begin{pmatrix}x&0&0\\\\ 0&x+2&x\\\\ 0&2x&x+2\\end{pmatrix}$, where $x$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\det\\left(M(1)\\right)=7$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Determine the real number $x$ for which $M(x)\\cdot M(2)=M(x-1)$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the natural numbers $n$ for which $2\\det(M(n))\\le\\det(M(2n))$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the polynomial $f=X^3-2X^2-aX+2a$, where $a$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f(2)=0$, for every real number $a$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "For $a=1$, show that the polynomial $f$ is divisible by the polynomial $g=X+1$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine $a\\in(0,+\\infty)$ for which $|x_1|+|x_2|+|x_3|=8$, where $x_1,x_2,x_3$ are the roots of $f$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=e^x(2x-4)+x^2-2x+4$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f'(x)=2(x-1)\\left(e^x+1\\right)$, $x\\in\\mathbb{R}$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\lim\\limits_{x\\to0}\\frac{f(x)}{1-e^x}=4$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Show that the equation $f(x)=0$ has exactly two solutions."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{4x}{3x^2+1}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\int_3^4 f(x)\\left(3x^2+1\\right)dx=14$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\int_0^1 f(x)\\,dx=\\frac{4}{3}\\ln2$.",
+     "page_break": true
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Show that the area of the region bounded by the graph of $g:(0,+\\infty)\\to\\mathbb{R}$, $g(x)=\\frac{4\\ln x}{f(x)}$, the $Ox$ axis and the lines $x=1$ and $x=e$ equals $\\frac{3e^2+5}{4}$."
+    }
+   ]
+  }
+ ]
+}

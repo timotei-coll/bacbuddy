@@ -1,0 +1,485 @@
+{
+ "source": "informatica/04_2026_speciala_barem.pdf",
+ "segments": [
+  {
+   "id": 0,
+   "page": 1,
+   "ro": "Ministerul Educației și Cercetării",
+   "en": "Ministry of Education and Research"
+  },
+  {
+   "id": 1,
+   "page": 1,
+   "ro": "Centrul Național pentru Curriculum și Evaluare",
+   "en": "National Centre for Curriculum and Assessment"
+  },
+  {
+   "id": 2,
+   "page": 1,
+   "ro": "<b>Examenul național de bacalaureat 2026</b>",
+   "en": "<b>National Baccalaureate Exam 2026</b>"
+  },
+  {
+   "id": 3,
+   "page": 1,
+   "ro": "<b>Proba E. d)</b>",
+   "en": "<b>Test E. d)</b>"
+  },
+  {
+   "id": 4,
+   "page": 1,
+   "ro": "<b>Informatică</b>",
+   "en": "<b>Informatics</b>"
+  },
+  {
+   "id": 5,
+   "page": 1,
+   "ro": "<b>BAREM DE EVALUARE ȘI DE NOTARE</b>",
+   "en": "<b>MARKING AND GRADING SCHEME (BAREM)</b>"
+  },
+  {
+   "id": 6,
+   "page": 1,
+   "ro": "<b>(comun pentru limbajele C/C++ și Pascal)</b>",
+   "en": "<b>(common to the C/C++ and Pascal languages)</b>"
+  },
+  {
+   "id": 7,
+   "page": 1,
+   "ro": "<b>Varianta 4</b>",
+   "en": "<b>Variant 4</b>"
+  },
+  {
+   "id": 8,
+   "page": 1,
+   "ro": "<i><b>Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică Filieră vocațională, profil militar, specializare matematică-informatică</b></i>",
+   "en": "<i><b>Theoretical track, science profile, mathematics-informatics / mathematics-informatics intensive informatics specialisation</b> <b>Vocational track, military profile, mathematics-informatics specialisation</b></i>"
+  },
+  {
+   "id": 9,
+   "page": 1,
+   "ro": "<b>Se punctează orice modalitate de rezolvare corectă a cerințelor.</b>",
+   "en": "<b>Any correct way of solving the tasks is awarded points.</b>"
+  },
+  {
+   "id": 10,
+   "page": 1,
+   "ro": "<b>Nu se acordă punctaje intermediare, altele decât cele precizate explicit în barem. Nu se acordă</b>",
+   "en": "<b>No intermediate points are awarded other than those explicitly stated in the barem. No</b>"
+  },
+  {
+   "id": 11,
+   "page": 1,
+   "ro": "<b>fracțiuni de punct.</b>",
+   "en": "<b>fractions of a point are awarded.</b>"
+  },
+  {
+   "id": 12,
+   "page": 1,
+   "ro": "<b>Se acordă zece puncte din oficiu. Nota finală se calculează prin împărțirea la zece a punctajului</b>",
+   "en": "<b>Ten points are given ex officio. The final grade is obtained by dividing by ten the total</b>"
+  },
+  {
+   "id": 13,
+   "page": 1,
+   "ro": "<b>total acordat pentru lucrare.</b>",
+   "en": "<b>points awarded for the paper.</b>"
+  },
+  {
+   "id": 14,
+   "page": 1,
+   "ro": "<b>Utilizarea unui tip de date care depășește domeniul de valori precizat în enunț (de exemplu</b>",
+   "en": "<b>Using a data type that exceeds the range of values stated in the task (for example</b>"
+  },
+  {
+   "id": 15,
+   "page": 1,
+   "ro": "<b>tipuri întregi cu semn pentru memorarea numerelor naturale, dimensiune a tablourilor) este acceptată din punctul de vedere al corectitudinii programului, dacă acest lucru nu afectează funcționarea sa.</b>",
+   "en": "<b>signed integer types for storing natural numbers, array size) is accepted as far as the correctness of the program is concerned, if this does not affect how it works.</b>"
+  },
+  {
+   "id": 16,
+   "page": 1,
+   "ro": "<b>SUBIECTUL I</b>",
+   "en": "<b>SUBJECT I</b>"
+  },
+  {
+   "id": 17,
+   "page": 1,
+   "ro": "<b>(20 de puncte)</b>",
+   "en": "<b>(20 points)</b>"
+  },
+  {
+   "id": 18,
+   "page": 1,
+   "ro": "<b>SUBIECTUL al II - lea</b>",
+   "en": "<b>SUBJECT II</b>"
+  },
+  {
+   "id": 19,
+   "page": 1,
+   "ro": "<b>(40 de puncte)</b>",
+   "en": "<b>(40 points)</b>"
+  },
+  {
+   "id": 20,
+   "page": 1,
+   "ro": "<b>a. Răspuns corect:</b> <code>3</code>",
+   "en": "<b>a. Correct answer:</b> <code>3</code>"
+  },
+  {
+   "id": 21,
+   "page": 1,
+   "ro": "<b>b. Pentru răspuns corect</b>",
+   "en": "<b>b. For a correct answer</b>"
+  },
+  {
+   "id": 22,
+   "page": 1,
+   "ro": "Se acordă câte 3p. pentru fiecare dintre cele două numere conform cerinței (oricare două numere din intervalul indicat, de forma xk, unde x este număr prim și k&gt;0).",
+   "en": "3p. are awarded for each of the two numbers as required (any two numbers in the stated interval of the form xk, where x is a prime number and k&gt;0)."
+  },
+  {
+   "id": 23,
+   "page": 1,
+   "ro": "<b>c. Pentru program corect</b>",
+   "en": "<b>c. For a correct program</b>"
+  },
+  {
+   "id": 24,
+   "page": 1,
+   "ro": "(*) Se acordă numai 2p. dacă doar una dintre instrucțiunile repetitive este conform cerinței.",
+   "en": "(*) Only 2p. are awarded if just one of the loop statements is as required."
+  },
+  {
+   "id": 25,
+   "page": 1,
+   "ro": "-declarare a variabilelor",
+   "en": "-declaration of the variables"
+  },
+  {
+   "id": 26,
+   "page": 1,
+   "ro": "-citire a datelor",
+   "en": "-reading of the data"
+  },
+  {
+   "id": 27,
+   "page": 1,
+   "ro": "-afișare a datelor",
+   "en": "-display of the data"
+  },
+  {
+   "id": 28,
+   "page": 1,
+   "ro": "-instrucțiune de decizie",
+   "en": "-decision statement"
+  },
+  {
+   "id": 29,
+   "page": 1,
+   "ro": "-instrucțiuni repetitive (*)",
+   "en": "-loop statements (*)"
+  },
+  {
+   "id": 30,
+   "page": 1,
+   "ro": "-atribuiri",
+   "en": "-assignments"
+  },
+  {
+   "id": 31,
+   "page": 1,
+   "ro": "-corectitudine globală a programului1)",
+   "en": "-overall correctness of the program1)"
+  },
+  {
+   "id": 32,
+   "page": 1,
+   "ro": "<b>d. Pentru algoritm pseudocod corect</b>",
+   "en": "<b>d. For a correct pseudocode algorithm</b>"
+  },
+  {
+   "id": 33,
+   "page": 1,
+   "ro": "(*) Se acordă punctajul chiar dacă algoritmul obținut nu este echivalent cu cel dat. Se punctează orice formă de structură repetitivă explicită, conform cerinței.",
+   "en": "(*) The points are awarded even if the algorithm obtained is not equivalent to the given one. Any explicit form of loop structure as required is accepted."
+  },
+  {
+   "id": 34,
+   "page": 1,
+   "ro": "-utilizare a unei structuri repetitive de tipul cerut, înlocuind-o pe cea indicată (*)",
+   "en": "-use of a loop structure of the required type, replacing the stated one (*)"
+  },
+  {
+   "id": 35,
+   "page": 1,
+   "ro": "-aspecte specifice ale secvenței obținute prin înlocuire, conform cerinței (**)",
+   "en": "-specific aspects of the sequence obtained by replacement, as required (**)"
+  },
+  {
+   "id": 36,
+   "page": 1,
+   "ro": "(**) Se acordă numai 2p. dacă doar un aspect specific (tratare a cazului inițial n%d=0, condiție finală de repetare/oprire) este conform cerinței.",
+   "en": "(**) Only 2p. are awarded if just one specific aspect (handling the initial case n%d=0, final repeat/stop condition) is as required."
+  },
+  {
+   "id": 37,
+   "page": 1,
+   "ro": "-algoritm complet, corectitudine globală a algoritmului1)",
+   "en": "-complete algorithm, overall correctness of the algorithm1)"
+  },
+  {
+   "id": 38,
+   "page": 1,
+   "ro": "<b>Răspuns corect:</b>",
+   "en": "<b>Correct answer:</b>"
+  },
+  {
+   "id": 39,
+   "page": 1,
+   "ro": "Se acordă câte 2p. pentru fiecare dintre cele trei valori conform cerinței.",
+   "en": "2p. are awarded for each of the three values as required."
+  },
+  {
+   "id": 40,
+   "page": 1,
+   "ro": "<b>Răspuns corect</b>",
+   "en": "<b>Correct answer</b>"
+  },
+  {
+   "id": 41,
+   "page": 1,
+   "ro": "(*) Se acordă câte 1p. pentru fiecare aspect (definire de bază a unei structuri/înregistrări, etichetă/nume, câmp de tip simplu – numar, câmp de tip structurat – stea) conform cerinței. Se punctează câmpul de tip structurat, conform cerinței, atât dacă structura/înregistrarea corespunzătoare este definită înainte de structura/înregistrarea cerută, cât și dacă este definită în cadrul structurii/înregistrării cerute.",
+   "en": "(*) 1p. is awarded for each aspect (basic definition of a structure/record, tag/name, simple field – numar, structured field – stea) as required. The structured field is accepted, as required, whether the corresponding structure/record is defined before the required structure/record or inside it."
+  },
+  {
+   "id": 42,
+   "page": 1,
+   "ro": "-definire a structurii/tipului cerut (*)",
+   "en": "-definition of the required structure/type (*)"
+  },
+  {
+   "id": 43,
+   "page": 1,
+   "ro": "-declarare a variabilei conform cerinței",
+   "en": "-declaration of the variable as required"
+  },
+  {
+   "id": 44,
+   "page": 1,
+   "ro": "-corectitudine globală a secvenței1)",
+   "en": "-overall correctness of the sequence1)"
+  },
+  {
+   "id": 45,
+   "page": 1,
+   "ro": "Probă scrisă la informatică <i>Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică Filieră vocațională, profil militar, specializare matematică-informatică</i> Barem de evaluare și de notare",
+   "en": "Written test in informatics <i>Theoretical track, science profile, mathematics-informatics / mathematics-informatics intensive informatics specialisation Vocational track, military profile, mathematics-informatics specialisation</i> Marking and grading scheme"
+  },
+  {
+   "id": 46,
+   "page": 1,
+   "ro": "Varianta 4",
+   "en": "Variant 4"
+  },
+  {
+   "id": 47,
+   "page": 1,
+   "ro": "Pagina 1 din 2",
+   "en": "Page 1 of 2"
+  },
+  {
+   "id": 48,
+   "page": 2,
+   "ro": "Ministerul Educației și Cercetării",
+   "en": "Ministry of Education and Research"
+  },
+  {
+   "id": 49,
+   "page": 2,
+   "ro": "Centrul Național pentru Curriculum și Evaluare",
+   "en": "National Centre for Curriculum and Assessment"
+  },
+  {
+   "id": 50,
+   "page": 2,
+   "ro": "<b>SUBIECTUL al III - lea</b>",
+   "en": "<b>SUBJECT III</b>"
+  },
+  {
+   "id": 51,
+   "page": 2,
+   "ro": "<b>(30 de puncte)</b>",
+   "en": "<b>(30 points)</b>"
+  },
+  {
+   "id": 52,
+   "page": 2,
+   "ro": "<b>Pentru subprogram corect</b>",
+   "en": "<b>For a correct subprogram</b>"
+  },
+  {
+   "id": 53,
+   "page": 2,
+   "ro": "(*) Se acordă câte 1p. pentru fiecare aspect al antetului (structură, parametru de intrare, parametru de ieșire) conform cerinței.",
+   "en": "(*) 1p. is awarded for each aspect of the header (structure, input parameter, output parameter) as required."
+  },
+  {
+   "id": 54,
+   "page": 2,
+   "ro": "-antet al subprogramului (*)",
+   "en": "-header of the subprogram (*)"
+  },
+  {
+   "id": 55,
+   "page": 2,
+   "ro": "-determinare a valorii cerute (**)",
+   "en": "-computation of the required value (**)"
+  },
+  {
+   "id": 56,
+   "page": 2,
+   "ro": "-declarare a tuturor variabilelor locale, corectitudine globală a subprogramului1)",
+   "en": "-declaration of all local variables, overall correctness of the subprogram1)"
+  },
+  {
+   "id": 57,
+   "page": 2,
+   "ro": "(**) Se acordă câte 1p. pentru fiecare aspect (algoritm de bază pentru parcurgerea tuturor cifrelor unui număr, algoritm de bază pentru determinarea primei/ultimei apariții a unei valori într-o serie, algoritm de bază pentru numărarea unei serii de valori, identificare a unei cifre corespunzătoare unei rochii/costum, cifre suport verificate - inclusiv pentru cazul în care valorile pare sunt valori nule de la finalul numărului, poziție față de extremitatea din stânga) conform cerinței.",
+   "en": "(**) 1p. is awarded for each aspect (basic algorithm for going through all the digits of a number, basic algorithm for the first/last occurrence of a value in a series, basic algorithm for counting a series of values, identifying a digit standing for a dress/suit, all digits checked - including when the even values are zeros at the end of the number, position counted from the left end) as required."
+  },
+  {
+   "id": 58,
+   "page": 2,
+   "ro": "<b>Pentru program corect</b>",
+   "en": "<b>For a correct program</b>"
+  },
+  {
+   "id": 59,
+   "page": 2,
+   "ro": "(*) Se acordă câte 1p. pentru fiecare aspect specific (algoritm de bază pentru determinarea unui minim într-o serie de valori, determinare a poziției minimului, identificare a primului/ultimului element al unei coloane, interschimbare a două elemente, elemente suport interschimbate/păstrate, obținere tabloului în memorie) conform cerinței.",
+   "en": "(*) 1p. is awarded for each specific aspect (basic algorithm for the minimum of a series of values, finding the position of the minimum, identifying the first/last element of a column, swapping two elements, all elements swapped/kept, obtaining the array in memory) as required."
+  },
+  {
+   "id": 60,
+   "page": 2,
+   "ro": "-declarare a unei variabile care să memoreze un tablou bidimensional, conform cerinței",
+   "en": "-declaration of a variable storing a two-dimensional array, as required"
+  },
+  {
+   "id": 61,
+   "page": 2,
+   "ro": "-citire a datelor, conform cerinței",
+   "en": "-reading of the data, as required"
+  },
+  {
+   "id": 62,
+   "page": 2,
+   "ro": "-determinare a tabloului cerut (*)",
+   "en": "-building of the required array (*)"
+  },
+  {
+   "id": 63,
+   "page": 2,
+   "ro": "-afișare a datelor, conform cerinței",
+   "en": "-display of the data, as required"
+  },
+  {
+   "id": 64,
+   "page": 2,
+   "ro": "-declarare variabilelor simple, corectitudine globală a programului1)",
+   "en": "-declaration of the simple variables, overall correctness of the program1)"
+  },
+  {
+   "id": 65,
+   "page": 2,
+   "ro": "<b>a. Pentru răspuns corect</b>",
+   "en": "<b>a. For a correct answer</b>"
+  },
+  {
+   "id": 66,
+   "page": 2,
+   "ro": "(*) Se acordă punctajul chiar dacă algoritmul ales nu este eficient.",
+   "en": "(*) The points are awarded even if the chosen algorithm is not efficient."
+  },
+  {
+   "id": 67,
+   "page": 2,
+   "ro": "-descriere coerentă a algoritmului (*)",
+   "en": "-coherent description of the algorithm (*)"
+  },
+  {
+   "id": 68,
+   "page": 2,
+   "ro": "-justificare a elementelor de eficiență, conform cerinței",
+   "en": "-justification of the efficiency aspects, as required"
+  },
+  {
+   "id": 69,
+   "page": 2,
+   "ro": "(**) Se acordă numai 3p. dacă algoritmul parcurge pașii necesari rezolvării, dar cu detalii care conduc la o rezolvare parțială.",
+   "en": "(**) Only 3p. are awarded if the algorithm goes through the steps needed to solve the task, but with details that lead to a partial solution."
+  },
+  {
+   "id": 70,
+   "page": 2,
+   "ro": "<b>b. Pentru program corect</b>",
+   "en": "<b>b. For a correct program</b>"
+  },
+  {
+   "id": 71,
+   "page": 2,
+   "ro": "(***) Se acordă punctajul numai pentru un algoritm liniar, care utilizează eficient memoria. O soluție posibilă utilizează trei valori corespunzătoare ultimelor trei numere din șir (x, y, z, în această ordine), care se actualizează la fiecare pas; inițial se afișează, în ordinea cerută, valorile date, apoi la fiecare pas se determină valoarea curentă (x) pe baza valorilor ultimelor două numere afișate (x=[(3∙y-z)/2]), procedeu care se încheie după ce s-a afișat valoarea 0.",
+   "en": "(***) The points are awarded only for a linear algorithm that uses memory efficiently. A possible solution keeps three values for the last three numbers of the sequence (x, y, z, in this order), updated at each step; first the given values are displayed in the required order, then at each step the current value (x) is computed from the last two numbers displayed (x=[(3∙y-z)/2]); this stops after the value 0 has been displayed."
+  },
+  {
+   "id": 72,
+   "page": 2,
+   "ro": "-operații cu fișiere: declarare, pregătire în vederea scrierii, scriere în fișier, conform cerinței",
+   "en": "-file operations: declaration, preparation for writing, writing to the file, as required"
+  },
+  {
+   "id": 73,
+   "page": 2,
+   "ro": "-determinare a valorilor cerute (*),(**)",
+   "en": "-computation of the required values (*),(**)"
+  },
+  {
+   "id": 74,
+   "page": 2,
+   "ro": "-utilizare a unui algoritm eficient (***)",
+   "en": "-use of an efficient algorithm (***)"
+  },
+  {
+   "id": 75,
+   "page": 2,
+   "ro": "-declarare a variabilelor, citire a datelor, corectitudine globală a programului1)",
+   "en": "-declaration of the variables, reading of the data, overall correctness of the program1)"
+  },
+  {
+   "id": 76,
+   "page": 2,
+   "ro": "1) Corectitudinea globală vizează structura, sintaxa, alte aspecte neprecizate în barem.",
+   "en": "1) Overall correctness covers structure, syntax and other aspects not stated in the barem."
+  },
+  {
+   "id": 77,
+   "page": 2,
+   "ro": "Probă scrisă la informatică <i>Filieră teoretică, profil real, specializare matematică-informatică / matematică-informatică intensiv informatică Filieră vocațională, profil militar, specializare matematică-informatică</i> Barem de evaluare și de notare",
+   "en": "Written test in informatics <i>Theoretical track, science profile, mathematics-informatics / mathematics-informatics intensive informatics specialisation Vocational track, military profile, mathematics-informatics specialisation</i> Marking and grading scheme"
+  },
+  {
+   "id": 78,
+   "page": 2,
+   "ro": "Varianta 4",
+   "en": "Variant 4"
+  },
+  {
+   "id": 79,
+   "page": 2,
+   "ro": "Pagina 2 din 2",
+   "en": "Page 2 of 2"
+  }
+ ]
+}

@@ -425,7 +425,7 @@ function sourcesHtml(sources, prefix) {
       <div class="src-top">
         <div class="src-title"><span class="n">[${s.n}]</span>${esc(s.label)}, ${t.page} ${s.page}
           <span class="tag">${esc(s.doc_type)}</span></div>
-        <a href="${esc(s.url)}" target="_blank" rel="noopener">${t.openPdf}</a>
+        <a href="${esc(docUrl(s.url))}" target="_blank" rel="noopener">${t.openPdf}</a>
       </div>
       <div class="src-snip">${esc(s.snippet)}</div>
     </div>`).join("") + "</div>";
@@ -637,7 +637,7 @@ async function newQuiz() {
     }
     const t = T[lang];
     out.innerHTML = `<div class="card">
-      <div class="muted">${t.fromExam}: <a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.label)}, ${t.page} ${r.source.page} ↗</a></div>
+      <div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(r.source.label)}, ${t.page} ${r.source.page} ↗</a></div>
       ${r.kind ? `<div class="kind kind-${r.kind}"><strong>${t.kinds[r.kind][0]}</strong> · ${t.kinds[r.kind][1]}</div>` : ""}
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
       ${r.hint ? `<button class="btn ghost" id="hint-btn" style="margin-top:6px">${t.showHint}</button>
@@ -749,7 +749,7 @@ async function gradeSolution() {
       ${lost.length ? `<h3 style="margin:16px 0 0;font-size:15px">${t.lostWhere}</h3><div class="steps">${lost.map(stepHtml).join("")}</div>` : ""}
       <details class="orig" ${lost.length ? "" : "open"}><summary>${t.allSteps}</summary><div class="steps">${r.steps.map(stepHtml).join("")}</div></details>
       ${r.revealed && currentQuiz.originals && currentQuiz.originals.barem ? `<details class="orig"><summary>${t.seeBaremImg}</summary>${origImg(currentQuiz.originals.barem)}</details>` : ""}
-      <p class="muted" style="margin-top:10px">${r.barem_url ? `<a href="${esc(r.barem_url)}" target="_blank" rel="noopener">${t.openBaremPdf}</a>` : ""}
+      <p class="muted" style="margin-top:10px">${r.barem_url ? `<a href="${esc(docUrl(r.barem_url))}" target="_blank" rel="noopener">${t.openBaremPdf}</a>` : ""}
         ${!full && r.attempts_left > 0 ? `${r.barem_url ? " · " : ""}${t.attemptsLeft(r.attempts_left)}` : ""}</p>`;
     renderMath(box);
     if (r.hint_unlocked && r.hint) {
@@ -945,6 +945,12 @@ async function showSolution() {
       ${sourcesHtml(r.sources, "s")}${feedbackHtml("quiz")}`;
     renderMath(box); wireCitations(box); wireFeedback(box); btn.remove();
   } catch (e) { showError(box, e.message); btn.disabled = false; }
+}
+
+// Official PDFs open in the site's language: in English the translated copy (same pages,
+// same layout), or the Romanian original when no translation exists yet.
+function docUrl(u) {
+  return lang === "en" && typeof u === "string" && u.startsWith("/data/") ? "/doc/en/" + u.slice(6) : u;
 }
 
 // ---------- score history + delete my data ----------

@@ -1,0 +1,285 @@
+{
+ "kind": "barem",
+ "source": "matematica/08_2025_speciala_barem.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2025",
+  "Test E. c)",
+  "Mathematics M_mate-info",
+  "MARKING AND GRADING SCHEME (BAREM)"
+ ],
+ "variant": "Variant 3",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "For any correct solution, even if different from the one in the barem, the corresponding points are awarded.",
+  "No fractions of a point are awarded, but intermediate points may be awarded for partial solutions, within the limits of the points shown in the barem.",
+  "Ten points are given ex officio. The final grade is obtained by dividing the total points awarded for the paper by ten."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Marking and grading scheme",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.",
+     "lines": [
+      [
+       "$q=\\frac{b_3}{b_2}=5$, where $q$ is the common ratio of the geometric progression",
+       "3p"
+      ],
+      [
+       "$b_1=\\frac{b_2}{q}=4$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.",
+     "lines": [
+      [
+       "$f(a)=4a+3$, $g(a)=a-3$, for every real number $a$",
+       "3p"
+      ],
+      [
+       "$4a+3=a-3$, which gives $a=-2$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "3.",
+     "lines": [
+      [
+       "$3^{2x+3}=3^{x+2}$, which gives $2x+3=x+2$",
+       "3p"
+      ],
+      [
+       "$x=-1$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "4.",
+     "lines": [
+      [
+       "There are $90$ two-digit natural numbers, so there are $90$ possible cases",
+       "2p"
+      ],
+      [
+       "Among the two-digit numbers there are $3$ numbers $n$ for which $\\sqrt{n}$ is an even natural number, so there are $3$ favourable cases, which gives $p=\\frac{3}{90}=\\frac{1}{30}$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "5.",
+     "lines": [
+      [
+       "$m_{OB}=\\frac{1}{3}$",
+       "2p"
+      ],
+      [
+       "$m_{AC}=\\frac{a-3}{3}$ and, since $m_{OB}=m_{AC}$, we get $a=4$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "6.",
+     "lines": [
+      [
+       "$\\frac{AB}{BC}=\\frac{1}{\\sqrt{2}}$, which gives $B=\\frac{\\pi}{4}$, so $AB=AC$",
+       "3p"
+      ],
+      [
+       "$\\frac{AB\\cdot AC}{2}=32$, which gives $AC=8$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$M(0)=\\begin{pmatrix}0&0&-3\\\\ 0&0&1\\\\ 0&0&1\\end{pmatrix}\\Rightarrow\\det\\left(M(0)\\right)=\\begin{vmatrix}0&0&-3\\\\ 0&0&1\\\\ 0&0&1\\end{vmatrix}=$",
+       "2p"
+      ],
+      [
+       "$=0+0+0-0-0-0=0$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$M(x)\\cdot M(y)-xyI_3=\\begin{pmatrix}xy&0&-3x-3y-3\\\\ 0&xy&x+y+1\\\\ 0&0&xy+x+y+1\\end{pmatrix}-\\begin{pmatrix}xy&0&0\\\\ 0&xy&0\\\\ 0&0&xy\\end{pmatrix}=$",
+       "3p"
+      ],
+      [
+       "$=\\begin{pmatrix}0&0&-3(x+y+1)\\\\ 0&0&x+y+1\\\\ 0&0&x+y+1\\end{pmatrix}=(x+y+1)M(0)$, for all real numbers $x$ and $y$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$M(1)\\cdot M(x)-M(2)\\cdot M\\left(\\frac{x}{2}\\right)=xI_3+(x+2)M(0)-xI_3-\\left(\\frac{x}{2}+3\\right)M(0)=\\left(\\frac{x}{2}-1\\right)M(0)$, for every real number $x$",
+       "3p"
+      ],
+      [
+       "$\\left(\\frac{x}{2}-1\\right)M(0)=2M(0)$, which gives $x=6$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$1*3=5(1-1)(3-1)+1=$",
+       "3p"
+      ],
+      [
+       "$=0+1=1$",
+       "2p"
+      ]
+     ],
+     "page_break": true
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$x*\\frac{6}{5}=5(x-1)\\left(\\frac{6}{5}-1\\right)+1=x-1+1=x$, for every real number $x$",
+       "2p"
+      ],
+      [
+       "$\\frac{6}{5}*x=5\\left(\\frac{6}{5}-1\\right)(x-1)+1=x-1+1=x$, for every real number $x$, so $e=\\frac{6}{5}$ is the identity element of $*$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$\\frac{m}{25}*n=n*\\frac{m}{25}=\\frac{6}{5}$, which gives $5\\left(\\frac{m}{25}-1\\right)(n-1)+1=5(n-1)\\left(\\frac{m}{25}-1\\right)+1=\\frac{6}{5}$",
+       "3p"
+      ],
+      [
+       "$(m-25)(n-1)=1$ and, since $m$ and $n$ are natural numbers, the pairs are $(24,0)$ and $(26,2)$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$f'(x)=\\frac{\\left(2+\\frac{1}{x}\\right)\\cdot x-(2x-2+\\ln x)}{x^2}=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{2x+1-2x+2-\\ln x}{x^2}=\\frac{3-\\ln x}{x^2}$, $x\\in(0,+\\infty)$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\lim\\limits_{x\\to1}\\frac{f(x)}{\\ln x}=\\lim\\limits_{x\\to1}\\frac{2x-2+\\ln x}{x\\ln x}=\\lim\\limits_{x\\to1}\\frac{(2x-2+\\ln x)'}{(x\\ln x)'}=$",
+       "3p"
+      ],
+      [
+       "$=\\lim\\limits_{x\\to1}\\frac{2+\\frac{1}{x}}{\\ln x+1}=3$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$f'(x)=0\\Leftrightarrow x=e^3$; $f'\\geq0$ on $\\left(0,e^3\\right]$, so $f$ is increasing there, and $f'\\leq0$ on $\\left[e^3,+\\infty\\right)$, so $f$ is decreasing there",
+       "2p"
+      ],
+      [
+       "$\\lim\\limits_{x\\to0}f(x)=-\\infty$, $f\\left(e^3\\right)=2+\\frac{1}{e^3}\\in(2,3)$ and $f$ is continuous, so the largest integer $m$ for which $f(x)=m$ has at least one solution is $2$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$\\int_0^2 f(x)e^xdx=\\int_0^2(x+4)\\,dx=\\left.\\left(\\frac{x^2}{2}+4x\\right)\\right|_0^2=$",
+       "3p"
+      ],
+      [
+       "$=2+8=10$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\int_0^1 f(x)\\,dx=\\int_0^1(x+4)\\left(-e^{-x}\\right)'dx=\\left.(x+4)\\left(-e^{-x}\\right)\\right|_0^1-\\left.e^{-x}\\right|_0^1=$",
+       "3p"
+      ],
+      [
+       "$=-\\frac{5}{e}+4-\\frac{1}{e}+1=5-\\frac{6}{e}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$I_n=\\int_0^1\\frac{x^ne^x}{x+4}dx$, which gives $I_{n+1}+4I_n=\\int_0^1\\frac{\\left(x^{n+1}+4x^n\\right)e^x}{x+4}dx=\\int_0^1x^ne^xdx$, for every nonzero natural number $n$",
+       "2p"
+      ],
+      [
+       "Since $e^x\\leq e$ for every $x\\in[0,1]$, we get $I_{n+1}+4I_n\\leq e\\int_0^1x^ndx=e\\cdot\\left.\\frac{x^{n+1}}{n+1}\\right|_0^1=\\frac{e}{n+1}$, for every nonzero natural number $n$",
+       "3p"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

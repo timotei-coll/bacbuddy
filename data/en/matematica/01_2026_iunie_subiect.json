@@ -1,0 +1,44 @@
+{
+  "hand_edited": true,
+  "kind": "subiect",
+  "source": "matematica/01_2026_iunie_subiect.pdf",
+  "header": ["Ministry of Education and Research", "National Centre for Curriculum and Assessment"],
+  "title": ["National Baccalaureate Exam 2026", "Test E. c)", "Mathematics M_mate-info"],
+  "variant": "Variant 3",
+  "tracks": ["Theoretical track, science profile, mathematics-informatics specialisation",
+             "Vocational track, military profile, mathematics-informatics specialisation"],
+  "rules": ["All subjects are compulsory. Ten points are given ex officio.",
+            "The actual working time is three hours."],
+  "footer": ["Written test in mathematics M_mate-info", "Theoretical track, science profile, mathematics-informatics specialisation",
+             "Vocational track, military profile, mathematics-informatics specialisation"],
+  "sections": [
+    {"name": "SUBJECT I", "points": "(30 points)", "items": [
+      {"p": "5p", "n": "1.", "text": "Consider the complex number $z=3-i$. Show that $z(z+2i)=10$."},
+      {"p": "5p", "n": "2.", "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x-4$. Determine the real number $a$ for which $f(a)+f(-2a)=a$."},
+      {"p": "5p", "n": "3.", "text": "Solve in the set of real numbers the equation $\\sqrt{x^2+7}=2\\sqrt{x+1}$."},
+      {"p": "5p", "n": "4.", "text": "Consider the set $A=\\{1,2,3,5,7\\}$. Determine how many of the subsets of $A$ have exactly three elements and contain the number $5$."},
+      {"p": "5p", "n": "5.", "text": "In the Cartesian coordinate system $xOy$ consider the points $A(3,6)$, $B(4,1)$ and $C(5,a)$, where $a$ is a real number. Determine the real number $a$ for which the lines $OA$ and $BC$ are parallel."},
+      {"p": "5p", "n": "6.", "text": "Consider the expression $E(x)=\\left(1+\\operatorname{tg}^2x\\right)\\sin\\dfrac{x}{2}+\\cos 3x$, where $x\\in\\left(0,\\dfrac{\\pi}{2}\\right)$. Show that $E\\left(\\dfrac{\\pi}{3}\\right)=1$."}
+    ]},
+    {"name": "SUBJECT II", "points": "(30 points)", "items": [
+      {"p": "", "n": "1.", "stem": true, "text": "Consider the matrix $A(a)=\\begin{pmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{pmatrix}$ and the system of linear equations $\\begin{cases}x+ay+az=1\\\\ ax+3y+az=0\\\\ 2y+z=0\\end{cases}$, where $a$ is a real number."},
+      {"p": "5p", "n": "a)", "text": "Show that $\\det\\left(A(1)\\right)=2$."},
+      {"p": "5p", "n": "b)", "text": "Show that, for every real number $a$, the system of equations has a unique solution."},
+      {"p": "5p", "n": "c)", "text": "Determine the nonzero natural number $a$ for which the system of equations has the solution $(x_0,y_0,z_0)$, with $z_0=nx_0$, where $n$ is a natural number."},
+      {"p": "", "n": "2.", "stem": true, "text": "On the set of real numbers the associative composition law $x*y=\\dfrac{2}{3}(x-3)(y-3)+3$ is defined."},
+      {"p": "5p", "n": "a)", "text": "Show that $0*2=5$."},
+      {"p": "5p", "n": "b)", "text": "Determine the real numbers $x$ for which $x*\\dfrac{3x}{2}=5x$."},
+      {"p": "5p", "n": "c)", "text": "Determine the pairs $(m,n)$ of natural numbers for which $m*m*n=-1$."}
+    ]},
+    {"name": "SUBJECT III", "points": "(30 points)", "items": [
+      {"p": "", "n": "1.", "stem": true, "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\dfrac{x^3-4x}{x^2+5}$."},
+      {"p": "5p", "n": "a)", "text": "Show that $f'(x)=\\dfrac{\\left(x^2-1\\right)\\left(x^2+20\\right)}{\\left(x^2+5\\right)^2}$, $x\\in\\mathbb{R}$."},
+      {"p": "5p", "n": "b)", "text": "Show that the line of equation $y=x$ is the oblique asymptote towards $+\\infty$ of the graph of the function $f$."},
+      {"p": "5p", "n": "c)", "text": "Determine the set of real numbers $m$ for which the equation $f(x)=m$ has exactly three solutions."},
+      {"p": "", "n": "2.", "stem": true, "text": "Consider the function $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\dfrac{x^2-4}{x\\ln x}$."},
+      {"p": "5p", "n": "a)", "text": "Show that $\\displaystyle\\int_2^3 f(x)\\,x\\ln x\\,dx=\\frac{7}{3}$."},
+      {"p": "5p", "n": "b)", "page_break": true, "text": "Show that $\\displaystyle\\int_e^{e^2}\\frac{f(x)}{x^2-4}\\,dx=\\ln 2$."},
+      {"p": "5p", "n": "c)", "text": "Show that $\\displaystyle\\lim_{x\\to 2}\\frac{1}{F^2(x)}\\int_2^x (t-2)F(t)\\,dt=\\frac{\\ln 2}{4}$, where $F:(1,+\\infty)\\to\\mathbb{R}$ is the antiderivative of the function $f$ for which $F(2)=0$."}
+    ]}
+  ]
+}

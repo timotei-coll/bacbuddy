@@ -1,0 +1,285 @@
+{
+ "kind": "barem",
+ "source": "matematica/10_2024_august_barem.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2024",
+  "Test E. c)",
+  "Mathematics M_mate-info",
+  "MARKING AND GRADING SCHEME (BAREM)"
+ ],
+ "variant": "Variant 3",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "For any correct solution, even if different from the one in the barem, the corresponding points are awarded.",
+  "No fractions of a point are awarded, but intermediate points may be awarded for partial solutions, within the limits of the points shown in the barem.",
+  "Ten points are given ex officio. The final grade is obtained by dividing the total points awarded for the paper by ten."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Marking and grading scheme",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.",
+     "lines": [
+      [
+       "$a_2=\\frac{a_1+a_3}{2}\\Rightarrow14=\\frac{a_1+18}{2}$",
+       "3p"
+      ],
+      [
+       "$a_1=10$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.",
+     "lines": [
+      [
+       "$f(5)=7$",
+       "2p"
+      ],
+      [
+       "$(f\\circ f)(5)=f\\left(f(5)\\right)=f(7)=9$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "3.",
+     "lines": [
+      [
+       "$x^2+2x+1=1-x$, which gives $x^2+3x=0$",
+       "3p"
+      ],
+      [
+       "$x=-3$ or $x=0$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "4.",
+     "lines": [
+      [
+       "The units digit can be chosen in $4$ ways",
+       "2p"
+      ],
+      [
+       "For each choice of the units digit, the tens digit can be chosen in $4$ ways, so $4\\cdot4=16$ numbers can be formed",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "5.",
+     "lines": [
+      [
+       "$\\overrightarrow{OA}=2\\vec{i}+\\vec{j}$, $\\overrightarrow{AB}=(x_B-2)\\vec{i}+(y_B-1)\\vec{j}$, where $B(x_B,y_B)$",
+       "3p"
+      ],
+      [
+       "$(x_B-2)\\vec{i}+(y_B-1)\\vec{j}=4\\vec{i}+2\\vec{j}$, which gives $x_B=6$ and $y_B=3$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "6.",
+     "lines": [
+      [
+       "$AB=6$, $AC=6\\sqrt{3}$",
+       "2p"
+      ],
+      [
+       "$\\text{Area}_{\\Delta ABC}=\\frac{6\\cdot6\\sqrt{3}}{2}=18\\sqrt{3}$",
+       "3p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$B(1)=\\begin{pmatrix}2&0&0\\\\ 0&1&1\\\\ 0&1&1\\end{pmatrix}\\Rightarrow\\det\\left(B(1)\\right)=\\begin{vmatrix}2&0&0\\\\ 0&1&1\\\\ 0&1&1\\end{vmatrix}=$",
+       "2p"
+      ],
+      [
+       "$=2+0+0-0-2-0=0$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$B(x)\\cdot B(y)-B(x+y)=\\begin{pmatrix}2^{x+y}&0&0\\\\ 0&1+xy&y+x\\\\ 0&x+y&xy+1\\end{pmatrix}-\\begin{pmatrix}2^{x+y}&0&0\\\\ 0&1&x+y\\\\ 0&x+y&1\\end{pmatrix}=$",
+       "3p"
+      ],
+      [
+       "$=\\begin{pmatrix}0&0&0\\\\ 0&xy&0\\\\ 0&0&xy\\end{pmatrix}=xyA$, for all real numbers $x$ and $y$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$B(x)\\cdot B(x+1)=B(2x+1)+\\left(x^2+x\\right)A$, $B(2x)\\cdot B(1)=B(2x+1)+2xA$, which gives $B(x)\\cdot B(x+1)-B(2x)\\cdot B(1)=\\left(x^2-x\\right)A$, for every real number $x$",
+       "3p"
+      ],
+      [
+       "$\\left(x^2-x\\right)A=xA$, which gives $x=0$ or $x=2$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$f(1)=1^3+a\\cdot1^2+1+2-a=$",
+       "3p"
+      ],
+      [
+       "$=1+a+1+2-a=4$, for every real number $a$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$f=X^3+2X^2+X=X\\left(X^2+2X+1\\right)$",
+       "2p"
+      ],
+      [
+       "The roots of the polynomial are $x_1=x_2=-1$ and $x_3=0$",
+       "3p"
+      ]
+     ],
+     "page_break": true
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$x_1x_2x_3=-2+a$, $\\left(x_1-x_1^2\\right)\\left(x_2-x_2^2\\right)\\left(x_3-x_3^2\\right)=x_1x_2x_3(1-x_1)(1-x_2)(1-x_3)=(-2+a)f(1)$",
+       "3p"
+      ],
+      [
+       "$4(-2+a)=4$, which gives $a=3$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "n": "1.a)",
+     "lines": [
+      [
+       "$f'(x)=\\left(x^2-2\\right)'e^{2x}+\\left(x^2-2\\right)\\left(e^{2x}\\right)'=$",
+       "2p"
+      ],
+      [
+       "$=2xe^{2x}+\\left(x^2-2\\right)\\cdot2e^{2x}=2e^{2x}\\left(x^2+x-2\\right)$, $x\\in\\mathbb{R}$",
+       "3p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\lim\\limits_{x\\to+\\infty}\\frac{f(x)}{f'(x)}=\\lim\\limits_{x\\to+\\infty}\\frac{x^2-2}{2\\left(x^2+x-2\\right)}=\\lim\\limits_{x\\to+\\infty}\\frac{x^2\\left(1-\\frac{2}{x^2}\\right)}{2x^2\\left(1+\\frac{1}{x}-\\frac{2}{x^2}\\right)}=$",
+       "3p"
+      ],
+      [
+       "$=\\lim\\limits_{x\\to+\\infty}\\frac{1-\\frac{2}{x^2}}{2\\left(1+\\frac{1}{x}-\\frac{2}{x^2}\\right)}=\\frac{1}{2}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$f'(x)=0\\Leftrightarrow x=-2$ or $x=1$; $f'\\geq0$ on $(-\\infty,-2]$, so $f$ is increasing there; $f'\\leq0$ on $[-2,1]$, so $f$ is decreasing there; $f'\\geq0$ on $[1,+\\infty)$, so $f$ is increasing there",
+       "3p"
+      ],
+      [
+       "Since $\\lim_{x\\to-\\infty}f(x)=0$, $\\lim_{x\\to+\\infty}f(x)=+\\infty$, $f(1)=-e^2$ and $f$ is continuous, the range of $f$ is $\\left[-e^2,+\\infty\\right)$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "2.a)",
+     "lines": [
+      [
+       "$\\int_{-1}^1\\left(f(x)-6x^2\\right)dx=\\int_{-1}^1\\left(x^4+1\\right)dx=\\left.\\left(\\frac{x^5}{5}+x\\right)\\right|_{-1}^1=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{1}{5}+1+\\frac{1}{5}+1=\\frac{12}{5}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "b)",
+     "lines": [
+      [
+       "$\\int_1^6\\frac{x^3}{f(x)-1}dx=\\int_1^6\\frac{x}{x^2+6}dx=\\frac{1}{2}\\int_1^6\\frac{\\left(x^2+6\\right)'}{x^2+6}dx=\\left.\\frac{1}{2}\\ln\\left(x^2+6\\right)\\right|_1^6=$",
+       "3p"
+      ],
+      [
+       "$=\\frac{\\ln42}{2}-\\frac{\\ln7}{2}=\\frac{\\ln6}{2}$",
+       "2p"
+      ]
+     ]
+    },
+    {
+     "n": "c)",
+     "lines": [
+      [
+       "$\\lim\\limits_{x\\to0}\\left(\\frac{1}{x^3}\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)=\\lim\\limits_{x\\to0}\\frac{\\left(\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)'}{\\left(x^3\\right)'}=\\lim\\limits_{x\\to0}\\frac{f(2x)-f(x)}{3x^2}=$",
+       "3p"
+      ],
+      [
+       "$=\\lim\\limits_{x\\to0}\\frac{15x^4+18x^2}{3x^2}=\\lim\\limits_{x\\to0}\\left(5x^2+6\\right)=6$",
+       "2p"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

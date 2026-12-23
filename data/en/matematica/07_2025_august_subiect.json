@@ -1,0 +1,162 @@
+{
+ "kind": "subiect",
+ "source": "matematica/07_2025_august_subiect.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2025",
+  "Test E. c)",
+  "Mathematics M_mate-info"
+ ],
+ "variant": "Variant 9",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "rules": [
+  "All subjects are compulsory. Ten points are given ex officio.",
+  "The actual working time is three hours."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "5p",
+     "n": "1.",
+     "text": "Show that $3(4-5i)+5i(3+2i)=2$, where $i^2=-1$."
+    },
+    {
+     "p": "5p",
+     "n": "2.",
+     "text": "Consider the functions $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x+4$ and $g:\\mathbb{R}\\to\\mathbb{R}$, $g(x)=2x+a$, where $a$ is a real number. Determine the real number $a$ for which $(g\\circ f)(1)=1$."
+    },
+    {
+     "p": "5p",
+     "n": "3.",
+     "text": "Solve in the set of real numbers the equation $\\log_2(6x-x^2)=\\log_2(4+x)$."
+    },
+    {
+     "p": "5p",
+     "n": "4.",
+     "text": "Consider the set $A=\\{3,4,5,7,9\\}$. Determine how many odd two-digit natural numbers with distinct digits can be formed with digits from $A$."
+    },
+    {
+     "p": "5p",
+     "n": "5.",
+     "text": "In the Cartesian plane $xOy$ consider the points $A(0,2)$ and $B(6,4)$. Determine the coordinates of the point $C$ for which $2\\overrightarrow{AC}=\\overrightarrow{OB}$."
+    },
+    {
+     "p": "5p",
+     "n": "6.",
+     "text": "Consider the triangle $ABC$, right-angled at $A$, with $AB=4$ and circumradius $4$. Show that the area of triangle $ABC$ equals $8\\sqrt{3}$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the matrix $A(a)=\\begin{pmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{pmatrix}$ and the system of equations $\\begin{cases}ax+y+2az=a+1\\\\ ax+y=0\\\\ x+y-az=-1\\end{cases}$, where $a$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\det\\left(A(2)\\right)=4$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "For $a=1$, show that the system of equations has infinitely many solutions."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the real number $a$ for which the system has the unique solution $(x_0,y_0,z_0)$ and $x_0=a$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the polynomial $f=X^4-3X^3+X^2-2X+m$, where $m$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "For $m=3$, show that $f(1)=0$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Determine the real numbers $m$ for which $(x_1x_2x_3x_4)^2-x_1-x_2-x_3-x_4=1$, where $x_1,x_2,x_3,x_4$ are the roots of $f$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "For $m=0$, determine the real numbers $a$ for which the remainder of the division of $f$ by $X-a$ equals $a$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^2+6}{\\sqrt{x^2+1}}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f'(x)=\\frac{x\\left(x^2-4\\right)}{\\left(x^2+1\\right)\\sqrt{x^2+1}}$, $x\\in\\mathbb{R}$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Determine the equation of the tangent to the graph of $f$ at the point with abscissa $x=0$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Show that $f(7x)-f(x)\\leq2\\sqrt{2}$, for every $x\\in[0,1]$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$.",
+     "page_break": true
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\int_0^3\\left(f(x)-e^{2x}\\right)dx=24$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\int_0^14x\\left(f(x)-3x^2+1\\right)dx=e^2+1$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Prove that $\\lim\\limits_{x\\to0}\\frac{1}{x^2}\\int_0^x\\frac{f(t)}{t+1}dt=1$."
+    }
+   ]
+  }
+ ]
+}
