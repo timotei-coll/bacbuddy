@@ -10,6 +10,8 @@ param(
     [string]$AppDir = "/opt/bacbuddy"
 )
 $ErrorActionPreference = "Stop"
+# Pipe text to ssh as UTF-8 without a BOM (Windows PowerShell adds one by default, which breaks bash).
+$OutputEncoding = New-Object System.Text.UTF8Encoding $false
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 foreach ($f in "index/chunks.json", "index/exam_pages.json", "index/vectors.npy", "index/vectors_meta.json") {
