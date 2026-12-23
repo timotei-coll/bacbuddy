@@ -4790,6 +4790,519 @@
      "en": "$g(x)=\\left(3x+\\frac{1}{x}\\right)\\ln x\\geq0$ on $[1,e]$; integrate $3x\\ln x$ by parts and $\\frac{\\ln x}{x}$ directly."
     }
    }
+  },
+  "4c413e1ddd9f": {
+   "ref": "matematica/10_2024_august/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$a_2=\\frac{a_1+a_3}{2}\\Rightarrow14=\\frac{a_1+18}{2}$",
+     "en": "$a_2=\\frac{a_1+a_3}{2}\\Rightarrow14=\\frac{a_1+18}{2}$"
+    },
+    {
+     "points": 2,
+     "ro": "$a_1=10$",
+     "en": "$a_1=10$"
+    }
+   ]
+  },
+  "fc1773805e74": {
+   "ref": "matematica/10_2024_august/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f(5)=7$",
+     "en": "$f(5)=7$"
+    },
+    {
+     "points": 3,
+     "ro": "$(f\\circ f)(5)=f\\left(f(5)\\right)=f(7)=9$",
+     "en": "$(f\\circ f)(5)=f\\left(f(5)\\right)=f(7)=9$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "I.2",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x+2$. Arătați că $(f\\circ f)(5)=9$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x+2$. Show that $(f\\circ f)(5)=9$."
+    },
+    "hint": {
+     "ro": "$(f\\circ f)(5)=f\\left(f(5)\\right)$: calculează întâi $f(5)$.",
+     "en": "$(f\\circ f)(5)=f\\left(f(5)\\right)$: compute $f(5)$ first."
+    }
+   }
+  },
+  "10fb9c715a20": {
+   "ref": "matematica/10_2024_august/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$x^2+2x+1=1-x$, de unde obținem $x^2+3x=0$",
+     "en": "$x^2+2x+1=1-x$, which gives $x^2+3x=0$"
+    },
+    {
+     "points": 2,
+     "ro": "$x=-3$ sau $x=0$",
+     "en": "$x=-3$ or $x=0$"
+    }
+   ]
+  },
+  "a03a58d2755f": {
+   "ref": "matematica/10_2024_august/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Cifra unităților se poate alege în $4$ moduri",
+     "en": "The units digit can be chosen in $4$ ways"
+    },
+    {
+     "points": 3,
+     "ro": "Pentru fiecare alegere a cifrei unităților, cifra zecilor se poate alege în câte $4$ moduri, deci se pot forma $4\\cdot4=16$ numere",
+     "en": "For each choice of the units digit, the tens digit can be chosen in $4$ ways, so $4\\cdot4=16$ numbers can be formed"
+    }
+   ]
+  },
+  "02a88c44e9c7": {
+   "ref": "matematica/10_2024_august/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\overrightarrow{OA}=2\\vec{i}+\\vec{j}$, $\\overrightarrow{AB}=(x_B-2)\\vec{i}+(y_B-1)\\vec{j}$, unde $B(x_B,y_B)$",
+     "en": "$\\overrightarrow{OA}=2\\vec{i}+\\vec{j}$, $\\overrightarrow{AB}=(x_B-2)\\vec{i}+(y_B-1)\\vec{j}$, where $B(x_B,y_B)$"
+    },
+    {
+     "points": 2,
+     "ro": "$(x_B-2)\\vec{i}+(y_B-1)\\vec{j}=4\\vec{i}+2\\vec{j}$, de unde obținem $x_B=6$ și $y_B=3$",
+     "en": "$(x_B-2)\\vec{i}+(y_B-1)\\vec{j}=4\\vec{i}+2\\vec{j}$, which gives $x_B=6$ and $y_B=3$"
+    }
+   ]
+  },
+  "e9f504e06e7c": {
+   "ref": "matematica/10_2024_august/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$AB=6$, $AC=6\\sqrt{3}$",
+     "en": "$AB=6$, $AC=6\\sqrt{3}$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\mathcal{A}_{\\Delta ABC}=\\frac{6\\cdot6\\sqrt{3}}{2}=18\\sqrt{3}$",
+     "en": "$\\text{Area}_{\\Delta ABC}=\\frac{6\\cdot6\\sqrt{3}}{2}=18\\sqrt{3}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, dreptunghic în $A$, cu $BC=12$ și $AB=\\frac{BC}{2}$. Arătați că aria triunghiului $ABC$ este egală cu $18\\sqrt{3}$.",
+     "en": "Consider the triangle $ABC$, right-angled at $A$, with $BC=12$ and $AB=\\frac{BC}{2}$. Show that the area of triangle $ABC$ equals $18\\sqrt{3}$."
+    },
+    "hint": {
+     "ro": "$AB=6$; din teorema lui Pitagora afli $AC$, apoi aria $\\frac{AB\\cdot AC}{2}$.",
+     "en": "$AB=6$; Pythagoras gives $AC$, then the area is $\\frac{AB\\cdot AC}{2}$."
+    }
+   }
+  },
+  "d4c018ebb038": {
+   "ref": "matematica/10_2024_august/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$B(1)=\\begin{pmatrix}2&0&0\\\\ 0&1&1\\\\ 0&1&1\\end{pmatrix}\\Rightarrow\\det\\left(B(1)\\right)=\\begin{vmatrix}2&0&0\\\\ 0&1&1\\\\ 0&1&1\\end{vmatrix}=$",
+     "en": "$B(1)=\\begin{pmatrix}2&0&0\\\\ 0&1&1\\\\ 0&1&1\\end{pmatrix}\\Rightarrow\\det\\left(B(1)\\right)=\\begin{vmatrix}2&0&0\\\\ 0&1&1\\\\ 0&1&1\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=2+0+0-0-2-0=0$",
+     "en": "$=2+0+0-0-2-0=0$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricele $A=\\begin{pmatrix}0&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ și $B(x)=\\begin{pmatrix}2^x&0&0\\\\ 0&1&x\\\\ 0&x&1\\end{pmatrix}$, unde $x$ este număr real. Arătați că $\\det\\left(B(1)\\right)=0$.",
+     "en": "Consider the matrices $A=\\begin{pmatrix}0&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $B(x)=\\begin{pmatrix}2^x&0&0\\\\ 0&1&x\\\\ 0&x&1\\end{pmatrix}$, where $x$ is a real number. Show that $\\det\\left(B(1)\\right)=0$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=1$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $x=1$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "ef9749a2e0a2": {
+   "ref": "matematica/10_2024_august/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$B(x)\\cdot B(y)-B(x+y)=\\begin{pmatrix}2^{x+y}&0&0\\\\ 0&1+xy&y+x\\\\ 0&x+y&xy+1\\end{pmatrix}-\\begin{pmatrix}2^{x+y}&0&0\\\\ 0&1&x+y\\\\ 0&x+y&1\\end{pmatrix}=$",
+     "en": "$B(x)\\cdot B(y)-B(x+y)=\\begin{pmatrix}2^{x+y}&0&0\\\\ 0&1+xy&y+x\\\\ 0&x+y&xy+1\\end{pmatrix}-\\begin{pmatrix}2^{x+y}&0&0\\\\ 0&1&x+y\\\\ 0&x+y&1\\end{pmatrix}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\begin{pmatrix}0&0&0\\\\ 0&xy&0\\\\ 0&0&xy\\end{pmatrix}=xyA$, pentru orice numere reale $x$ și $y$",
+     "en": "$=\\begin{pmatrix}0&0&0\\\\ 0&xy&0\\\\ 0&0&xy\\end{pmatrix}=xyA$, for all real numbers $x$ and $y$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricele $A=\\begin{pmatrix}0&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ și $B(x)=\\begin{pmatrix}2^x&0&0\\\\ 0&1&x\\\\ 0&x&1\\end{pmatrix}$, unde $x$ este număr real. Arătați că $B(x)\\cdot B(y)-B(x+y)=xyA$, pentru orice numere reale $x$ și $y$.",
+     "en": "Consider the matrices $A=\\begin{pmatrix}0&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $B(x)=\\begin{pmatrix}2^x&0&0\\\\ 0&1&x\\\\ 0&x&1\\end{pmatrix}$, where $x$ is a real number. Show that $B(x)\\cdot B(y)-B(x+y)=xyA$, for all real numbers $x$ and $y$."
+    },
+    "hint": {
+     "ro": "Înmulțește matricele ($2^x\\cdot2^y=2^{x+y}$), apoi scade $B(x+y)$.",
+     "en": "Multiply the matrices ($2^x\\cdot2^y=2^{x+y}$), then subtract $B(x+y)$."
+    }
+   }
+  },
+  "c314e21f98f8": {
+   "ref": "matematica/10_2024_august/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$B(x)\\cdot B(x+1)=B(2x+1)+\\left(x^2+x\\right)A$, $B(2x)\\cdot B(1)=B(2x+1)+2xA$, de unde obținem $B(x)\\cdot B(x+1)-B(2x)\\cdot B(1)=\\left(x^2-x\\right)A$, pentru orice număr real $x$",
+     "en": "$B(x)\\cdot B(x+1)=B(2x+1)+\\left(x^2+x\\right)A$, $B(2x)\\cdot B(1)=B(2x+1)+2xA$, which gives $B(x)\\cdot B(x+1)-B(2x)\\cdot B(1)=\\left(x^2-x\\right)A$, for every real number $x$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\left(x^2-x\\right)A=xA$, de unde obținem $x=0$ sau $x=2$",
+     "en": "$\\left(x^2-x\\right)A=xA$, which gives $x=0$ or $x=2$"
+    }
+   ]
+  },
+  "a8e8f36ab5c6": {
+   "ref": "matematica/10_2024_august/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(1)=1^3+a\\cdot1^2+1+2-a=$",
+     "en": "$f(1)=1^3+a\\cdot1^2+1+2-a=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=1+a+1+2-a=4$, pentru orice număr real $a$",
+     "en": "$=1+a+1+2-a=4$, for every real number $a$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Se consideră polinomul $f=X^3+aX^2+X+2-a$, unde $a$ este număr real. Arătați că $f(1)=4$, pentru orice număr real $a$.",
+     "en": "Consider the polynomial $f=X^3+aX^2+X+2-a$, where $a$ is a real number. Show that $f(1)=4$, for every real number $a$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $X=1$; termenii cu $a$ se reduc.",
+     "en": "Substitute $X=1$; the terms with $a$ cancel."
+    }
+   }
+  },
+  "2f8762a6f6af": {
+   "ref": "matematica/10_2024_august/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f=X^3+2X^2+X=X\\left(X^2+2X+1\\right)$",
+     "en": "$f=X^3+2X^2+X=X\\left(X^2+2X+1\\right)$"
+    },
+    {
+     "points": 3,
+     "ro": "Rădăcinile polinomului sunt $x_1=x_2=-1$ și $x_3=0$",
+     "en": "The roots of the polynomial are $x_1=x_2=-1$ and $x_3=0$"
+    }
+   ]
+  },
+  "5956221322ce": {
+   "ref": "matematica/10_2024_august/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$x_1x_2x_3=-2+a$, $\\left(x_1-x_1^2\\right)\\left(x_2-x_2^2\\right)\\left(x_3-x_3^2\\right)=x_1x_2x_3(1-x_1)(1-x_2)(1-x_3)=(-2+a)f(1)$",
+     "en": "$x_1x_2x_3=-2+a$, $\\left(x_1-x_1^2\\right)\\left(x_2-x_2^2\\right)\\left(x_3-x_3^2\\right)=x_1x_2x_3(1-x_1)(1-x_2)(1-x_3)=(-2+a)f(1)$"
+    },
+    {
+     "points": 2,
+     "ro": "$4(-2+a)=4$, de unde obținem $a=3$",
+     "en": "$4(-2+a)=4$, which gives $a=3$"
+    }
+   ]
+  },
+  "0a3fed6c9e42": {
+   "ref": "matematica/10_2024_august/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f'(x)=\\left(x^2-2\\right)'e^{2x}+\\left(x^2-2\\right)\\left(e^{2x}\\right)'=$",
+     "en": "$f'(x)=\\left(x^2-2\\right)'e^{2x}+\\left(x^2-2\\right)\\left(e^{2x}\\right)'=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=2xe^{2x}+\\left(x^2-2\\right)\\cdot2e^{2x}=2e^{2x}\\left(x^2+x-2\\right)$, $x\\in\\mathbb{R}$",
+     "en": "$=2xe^{2x}+\\left(x^2-2\\right)\\cdot2e^{2x}=2e^{2x}\\left(x^2+x-2\\right)$, $x\\in\\mathbb{R}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\left(x^2-2\\right)e^{2x}$. Arătați că $f'(x)=2e^{2x}\\left(x^2+x-2\\right)$, $x\\in\\mathbb{R}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\left(x^2-2\\right)e^{2x}$. Show that $f'(x)=2e^{2x}\\left(x^2+x-2\\right)$, $x\\in\\mathbb{R}$."
+    },
+    "hint": {
+     "ro": "Regula produsului, cu $\\left(e^{2x}\\right)'=2e^{2x}$.",
+     "en": "Product rule, with $\\left(e^{2x}\\right)'=2e^{2x}$."
+    }
+   }
+  },
+  "497b4d992678": {
+   "ref": "matematica/10_2024_august/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to+\\infty}\\frac{f(x)}{f'(x)}=\\lim\\limits_{x\\to+\\infty}\\frac{x^2-2}{2\\left(x^2+x-2\\right)}=\\lim\\limits_{x\\to+\\infty}\\frac{x^2\\left(1-\\frac{2}{x^2}\\right)}{2x^2\\left(1+\\frac{1}{x}-\\frac{2}{x^2}\\right)}=$",
+     "en": "$\\lim\\limits_{x\\to+\\infty}\\frac{f(x)}{f'(x)}=\\lim\\limits_{x\\to+\\infty}\\frac{x^2-2}{2\\left(x^2+x-2\\right)}=\\lim\\limits_{x\\to+\\infty}\\frac{x^2\\left(1-\\frac{2}{x^2}\\right)}{2x^2\\left(1+\\frac{1}{x}-\\frac{2}{x^2}\\right)}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\lim\\limits_{x\\to+\\infty}\\frac{1-\\frac{2}{x^2}}{2\\left(1+\\frac{1}{x}-\\frac{2}{x^2}\\right)}=\\frac{1}{2}$",
+     "en": "$=\\lim\\limits_{x\\to+\\infty}\\frac{1-\\frac{2}{x^2}}{2\\left(1+\\frac{1}{x}-\\frac{2}{x^2}\\right)}=\\frac{1}{2}$"
+    }
+   ]
+  },
+  "f8d94176908d": {
+   "ref": "matematica/10_2024_august/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=0\\Leftrightarrow x=-2$ sau $x=1$; pentru orice $x\\in(-\\infty,-2]$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $(-\\infty,-2]$; pentru orice $x\\in[-2,1]$, $f'(x)\\leq0$, deci $f$ este descrescătoare pe $[-2,1]$ și pentru orice $x\\in[1,+\\infty)$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $[1,+\\infty)$",
+     "en": "$f'(x)=0\\Leftrightarrow x=-2$ or $x=1$; $f'\\geq0$ on $(-\\infty,-2]$, so $f$ is increasing there; $f'\\leq0$ on $[-2,1]$, so $f$ is decreasing there; $f'\\geq0$ on $[1,+\\infty)$, so $f$ is increasing there"
+    },
+    {
+     "points": 2,
+     "ro": "Cum $\\lim\\limits_{x\\to-\\infty}f(x)=0$, $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$, $f(1)=-e^2$ și $f$ este continuă, imaginea funcției $f$ este $\\left[-e^2,+\\infty\\right)$",
+     "en": "Since $\\lim_{x\\to-\\infty}f(x)=0$, $\\lim_{x\\to+\\infty}f(x)=+\\infty$, $f(1)=-e^2$ and $f$ is continuous, the range of $f$ is $\\left[-e^2,+\\infty\\right)$"
+    }
+   ]
+  },
+  "a402e3191071": {
+   "ref": "matematica/10_2024_august/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_{-1}^1\\left(f(x)-6x^2\\right)dx=\\int_{-1}^1\\left(x^4+1\\right)dx=\\left.\\left(\\frac{x^5}{5}+x\\right)\\right|_{-1}^1=$",
+     "en": "$\\int_{-1}^1\\left(f(x)-6x^2\\right)dx=\\int_{-1}^1\\left(x^4+1\\right)dx=\\left.\\left(\\frac{x^5}{5}+x\\right)\\right|_{-1}^1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{1}{5}+1+\\frac{1}{5}+1=\\frac{12}{5}$",
+     "en": "$=\\frac{1}{5}+1+\\frac{1}{5}+1=\\frac{12}{5}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 1,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$. Arătați că $\\int_{-1}^1\\left(f(x)-6x^2\\right)dx=\\frac{12}{5}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$. Show that $\\int_{-1}^1\\left(f(x)-6x^2\\right)dx=\\frac{12}{5}$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_{-1}^1\\left(x^4+1\\right)dx$; o primitivă este $\\frac{x^5}{5}+x$.",
+     "en": "What remains is $\\int_{-1}^1\\left(x^4+1\\right)dx$; an antiderivative is $\\frac{x^5}{5}+x$."
+    }
+   }
+  },
+  "889dbe4ad141": {
+   "ref": "matematica/10_2024_august/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^6\\frac{x^3}{f(x)-1}dx=\\int_1^6\\frac{x}{x^2+6}dx=\\frac{1}{2}\\int_1^6\\frac{\\left(x^2+6\\right)'}{x^2+6}dx=\\left.\\frac{1}{2}\\ln\\left(x^2+6\\right)\\right|_1^6=$",
+     "en": "$\\int_1^6\\frac{x^3}{f(x)-1}dx=\\int_1^6\\frac{x}{x^2+6}dx=\\frac{1}{2}\\int_1^6\\frac{\\left(x^2+6\\right)'}{x^2+6}dx=\\left.\\frac{1}{2}\\ln\\left(x^2+6\\right)\\right|_1^6=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{\\ln42}{2}-\\frac{\\ln7}{2}=\\frac{\\ln6}{2}$",
+     "en": "$=\\frac{\\ln42}{2}-\\frac{\\ln7}{2}=\\frac{\\ln6}{2}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$. Arătați că $\\int_1^6\\frac{x^3}{f(x)-1}dx=\\frac{\\ln6}{2}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$. Show that $\\int_1^6\\frac{x^3}{f(x)-1}dx=\\frac{\\ln6}{2}$."
+    },
+    "hint": {
+     "ro": "$\\frac{x^3}{f(x)-1}=\\frac{x}{x^2+6}$ și $x=\\frac{1}{2}\\left(x^2+6\\right)'$.",
+     "en": "$\\frac{x^3}{f(x)-1}=\\frac{x}{x^2+6}$ and $x=\\frac{1}{2}\\left(x^2+6\\right)'$."
+    }
+   }
+  },
+  "e61140d1b40f": {
+   "ref": "matematica/10_2024_august/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/10_2024_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to0}\\left(\\frac{1}{x^3}\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)=\\lim\\limits_{x\\to0}\\frac{\\left(\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)'}{\\left(x^3\\right)'}=\\lim\\limits_{x\\to0}\\frac{f(2x)-f(x)}{3x^2}=$",
+     "en": "$\\lim\\limits_{x\\to0}\\left(\\frac{1}{x^3}\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)=\\lim\\limits_{x\\to0}\\frac{\\left(\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)'}{\\left(x^3\\right)'}=\\lim\\limits_{x\\to0}\\frac{f(2x)-f(x)}{3x^2}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\lim\\limits_{x\\to0}\\frac{15x^4+18x^2}{3x^2}=\\lim\\limits_{x\\to0}\\left(5x^2+6\\right)=6$",
+     "en": "$=\\lim\\limits_{x\\to0}\\frac{15x^4+18x^2}{3x^2}=\\lim\\limits_{x\\to0}\\left(5x^2+6\\right)=6$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/10_2024_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$. Arătați că $\\lim\\limits_{x\\to0}\\left(\\frac{1}{x^3}\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)=6$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^4+6x^2+1$. Show that $\\lim\\limits_{x\\to0}\\left(\\frac{1}{x^3}\\int_0^x\\left(f(2t)-f(t)\\right)dt\\right)=6$."
+    },
+    "hint": {
+     "ro": "Cazul $\\frac{0}{0}$: aplică l'Hospital; derivata integralei este $f(2x)-f(x)$.",
+     "en": "A $\\frac{0}{0}$ case: apply l'Hôpital; the derivative of the integral is $f(2x)-f(x)$."
+    }
+   }
   }
  }
 }
