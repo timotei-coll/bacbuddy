@@ -1,0 +1,122 @@
+{
+ "about": "Official grading-scheme (barem) steps for developed-answer quiz problems, keyed by quiz_bank id. 'ro' is the barem line as written (LaTeX), 'en' a translation. 'verified' = checked by hand against the official PDF.",
+ "rules": {
+  "ro": "Pentru orice soluție corectă, chiar dacă este diferită de cea din barem, se acordă punctajul corespunzător. Nu se acordă fracțiuni de punct, dar se pot acorda punctaje intermediare pentru rezolvări parțiale, în limitele punctajului indicat în barem.",
+  "en": "Any correct solution, even if different from the barem, gets the corresponding points. No fractions of a point, but intermediate points may be given for partial solutions, within the points shown in the barem.",
+  "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1}
+ },
+ "problems": {
+  "25ff1299af50": {
+   "ref": "matematica/01_2026_iunie/I.2",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "verified": false,
+   "steps": [
+    {"points": 3,
+     "ro": "$f(a)=3a-4$, $f(-2a)=-6a-4$, pentru orice număr real $a$",
+     "en": "$f(a)=3a-4$, $f(-2a)=-6a-4$, for every real number $a$"},
+    {"points": 2,
+     "ro": "$3a-4-6a-4=a$, de unde obținem $a=-2$",
+     "en": "$3a-4-6a-4=a$, which gives $a=-2$"}
+   ]
+  },
+  "b5a2d327b9a2": {
+   "ref": "matematica/01_2026_iunie/I.3",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "verified": false,
+   "steps": [
+    {"points": 2,
+     "ro": "$x^2+7=4(x+1)$, de unde obținem $x^2-4x+3=0$",
+     "en": "$x^2+7=4(x+1)$, which gives $x^2-4x+3=0$"},
+    {"points": 3,
+     "ro": "$x=1$ sau $x=3$, care convin",
+     "en": "$x=1$ or $x=3$, which both satisfy the equation"}
+   ]
+  },
+  "d571ef9f85df": {
+   "ref": "matematica/01_2026_iunie/I.4",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "verified": false,
+   "steps": [
+    {"points": 3,
+     "ro": "Numărul submulțimilor cu exact trei elemente ale mulțimii $A$, care conțin elementul $5$, este egal cu numărul submulțimilor cu exact două elemente ale mulțimii $A\\setminus\\{5\\}$",
+     "en": "The number of three-element subsets of $A$ that contain $5$ equals the number of two-element subsets of $A\\setminus\\{5\\}$"},
+    {"points": 2,
+     "ro": "Mulțimea $A\\setminus\\{5\\}$ are $6$ submulțimi cu exact două elemente",
+     "en": "The set $A\\setminus\\{5\\}$ has $6$ two-element subsets"}
+   ]
+  },
+  "8898eb43e90e": {
+   "ref": "matematica/01_2026_iunie/I.5",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "verified": false,
+   "steps": [
+    {"points": 2,
+     "ro": "$m_{OA}=2$",
+     "en": "$m_{OA}=2$ (slope of $OA$)"},
+    {"points": 3,
+     "ro": "$m_{BC}=a-1$ și, cum $m_{OA}=m_{BC}$, obținem $a=3$",
+     "en": "$m_{BC}=a-1$ and, since $m_{OA}=m_{BC}$, we get $a=3$"}
+   ]
+  },
+  "25256818a3ec": {
+   "ref": "matematica/01_2026_iunie/II.1.c",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "verified": false,
+   "steps": [
+    {"points": 3,
+     "ro": "$2a=n(3-2a)$, unde $a$ și $n$ sunt numere naturale, $a$ nenul",
+     "en": "$2a=n(3-2a)$, where $a$ and $n$ are natural numbers, $a$ nonzero"},
+    {"points": 2,
+     "ro": "$3-2a>0$ și, cum $a$ este număr natural nenul, obținem $a=1$, care convine",
+     "en": "$3-2a>0$ and, since $a$ is a nonzero natural number, we get $a=1$, which satisfies the condition"}
+   ]
+  },
+  "2f5a55c6387e": {
+   "ref": "matematica/01_2026_iunie/II.2.b",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "verified": false,
+   "steps": [
+    {"points": 2,
+     "ro": "$x*\\frac{3x}{2}=x^2-5x+9$, pentru orice număr real $x$",
+     "en": "$x*\\frac{3x}{2}=x^2-5x+9$, for every real number $x$"},
+    {"points": 3,
+     "ro": "$x^2-5x+9=5x$, de unde obținem $x=1$ sau $x=9$",
+     "en": "$x^2-5x+9=5x$, which gives $x=1$ or $x=9$"}
+   ]
+  },
+  "e4776c249d45": {
+   "ref": "matematica/01_2026_iunie/II.2.c",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 2},
+   "verified": false,
+   "steps": [
+    {"points": 2,
+     "ro": "$m*m=\\frac{2}{3}(m-3)^2+3$, $m*m*n=\\frac{4}{9}(m-3)^2(n-3)+3$, pentru orice numere naturale $m$ și $n$",
+     "en": "$m*m=\\frac{2}{3}(m-3)^2+3$, $m*m*n=\\frac{4}{9}(m-3)^2(n-3)+3$, for all natural numbers $m$ and $n$"},
+    {"points": 3,
+     "ro": "$\\frac{4}{9}(m-3)^2(n-3)+3=-1\\Leftrightarrow(m-3)^2(n-3)=-9$ și, cum $m$ și $n$ sunt numere naturale, obținem perechile $(0,2)$ și $(6,2)$",
+     "en": "$\\frac{4}{9}(m-3)^2(n-3)+3=-1\\Leftrightarrow(m-3)^2(n-3)=-9$ and, since $m$ and $n$ are natural numbers, we get the pairs $(0,2)$ and $(6,2)$"}
+   ]
+  },
+  "823feabbf9e3": {
+   "ref": "matematica/01_2026_iunie/III.1.c",
+   "points": 5,
+   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 2},
+   "verified": false,
+   "steps": [
+    {"points": 2,
+     "ro": "$f'(x)=0\\Rightarrow x=-1$ sau $x=1$; pentru orice $x\\in(-\\infty,-1)$, $f'(x)>0$, deci $f$ este strict crescătoare pe $(-\\infty,-1)$, pentru orice $x\\in(-1,1)$, $f'(x)<0$, deci $f$ este strict descrescătoare pe $(-1,1)$ și, pentru orice $x\\in(1,+\\infty)$, $f'(x)>0$, deci $f$ este strict crescătoare pe $(1,+\\infty)$",
+     "en": "$f'(x)=0\\Rightarrow x=-1$ or $x=1$; $f'>0$ on $(-\\infty,-1)$, so $f$ is strictly increasing there; $f'<0$ on $(-1,1)$, so $f$ is strictly decreasing there; $f'>0$ on $(1,+\\infty)$, so $f$ is strictly increasing there"},
+    {"points": 3,
+     "ro": "$\\lim\\limits_{x\\to-\\infty}f(x)=-\\infty$, $f(-1)=\\frac{1}{2}$, $f(1)=-\\frac{1}{2}$, $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ și $f$ este continuă, de unde obținem că ecuația $f(x)=m$ are exact trei soluții dacă și numai dacă $m\\in\\left(-\\frac{1}{2},\\frac{1}{2}\\right)$",
+     "en": "$\\lim_{x\\to-\\infty}f(x)=-\\infty$, $f(-1)=\\frac{1}{2}$, $f(1)=-\\frac{1}{2}$, $\\lim_{x\\to+\\infty}f(x)=+\\infty$ and $f$ is continuous, so $f(x)=m$ has exactly three solutions if and only if $m\\in\\left(-\\frac{1}{2},\\frac{1}{2}\\right)$"}
+   ]
+  }
+ }
+}

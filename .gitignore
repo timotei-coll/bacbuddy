@@ -227,3 +227,6 @@ bac_pdfs/
 
 # Downloaded local embedding model
 .cache/
+
+# Local review pages (generated)
+review/
