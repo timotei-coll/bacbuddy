@@ -3,119 +3,538 @@
  "rules": {
   "ro": "Pentru orice soluție corectă, chiar dacă este diferită de cea din barem, se acordă punctajul corespunzător. Nu se acordă fracțiuni de punct, dar se pot acorda punctaje intermediare pentru rezolvări parțiale, în limitele punctajului indicat în barem.",
   "en": "Any correct solution, even if different from the barem, gets the corresponding points. No fractions of a point, but intermediate points may be given for partial solutions, within the points shown in the barem.",
-  "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1}
+  "barem": {
+   "file": "matematica/01_2026_iunie_barem.pdf",
+   "page": 1
+  }
  },
  "problems": {
+  "854088fc8791": {
+   "ref": "matematica/01_2026_iunie/I.1",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "I.1",
+    "problem": {
+     "ro": "Se consideră numărul complex $z=3-i$. Arătați că $z(z+2i)=10$.",
+     "en": "Consider the complex number $z=3-i$. Show that $z(z+2i)=10$."
+    },
+    "hint": {
+     "ro": "Calculează $z+2i$, apoi folosește $(a-b)(a+b)=a^2-b^2$ și $i^2=-1$.",
+     "en": "Compute $z+2i$, then use $(a-b)(a+b)=a^2-b^2$ and $i^2=-1$."
+    }
+   },
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$z(z+2i)=(3-i)(3+i)=9-i^2=$",
+     "en": "$z(z+2i)=(3-i)(3+i)=9-i^2=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=9-(-1)=10$",
+     "en": "$=9-(-1)=10$"
+    }
+   ]
+  },
   "25ff1299af50": {
    "ref": "matematica/01_2026_iunie/I.2",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
    "verified": false,
    "steps": [
-    {"points": 3,
+    {
+     "points": 3,
      "ro": "$f(a)=3a-4$, $f(-2a)=-6a-4$, pentru orice număr real $a$",
-     "en": "$f(a)=3a-4$, $f(-2a)=-6a-4$, for every real number $a$"},
-    {"points": 2,
+     "en": "$f(a)=3a-4$, $f(-2a)=-6a-4$, for every real number $a$"
+    },
+    {
+     "points": 2,
      "ro": "$3a-4-6a-4=a$, de unde obținem $a=-2$",
-     "en": "$3a-4-6a-4=a$, which gives $a=-2$"}
+     "en": "$3a-4-6a-4=a$, which gives $a=-2$"
+    }
    ]
   },
   "b5a2d327b9a2": {
    "ref": "matematica/01_2026_iunie/I.3",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
    "verified": false,
    "steps": [
-    {"points": 2,
+    {
+     "points": 2,
      "ro": "$x^2+7=4(x+1)$, de unde obținem $x^2-4x+3=0$",
-     "en": "$x^2+7=4(x+1)$, which gives $x^2-4x+3=0$"},
-    {"points": 3,
+     "en": "$x^2+7=4(x+1)$, which gives $x^2-4x+3=0$"
+    },
+    {
+     "points": 3,
      "ro": "$x=1$ sau $x=3$, care convin",
-     "en": "$x=1$ or $x=3$, which both satisfy the equation"}
+     "en": "$x=1$ or $x=3$, which both satisfy the equation"
+    }
    ]
   },
   "d571ef9f85df": {
    "ref": "matematica/01_2026_iunie/I.4",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
    "verified": false,
    "steps": [
-    {"points": 3,
+    {
+     "points": 3,
      "ro": "Numărul submulțimilor cu exact trei elemente ale mulțimii $A$, care conțin elementul $5$, este egal cu numărul submulțimilor cu exact două elemente ale mulțimii $A\\setminus\\{5\\}$",
-     "en": "The number of three-element subsets of $A$ that contain $5$ equals the number of two-element subsets of $A\\setminus\\{5\\}$"},
-    {"points": 2,
+     "en": "The number of three-element subsets of $A$ that contain $5$ equals the number of two-element subsets of $A\\setminus\\{5\\}$"
+    },
+    {
+     "points": 2,
      "ro": "Mulțimea $A\\setminus\\{5\\}$ are $6$ submulțimi cu exact două elemente",
-     "en": "The set $A\\setminus\\{5\\}$ has $6$ two-element subsets"}
+     "en": "The set $A\\setminus\\{5\\}$ has $6$ two-element subsets"
+    }
    ]
   },
   "8898eb43e90e": {
    "ref": "matematica/01_2026_iunie/I.5",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
    "verified": false,
    "steps": [
-    {"points": 2,
+    {
+     "points": 2,
      "ro": "$m_{OA}=2$",
-     "en": "$m_{OA}=2$ (slope of $OA$)"},
-    {"points": 3,
+     "en": "$m_{OA}=2$ (slope of $OA$)"
+    },
+    {
+     "points": 3,
      "ro": "$m_{BC}=a-1$ și, cum $m_{OA}=m_{BC}$, obținem $a=3$",
-     "en": "$m_{BC}=a-1$ and, since $m_{OA}=m_{BC}$, we get $a=3$"}
+     "en": "$m_{BC}=a-1$ and, since $m_{OA}=m_{BC}$, we get $a=3$"
+    }
+   ]
+  },
+  "d6d60886e6d0": {
+   "ref": "matematica/01_2026_iunie/I.6",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră expresia $E(x)=\\left(1+\\mathrm{tg}^2x\\right)\\sin\\frac{x}{2}+\\cos 3x$, unde $x\\in\\left(0,\\frac{\\pi}{2}\\right)$. Arătați că $E\\left(\\frac{\\pi}{3}\\right)=1$.",
+     "en": "Consider the expression $E(x)=\\left(1+\\tan^2x\\right)\\sin\\frac{x}{2}+\\cos 3x$, where $x\\in\\left(0,\\frac{\\pi}{2}\\right)$. Show that $E\\left(\\frac{\\pi}{3}\\right)=1$."
+    },
+    "hint": {
+     "ro": "Pentru $x=\\frac{\\pi}{3}$ ai nevoie de $\\mathrm{tg}\\frac{\\pi}{3}$, $\\sin\\frac{\\pi}{6}$ și $\\cos\\pi$.",
+     "en": "For $x=\\frac{\\pi}{3}$ you need $\\tan\\frac{\\pi}{3}$, $\\sin\\frac{\\pi}{6}$ and $\\cos\\pi$."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\mathrm{tg}\\frac{\\pi}{3}=\\sqrt{3}$, $\\sin\\frac{\\pi}{6}=\\frac{1}{2}$, $\\cos\\pi=-1$",
+     "en": "$\\tan\\frac{\\pi}{3}=\\sqrt{3}$, $\\sin\\frac{\\pi}{6}=\\frac{1}{2}$, $\\cos\\pi=-1$"
+    },
+    {
+     "points": 2,
+     "ro": "$E\\left(\\frac{\\pi}{3}\\right)=\\left(1+\\left(\\sqrt{3}\\right)^2\\right)\\cdot\\frac{1}{2}+(-1)=4\\cdot\\frac{1}{2}-1=1$",
+     "en": "$E\\left(\\frac{\\pi}{3}\\right)=\\left(1+\\left(\\sqrt{3}\\right)^2\\right)\\cdot\\frac{1}{2}+(-1)=4\\cdot\\frac{1}{2}-1=1$"
+    }
+   ]
+  },
+  "85e3d4eb4e58": {
+   "ref": "matematica/01_2026_iunie/II.1.a",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{pmatrix}$ și sistemul de ecuații liniare $\\begin{cases}x+ay+az=1\\\\ ax+3y+az=0\\\\ 2y+z=0\\end{cases}$, unde $a$ este număr real. Arătați că $\\det\\left(A(1)\\right)=2$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{pmatrix}$ and the system of linear equations $\\begin{cases}x+ay+az=1\\\\ ax+3y+az=0\\\\ 2y+z=0\\end{cases}$, where $a$ is a real number. Show that $\\det\\left(A(1)\\right)=2$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $a=1$ în matrice și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $a=1$ in the matrix and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   },
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(1)=\\begin{pmatrix}1&1&1\\\\ 1&3&1\\\\ 0&2&1\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}1&1&1\\\\ 1&3&1\\\\ 0&2&1\\end{vmatrix}=$",
+     "en": "$A(1)=\\begin{pmatrix}1&1&1\\\\ 1&3&1\\\\ 0&2&1\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}1&1&1\\\\ 1&3&1\\\\ 0&2&1\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=3+2+0-0-2-1=2$",
+     "en": "$=3+2+0-0-2-1=2$"
+    }
+   ]
+  },
+  "e40035ab5b0a": {
+   "ref": "matematica/01_2026_iunie/II.1.b",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{pmatrix}$ și sistemul de ecuații liniare $\\begin{cases}x+ay+az=1\\\\ ax+3y+az=0\\\\ 2y+z=0\\end{cases}$, unde $a$ este număr real. Arătați că, pentru orice număr real $a$, sistemul de ecuații are soluție unică.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{pmatrix}$ and the system of linear equations $\\begin{cases}x+ay+az=1\\\\ ax+3y+az=0\\\\ 2y+z=0\\end{cases}$, where $a$ is a real number. Show that, for every real number $a$, the system has a unique solution."
+    },
+    "hint": {
+     "ro": "Sistemul are soluție unică exact când determinantul matricei sistemului e nenul. Scrie $\\det(A(a))$ ca pătrat plus o constantă pozitivă.",
+     "en": "The system has a unique solution exactly when the determinant of its matrix is nonzero. Write $\\det(A(a))$ as a square plus a positive constant."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\det\\left(A(a)\\right)=\\begin{vmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{vmatrix}=a^2-2a+3$, pentru orice număr real $a$",
+     "en": "$\\det\\left(A(a)\\right)=\\begin{vmatrix}1&a&a\\\\ a&3&a\\\\ 0&2&1\\end{vmatrix}=a^2-2a+3$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\det\\left(A(a)\\right)=(a-1)^2+2\\neq0$, pentru orice număr real $a$, deci pentru orice număr real $a$ sistemul de ecuații are soluție unică",
+     "en": "$\\det\\left(A(a)\\right)=(a-1)^2+2\\neq0$ for every real $a$, so for every real $a$ the system has a unique solution"
+    }
    ]
   },
   "25256818a3ec": {
    "ref": "matematica/01_2026_iunie/II.1.c",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
    "verified": false,
    "steps": [
-    {"points": 3,
+    {
+     "points": 3,
      "ro": "$2a=n(3-2a)$, unde $a$ și $n$ sunt numere naturale, $a$ nenul",
-     "en": "$2a=n(3-2a)$, where $a$ and $n$ are natural numbers, $a$ nonzero"},
-    {"points": 2,
+     "en": "$2a=n(3-2a)$, where $a$ and $n$ are natural numbers, $a$ nonzero"
+    },
+    {
+     "points": 2,
      "ro": "$3-2a>0$ și, cum $a$ este număr natural nenul, obținem $a=1$, care convine",
-     "en": "$3-2a>0$ and, since $a$ is a nonzero natural number, we get $a=1$, which satisfies the condition"}
+     "en": "$3-2a>0$ and, since $a$ is a nonzero natural number, we get $a=1$, which satisfies the condition"
+    }
+   ]
+  },
+  "73c061235a0b": {
+   "ref": "matematica/01_2026_iunie/II.2.a",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Pe mulțimea numerelor reale se definește legea de compoziție asociativă $x*y=\\frac{2}{3}(x-3)(y-3)+3$. Arătați că $0*2=5$.",
+     "en": "On the set of real numbers the associative operation $x*y=\\frac{2}{3}(x-3)(y-3)+3$ is defined. Show that $0*2=5$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=0$ și $y=2$ în formula legii.",
+     "en": "Substitute $x=0$ and $y=2$ into the formula."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$0*2=\\frac{2}{3}(0-3)(2-3)+3=$",
+     "en": "$0*2=\\frac{2}{3}(0-3)(2-3)+3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=2+3=5$",
+     "en": "$=2+3=5$"
+    }
    ]
   },
   "2f5a55c6387e": {
    "ref": "matematica/01_2026_iunie/II.2.b",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 1},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 1
+   },
    "verified": false,
    "steps": [
-    {"points": 2,
+    {
+     "points": 2,
      "ro": "$x*\\frac{3x}{2}=x^2-5x+9$, pentru orice număr real $x$",
-     "en": "$x*\\frac{3x}{2}=x^2-5x+9$, for every real number $x$"},
-    {"points": 3,
+     "en": "$x*\\frac{3x}{2}=x^2-5x+9$, for every real number $x$"
+    },
+    {
+     "points": 3,
      "ro": "$x^2-5x+9=5x$, de unde obținem $x=1$ sau $x=9$",
-     "en": "$x^2-5x+9=5x$, which gives $x=1$ or $x=9$"}
+     "en": "$x^2-5x+9=5x$, which gives $x=1$ or $x=9$"
+    }
    ]
   },
   "e4776c249d45": {
    "ref": "matematica/01_2026_iunie/II.2.c",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 2},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
    "verified": false,
    "steps": [
-    {"points": 2,
+    {
+     "points": 2,
      "ro": "$m*m=\\frac{2}{3}(m-3)^2+3$, $m*m*n=\\frac{4}{9}(m-3)^2(n-3)+3$, pentru orice numere naturale $m$ și $n$",
-     "en": "$m*m=\\frac{2}{3}(m-3)^2+3$, $m*m*n=\\frac{4}{9}(m-3)^2(n-3)+3$, for all natural numbers $m$ and $n$"},
-    {"points": 3,
+     "en": "$m*m=\\frac{2}{3}(m-3)^2+3$, $m*m*n=\\frac{4}{9}(m-3)^2(n-3)+3$, for all natural numbers $m$ and $n$"
+    },
+    {
+     "points": 3,
      "ro": "$\\frac{4}{9}(m-3)^2(n-3)+3=-1\\Leftrightarrow(m-3)^2(n-3)=-9$ și, cum $m$ și $n$ sunt numere naturale, obținem perechile $(0,2)$ și $(6,2)$",
-     "en": "$\\frac{4}{9}(m-3)^2(n-3)+3=-1\\Leftrightarrow(m-3)^2(n-3)=-9$ and, since $m$ and $n$ are natural numbers, we get the pairs $(0,2)$ and $(6,2)$"}
+     "en": "$\\frac{4}{9}(m-3)^2(n-3)+3=-1\\Leftrightarrow(m-3)^2(n-3)=-9$ and, since $m$ and $n$ are natural numbers, we get the pairs $(0,2)$ and $(6,2)$"
+    }
+   ]
+  },
+  "6f4c9454a2a6": {
+   "ref": "matematica/01_2026_iunie/III.1.a",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^3-4x}{x^2+5}$. Arătați că $f'(x)=\\frac{(x^2-1)(x^2+20)}{(x^2+5)^2}$, $x\\in\\mathbb{R}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^3-4x}{x^2+5}$. Show that $f'(x)=\\frac{(x^2-1)(x^2+20)}{(x^2+5)^2}$, $x\\in\\mathbb{R}$."
+    },
+    "hint": {
+     "ro": "Folosește regula de derivare a câtului $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$, apoi descompune numărătorul.",
+     "en": "Use the quotient rule $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$, then factor the numerator."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\frac{(3x^2-4)(x^2+5)-(x^3-4x)\\cdot2x}{(x^2+5)^2}=$",
+     "en": "$f'(x)=\\frac{(3x^2-4)(x^2+5)-(x^3-4x)\\cdot2x}{(x^2+5)^2}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{x^4+19x^2-20}{(x^2+5)^2}=\\frac{(x^2-1)(x^2+20)}{(x^2+5)^2}$, $x\\in\\mathbb{R}$",
+     "en": "$=\\frac{x^4+19x^2-20}{(x^2+5)^2}=\\frac{(x^2-1)(x^2+20)}{(x^2+5)^2}$, $x\\in\\mathbb{R}$"
+    }
+   ]
+  },
+  "611a2774e97d": {
+   "ref": "matematica/01_2026_iunie/III.1.b",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "III.1.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^3-4x}{x^2+5}$. Arătați că dreapta de ecuație $y=x$ este asimptota oblică spre $+\\infty$ la graficul funcției $f$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^3-4x}{x^2+5}$. Show that the line $y=x$ is the oblique asymptote at $+\\infty$ of the graph of $f$."
+    },
+    "hint": {
+     "ro": "$y=x$ e asimptotă oblică spre $+\\infty$ dacă $\\lim\\limits_{x\\to+\\infty}\\left(f(x)-x\\right)=0$ (panta $1$ se poate verifica separat).",
+     "en": "$y=x$ is the oblique asymptote at $+\\infty$ if $\\lim_{x\\to+\\infty}\\left(f(x)-x\\right)=0$ (the slope $1$ can be checked separately)."
+    }
+   },
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\lim\\limits_{x\\to+\\infty}\\left(f(x)-x\\right)=$",
+     "en": "$\\lim_{x\\to+\\infty}\\left(f(x)-x\\right)=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=\\lim\\limits_{x\\to+\\infty}\\frac{-9x}{x^2+5}=0$, deci dreapta de ecuație $y=x$ este asimptota oblică spre $+\\infty$ la graficul funcției $f$",
+     "en": "$=\\lim_{x\\to+\\infty}\\frac{-9x}{x^2+5}=0$, so the line $y=x$ is the oblique asymptote at $+\\infty$ of the graph of $f$"
+    }
    ]
   },
   "823feabbf9e3": {
    "ref": "matematica/01_2026_iunie/III.1.c",
    "points": 5,
-   "barem": {"file": "matematica/01_2026_iunie_barem.pdf", "page": 2},
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
    "verified": false,
    "steps": [
-    {"points": 2,
+    {
+     "points": 2,
      "ro": "$f'(x)=0\\Rightarrow x=-1$ sau $x=1$; pentru orice $x\\in(-\\infty,-1)$, $f'(x)>0$, deci $f$ este strict crescătoare pe $(-\\infty,-1)$, pentru orice $x\\in(-1,1)$, $f'(x)<0$, deci $f$ este strict descrescătoare pe $(-1,1)$ și, pentru orice $x\\in(1,+\\infty)$, $f'(x)>0$, deci $f$ este strict crescătoare pe $(1,+\\infty)$",
-     "en": "$f'(x)=0\\Rightarrow x=-1$ or $x=1$; $f'>0$ on $(-\\infty,-1)$, so $f$ is strictly increasing there; $f'<0$ on $(-1,1)$, so $f$ is strictly decreasing there; $f'>0$ on $(1,+\\infty)$, so $f$ is strictly increasing there"},
-    {"points": 3,
+     "en": "$f'(x)=0\\Rightarrow x=-1$ or $x=1$; $f'>0$ on $(-\\infty,-1)$, so $f$ is strictly increasing there; $f'<0$ on $(-1,1)$, so $f$ is strictly decreasing there; $f'>0$ on $(1,+\\infty)$, so $f$ is strictly increasing there"
+    },
+    {
+     "points": 3,
      "ro": "$\\lim\\limits_{x\\to-\\infty}f(x)=-\\infty$, $f(-1)=\\frac{1}{2}$, $f(1)=-\\frac{1}{2}$, $\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$ și $f$ este continuă, de unde obținem că ecuația $f(x)=m$ are exact trei soluții dacă și numai dacă $m\\in\\left(-\\frac{1}{2},\\frac{1}{2}\\right)$",
-     "en": "$\\lim_{x\\to-\\infty}f(x)=-\\infty$, $f(-1)=\\frac{1}{2}$, $f(1)=-\\frac{1}{2}$, $\\lim_{x\\to+\\infty}f(x)=+\\infty$ and $f$ is continuous, so $f(x)=m$ has exactly three solutions if and only if $m\\in\\left(-\\frac{1}{2},\\frac{1}{2}\\right)$"}
+     "en": "$\\lim_{x\\to-\\infty}f(x)=-\\infty$, $f(-1)=\\frac{1}{2}$, $f(1)=-\\frac{1}{2}$, $\\lim_{x\\to+\\infty}f(x)=+\\infty$ and $f$ is continuous, so $f(x)=m$ has exactly three solutions if and only if $m\\in\\left(-\\frac{1}{2},\\frac{1}{2}\\right)$"
+    }
+   ]
+  },
+  "597f9f5dc314": {
+   "ref": "matematica/01_2026_iunie/III.2.a",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 1,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2-4}{x\\ln x}$. Arătați că $\\int_2^3 f(x)\\,x\\ln x\\,dx=\\frac{7}{3}$.",
+     "en": "Consider the function $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2-4}{x\\ln x}$. Show that $\\int_2^3 f(x)\\,x\\ln x\\,dx=\\frac{7}{3}$."
+    },
+    "hint": {
+     "ro": "Simplifică întâi: $f(x)\\cdot x\\ln x=x^2-4$.",
+     "en": "Simplify first: $f(x)\\cdot x\\ln x=x^2-4$."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_2^3 f(x)\\,x\\ln x\\,dx=\\int_2^3\\left(x^2-4\\right)dx=\\left.\\left(\\frac{x^3}{3}-4x\\right)\\right|_2^3=$",
+     "en": "$\\int_2^3 f(x)\\,x\\ln x\\,dx=\\int_2^3\\left(x^2-4\\right)dx=\\left.\\left(\\frac{x^3}{3}-4x\\right)\\right|_2^3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=-3+\\frac{16}{3}=\\frac{7}{3}$",
+     "en": "$=-3+\\frac{16}{3}=\\frac{7}{3}$"
+    }
+   ]
+  },
+  "9c54ea8d240c": {
+   "ref": "matematica/01_2026_iunie/III.2.b",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2-4}{x\\ln x}$. Arătați că $\\int_e^{e^2}\\frac{f(x)}{x^2-4}\\,dx=\\ln 2$.",
+     "en": "Consider the function $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2-4}{x\\ln x}$. Show that $\\int_e^{e^2}\\frac{f(x)}{x^2-4}\\,dx=\\ln 2$."
+    },
+    "hint": {
+     "ro": "$\\frac{f(x)}{x^2-4}=\\frac{1}{x\\ln x}=\\frac{(\\ln x)'}{\\ln x}$.",
+     "en": "$\\frac{f(x)}{x^2-4}=\\frac{1}{x\\ln x}=\\frac{(\\ln x)'}{\\ln x}$."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_e^{e^2}\\frac{f(x)}{x^2-4}dx=\\int_e^{e^2}\\frac{1}{x\\ln x}dx=\\int_e^{e^2}\\frac{1}{\\ln x}\\cdot(\\ln x)'dx=\\left.\\ln(\\ln x)\\right|_e^{e^2}=$",
+     "en": "$\\int_e^{e^2}\\frac{f(x)}{x^2-4}dx=\\int_e^{e^2}\\frac{1}{x\\ln x}dx=\\int_e^{e^2}\\frac{1}{\\ln x}\\cdot(\\ln x)'dx=\\left.\\ln(\\ln x)\\right|_e^{e^2}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\ln2-\\ln1=\\ln2$",
+     "en": "$=\\ln2-\\ln1=\\ln2$"
+    }
+   ]
+  },
+  "8f8760130f1b": {
+   "ref": "matematica/01_2026_iunie/III.2.c",
+   "points": 5,
+   "kind": "proof",
+   "barem": {
+    "file": "matematica/01_2026_iunie_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/01_2026_iunie_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2-4}{x\\ln x}$. Arătați că $\\lim\\limits_{x\\to2}\\frac{1}{F^2(x)}\\int_2^x(t-2)F(t)\\,dt=\\frac{\\ln2}{4}$, unde $F:(1,+\\infty)\\to\\mathbb{R}$ este primitiva funcției $f$ pentru care $F(2)=0$.",
+     "en": "Consider the function $f:(1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2-4}{x\\ln x}$. Show that $\\lim_{x\\to2}\\frac{1}{F^2(x)}\\int_2^x(t-2)F(t)\\,dt=\\frac{\\ln2}{4}$, where $F:(1,+\\infty)\\to\\mathbb{R}$ is the antiderivative of $f$ with $F(2)=0$."
+    },
+    "hint": {
+     "ro": "E un caz $\\frac{0}{0}$: aplică regula lui l'Hôpital și folosește $F'=f$.",
+     "en": "It is a $\\frac{0}{0}$ case: apply l'Hôpital's rule and use $F'=f$."
+    }
+   },
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to2}\\frac{1}{F^2(x)}\\int_2^x(t-2)F(t)\\,dt=\\lim\\limits_{x\\to2}\\frac{\\left(\\int_2^x(t-2)F(t)\\,dt\\right)'}{\\left(F^2(x)\\right)'}=\\lim\\limits_{x\\to2}\\frac{(x-2)F(x)}{2F(x)f(x)}=$",
+     "en": "$\\lim_{x\\to2}\\frac{1}{F^2(x)}\\int_2^x(t-2)F(t)\\,dt=\\lim_{x\\to2}\\frac{\\left(\\int_2^x(t-2)F(t)\\,dt\\right)'}{\\left(F^2(x)\\right)'}=\\lim_{x\\to2}\\frac{(x-2)F(x)}{2F(x)f(x)}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\lim\\limits_{x\\to2}\\frac{x-2}{2f(x)}=\\lim\\limits_{x\\to2}\\frac{x\\ln x}{2(x+2)}=\\frac{\\ln2}{4}$",
+     "en": "$=\\lim_{x\\to2}\\frac{x-2}{2f(x)}=\\lim_{x\\to2}\\frac{x\\ln x}{2(x+2)}=\\frac{\\ln2}{4}$"
+    }
    ]
   }
  }

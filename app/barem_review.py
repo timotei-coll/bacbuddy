@@ -4,9 +4,11 @@ Usage:
     python -m app.barem_review            # checks + writes review/barem_review.html
     python -m app.barem_review verify ID  # mark one problem as verified by hand
 
-Automatic checks (code, not AI): every id exists in the quiz bank, refs match,
-the steps add up exactly to the problem's points, whole points only, barem PDF exists.
+Automatic checks (code, not AI): every id exists in the quiz bank or carries its own
+problem_data ("Arătați că" items the old quiz could not check), refs match, the steps
+add up exactly to the problem's points, whole points only, PDFs exist.
 """
+import hashlib
 import html
 import json
 import sys
@@ -24,15 +26,31 @@ def load():
     return steps, bank
 
 
+def problem_of(pid: str, p: dict, bank: dict):
+    """The problem text: from the quiz bank, or embedded for items not in the quiz yet."""
+    if pid in bank:
+        return bank[pid]
+    if "problem_data" in p:
+        return {"ref": p["ref"], "answer": "", **p["problem_data"]}
+    return None
+
+
 def check(steps: dict, bank: dict) -> list:
     errors = []
     for pid, p in steps["problems"].items():
-        q = bank.get(pid)
+        q = problem_of(pid, p, bank)
         if not q:
-            errors.append(f"{pid}: nu există în quiz_bank.json")
+            errors.append(f"{pid}: nu există în quiz_bank.json și nu are problem_data")
             continue
-        if q["ref"] != p["ref"]:
+        if pid in bank and q["ref"] != p["ref"]:
             errors.append(f"{pid}: ref diferit ({p['ref']} vs {q['ref']})")
+        if pid not in bank:
+            if hashlib.sha1(p["ref"].encode()).hexdigest()[:12] != pid:
+                errors.append(f"{p['ref']}: id-ul nu corespunde ref-ului")
+            if not (ROOT / "data" / q["file"]).exists():
+                errors.append(f"{p['ref']}: lipsește PDF-ul subiectului {q['file']}")
+            if not (q.get("problem", {}).get("ro") and q.get("problem", {}).get("en")):
+                errors.append(f"{p['ref']}: lipsește enunțul ro/en")
         pts = [s["points"] for s in p["steps"]]
         if any(not isinstance(x, int) or x <= 0 for x in pts):
             errors.append(f"{p['ref']}: punctaje care nu sunt întregi pozitive {pts}")
@@ -48,9 +66,16 @@ def check(steps: dict, bank: dict) -> list:
 def build_page(steps: dict, bank: dict) -> str:
     rows = []
     for pid, p in steps["problems"].items():
-        q = bank[pid]
+        q = problem_of(pid, p, bank)
         pdf = f"../data/{p['barem']['file']}#page={p['barem']['page']}"
         status = "✅ verificat" if p.get("verified") else "⏳ de verificat"
+        if p.get("kind") == "proof":
+            status += " · „Arătați că” (nou, nu era în quiz)"
+            subj = f"../data/{q['file']}#page={q['page']}"
+            answer = (f"Enunț nou, de verificat și el: <a href=\"{subj}\" target=\"_blank\">"
+                      f"deschide subiectul, pagina {q['page']}</a>")
+        else:
+            answer = f"Răspuns oficial: {html.escape(q['answer'])}"
         step_html = "".join(
             f"<tr><td class='pts'>{s['points']}p</td><td>{html.escape(s['ro'])}</td>"
             f"<td class='en'>{html.escape(s['en'])}</td></tr>" for s in p["steps"])
@@ -58,7 +83,8 @@ def build_page(steps: dict, bank: dict) -> str:
 <section>
   <h2>{html.escape(p['ref'])} · {p['points']}p · <span>{status}</span></h2>
   <p class="problem">{html.escape(q['problem']['ro'])}</p>
-  <p class="ans">Răspuns oficial: {html.escape(q['answer'])} ·
+  <p class="problem en">{html.escape(q['problem']['en'])}</p>
+  <p class="ans">{answer} ·
      <a href="{pdf}" target="_blank">deschide baremul, pagina {p['barem']['page']}</a> · id <code>{pid}</code></p>
   <table><tr><th>Puncte</th><th>Barem (RO)</th><th>Traducere (EN)</th></tr>{step_html}</table>
 </section>""")
