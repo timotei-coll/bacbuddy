@@ -76,6 +76,13 @@ def build_page(steps: dict, bank: dict) -> str:
                       f"deschide subiectul, pagina {q['page']}</a>")
         else:
             answer = f"Răspuns oficial: {html.escape(q['answer'])}"
+        session, item = p["ref"].split("/")[1], p["ref"].split("/")[2]
+        crops = f"../index/crops/{session}"
+        group = ".".join(item.split(".")[:2])
+        stem = (f"<img src='{crops}/{group}_enunt.png' alt=''>" if item.count(".") == 2 else "")
+        originals = (f"<div class='orig'><div><b>Original subiect</b>{stem}"
+                     f"<img src='{crops}/{item}_subiect.png' alt='lipsește imaginea'></div>"
+                     f"<div><b>Original barem</b><img src='{crops}/{item}_barem.png' alt='lipsește imaginea'></div></div>")
         step_html = "".join(
             f"<tr><td class='pts'>{s['points']}p</td><td>{html.escape(s['ro'])}</td>"
             f"<td class='en'>{html.escape(s['en'])}</td></tr>" for s in p["steps"])
@@ -87,6 +94,7 @@ def build_page(steps: dict, bank: dict) -> str:
   <p class="ans">{answer} ·
      <a href="{pdf}" target="_blank">deschide baremul, pagina {p['barem']['page']}</a> · id <code>{pid}</code></p>
   <table><tr><th>Puncte</th><th>Barem (RO)</th><th>Traducere (EN)</th></tr>{step_html}</table>
+  {originals}
 </section>""")
     return f"""<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><title>Verificare barem · BacBuddy</title>
@@ -101,6 +109,8 @@ def build_page(steps: dict, bank: dict) -> str:
  .problem{{background:#f6f6f6;padding:8px;border-radius:6px}} .ans{{font-size:14px;color:#555}}
  table{{width:100%;border-collapse:collapse}} td,th{{border-top:1px solid #eee;padding:6px;vertical-align:top;text-align:left}}
  .pts{{font-weight:bold;white-space:nowrap}} .en{{color:#555}}
+ .orig{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font-size:13px}}
+ .orig img{{display:block;width:100%;border:1px solid #eee;margin-top:4px}}
 </style></head><body>
 <h1>Verificare pași din barem</h1>
 <p>Compară fiecare rând cu PDF-ul oficial (linkul deschide pagina exactă). Verifică: textul, punctajul fiecărui pas,
