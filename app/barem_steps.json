@@ -2648,6 +2648,549 @@
      "en": "$g(x)=\\frac{e^x}{\\left(e^x+1\\right)^3}$, and $e^x=\\left(e^x+1\\right)'$."
     }
    }
+  },
+  "2259ad32bfdb": {
+   "ref": "matematica/06_2025_iunie_rezerva/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$2\\left(\\log_510-\\log_52\\right)+\\log_525=2\\log_55+\\log_55^2=$",
+     "en": "$2\\left(\\log_510-\\log_52\\right)+\\log_525=2\\log_55+\\log_55^2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=2\\cdot1+2=4$",
+     "en": "$=2\\cdot1+2=4$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "I.1",
+    "problem": {
+     "ro": "Arătați că $2\\left(\\log_510-\\log_52\\right)+\\log_525=4$.",
+     "en": "Show that $2\\left(\\log_510-\\log_52\\right)+\\log_525=4$."
+    },
+    "hint": {
+     "ro": "$\\log_510-\\log_52=\\log_5\\frac{10}{2}$ și $25=5^2$.",
+     "en": "$\\log_510-\\log_52=\\log_5\\frac{10}{2}$ and $25=5^2$."
+    }
+   }
+  },
+  "f8e9eb205edb": {
+   "ref": "matematica/06_2025_iunie_rezerva/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f(2+m)=m-2$, pentru orice număr real $m$",
+     "en": "$f(2+m)=m-2$, for every real number $m$"
+    },
+    {
+     "points": 3,
+     "ro": "$m-2=2-m$, de unde obținem $m=2$",
+     "en": "$m-2=2-m$, which gives $m=2$"
+    }
+   ]
+  },
+  "6165edd2d1c0": {
+   "ref": "matematica/06_2025_iunie_rezerva/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$2^{2x+1}=2^7$, de unde obținem $2x+1=7$",
+     "en": "$2^{2x+1}=2^7$, which gives $2x+1=7$"
+    },
+    {
+     "points": 2,
+     "ro": "$x=3$",
+     "en": "$x=3$"
+    }
+   ]
+  },
+  "07a4a207b557": {
+   "ref": "matematica/06_2025_iunie_rezerva/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Cifra unităților se poate alege într-un singur mod",
+     "en": "The units digit can be chosen in only one way"
+    },
+    {
+     "points": 3,
+     "ro": "Cifra sutelor se poate alege în $5$ moduri și, pentru fiecare alegere a cifrei sutelor, cifra zecilor se poate alege în câte $4$ moduri, deci sunt $1\\cdot5\\cdot4=20$ de numere",
+     "en": "The hundreds digit can be chosen in $5$ ways and, for each such choice, the tens digit in $4$ ways, so there are $1\\cdot5\\cdot4=20$ numbers"
+    }
+   ]
+  },
+  "ecc3681e5bc9": {
+   "ref": "matematica/06_2025_iunie_rezerva/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$m_{BC}=3$, deci $m_d=3$",
+     "en": "$m_{BC}=3$, so $m_d=3$"
+    },
+    {
+     "points": 2,
+     "ro": "Ecuația dreptei $d$ este $y-1=3(x-0)$, adică $y=3x+1$",
+     "en": "The equation of line $d$ is $y-1=3(x-0)$, that is $y=3x+1$"
+    }
+   ]
+  },
+  "35f337424e67": {
+   "ref": "matematica/06_2025_iunie_rezerva/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\mathrm{tg}\\frac{\\pi}{3}=\\sqrt{3}$, $\\cos\\frac{\\pi}{4}=\\frac{\\sqrt{2}}{2}$, $\\cos\\frac{\\pi}{6}=\\frac{\\sqrt{3}}{2}$",
+     "en": "$\\tan\\frac{\\pi}{3}=\\sqrt{3}$, $\\cos\\frac{\\pi}{4}=\\frac{\\sqrt{2}}{2}$, $\\cos\\frac{\\pi}{6}=\\frac{\\sqrt{3}}{2}$"
+    },
+    {
+     "points": 2,
+     "ro": "$E\\left(\\frac{\\pi}{3}\\right)=\\sqrt{3}\\cdot\\left(\\frac{\\sqrt{2}}{2}\\right)^2-\\frac{\\sqrt{3}}{2}=\\sqrt{3}\\cdot\\frac{1}{2}-\\frac{\\sqrt{3}}{2}=0$",
+     "en": "$E\\left(\\frac{\\pi}{3}\\right)=\\sqrt{3}\\cdot\\left(\\frac{\\sqrt{2}}{2}\\right)^2-\\frac{\\sqrt{3}}{2}=\\sqrt{3}\\cdot\\frac{1}{2}-\\frac{\\sqrt{3}}{2}=0$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră expresia $E(x)=\\mathrm{tg}x\\cdot\\left(\\cos\\frac{3x}{4}\\right)^2-\\cos\\frac{x}{2}$, unde $x\\in\\left(0,\\frac{\\pi}{2}\\right)$. Arătați că $E\\left(\\frac{\\pi}{3}\\right)=0$.",
+     "en": "Consider the expression $E(x)=\\tan x\\cdot\\left(\\cos\\frac{3x}{4}\\right)^2-\\cos\\frac{x}{2}$, where $x\\in\\left(0,\\frac{\\pi}{2}\\right)$. Show that $E\\left(\\frac{\\pi}{3}\\right)=0$."
+    },
+    "hint": {
+     "ro": "Pentru $x=\\frac{\\pi}{3}$ apar $\\mathrm{tg}\\frac{\\pi}{3}$, $\\cos\\frac{\\pi}{4}$ și $\\cos\\frac{\\pi}{6}$ — valori din tabel.",
+     "en": "For $x=\\frac{\\pi}{3}$ you get $\\tan\\frac{\\pi}{3}$, $\\cos\\frac{\\pi}{4}$ and $\\cos\\frac{\\pi}{6}$ — table values."
+    }
+   }
+  },
+  "0bd726c7ab2e": {
+   "ref": "matematica/06_2025_iunie_rezerva/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(1)=\\begin{pmatrix}1&1&-2\\\\ 0&1&1\\\\ 2&4&1\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}1&1&-2\\\\ 0&1&1\\\\ 2&4&1\\end{vmatrix}=$",
+     "en": "$A(1)=\\begin{pmatrix}1&1&-2\\\\ 0&1&1\\\\ 2&4&1\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}1&1&-2\\\\ 0&1&1\\\\ 2&4&1\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=1+0+2+4-4-0=3$",
+     "en": "$=1+0+2+4-4-0=3$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}a&1&-2\\\\ 0&a&1\\\\ 2&4&1\\end{pmatrix}$ și sistemul de ecuații $\\begin{cases}ax+y-2z=4\\\\ ay+z=1\\\\ 2x+4y+z=4\\end{cases}$, unde $a$ este număr real. Arătați că $\\det\\left(A(1)\\right)=3$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}a&1&-2\\\\ 0&a&1\\\\ 2&4&1\\end{pmatrix}$ and the system of equations $\\begin{cases}ax+y-2z=4\\\\ ay+z=1\\\\ 2x+4y+z=4\\end{cases}$, where $a$ is a real number. Show that $\\det\\left(A(1)\\right)=3$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $a=1$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $a=1$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "d36fad4bddb2": {
+   "ref": "matematica/06_2025_iunie_rezerva/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\det\\left(A(a)\\right)=\\begin{vmatrix}a&1&-2\\\\ 0&a&1\\\\ 2&4&1\\end{vmatrix}=a^2+2$, pentru orice număr real $a$",
+     "en": "$\\det\\left(A(a)\\right)=\\begin{vmatrix}a&1&-2\\\\ 0&a&1\\\\ 2&4&1\\end{vmatrix}=a^2+2$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$a^2+2\\neq0$, pentru orice număr real $a$, deci sistemul de ecuații are soluție unică, pentru orice număr real $a$",
+     "en": "$a^2+2\\neq0$ for every real number $a$, so the system has a unique solution for every real number $a$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}a&1&-2\\\\ 0&a&1\\\\ 2&4&1\\end{pmatrix}$ și sistemul de ecuații $\\begin{cases}ax+y-2z=4\\\\ ay+z=1\\\\ 2x+4y+z=4\\end{cases}$, unde $a$ este număr real. Arătați că sistemul de ecuații are soluție unică, pentru orice număr real $a$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}a&1&-2\\\\ 0&a&1\\\\ 2&4&1\\end{pmatrix}$ and the system of equations $\\begin{cases}ax+y-2z=4\\\\ ay+z=1\\\\ 2x+4y+z=4\\end{cases}$, where $a$ is a real number. Show that the system of equations has a unique solution, for every real number $a$."
+    },
+    "hint": {
+     "ro": "Calculează $\\det\\left(A(a)\\right)$ și arată că nu se anulează niciodată.",
+     "en": "Compute $\\det\\left(A(a)\\right)$ and show it is never zero."
+    }
+   }
+  },
+  "5cb19b75cb42": {
+   "ref": "matematica/06_2025_iunie_rezerva/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$y_0=\\frac{12-3a}{a^2+2}$, pentru orice număr real $a$",
+     "en": "$y_0=\\frac{12-3a}{a^2+2}$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\frac{12-3a}{a^2+2}\\geq1$, de unde obținem $a\\in[-5,2]$",
+     "en": "$\\frac{12-3a}{a^2+2}\\geq1$, which gives $a\\in[-5,2]$"
+    }
+   ]
+  },
+  "9cbe6076976e": {
+   "ref": "matematica/06_2025_iunie_rezerva/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$6*7=4-\\frac{1}{2}(6-4)(7-4)=$",
+     "en": "$6*7=4-\\frac{1}{2}(6-4)(7-4)=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=4-3=1$",
+     "en": "$=4-3=1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Pe mulțimea numerelor reale se definește legea de compoziție asociativă $x*y=4-\\frac{1}{2}(x-4)(y-4)$. Arătați că $6*7=1$.",
+     "en": "On the set of real numbers the associative operation $x*y=4-\\frac{1}{2}(x-4)(y-4)$ is defined. Show that $6*7=1$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=6$, $y=7$ în definiția legii.",
+     "en": "Substitute $x=6$, $y=7$ into the definition."
+    }
+   }
+  },
+  "0a72c82b0cb7": {
+   "ref": "matematica/06_2025_iunie_rezerva/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$x*(x+4)=4-\\frac{1}{2}(x-4)x$, pentru orice număr real $x$",
+     "en": "$x*(x+4)=4-\\frac{1}{2}(x-4)x$, for every real number $x$"
+    },
+    {
+     "points": 3,
+     "ro": "$4-\\frac{1}{2}(x-4)x=6$, de unde obținem $x=2$",
+     "en": "$4-\\frac{1}{2}(x-4)x=6$, which gives $x=2$"
+    }
+   ]
+  },
+  "b7a9abc83ae6": {
+   "ref": "matematica/06_2025_iunie_rezerva/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$m*n*p=4+\\frac{1}{4}(m-4)(n-4)(p-4)$, pentru orice numere naturale $m$, $n$ și $p$",
+     "en": "$m*n*p=4+\\frac{1}{4}(m-4)(n-4)(p-4)$, for all natural numbers $m$, $n$ and $p$"
+    },
+    {
+     "points": 2,
+     "ro": "$4+\\frac{1}{4}(m-4)(n-4)(p-4)=3\\Leftrightarrow(m-4)(n-4)(p-4)=-4$ și, cum $m$, $n$ și $p$ sunt numere naturale cu $m<n<p$, obținem tripletele $(2,5,6)$ și $(3,5,8)$",
+     "en": "$4+\\frac{1}{4}(m-4)(n-4)(p-4)=3\\Leftrightarrow(m-4)(n-4)(p-4)=-4$ and, since $m$, $n$, $p$ are natural numbers with $m<n<p$, the triples are $(2,5,6)$ and $(3,5,8)$"
+    }
+   ]
+  },
+  "5ca2c6c1cba7": {
+   "ref": "matematica/06_2025_iunie_rezerva/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\sqrt{x^2+2}+(x-5)\\cdot\\frac{2x}{2\\sqrt{x^2+2}}=$",
+     "en": "$f'(x)=\\sqrt{x^2+2}+(x-5)\\cdot\\frac{2x}{2\\sqrt{x^2+2}}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{x^2+2+x^2-5x}{\\sqrt{x^2+2}}=\\frac{2x^2-5x+2}{\\sqrt{x^2+2}}$, $x\\in\\mathbb{R}$",
+     "en": "$=\\frac{x^2+2+x^2-5x}{\\sqrt{x^2+2}}=\\frac{2x^2-5x+2}{\\sqrt{x^2+2}}$, $x\\in\\mathbb{R}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x-5)\\sqrt{x^2+2}$. Arătați că $f'(x)=\\frac{2x^2-5x+2}{\\sqrt{x^2+2}}$, $x\\in\\mathbb{R}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x-5)\\sqrt{x^2+2}$. Show that $f'(x)=\\frac{2x^2-5x+2}{\\sqrt{x^2+2}}$, $x\\in\\mathbb{R}$."
+    },
+    "hint": {
+     "ro": "Regula produsului și $\\left(\\sqrt{u}\\right)'=\\frac{u'}{2\\sqrt{u}}$; apoi aduce la același numitor.",
+     "en": "Product rule and $\\left(\\sqrt{u}\\right)'=\\frac{u'}{2\\sqrt{u}}$; then use a common denominator."
+    }
+   }
+  },
+  "eacc47a7f9af": {
+   "ref": "matematica/06_2025_iunie_rezerva/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f'(x)=0\\Leftrightarrow x=\\frac{1}{2}$ sau $x=2$",
+     "en": "$f'(x)=0\\Leftrightarrow x=\\frac{1}{2}$ or $x=2$"
+    },
+    {
+     "points": 3,
+     "ro": "Pentru orice $x\\in\\left(-\\infty,\\frac{1}{2}\\right]$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $\\left(-\\infty,\\frac{1}{2}\\right]$, pentru orice $x\\in\\left[\\frac{1}{2},2\\right]$, $f'(x)\\leq0$, deci $f$ este descrescătoare pe $\\left[\\frac{1}{2},2\\right]$ și, pentru orice $x\\in[2,+\\infty)$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $[2,+\\infty)$",
+     "en": "$f'\\geq0$ on $\\left(-\\infty,\\frac{1}{2}\\right]$, so $f$ is increasing there; $f'\\leq0$ on $\\left[\\frac{1}{2},2\\right]$, so $f$ is decreasing there; $f'\\geq0$ on $[2,+\\infty)$, so $f$ is increasing there"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "III.1.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x-5)\\sqrt{x^2+2}$. Determinați intervalele de monotonie a funcției $f$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x-5)\\sqrt{x^2+2}$. Find the intervals of monotonicity of the function $f$."
+    },
+    "hint": {
+     "ro": "Rădăcinile lui $2x^2-5x+2$ sunt $\\frac{1}{2}$ și $2$; semnul lui $f'$ este semnul acestui trinom.",
+     "en": "The roots of $2x^2-5x+2$ are $\\frac{1}{2}$ and $2$; the sign of $f'$ is the sign of this quadratic."
+    }
+   }
+  },
+  "5713e1f5b41c": {
+   "ref": "matematica/06_2025_iunie_rezerva/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to+\\infty}\\left(\\frac{x^2-5x}{f(x)}\\right)^x=\\lim\\limits_{x\\to+\\infty}\\left(1-\\frac{2}{x^2+2}\\right)^{\\frac{x}{2}}=\\lim\\limits_{x\\to+\\infty}\\left(\\left(1-\\frac{2}{x^2+2}\\right)^{-\\frac{x^2+2}{2}}\\right)^{-\\frac{x}{x^2+2}}=$",
+     "en": "$\\lim\\limits_{x\\to+\\infty}\\left(\\frac{x^2-5x}{f(x)}\\right)^x=\\lim\\limits_{x\\to+\\infty}\\left(1-\\frac{2}{x^2+2}\\right)^{\\frac{x}{2}}=\\lim\\limits_{x\\to+\\infty}\\left(\\left(1-\\frac{2}{x^2+2}\\right)^{-\\frac{x^2+2}{2}}\\right)^{-\\frac{x}{x^2+2}}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=e^{\\lim\\limits_{x\\to+\\infty}\\left(-\\frac{x}{x^2+2}\\right)}=e^0=1$",
+     "en": "$=e^{\\lim\\limits_{x\\to+\\infty}\\left(-\\frac{x}{x^2+2}\\right)}=e^0=1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x-5)\\sqrt{x^2+2}$. Arătați că $\\lim\\limits_{x\\to+\\infty}\\left(\\frac{x^2-5x}{f(x)}\\right)^x=1$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=(x-5)\\sqrt{x^2+2}$. Show that $\\lim\\limits_{x\\to+\\infty}\\left(\\frac{x^2-5x}{f(x)}\\right)^x=1$."
+    },
+    "hint": {
+     "ro": "$\\frac{x^2-5x}{f(x)}=\\frac{x}{\\sqrt{x^2+2}}$; ridicat la $x$ dă un caz $1^\\infty$ — folosește limita remarcabilă cu $e$.",
+     "en": "$\\frac{x^2-5x}{f(x)}=\\frac{x}{\\sqrt{x^2+2}}$; raised to $x$ it is a $1^\\infty$ case — use the special limit with $e$."
+    }
+   }
+  },
+  "c951a3e1ca03": {
+   "ref": "matematica/06_2025_iunie_rezerva/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^2\\left(f(x)-\\ln^2x\\right)dx=\\int_1^2\\left(8x^3+1\\right)dx=\\left.\\left(2x^4+x\\right)\\right|_1^2=$",
+     "en": "$\\int_1^2\\left(f(x)-\\ln^2x\\right)dx=\\int_1^2\\left(8x^3+1\\right)dx=\\left.\\left(2x^4+x\\right)\\right|_1^2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=34-3=31$",
+     "en": "$=34-3=31$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=8x^3+1+\\ln^2x$. Arătați că $\\int_1^2\\left(f(x)-\\ln^2x\\right)dx=31$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=8x^3+1+\\ln^2x$. Show that $\\int_1^2\\left(f(x)-\\ln^2x\\right)dx=31$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_1^2\\left(8x^3+1\\right)dx$; o primitivă este $2x^4+x$.",
+     "en": "What remains is $\\int_1^2\\left(8x^3+1\\right)dx$; an antiderivative is $2x^4+x$."
+    }
+   }
+  },
+  "15378f750a95": {
+   "ref": "matematica/06_2025_iunie_rezerva/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^e\\frac{f(x)-8x^3-1}{x}dx=\\int_1^e\\ln^2x\\cdot(\\ln x)'\\,dx=\\left.\\frac{\\ln^3x}{3}\\right|_1^e=$",
+     "en": "$\\int_1^e\\frac{f(x)-8x^3-1}{x}dx=\\int_1^e\\ln^2x\\cdot(\\ln x)'\\,dx=\\left.\\frac{\\ln^3x}{3}\\right|_1^e=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{\\ln^3e}{3}-\\frac{\\ln^31}{3}=\\frac{1}{3}$",
+     "en": "$=\\frac{\\ln^3e}{3}-\\frac{\\ln^31}{3}=\\frac{1}{3}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=8x^3+1+\\ln^2x$. Arătați că $\\int_1^e\\frac{f(x)-8x^3-1}{x}dx=\\frac{1}{3}$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=8x^3+1+\\ln^2x$. Show that $\\int_1^e\\frac{f(x)-8x^3-1}{x}dx=\\frac{1}{3}$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_1^e\\frac{\\ln^2x}{x}dx$; observă că $\\frac{1}{x}=(\\ln x)'$.",
+     "en": "What remains is $\\int_1^e\\frac{\\ln^2x}{x}dx$; note that $\\frac{1}{x}=(\\ln x)'$."
+    }
+   }
+  },
+  "ed8dd9601efc": {
+   "ref": "matematica/06_2025_iunie_rezerva/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/06_2025_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$I_n=\\int_1^{e^2}\\frac{x(\\ln x)^n}{1+\\ln^2x}dx$, $I_{n+2}+I_n=\\int_1^{e^2}\\frac{x(\\ln x)^{n+2}+x(\\ln x)^n}{1+\\ln^2x}dx=\\int_1^{e^2}x(\\ln x)^n\\,dx$, pentru orice număr natural nenul $n$",
+     "en": "$I_n=\\int_1^{e^2}\\frac{x(\\ln x)^n}{1+\\ln^2x}dx$, $I_{n+2}+I_n=\\int_1^{e^2}\\frac{x(\\ln x)^{n+2}+x(\\ln x)^n}{1+\\ln^2x}dx=\\int_1^{e^2}x(\\ln x)^n\\,dx$, for every nonzero natural number $n$"
+    },
+    {
+     "points": 2,
+     "ro": "Pentru orice $x\\in\\left[1,e^2\\right]$, $\\ln x\\leq2$, de unde obținem $I_{n+2}+I_n\\leq2^n\\int_1^{e^2}x\\,dx=2^{n-1}\\left(e^4-1\\right)$",
+     "en": "For every $x\\in\\left[1,e^2\\right]$, $\\ln x\\leq2$, which gives $I_{n+2}+I_n\\leq2^n\\int_1^{e^2}x\\,dx=2^{n-1}\\left(e^4-1\\right)$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/06_2025_iunie_rezerva_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=8x^3+1+\\ln^2x$. Pentru fiecare număr natural nenul $n$ se consideră numărul $I_n=\\int_1^{e^2}\\frac{x(\\ln x)^n}{f(x)-8x^3}dx$. Demonstrați că $I_{n+2}+I_n\\leq2^{n-1}\\left(e^4-1\\right)$, pentru orice număr natural nenul $n$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=8x^3+1+\\ln^2x$. For every nonzero natural number $n$ consider $I_n=\\int_1^{e^2}\\frac{x(\\ln x)^n}{f(x)-8x^3}dx$. Prove that $I_{n+2}+I_n\\leq2^{n-1}\\left(e^4-1\\right)$, for every nonzero natural number $n$."
+    },
+    "hint": {
+     "ro": "$f(x)-8x^3=1+\\ln^2x$, deci în $I_{n+2}+I_n$ numitorul se simplifică. Apoi folosește $\\ln x\\leq2$ pe $\\left[1,e^2\\right]$.",
+     "en": "$f(x)-8x^3=1+\\ln^2x$, so in $I_{n+2}+I_n$ the denominator cancels. Then use $\\ln x\\leq2$ on $\\left[1,e^2\\right]$."
+    }
+   }
   }
  }
 }
