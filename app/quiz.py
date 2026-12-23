@@ -229,6 +229,8 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
         "hint": "" if graded else item["hint"][lang],
         "checkable": bool(item["answer"]) and not graded,
         "graded": graded,
+        # grila = pick an option; raspuns = final answer only; redactare = full solution, graded on steps
+        "kind": "grila" if item.get("options") else ("redactare" if graded else "raspuns"),
         "hint_after": HINT_AFTER if graded else 0,
         "max_points": grader.PROBLEMS[item["id"]]["points"] if graded else None,
         "originals": _originals(item["id"]) if graded else {},
@@ -277,7 +279,16 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
                       misses=quiz["misses"])
         if result["hint_unlocked"]:
             result["hint"] = quiz["hint"]
-    result["barem_url"] = f"/data/{result.pop('barem_file')}#page={result.pop('barem_page')}"
+    # The barem text of missed steps holds the answer: it is only shown at the end (full marks or
+    # no attempts left). Before that the student gets the step number, the comment and what to do.
+    result["revealed"] = result["score"] == result["max"] or result["attempts_left"] <= 0
+    for n, s in enumerate(result["steps"], 1):
+        s["n"] = n
+        if not result["revealed"] and s["awarded"] < s["points"]:
+            s["text"] = ""
+    file, page = result.pop("barem_file"), result.pop("barem_page")
+    if result["revealed"]:
+        result["barem_url"] = f"/data/{file}#page={page}"
     return result
 
 

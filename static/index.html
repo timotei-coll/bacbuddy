@@ -95,6 +95,9 @@
   .verdict.mid { background: #3a3012; border: 1px solid var(--accent); }
   .sol { width: 100%; min-height: 150px; margin-top: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--line);
          border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+  .kind { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 8px; font-size: 13.5px;
+          background: var(--panel-2); border: 1px solid var(--line); }
+  .kind-grila { border-color: var(--blue); } .kind-redactare { border-color: var(--accent); } .kind-raspuns { border-color: var(--good); }
   .soon { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 6px; color: var(--muted); }
   .orig { margin-top: 10px; } .orig summary { cursor: pointer; color: var(--muted); font-size: 13.5px; }
   .orig img { display: block; max-width: 100%; margin-top: 8px; border-radius: 8px; background: #fff; }
@@ -247,6 +250,10 @@ const T = {
     photoErr: { too_big: "Poza e prea mare.", not_image: "Fișierul nu e o poză (JPG, PNG).",
                 not_solution: "Nu se vede o rezolvare scrisă. Fă o poză mai clară, de aproape.", expired: "Problema a expirat. Cere una nouă." },
     privacyPhoto: "Poza nu se salvează: e citită și ștearsă imediat.",
+    kinds: { grila: ["🔘 Grilă", "alegi varianta corectă: scrii doar litera"],
+             raspuns: ["🎯 Răspuns final", "scrii doar rezultatul"],
+             redactare: ["✍️ Rezolvare completă", "scrii toți pașii; se corectează pe etape, după barem"] },
+    yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
     hintLeft: (n) => `🔒 Indiciul se deschide după încă ${n} ${n === 1 ? "încercare" : "încercări"} sub maxim.`,
     seeOriginal: "Vezi enunțul original (imagine din PDF)", seeBaremImg: "Vezi baremul oficial (imagine din PDF)",
@@ -288,6 +295,10 @@ const T = {
     photoErr: { too_big: "The photo is too big.", not_image: "This file is not a photo (JPG, PNG).",
                 not_solution: "No written solution is visible. Take a clearer photo, closer up.", expired: "This problem expired. Get a new one." },
     privacyPhoto: "Your photo is not saved: it is read and deleted right away.",
+    kinds: { grila: ["🔘 Multiple choice", "pick the right option: type only the letter"],
+             raspuns: ["🎯 Final answer", "type only the result"],
+             redactare: ["✍️ Full solution", "write every step; graded step by step against the barem"] },
+    yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
     hintLeft: (n) => `🔒 The hint opens after ${n} more ${n === 1 ? "attempt" : "attempts"} below full marks.`,
     seeOriginal: "See the original statement (image from the PDF)", seeBaremImg: "See the official grading scheme (image from the PDF)",
@@ -581,10 +592,11 @@ async function newQuiz() {
     const t = T[lang];
     out.innerHTML = `<div class="card">
       <div class="muted">${t.fromExam}: <a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.label)}, ${t.page} ${r.source.page} ↗</a></div>
+      ${r.kind ? `<div class="kind kind-${r.kind}"><strong>${t.kinds[r.kind][0]}</strong> · ${t.kinds[r.kind][1]}</div>` : ""}
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
       ${r.hint ? `<button class="btn ghost" id="hint-btn" style="margin-top:6px">${t.showHint}</button>
         <div class="hint hidden" id="hint-box"><strong>${t.hint}:</strong> ${render(r.hint, "q", false)}</div>` : ""}
-      ${r.graded ? gradedHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(t.yourAnswer)}">
+      ${r.graded ? gradedHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(r.kind === "grila" ? t.yourLetter : t.yourAnswer)}">
         <button class="btn" id="check-btn">${t.check}</button></div>`
         : `<p class="muted">${t.notCheckable}</p>`}
       <div id="verdict"></div>
@@ -674,17 +686,18 @@ async function gradeSolution() {
     const lost = r.steps.filter(s => s.awarded < s.points);
     const stepHtml = (s) => `<div class="step ${s.awarded < s.points ? "lost" : "full"}">
         <div class="p">${s.awarded}/${s.points}p</div>
-        <div><div class="body">${render(s.text, "g", false)}</div>${s.comment ? `<div class="c">${esc(s.comment)}</div>` : ""}</div></div>`;
+        <div><div class="body">${s.text ? render(s.text, "g", false) : `<p><strong>${t.stepN(s.n)}</strong> <span class="muted">· ${t.stepHidden}</span></p>`}</div>${s.comment ? `<div class="c">${esc(s.comment)}</div>` : ""}</div></div>`;
     box.innerHTML = `<div class="verdict ${full ? "ok" : r.score > 0 ? "mid" : "no"}">
         <span class="big">${r.score}/${r.max}p</span> ${full ? "✅ " + t.gradeFull : ""} ${detail ? `<span>${detail}</span>` : ""}
         <div class="muted" style="font-weight:400;margin-top:4px">${t.estimate}. ${t.estimateNote}</div>
         ${r.summary ? `<div style="font-weight:400;margin-top:8px">${esc(r.summary)}</div>` : ""}
+        ${r.next ? `<div class="hint" style="font-weight:400;margin-top:10px"><strong>👉 ${t.nextLabel}:</strong> ${esc(r.next)}</div>` : ""}
         ${r.method === "alternative" ? `<div class="muted" style="font-weight:400;margin-top:4px">${t.altMethod}</div>` : ""}</div>
       ${lost.length ? `<h3 style="margin:16px 0 0;font-size:15px">${t.lostWhere}</h3><div class="steps">${lost.map(stepHtml).join("")}</div>` : ""}
       <details class="orig" ${lost.length ? "" : "open"}><summary>${t.allSteps}</summary><div class="steps">${r.steps.map(stepHtml).join("")}</div></details>
-      ${currentQuiz.originals && currentQuiz.originals.barem ? `<details class="orig"><summary>${t.seeBaremImg}</summary>${origImg(currentQuiz.originals.barem)}</details>` : ""}
-      <p class="muted" style="margin-top:10px"><a href="${esc(r.barem_url)}" target="_blank" rel="noopener">${t.openBaremPdf}</a>
-        ${!full && r.attempts_left > 0 ? ` · ${t.attemptsLeft(r.attempts_left)}` : ""}</p>`;
+      ${r.revealed && currentQuiz.originals && currentQuiz.originals.barem ? `<details class="orig"><summary>${t.seeBaremImg}</summary>${origImg(currentQuiz.originals.barem)}</details>` : ""}
+      <p class="muted" style="margin-top:10px">${r.barem_url ? `<a href="${esc(r.barem_url)}" target="_blank" rel="noopener">${t.openBaremPdf}</a>` : ""}
+        ${!full && r.attempts_left > 0 ? `${r.barem_url ? " · " : ""}${t.attemptsLeft(r.attempts_left)}` : ""}</p>`;
     renderMath(box);
     if (r.hint_unlocked && r.hint) {
       const hb = $("hint-box");
