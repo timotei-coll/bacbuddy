@@ -245,6 +245,118 @@ def _auto(ro: str) -> str:
     return ""
 
 
+# Pseudocode keywords: Romanian -> English (the usual English pseudocode words).
+# Longest phrases first; quoted strings in code are never touched.
+KEYWORDS = [("până când", "until"), ("cât timp", "while"), ("execută", "do"), ("repetă", "repeat"),
+            ("pentru", "for"), ("dacă", "if"), ("atunci", "then"), ("altfel", "else"),
+            ("citește", "read"), ("scrie", "write")]
+LOGIC = [("sau", "or"), ("și", "and")]        # only on pseudocode lines that already have a keyword
+_KW_RE = [(re.compile(r"(?<![\wăâîșț])" + re.escape(ro).replace(r"\ ", r"\s+") + r"(?![\wăâîșț])"), en)
+          for ro, en in KEYWORDS]
+_LOGIC_RE = [(re.compile(r"(?<![\wăâîșț])" + ro + r"(?![\wăâîșț])"), en) for ro, en in LOGIC]
+
+
+def kw_text(s: str, logic=False) -> str:
+    """Romanian pseudocode keywords of s in English, outside "quoted strings"."""
+    parts = re.split(r'("[^"]*")', s.replace("ş", "ș").replace("ţ", "ț"))
+    for i in range(0, len(parts), 2):
+        p, hit = parts[i], False
+        for rx, en in _KW_RE:
+            p, n = rx.subn(en, p)
+            hit = hit or n > 0
+        if logic and hit:
+            for rx, en in _LOGIC_RE:
+                p = rx.sub(en, p)
+        parts[i] = p
+    return "".join(parts)
+
+
+def kw_markup(s: str) -> str:
+    """kw_text on a translated segment, then drop repeats such as "(do...while, do...while etc.)"."""
+    s = kw_text(s)
+
+    def dedupe(m):
+        items, seen = m.group(1).split(","), []
+        for it in items:
+            key = re.sub(r"[\s.…]+", "", it.replace("etc", "")).lower()
+            if key and key in [k for k, _ in seen]:
+                if "etc" in it and seen:
+                    seen[-1] = (seen[-1][0], seen[-1][1] + " etc.")
+                continue
+            seen.append((key, it))
+        return "(" + ",".join(t for _, t in seen) + ")"
+    return re.sub(r"\(([^()]*(?:while|until|repeat|for\.)[^()]*)\)", dedupe, s)
+
+
+SYMBOL_FONTS = {"wingdings": "seguisym.ttf", "symbol": "seguisym.ttf"}
+WINGDINGS = {"\uf0df": "<-"}     # the Wingdings ← assignment arrow, drawn again as lines (_arrow)
+ARROW_ADVANCE = 0.978             # its width in the original, as a part of the font size
+
+
+def _arrow(page, x, y, size):
+    """The bold ← of the Wingdings font, as lines: shaft and an open head, on the text centre line."""
+    mid, w = y - 0.34 * size, ARROW_ADVANCE * size
+    tip, end, head = x + 0.1 * size, x + w - 0.08 * size, 0.36 * size
+    sh = page.new_shape()
+    sh.draw_line((tip + 0.05 * size, mid), (end, mid))
+    sh.draw_polyline([(tip + head, mid - head), (tip, mid), (tip + head, mid + head)])
+    sh.finish(color=(0, 0, 0), width=0.12 * size, closePath=False, lineJoin=0, lineCap=0)
+    sh.commit()
+
+
+def _pseudo_runs(page, skip):
+    """Pseudocode lines outside the translated segments that hold a Romanian keyword.
+    From the first monospace run with a keyword to the end of the line, every span is written again
+    (keywords in English, the ← arrows in their own font), so the line closes up with no gaps.
+    Returns [(rect to clear, origin, [(text, font file or None for code, size)])]."""
+    out = []
+    for b in page.get_text("rawdict")["blocks"]:
+        for line in b.get("lines", []):
+            spans = [sp for sp in line["spans"] if sp["chars"]]
+            start = None
+            for i, sp in enumerate(spans):
+                if not _style(sp)[0]:
+                    continue
+                j = i
+                while j > 0 and _style(spans[j - 1])[0]:
+                    j -= 1
+                run = "".join(c["c"] for x in spans[j:] if _style(x)[0] for c in x["chars"])
+                k = i
+                text = ""
+                while k < len(spans) and _style(spans[k])[0]:
+                    text += "".join(c["c"] for c in spans[k]["chars"])
+                    k += 1
+                full = "".join(c["c"] for x in spans[j:k] for c in x["chars"])
+                if kw_text(full, logic=True) != full.replace("ş", "ș").replace("ţ", "ț"):
+                    start = j
+                    break
+            if start is None:
+                continue
+            parts, rect = [], None
+            for sp in spans[start:]:
+                f = sp["font"].lower()
+                sym = next((v for k_, v in SYMBOL_FONTS.items() if k_ in f), None)
+                if not _style(sp)[0] and not sym:
+                    break                                   # a comment in another font: leave it
+                t = "".join(c["c"] for c in sp["chars"])
+                if "wingdings" in f:
+                    if any(ch not in WINGDINGS for ch in t):
+                        break                               # a glyph we cannot write again: stop here
+                    t = "".join(WINGDINGS[ch] for ch in t)
+                    sym = "arrow"
+                if parts and parts[-1][1] is None and sym is None:
+                    parts[-1] = (parts[-1][0] + t, None, sp["size"])
+                else:
+                    parts.append((t, sym, sp["size"]))
+                for c in sp["chars"]:
+                    rect = pymupdf.Rect(c["bbox"]) if rect is None else rect | pymupdf.Rect(c["bbox"])
+            if any(rect.intersects(r) and (rect & r).get_area() > 0.3 * rect.get_area() for r in skip):
+                continue
+            parts = [(kw_text(t, logic=True) if sym is None else t, sym, size) for t, sym, size in parts]
+            out.append((rect, spans[start]["chars"][0]["origin"], parts))
+    return out
+
+
 def _glossary():
     return json.loads(GLOSSARY_FILE.read_text(encoding="utf-8")) if GLOSSARY_FILE.exists() else {}
 
@@ -426,7 +538,7 @@ def apply(name: str) -> Path:
     pdf = ROOT / "data" / f"{name}.pdf"
     tr = json.loads((EN_DIR / f"{name}.tr.json").read_text(encoding="utf-8"))
     gl = _glossary()
-    en = {s["id"]: (s["en"] or gl.get(s["ro"], "") or _auto(s["ro"])) for s in tr["segments"]}
+    en = {s["id"]: kw_markup(s["en"] or gl.get(s["ro"], "") or _auto(s["ro"])) for s in tr["segments"]}
     segs = segments(pdf)
     if [s["ro"] for s in segs] != [s["ro"] for s in tr["segments"]]:
         raise SystemExit(f"{name}: the PDF changed since extract; run extract again")
@@ -435,11 +547,20 @@ def apply(name: str) -> Path:
         e = en[s["id"]]
         if not e:
             problems.append(f"segment {s['id']} not translated: {s['ro'][:60]}")
-        elif sorted(_codes(e)) != sorted(_codes(s["ro"])):   # same code, any order
+        elif sorted(_codes(e)) != sorted(kw_text(c) for c in _codes(s["ro"])):   # same code, any order
             problems.append(f"segment {s['id']} code changed: {_codes(s['ro'])} -> {_codes(e)}")
     if problems:
         raise SystemExit(f"{name}:\n  " + "\n  ".join(problems))
     doc = pymupdf.open(pdf)
+    # 0) pseudocode lines outside the segments: Romanian keywords -> English, same place and size
+    pseudo = {}
+    for pno, page in enumerate(doc):
+        skip = [pymupdf.Rect(l[:4]) for s in segs if s["page"] == pno for l in s["lines"]]
+        pseudo[pno] = _pseudo_runs(page, skip)
+        for rect, _, _ in pseudo[pno]:
+            h = rect.height
+            page.add_redact_annot(pymupdf.Rect(rect.x0 + 0.3, rect.y0 + h * 0.22, rect.x1 - 0.3, rect.y1 - h * 0.22),
+                                  fill=False)
     # 1) remove the Romanian text (only the text: drawings, images and code lines stay)
     for s in segs:
         page = doc[s["page"]]
@@ -450,8 +571,25 @@ def apply(name: str) -> Path:
         page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
     # 2) write the English text on the same lines as the Romanian one
     for pno, page in enumerate(doc):
+        for _, origin, parts in pseudo[pno]:
+            x, y = origin
+            for text, sym, size in parts:
+                if sym == "arrow":
+                    for _ in range(len(text) // 2):
+                        _arrow(page, x, y, size)
+                        x += ARROW_ADVANCE * size
+                    continue
+                if sym is None:
+                    fname, font, ffile = _font((True, True, False))
+                else:
+                    path = next(d / sym for d in FONT_DIRS if (d / sym).exists())
+                    fname, font, ffile = "bb" + sym.split(".")[0], pymupdf.Font(fontfile=str(path)), str(path)
+                page.insert_text((x, y), text, fontname=fname, fontfile=ffile, fontsize=size)
+                x += font.text_length(text, fontsize=size)
         obstacles = _obstacles(page)
         for sg in (x for x in segs if x["page"] == pno):
+            if re.match(r"\s*<code>[│┌└]", sg["ro"]):  # a pseudocode line is never a centred title
+                sg["centered"] = sg["right"] = False
             _write(page, sg, en[sg["id"]], obstacles)
     doc.subset_fonts()
     dst = EN_DIR / f"{name}.pdf"
