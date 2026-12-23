@@ -3719,6 +3719,534 @@
      "en": "A $\\frac{0}{0}$ case: apply l'Hôpital; the derivative of the integral with upper limit $x$ is $\\frac{f(x)}{x+1}$. Apply it once more."
     }
    }
+  },
+  "299edf681c14": {
+   "ref": "matematica/08_2025_speciala/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$q=\\frac{b_3}{b_2}=5$, unde $q$ este rația progresiei geometrice",
+     "en": "$q=\\frac{b_3}{b_2}=5$, where $q$ is the common ratio of the geometric progression"
+    },
+    {
+     "points": 2,
+     "ro": "$b_1=\\frac{b_2}{q}=4$",
+     "en": "$b_1=\\frac{b_2}{q}=4$"
+    }
+   ]
+  },
+  "9791cda5e037": {
+   "ref": "matematica/08_2025_speciala/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(a)=4a+3$, $g(a)=a-3$, pentru orice număr real $a$",
+     "en": "$f(a)=4a+3$, $g(a)=a-3$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$4a+3=a-3$, de unde obținem $a=-2$",
+     "en": "$4a+3=a-3$, which gives $a=-2$"
+    }
+   ]
+  },
+  "ee5f975e3be4": {
+   "ref": "matematica/08_2025_speciala/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$3^{2x+3}=3^{x+2}$, de unde obținem $2x+3=x+2$",
+     "en": "$3^{2x+3}=3^{x+2}$, which gives $2x+3=x+2$"
+    },
+    {
+     "points": 2,
+     "ro": "$x=-1$",
+     "en": "$x=-1$"
+    }
+   ]
+  },
+  "161abc440b16": {
+   "ref": "matematica/08_2025_speciala/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "În mulțimea numerelor naturale de două cifre sunt $90$ de elemente, deci sunt $90$ de cazuri posibile",
+     "en": "There are $90$ two-digit natural numbers, so there are $90$ possible cases"
+    },
+    {
+     "points": 3,
+     "ro": "În mulțimea numerelor naturale de două cifre sunt $3$ numere $n$ pentru care $\\sqrt{n}$ este număr natural par, deci sunt $3$ cazuri favorabile, de unde obținem $p=\\frac{3}{90}=\\frac{1}{30}$",
+     "en": "Among the two-digit numbers there are $3$ numbers $n$ for which $\\sqrt{n}$ is an even natural number, so there are $3$ favourable cases, which gives $p=\\frac{3}{90}=\\frac{1}{30}$"
+    }
+   ]
+  },
+  "d5adcd30f9b0": {
+   "ref": "matematica/08_2025_speciala/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$m_{OB}=\\frac{1}{3}$",
+     "en": "$m_{OB}=\\frac{1}{3}$"
+    },
+    {
+     "points": 3,
+     "ro": "$m_{AC}=\\frac{a-3}{3}$ și, cum $m_{OB}=m_{AC}$, obținem $a=4$",
+     "en": "$m_{AC}=\\frac{a-3}{3}$ and, since $m_{OB}=m_{AC}$, we get $a=4$"
+    }
+   ]
+  },
+  "37dcdb4321ee": {
+   "ref": "matematica/08_2025_speciala/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\frac{AB}{BC}=\\frac{1}{\\sqrt{2}}$, de unde obținem $B=\\frac{\\pi}{4}$, deci $AB=AC$",
+     "en": "$\\frac{AB}{BC}=\\frac{1}{\\sqrt{2}}$, which gives $B=\\frac{\\pi}{4}$, so $AB=AC$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\frac{AB\\cdot AC}{2}=32$, de unde obținem $AC=8$",
+     "en": "$\\frac{AB\\cdot AC}{2}=32$, which gives $AC=8$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, dreptunghic în $A$, cu aria egală cu $32$ și $BC=AB\\sqrt{2}$. Arătați că $AC=8$.",
+     "en": "Consider the triangle $ABC$, right-angled at $A$, with area $32$ and $BC=AB\\sqrt{2}$. Show that $AC=8$."
+    },
+    "hint": {
+     "ro": "$\\cos B=\\frac{AB}{BC}=\\frac{1}{\\sqrt{2}}$, deci triunghiul e isoscel; apoi aria $\\frac{AB\\cdot AC}{2}=32$.",
+     "en": "$\\cos B=\\frac{AB}{BC}=\\frac{1}{\\sqrt{2}}$, so the triangle is isosceles; then the area $\\frac{AB\\cdot AC}{2}=32$."
+    }
+   }
+  },
+  "7cf7e1e57104": {
+   "ref": "matematica/08_2025_speciala/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$M(0)=\\begin{pmatrix}0&0&-3\\\\ 0&0&1\\\\ 0&0&1\\end{pmatrix}\\Rightarrow\\det\\left(M(0)\\right)=\\begin{vmatrix}0&0&-3\\\\ 0&0&1\\\\ 0&0&1\\end{vmatrix}=$",
+     "en": "$M(0)=\\begin{pmatrix}0&0&-3\\\\ 0&0&1\\\\ 0&0&1\\end{pmatrix}\\Rightarrow\\det\\left(M(0)\\right)=\\begin{vmatrix}0&0&-3\\\\ 0&0&1\\\\ 0&0&1\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=0+0+0-0-0-0=0$",
+     "en": "$=0+0+0-0-0-0=0$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ și $M(x)=\\begin{pmatrix}2x&3x&-3\\\\ -x&-2x&1\\\\ 0&0&x+1\\end{pmatrix}$, unde $x$ este număr real. Arătați că $\\det\\left(M(0)\\right)=0$.",
+     "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $M(x)=\\begin{pmatrix}2x&3x&-3\\\\ -x&-2x&1\\\\ 0&0&x+1\\end{pmatrix}$, where $x$ is a real number. Show that $\\det\\left(M(0)\\right)=0$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=0$; observă că prima coloană e nulă.",
+     "en": "Put $x=0$; note that the first column is zero."
+    }
+   }
+  },
+  "437f3936a645": {
+   "ref": "matematica/08_2025_speciala/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$M(x)\\cdot M(y)-xyI_3=\\begin{pmatrix}xy&0&-3x-3y-3\\\\ 0&xy&x+y+1\\\\ 0&0&xy+x+y+1\\end{pmatrix}-\\begin{pmatrix}xy&0&0\\\\ 0&xy&0\\\\ 0&0&xy\\end{pmatrix}=$",
+     "en": "$M(x)\\cdot M(y)-xyI_3=\\begin{pmatrix}xy&0&-3x-3y-3\\\\ 0&xy&x+y+1\\\\ 0&0&xy+x+y+1\\end{pmatrix}-\\begin{pmatrix}xy&0&0\\\\ 0&xy&0\\\\ 0&0&xy\\end{pmatrix}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\begin{pmatrix}0&0&-3(x+y+1)\\\\ 0&0&x+y+1\\\\ 0&0&x+y+1\\end{pmatrix}=(x+y+1)M(0)$, pentru orice numere reale $x$ și $y$",
+     "en": "$=\\begin{pmatrix}0&0&-3(x+y+1)\\\\ 0&0&x+y+1\\\\ 0&0&x+y+1\\end{pmatrix}=(x+y+1)M(0)$, for all real numbers $x$ and $y$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ și $M(x)=\\begin{pmatrix}2x&3x&-3\\\\ -x&-2x&1\\\\ 0&0&x+1\\end{pmatrix}$, unde $x$ este număr real. Arătați că $M(x)\\cdot M(y)-xyI_3=(x+y+1)M(0)$, pentru orice numere reale $x$ și $y$.",
+     "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $M(x)=\\begin{pmatrix}2x&3x&-3\\\\ -x&-2x&1\\\\ 0&0&x+1\\end{pmatrix}$, where $x$ is a real number. Show that $M(x)\\cdot M(y)-xyI_3=(x+y+1)M(0)$, for all real numbers $x$ and $y$."
+    },
+    "hint": {
+     "ro": "Calculează produsul $M(x)\\cdot M(y)$, scade $xyI_3$ și scoate factorul comun $x+y+1$.",
+     "en": "Compute $M(x)\\cdot M(y)$, subtract $xyI_3$ and factor out $x+y+1$."
+    }
+   }
+  },
+  "93a8460a56b7": {
+   "ref": "matematica/08_2025_speciala/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$M(1)\\cdot M(x)-M(2)\\cdot M\\left(\\frac{x}{2}\\right)=xI_3+(x+2)M(0)-xI_3-\\left(\\frac{x}{2}+3\\right)M(0)=\\left(\\frac{x}{2}-1\\right)M(0)$, pentru orice număr real $x$",
+     "en": "$M(1)\\cdot M(x)-M(2)\\cdot M\\left(\\frac{x}{2}\\right)=xI_3+(x+2)M(0)-xI_3-\\left(\\frac{x}{2}+3\\right)M(0)=\\left(\\frac{x}{2}-1\\right)M(0)$, for every real number $x$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\left(\\frac{x}{2}-1\\right)M(0)=2M(0)$, de unde obținem $x=6$",
+     "en": "$\\left(\\frac{x}{2}-1\\right)M(0)=2M(0)$, which gives $x=6$"
+    }
+   ]
+  },
+  "3d14c242901c": {
+   "ref": "matematica/08_2025_speciala/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$1*3=5(1-1)(3-1)+1=$",
+     "en": "$1*3=5(1-1)(3-1)+1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=0+1=1$",
+     "en": "$=0+1=1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Pe mulțimea numerelor reale se definește legea de compoziție asociativă $x*y=5(x-1)(y-1)+1$. Arătați că $1*3=1$.",
+     "en": "On the set of real numbers the associative operation $x*y=5(x-1)(y-1)+1$ is defined. Show that $1*3=1$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=1$, $y=3$ în definiția legii.",
+     "en": "Substitute $x=1$, $y=3$ into the definition."
+    }
+   }
+  },
+  "fe99a7164289": {
+   "ref": "matematica/08_2025_speciala/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$x*\\frac{6}{5}=5(x-1)\\left(\\frac{6}{5}-1\\right)+1=x-1+1=x$, pentru orice număr real $x$",
+     "en": "$x*\\frac{6}{5}=5(x-1)\\left(\\frac{6}{5}-1\\right)+1=x-1+1=x$, for every real number $x$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\frac{6}{5}*x=5\\left(\\frac{6}{5}-1\\right)(x-1)+1=x-1+1=x$, pentru orice număr real $x$, deci $e=\\frac{6}{5}$ este elementul neutru al legii de compoziție „$*$”",
+     "en": "$\\frac{6}{5}*x=5\\left(\\frac{6}{5}-1\\right)(x-1)+1=x-1+1=x$, for every real number $x$, so $e=\\frac{6}{5}$ is the identity element of $*$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.2.b",
+    "problem": {
+     "ro": "Pe mulțimea numerelor reale se definește legea de compoziție asociativă $x*y=5(x-1)(y-1)+1$. Arătați că $e=\\frac{6}{5}$ este elementul neutru al legii de compoziție „$*$”.",
+     "en": "On the set of real numbers the associative operation $x*y=5(x-1)(y-1)+1$ is defined. Show that $e=\\frac{6}{5}$ is the identity element of the operation $*$."
+    },
+    "hint": {
+     "ro": "Verifică $x*\\frac{6}{5}=x$ și $\\frac{6}{5}*x=x$ pentru orice $x$ real.",
+     "en": "Check that $x*\\frac{6}{5}=x$ and $\\frac{6}{5}*x=x$ for every real $x$."
+    }
+   }
+  },
+  "c56695205878": {
+   "ref": "matematica/08_2025_speciala/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\frac{m}{25}*n=n*\\frac{m}{25}=\\frac{6}{5}$, de unde obținem $5\\left(\\frac{m}{25}-1\\right)(n-1)+1=5(n-1)\\left(\\frac{m}{25}-1\\right)+1=\\frac{6}{5}$",
+     "en": "$\\frac{m}{25}*n=n*\\frac{m}{25}=\\frac{6}{5}$, which gives $5\\left(\\frac{m}{25}-1\\right)(n-1)+1=5(n-1)\\left(\\frac{m}{25}-1\\right)+1=\\frac{6}{5}$"
+    },
+    {
+     "points": 2,
+     "ro": "$(m-25)(n-1)=1$ și, cum $m$ și $n$ sunt numere naturale, obținem perechile $(24,0)$ și $(26,2)$",
+     "en": "$(m-25)(n-1)=1$ and, since $m$ and $n$ are natural numbers, the pairs are $(24,0)$ and $(26,2)$"
+    }
+   ]
+  },
+  "2f700ad5e11e": {
+   "ref": "matematica/08_2025_speciala/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\frac{\\left(2+\\frac{1}{x}\\right)\\cdot x-(2x-2+\\ln x)}{x^2}=$",
+     "en": "$f'(x)=\\frac{\\left(2+\\frac{1}{x}\\right)\\cdot x-(2x-2+\\ln x)}{x^2}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{2x+1-2x+2-\\ln x}{x^2}=\\frac{3-\\ln x}{x^2}$, $x\\in(0,+\\infty)$",
+     "en": "$=\\frac{2x+1-2x+2-\\ln x}{x^2}=\\frac{3-\\ln x}{x^2}$, $x\\in(0,+\\infty)$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{2x-2+\\ln x}{x}$. Arătați că $f'(x)=\\frac{3-\\ln x}{x^2}$, $x\\in(0,+\\infty)$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{2x-2+\\ln x}{x}$. Show that $f'(x)=\\frac{3-\\ln x}{x^2}$, $x\\in(0,+\\infty)$."
+    },
+    "hint": {
+     "ro": "Regula câtului: $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$, cu $u=2x-2+\\ln x$, $v=x$.",
+     "en": "Quotient rule: $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$, with $u=2x-2+\\ln x$, $v=x$."
+    }
+   }
+  },
+  "490659aba183": {
+   "ref": "matematica/08_2025_speciala/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to1}\\frac{f(x)}{\\ln x}=\\lim\\limits_{x\\to1}\\frac{2x-2+\\ln x}{x\\ln x}=\\lim\\limits_{x\\to1}\\frac{(2x-2+\\ln x)'}{(x\\ln x)'}=$",
+     "en": "$\\lim\\limits_{x\\to1}\\frac{f(x)}{\\ln x}=\\lim\\limits_{x\\to1}\\frac{2x-2+\\ln x}{x\\ln x}=\\lim\\limits_{x\\to1}\\frac{(2x-2+\\ln x)'}{(x\\ln x)'}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\lim\\limits_{x\\to1}\\frac{2+\\frac{1}{x}}{\\ln x+1}=3$",
+     "en": "$=\\lim\\limits_{x\\to1}\\frac{2+\\frac{1}{x}}{\\ln x+1}=3$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "III.1.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{2x-2+\\ln x}{x}$. Arătați că $\\lim\\limits_{x\\to1}\\frac{f(x)}{\\ln x}=3$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{2x-2+\\ln x}{x}$. Show that $\\lim\\limits_{x\\to1}\\frac{f(x)}{\\ln x}=3$."
+    },
+    "hint": {
+     "ro": "Scrie $\\frac{f(x)}{\\ln x}=\\frac{2x-2+\\ln x}{x\\ln x}$ — caz $\\frac{0}{0}$, aplică l'Hospital.",
+     "en": "Write $\\frac{f(x)}{\\ln x}=\\frac{2x-2+\\ln x}{x\\ln x}$ — a $\\frac{0}{0}$ case, apply l'Hôpital."
+    }
+   }
+  },
+  "bcb96468a26b": {
+   "ref": "matematica/08_2025_speciala/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f'(x)=0\\Leftrightarrow x=e^3$; pentru orice $x\\in\\left(0,e^3\\right]$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $\\left(0,e^3\\right]$ și, pentru orice $x\\in\\left[e^3,+\\infty\\right)$, $f'(x)\\leq0$, deci $f$ este descrescătoare pe $\\left[e^3,+\\infty\\right)$",
+     "en": "$f'(x)=0\\Leftrightarrow x=e^3$; $f'\\geq0$ on $\\left(0,e^3\\right]$, so $f$ is increasing there, and $f'\\leq0$ on $\\left[e^3,+\\infty\\right)$, so $f$ is decreasing there"
+    },
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to0}f(x)=-\\infty$, $f\\left(e^3\\right)=2+\\frac{1}{e^3}\\in(2,3)$ și $f$ este continuă, deci cel mai mare număr întreg $m$ pentru care ecuația $f(x)=m$ are cel puțin o soluție este $2$",
+     "en": "$\\lim\\limits_{x\\to0}f(x)=-\\infty$, $f\\left(e^3\\right)=2+\\frac{1}{e^3}\\in(2,3)$ and $f$ is continuous, so the largest integer $m$ for which $f(x)=m$ has at least one solution is $2$"
+    }
+   ]
+  },
+  "8c2a8dcbd7fb": {
+   "ref": "matematica/08_2025_speciala/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^2 f(x)e^xdx=\\int_0^2(x+4)\\,dx=\\left.\\left(\\frac{x^2}{2}+4x\\right)\\right|_0^2=$",
+     "en": "$\\int_0^2 f(x)e^xdx=\\int_0^2(x+4)\\,dx=\\left.\\left(\\frac{x^2}{2}+4x\\right)\\right|_0^2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=2+8=10$",
+     "en": "$=2+8=10$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 1,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$. Arătați că $\\int_0^2 f(x)e^xdx=10$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$. Show that $\\int_0^2 f(x)e^xdx=10$."
+    },
+    "hint": {
+     "ro": "$f(x)e^x=x+4$.",
+     "en": "$f(x)e^x=x+4$."
+    }
+   }
+  },
+  "786c86b379c7": {
+   "ref": "matematica/08_2025_speciala/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^1 f(x)\\,dx=\\int_0^1(x+4)\\left(-e^{-x}\\right)'dx=\\left.(x+4)\\left(-e^{-x}\\right)\\right|_0^1-\\left.e^{-x}\\right|_0^1=$",
+     "en": "$\\int_0^1 f(x)\\,dx=\\int_0^1(x+4)\\left(-e^{-x}\\right)'dx=\\left.(x+4)\\left(-e^{-x}\\right)\\right|_0^1-\\left.e^{-x}\\right|_0^1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=-\\frac{5}{e}+4-\\frac{1}{e}+1=5-\\frac{6}{e}$",
+     "en": "$=-\\frac{5}{e}+4-\\frac{1}{e}+1=5-\\frac{6}{e}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$. Arătați că $\\int_0^1 f(x)\\,dx=5-\\frac{6}{e}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$. Show that $\\int_0^1 f(x)\\,dx=5-\\frac{6}{e}$."
+    },
+    "hint": {
+     "ro": "$f(x)=(x+4)e^{-x}$; integrează prin părți cu $e^{-x}=\\left(-e^{-x}\\right)'$.",
+     "en": "$f(x)=(x+4)e^{-x}$; integrate by parts with $e^{-x}=\\left(-e^{-x}\\right)'$."
+    }
+   }
+  },
+  "78eee5bebe72": {
+   "ref": "matematica/08_2025_speciala/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/08_2025_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$I_n=\\int_0^1\\frac{x^ne^x}{x+4}dx$, de unde obținem $I_{n+1}+4I_n=\\int_0^1\\frac{\\left(x^{n+1}+4x^n\\right)e^x}{x+4}dx=\\int_0^1x^ne^xdx$, pentru orice număr natural nenul $n$",
+     "en": "$I_n=\\int_0^1\\frac{x^ne^x}{x+4}dx$, which gives $I_{n+1}+4I_n=\\int_0^1\\frac{\\left(x^{n+1}+4x^n\\right)e^x}{x+4}dx=\\int_0^1x^ne^xdx$, for every nonzero natural number $n$"
+    },
+    {
+     "points": 3,
+     "ro": "Cum $e^x\\leq e$, pentru orice $x\\in[0,1]$, obținem $I_{n+1}+4I_n\\leq e\\int_0^1x^ndx=e\\cdot\\left.\\frac{x^{n+1}}{n+1}\\right|_0^1=\\frac{e}{n+1}$, pentru orice număr natural nenul $n$",
+     "en": "Since $e^x\\leq e$ for every $x\\in[0,1]$, we get $I_{n+1}+4I_n\\leq e\\int_0^1x^ndx=e\\cdot\\left.\\frac{x^{n+1}}{n+1}\\right|_0^1=\\frac{e}{n+1}$, for every nonzero natural number $n$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/08_2025_speciala_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$. Pentru fiecare număr natural nenul $n$ se consideră numărul $I_n=\\int_0^1\\frac{x^n}{f(x)}dx$. Arătați că $I_{n+1}+4I_n\\leq\\frac{e}{n+1}$, pentru orice număr natural nenul $n$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x+4}{e^x}$. For every nonzero natural number $n$ consider $I_n=\\int_0^1\\frac{x^n}{f(x)}dx$. Show that $I_{n+1}+4I_n\\leq\\frac{e}{n+1}$, for every nonzero natural number $n$."
+    },
+    "hint": {
+     "ro": "$\\frac{1}{f(x)}=\\frac{e^x}{x+4}$, deci în $I_{n+1}+4I_n$ se simplifică $x+4$. Apoi $e^x\\leq e$ pe $[0,1]$.",
+     "en": "$\\frac{1}{f(x)}=\\frac{e^x}{x+4}$, so in $I_{n+1}+4I_n$ the factor $x+4$ cancels. Then $e^x\\leq e$ on $[0,1]$."
+    }
+   }
   }
  }
 }
