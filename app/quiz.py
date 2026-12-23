@@ -220,7 +220,11 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
                          "ordered": bool(item.get("ordered")), "problem": item["problem"][lang],
                          "problem_ro": item["problem"]["ro"], "hint": item["hint"][lang],
                          "problem_id": item["id"], "graded": graded, "attempts": 0, "misses": 0,
-                         "best": 0, "ref": ref, "lang": lang})
+                         "best": 0, "ref": ref, "lang": lang,
+                         # for the student's score history (shown as e.g. "Matematică, 2024, august · II.2.c")
+                         "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
+                         "subject": item["subject"],
+                         "kind": "grila" if item.get("options") else ("redactare" if graded else "raspuns")})
     return {
         "quiz_id": quiz_id,
         "exercise_key": item["id"],
@@ -240,6 +244,16 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
 
 
 # ---------------------------------------------------------------- full-solution grading
+
+def history_info(quiz_id: str):
+    """What the score history needs to know about an open problem: label, subject, kind, attempts."""
+    with _store_lock:
+        quiz = _store.get(quiz_id)
+        if not quiz:
+            return None
+        return {"label": quiz.get("label", ""), "subject": quiz.get("subject", ""),
+                "kind": quiz.get("kind", ""), "attempts": quiz.get("attempts", 0) or 1}
+
 
 def problem_of(quiz_id: str):
     """(problem text, lang) of an open graded problem, or None. Used to give the photo reader context."""

@@ -108,6 +108,11 @@
   .bl-btn:hover { color: var(--text); border-color: var(--blue); }
   .board-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
   .board-tools .btn { padding: 6px 12px; font-size: 14px; }
+  .hist { display: grid; gap: 4px; max-height: 340px; overflow-y: auto; }
+  .hrow { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px;
+          background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+  .hdate { color: var(--muted); font-size: 13px; }
+  .hscore { font-weight: 800; } .hscore.full { color: var(--good); } .hscore.mid { color: #ffcc33; } .hscore.zero { color: var(--bad); }
   .kind { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 8px; font-size: 13.5px;
           background: var(--panel-2); border: 1px solid var(--line); }
   .kind-grila { border-color: var(--blue); } .kind-redactare { border-color: var(--accent); } .kind-raspuns { border-color: var(--good); }
@@ -205,8 +210,10 @@
           <option value="informatica" data-i18n="cs"></option>
         </select>
         <span class="grow"></span>
+        <button class="btn ghost" id="history-btn" data-i18n="myHistory"></button>
         <button class="btn" id="quiz-btn" data-i18n="newProblem"></button>
       </div>
+      <div id="history-out" class="hidden"></div>
     </div>
     <div id="quiz-out" class="answer"></div>
     <p class="muted" data-i18n="season" style="text-align:center;margin-top:12px"></p>
@@ -227,7 +234,7 @@
         <option>Kenya</option><option>Turkey</option><option>Other</option>
       </select>
     </div>
-    <div><a href="/stats" data-i18n="liveStats"></a> · <a href="/privacy" data-i18n="privacyLink"></a> · HackGlobal 2026 · Powered by Vultr</div>
+    <div><a href="/stats" data-i18n="liveStats"></a> · <a href="/privacy" data-i18n="privacyLink"></a> · <a href="#" id="delete-data" data-i18n="deleteData"></a> · HackGlobal 2026 · Powered by Vultr</div>
   </footer>
 </div>
 
@@ -269,6 +276,13 @@ const T = {
     boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
     linePh: "Scrie aici un rând din rezolvare…",
     boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
+    myHistory: "📒 Istoricul meu", historyEmpty: "Încă nu ai rezolvat nicio problemă aici. Punctajele apar după prima corectare.",
+    historyTitle: "Istoricul tău", historyNote: "Doar punctajele, în acest browser. Rezolvările și pozele nu se păstrează.",
+    historySummary: (n, p) => `${n} probleme · ${p}% din punctaje`, attemptsN: (n) => n === 1 ? "1 încercare" : `${n} încercări`,
+    kindShort: { grila: "grilă", raspuns: "răspuns", redactare: "redactare" },
+    deleteData: "🗑️ Șterge datele mele",
+    deleteConfirm: "Ștergi definitiv istoricul punctajelor și statisticile acestui browser? Scorul, centura și problemele văzute se șterg și ele. Nu se poate anula.",
+    deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
     hintLeft: (n) => `🔒 Indiciul se deschide după încă ${n} ${n === 1 ? "încercare" : "încercări"} sub maxim.`,
@@ -317,6 +331,13 @@ const T = {
     boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
     linePh: "Write one line of your solution here…",
     boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
+    myHistory: "📒 My history", historyEmpty: "You have not solved any problem here yet. Scores appear after your first grading.",
+    historyTitle: "Your history", historyNote: "Scores only, in this browser. Solutions and photos are not kept.",
+    historySummary: (n, p) => `${n} problems · ${p}% of points`, attemptsN: (n) => n === 1 ? "1 attempt" : `${n} attempts`,
+    kindShort: { grila: "multiple choice", raspuns: "answer", redactare: "full solution" },
+    deleteData: "🗑️ Delete my data",
+    deleteConfirm: "Permanently delete the score history and statistics of this browser? Your score, belt and seen problems are deleted too. This cannot be undone.",
+    deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
     hintLeft: (n) => `🔒 The hint opens after ${n} more ${n === 1 ? "attempt" : "attempts"} below full marks.`,
@@ -337,6 +358,12 @@ function store(k, v) { try { if (v === undefined) return localStorage.getItem(k)
 let lang = store("bb_lang") || ((navigator.language || "").startsWith("ro") ? "ro" : "en");
 let client = store("bb_client");
 if (!client) { client = Math.random().toString(36).slice(2) + Date.now().toString(36); store("bb_client", client); }
+// Secret key of this browser's score history: 256 random bits; the server only keeps its hash.
+let token = store("bb_token");
+if (!/^[0-9a-f]{64}$/.test(token || "")) {
+  const a = new Uint8Array(32); crypto.getRandomValues(a);
+  token = [...a].map(b => b.toString(16).padStart(2, "0")).join(""); store("bb_token", token);
+}
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
@@ -648,7 +675,7 @@ async function checkAnswer() {
   if (!input.value.trim()) { input.focus(); return; }
   btn.disabled = true; input.disabled = true; loading(box);
   try {
-    const r = await post("/api/quiz/check", { quiz_id: currentQuiz.quiz_id, answer: input.value });
+    const r = await post("/api/quiz/check", { quiz_id: currentQuiz.quiz_id, answer: input.value, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : t.errGeneric);
     let delta, detail;
     if (r.correct) {
@@ -698,7 +725,7 @@ async function gradeSolution() {
   if (!text.trim()) { toast(t.writeFirst); focusSolution(); return; }
   btn.disabled = true; setSolutionEnabled(false); loading(box);
   try {
-    const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: text });
+    const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: text, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
     const full = r.score === r.max;
     let detail = "";
@@ -920,6 +947,39 @@ async function showSolution() {
   } catch (e) { showError(box, e.message); btn.disabled = false; }
 }
 
+// ---------- score history + delete my data ----------
+async function toggleHistory() {
+  const box = $("history-out"), t = T[lang];
+  if (!box.classList.contains("hidden")) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden"); box.innerHTML = `<p class="muted"><span class="spinner"></span></p>`;
+  try {
+    const r = await post("/api/history", { token });
+    const items = r.items || [];
+    if (!items.length) { box.innerHTML = `<p class="muted" style="margin-top:12px">${t.historyEmpty}</p>`; return; }
+    const got = items.reduce((a, x) => a + x.score, 0), max = items.reduce((a, x) => a + x.max, 0);
+    const date = (ts) => new Date(ts * 1000).toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "short" });
+    box.innerHTML = `<h3 style="margin:16px 0 2px;font-size:15px">${t.historyTitle}</h3>
+      <p class="muted" style="margin:0 0 8px">${t.historySummary(items.length, max ? Math.round(100 * got / max) : 0)} · ${t.historyNote}</p>
+      <div class="hist">${items.map(x => {
+        const cls = x.score === x.max ? "full" : x.score > 0 ? "mid" : "zero";
+        return `<div class="hrow"><span class="hdate">${esc(date(x.ts))}</span>
+          <span class="hlabel">${esc(x.label)} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
+          <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : (x.score ? "✅" : "❌")}</span></div>`;
+      }).join("")}</div>`;
+  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+async function deleteMyData(e) {
+  if (e) e.preventDefault();
+  const t = T[lang];
+  if (!confirm(t.deleteConfirm)) return;
+  try {
+    await post("/api/delete", { token });
+    try { Object.keys(localStorage).filter(k => k.startsWith("bb_")).forEach(k => localStorage.removeItem(k)); } catch (err) {}
+    alert(t.deleted); location.reload();
+  } catch (err) { toast(err.message); }
+}
+
 // ---------- language + tabs ----------
 function applyLang() {
   const t = T[lang];
@@ -961,6 +1021,8 @@ function guessCountry() {
 }
 $("country").value = store("bb_country") || guessCountry();
 $("country").onchange = () => store("bb_country", $("country").value);
+$("history-btn").onclick = toggleHistory;
+$("delete-data").onclick = deleteMyData;
 applyLang();
 </script>
 </body>

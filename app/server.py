@@ -3,6 +3,7 @@
 Run locally:   uvicorn app.server:app --reload
 Then open:     http://127.0.0.1:8000
 """
+import threading
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -27,6 +28,21 @@ RATE_WINDOW = 60         # seconds
 LIMIT_PER_CLIENT = 12    # AI requests per minute for one browser
 LIMIT_PER_IP = 60        # higher, because a whole school can share one IP
 _hits = defaultdict(deque)
+
+
+def _daily_cleanup():
+    """Once a day: forget the score history of students inactive for 12 months."""
+    while True:
+        try:
+            n = db.cleanup_history()
+            if n:
+                print(f"[history] deleted {n} rows older than 12 months")
+        except Exception as exc:          # never let the cleanup take the site down
+            print("[history] cleanup failed:", exc)
+        time.sleep(24 * 3600)
+
+
+threading.Thread(target=_daily_cleanup, daemon=True, name="history-cleanup").start()
 
 
 def _client_ip(request) -> str:
@@ -139,6 +155,7 @@ async def quiz_check(request):
         return _ai_error(exc)
     if "error" not in result:
         db.log_event("quiz_answer", client, country, lang, None, result["correct"])
+        _save_history(body, quiz_id, 1 if result["correct"] else 0, 1, [])
     return JSONResponse(result)
 
 
@@ -155,7 +172,34 @@ async def quiz_grade(request):
         return _ai_error(exc)
     if "error" not in result:
         db.log_event("quiz_grade", client, country, lang, "matematica", result["score"] == result["max"])
+        _save_history(body, quiz_id, result["score"], result["max"],
+                      [[s["awarded"], s["points"]] for s in result["steps"]])
     return JSONResponse(result)
+
+
+def _save_history(body, quiz_id, score, max_points, steps):
+    """Scores only (never the solution or the photo), under the hash of the browser's secret token."""
+    owner = db.owner_of(body.get("token"))
+    info = quizzes.history_info(quiz_id) if owner else None
+    if info:
+        db.save_score(owner, quiz_id, info["label"], info["subject"], info["kind"],
+                      score, max_points, steps, info["attempts"])
+
+
+async def history(request):
+    """The student's own score history (needs the secret token from their browser)."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    return JSONResponse({"items": db.history(db.owner_of(body.get("token")))})
+
+
+async def delete_my_data(request):
+    """'Delete my data': score history + anonymous statistics of this browser."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    return JSONResponse({"deleted": db.delete_data(db.owner_of(body.get("token")), body.get("client"))})
 
 
 async def _read_capped(request, cap: int):
@@ -313,6 +357,8 @@ app = Starlette(routes=[
     Route("/api/photo/status/{code}", photo_status),
     Route("/api/photo/phone/{code}", photo_phone_info),
     Route("/p/{code}", photo_phone_page),
+    Route("/api/history", history, methods=["POST"]),
+    Route("/api/delete", delete_my_data, methods=["POST"]),
     Route("/api/event", event, methods=["POST"]),
     Route("/api/feedback", feedback, methods=["POST"]),
     Route("/api/stats", stats),

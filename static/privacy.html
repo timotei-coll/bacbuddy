@@ -28,6 +28,7 @@
   table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   td, th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; }
+  .del { background: #3a1620; color: var(--text); border: 1px solid #ff6b6b; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; }
   [data-l] { display: none; } html[lang="ro"] [data-l="ro"], html[lang="en"] [data-l="en"] { display: revert; }
 </style>
 </head>
@@ -41,7 +42,7 @@
   <!-- ===================== ROMÂNĂ ===================== -->
   <div data-l="ro">
     <h1>Confidențialitate</h1>
-    <p class="muted">Ultima actualizare: 24 decembrie 2026 · Pe scurt: nu ai cont, nu îți cerem numele sau emailul și nu păstrăm ce scrii sau fotografiezi.</p>
+    <p class="muted">Ultima actualizare: 24 decembrie 2026 (istoricul punctajelor și butonul de ștergere) · Pe scurt: nu ai cont, nu îți cerem numele sau emailul și nu păstrăm ce scrii sau fotografiezi.</p>
 
     <div class="card">
       <h2>Ce păstrăm (statistici)</h2>
@@ -53,6 +54,12 @@
         <li>răspunsul tău la „Ți-a fost util?” (👍 / 👎), dacă apeși.</li>
       </ul>
       <p>Din ele facem <a href="/stats">statisticile publice</a> (câte întrebări, din ce țări), fără date despre persoane.</p>
+    </div>
+
+    <div class="card">
+      <h2>Istoricul punctajelor („📒 Istoricul meu”)</h2>
+      <p>Ca să-ți vezi progresul, pentru fiecare problemă încercată păstrăm: eticheta problemei (de ex. „Matematică, 2024, august · II.2.c”), data, punctele pe fiecare pas din barem și numărul de încercări. <strong>Nu păstrăm textul rezolvării și nici poza.</strong></p>
+      <p>Istoricul e legat de o <strong>cheie secretă</strong> generată de browserul tău; pe server ajunge doar o amprentă (hash) a ei, din care cheia nu poate fi aflată. Fără cheie, nimeni nu-ți poate vedea istoricul. Pe alt dispozitiv sau browser începi de la zero.</p>
     </div>
 
     <div class="card good">
@@ -89,15 +96,17 @@
       <h2>Cât timp</h2>
       <ul>
         <li>Statisticile anonime: cât timp există proiectul.</li>
+        <li>Istoricul punctajelor: se șterge automat la <strong>12 luni de la ultima folosire</strong>.</li>
         <li>Jurnalele serverului: 14 zile.</li>
         <li>Pozele, întrebările și rezolvările: nu se păstrează.</li>
       </ul>
-      <p class="muted">Dacă vom adăuga un istoric al rezolvărilor, îl vom păstra cel mult 12 luni de la ultima folosire și vom actualiza pagina asta înainte.</p>
     </div>
 
     <div class="card">
       <h2>Drepturile tale</h2>
-      <p>Poți cere oricând o copie a datelor legate de codul tău anonim sau ștergerea lor. Scrie-ne la <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>; codul îl găsim împreună (e în browserul tău). Un buton „Șterge datele mele” direct pe site vine în curând.</p>
+      <p><strong>Ștergere:</strong> butonul de mai jos șterge definitiv, pentru browserul acesta, istoricul punctajelor și statisticile anonime de pe server, plus scorul, centura și problemele văzute din browser. Jurnalele serverului (IP și pagini) nu pot fi separate pe persoane; ele se șterg singure după 14 zile.</p>
+      <p><button class="del" data-del>🗑️ Șterge datele mele</button></p>
+      <p>Pentru o copie a datelor sau orice întrebare, scrie-ne la <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>.</p>
       <p class="muted">BacBuddy e un proiect de elev, în dezvoltare. Pagina descrie sincer cum funcționează site-ul acum; o vom actualiza când se schimbă ceva.</p>
     </div>
   </div>
@@ -105,7 +114,7 @@
   <!-- ===================== ENGLISH ===================== -->
   <div data-l="en">
     <h1>Privacy</h1>
-    <p class="muted">Last updated: 24 December 2026 · In short: no account, we never ask for your name or email, and we do not keep what you write or photograph.</p>
+    <p class="muted">Last updated: 24 December 2026 (score history and delete button) · In short: no account, we never ask for your name or email, and we do not keep what you write or photograph.</p>
 
     <div class="card">
       <h2>What we keep (statistics)</h2>
@@ -117,6 +126,12 @@
         <li>your answer to “Was this helpful?” (👍 / 👎), if you click it.</li>
       </ul>
       <p>These make up the <a href="/stats">public statistics</a> (how many questions, from which countries), with no data about individuals.</p>
+    </div>
+
+    <div class="card">
+      <h2>Score history (“📒 My history”)</h2>
+      <p>So you can see your progress, for each problem you try we keep: the problem's label (e.g. “Matematică, 2024, august · II.2.c”), the date, the points for each grading-scheme step and the number of attempts. <strong>We do not keep the text of your solution or the photo.</strong></p>
+      <p>The history is tied to a <strong>secret key</strong> created by your browser; the server only receives a fingerprint (hash) of it, from which the key cannot be recovered. Without the key, nobody can see your history. On another device or browser you start from zero.</p>
     </div>
 
     <div class="card good">
@@ -153,15 +168,17 @@
       <h2>How long</h2>
       <ul>
         <li>Anonymous statistics: as long as the project exists.</li>
+        <li>Score history: deleted automatically <strong>12 months after last use</strong>.</li>
         <li>Server logs: 14 days.</li>
         <li>Photos, questions and solutions: not kept.</li>
       </ul>
-      <p class="muted">If we add a solution history, it will be kept for at most 12 months after last use, and this page will be updated first.</p>
     </div>
 
     <div class="card">
       <h2>Your rights</h2>
-      <p>You can ask at any time for a copy of the data linked to your anonymous code, or for its deletion. Write to <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>; we will find the code together (it is in your browser). A “Delete my data” button on the site is coming soon.</p>
+      <p><strong>Deletion:</strong> the button below permanently deletes, for this browser, the score history and the anonymous statistics on the server, plus the score, belt and seen problems in the browser. Server logs (IP and pages) cannot be separated per person; they delete themselves after 14 days.</p>
+      <p><button class="del" data-del>🗑️ Delete my data</button></p>
+      <p>For a copy of your data or any question, write to <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>.</p>
       <p class="muted">BacBuddy is a student project in development. This page honestly describes how the site works today; we will update it when anything changes.</p>
     </div>
   </div>
@@ -179,6 +196,21 @@
   document.getElementById("b-ro").onclick = () => set("ro");
   document.getElementById("b-en").onclick = () => set("en");
   set(lang);
+
+  // "Delete my data": same as the button in the site's footer
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    const ro = lang === "ro";
+    if (!confirm(ro ? "Ștergi definitiv istoricul punctajelor și statisticile acestui browser? Scorul, centura și problemele văzute se șterg și ele. Nu se poate anula."
+                    : "Permanently delete the score history and statistics of this browser? Your score, belt and seen problems are deleted too. This cannot be undone.")) return;
+    let token = "", client = "";
+    try { token = localStorage.getItem("bb_token") || ""; client = localStorage.getItem("bb_client") || ""; } catch (e) {}
+    try {
+      const r = await fetch("/api/delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, client }) });
+      if (!r.ok) throw new Error();
+      try { Object.keys(localStorage).filter(k => k.startsWith("bb_")).forEach(k => localStorage.removeItem(k)); localStorage.setItem("bb_lang", lang); } catch (e) {}
+      alert(ro ? "Gata, datele tale au fost șterse." : "Done, your data has been deleted.");
+    } catch (e) { alert(ro ? "N-a mers. Încearcă din nou." : "That didn't work. Please try again."); }
+  });
 </script>
 </body>
 </html>
