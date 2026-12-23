@@ -40,6 +40,9 @@ the student: leave it out completely. Do not mention it.
 - A line that continues on the next row (starting with "=" under the previous one) is part of the \
 same chain of equalities: keep the "=" at the start of the new line.
 - Dots or dashes at the start of a block (bullets), margins, and page numbers are not math: drop them.
+- If a line is cut off by the edge of the photo (the writing runs out of the picture), copy only \
+what is visible and end that line with [?] so the student sees that something is missing. Never \
+complete it yourself, and keep every $...$ closed.
 
 How students write the usual signs (read them like this):
 - a horizontal bar with something above and below is a fraction: $\\frac{{x}}{{x+2}}$; a slash "/" \

@@ -95,6 +95,19 @@
   .verdict.mid { background: #3a3012; border: 1px solid var(--accent); }
   .sol { width: 100%; min-height: 150px; margin-top: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--line);
          border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+  .board { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .bline { display: flex; gap: 6px; align-items: center; min-width: 0; }
+  .bline .bl-btn { flex: none; }
+  .bline math-field { flex: 1 1 0; width: 0; min-width: 0; max-width: 100%; font-size: 21px; background: transparent; color: var(--text); border: 1px solid transparent;
+                      border-radius: 8px; padding: 4px 8px; outline: none; --caret-color: var(--accent); --primary-color: var(--accent);
+                      --selection-background-color: #2a3b73; --selection-color: var(--text); --contains-highlight-background-color: #1d2a52;
+                      --placeholder-color: var(--muted); --smart-fence-color: var(--muted); --text-highlight-background-color: transparent; }
+  .bline math-field:focus-within { border-color: var(--blue); background: #0e1530; }
+  .bline math-field::part(menu-toggle) { display: none; }
+  .bl-btn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 4px 8px; cursor: pointer; font-size: 13px; }
+  .bl-btn:hover { color: var(--text); border-color: var(--blue); }
+  .board-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
+  .board-tools .btn { padding: 6px 12px; font-size: 14px; }
   .kind { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 8px; font-size: 13.5px;
           background: var(--panel-2); border: 1px solid var(--line); }
   .kind-grila { border-color: var(--blue); } .kind-redactare { border-color: var(--accent); } .kind-raspuns { border-color: var(--good); }
@@ -253,6 +266,9 @@ const T = {
     kinds: { grila: ["🔘 Grilă", "alegi varianta corectă: scrii doar litera"],
              raspuns: ["🎯 Răspuns final", "scrii doar rezultatul"],
              redactare: ["✍️ Rezolvare completă", "scrii toți pașii; se corectează pe etape, după barem"] },
+    boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
+    linePh: "Scrie aici un rând din rezolvare…",
+    boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
     hintLeft: (n) => `🔒 Indiciul se deschide după încă ${n} ${n === 1 ? "încercare" : "încercări"} sub maxim.`,
@@ -298,6 +314,9 @@ const T = {
     kinds: { grila: ["🔘 Multiple choice", "pick the right option: type only the letter"],
              raspuns: ["🎯 Final answer", "type only the result"],
              redactare: ["✍️ Full solution", "write every step; graded step by step against the barem"] },
+    boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
+    linePh: "Write one line of your solution here…",
+    boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
     hintLeft: (n) => `🔒 The hint opens after ${n} more ${n === 1 ? "attempt" : "attempts"} below full marks.`,
@@ -612,6 +631,8 @@ async function newQuiz() {
       $("photo-file").onchange = (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) uploadPhoto(f); };
       $("phone-btn").onclick = phoneHandoff;
       let pv; $("solution-text").addEventListener("input", () => { clearTimeout(pv); pv = setTimeout(updatePreview, 400); });
+      $("add-line").onclick = () => addLine("", null, true);
+      setupBoard();
     }
     if (r.checkable) {
       $("check-btn").onclick = checkAnswer;
@@ -656,6 +677,11 @@ function gradedHtml(r, t) {
     <p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
     <div class="hint hidden" id="hint-box"></div>
     <textarea id="solution-text" class="sol" maxlength="4000" placeholder="${esc(t.solPh)}"></textarea>
+    <div class="board hidden" id="sol-board" aria-label="${esc(t.boardLabel)}"></div>
+    <div class="board-tools hidden" id="board-tools">
+      <button class="btn ghost" id="add-line" type="button">${t.addLine}</button>
+      <span class="muted">${t.boardTip}</span>
+    </div>
     <div id="photo-note"></div>
     <details class="orig hidden" id="sol-preview-box"><summary>${t.preview}</summary><div class="body" id="sol-preview"></div></details>
     <div class="row" style="margin-top:8px">
@@ -668,11 +694,11 @@ function gradedHtml(r, t) {
 }
 
 async function gradeSolution() {
-  const input = $("solution-text"), btn = $("grade-btn"), box = $("verdict"), t = T[lang];
-  if (!input.value.trim()) { toast(t.writeFirst); input.focus(); return; }
-  btn.disabled = true; input.disabled = true; loading(box);
+  const btn = $("grade-btn"), box = $("verdict"), t = T[lang], text = solutionText();
+  if (!text.trim()) { toast(t.writeFirst); focusSolution(); return; }
+  btn.disabled = true; setSolutionEnabled(false); loading(box);
   try {
-    const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: input.value });
+    const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: text });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
     const full = r.score === r.max;
     let detail = "";
@@ -706,9 +732,102 @@ async function gradeSolution() {
     } else if (!full) {
       const lock = $("hint-lock"); if (lock) lock.textContent = t.hintLeft(Math.max(1, currentQuiz.hint_after - r.misses));
     }
-    if (full || r.attempts_left <= 0) { btn.remove(); input.disabled = true; }
-    else { btn.disabled = false; input.disabled = false; btn.textContent = t.tryAgain; }
-  } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
+    if (full || r.attempts_left <= 0) { btn.remove(); setSolutionEnabled(false); }
+    else { btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain; }
+  } catch (e) { showError(box, e.message); btn.disabled = false; setSolutionEnabled(true); }
+}
+
+// ---------- formula board: each line of the solution shows as written on paper (MathLive) ----------
+// The plain textarea stays as a fallback if the editor cannot load. Lines are kept as LaTeX
+// ($...$ for math, plain words for text) and sent to the grader exactly like typed text.
+const MATHLIVE_URL = "https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js";
+let mathLiveReady = null;
+function loadMathLive() {
+  if (mathLiveReady) return mathLiveReady;
+  mathLiveReady = new Promise(done => {
+    if (window.customElements && customElements.get("math-field")) return done(true);
+    const s = document.createElement("script");
+    s.src = MATHLIVE_URL; s.onerror = () => done(false);
+    document.head.appendChild(s);
+    customElements.whenDefined("math-field").then(() => {
+      try { MathfieldElement.soundsDirectory = null; } catch (e) {}
+      done(true);
+    });
+    setTimeout(() => done(!!customElements.get("math-field")), 12000);
+  });
+  return mathLiveReady;
+}
+
+function boardActive() { const b = $("sol-board"); return !!b && !b.classList.contains("hidden"); }
+
+async function setupBoard() {
+  const quizAtStart = currentQuiz;
+  if (!(await loadMathLive()) || currentQuiz !== quizAtStart || !$("sol-board")) return;   // keep the textarea
+  $("solution-text").classList.add("hidden");
+  $("sol-board").classList.remove("hidden"); $("board-tools").classList.remove("hidden");
+  boardSet($("solution-text").value);
+}
+
+function textToLatex(line) {
+  // "Din Viete: $x_1x_2x_3=a-2$." -> \text{Din Viete: }x_1x_2x_3=a-2\text{.}
+  line = line.replace(/\$\$/g, "$").replace(/\\\(|\\\)/g, "$");
+  return line.split(/(\$[^$]*\$)/).map(p => {
+    if (p.length >= 2 && p.startsWith("$") && p.endsWith("$")) return p.slice(1, -1);
+    if (!p.trim()) return p ? "\\ " : "";
+    return `\\text{${p.replace(/[\\{}]/g, "").replace(/[#&_^~%]/g, c => "\\" + c)}}`;
+  }).join("");
+}
+
+function boardSet(text) {
+  const b = $("sol-board"); b.innerHTML = "";
+  const lines = String(text || "").split(/\n/).map(l => l.trim()).filter(Boolean);
+  (lines.length ? lines : [""]).forEach(l => addLine(textToLatex(l), null, false));
+}
+
+function addLine(latex = "", after = null, focus = true) {
+  const t = T[lang], b = $("sol-board");
+  const row = document.createElement("div"); row.className = "bline";
+  const mf = document.createElement("math-field");
+  row.appendChild(mf);
+  row.insertAdjacentHTML("beforeend", `<button type="button" class="bl-btn" data-a="text" title="${esc(t.textMode)}">Aa</button>
+    <button type="button" class="bl-btn" data-a="del" title="${esc(t.delLine)}">×</button>`);
+  if (after && after.parentNode === b) after.after(row); else b.appendChild(row);
+  mf.mathVirtualKeyboardPolicy = "auto";
+  mf.placeholder = `\\text{${t.linePh}}`;
+  if (latex) mf.value = latex;
+  row.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); addLine("", row, true); }
+    else if (e.key === "Backspace" && !mf.value && b.children.length > 1) {
+      e.preventDefault(); const prev = row.previousElementSibling || row.nextElementSibling; row.remove();
+      const pm = prev && prev.querySelector("math-field"); if (pm) { pm.focus(); try { pm.executeCommand("moveToMathfieldEnd"); } catch (err) {} }
+    }
+  }, true);
+  row.querySelector('[data-a="text"]').onclick = () => { mf.focus(); try { mf.executeCommand(["switchMode", "text"]); } catch (err) {} };
+  row.querySelector('[data-a="del"]').onclick = () => { if (b.children.length > 1) row.remove(); else mf.value = ""; };
+  if (focus) { mf.focus(); requestAnimationFrame(() => { if (document.activeElement !== mf) mf.focus(); }); }
+  return mf;
+}
+
+function boardText() {
+  return [...document.querySelectorAll("#sol-board math-field")].map(mf => {
+    const v = (mf.getValue ? mf.getValue("latex") : mf.value || "").trim();
+    if (!v) return "";
+    const plain = v.match(/^\\text\{([^{}]*)\}$/);
+    return plain ? plain[1] : `$${v}$`;
+  }).filter(Boolean).join("\n");
+}
+
+function solutionText() { return boardActive() ? boardText() : (($("solution-text") || {}).value || ""); }
+
+function setSolutionEnabled(on) {
+  const ta = $("solution-text"); if (ta) ta.disabled = !on;
+  document.querySelectorAll("#sol-board math-field").forEach(mf => { mf.readOnly = !on; });
+  document.querySelectorAll("#sol-board .bl-btn, #add-line").forEach(x => { x.disabled = !on; });
+}
+
+function focusSolution() {
+  if (boardActive()) { const mf = document.querySelector("#sol-board math-field"); if (mf) mf.focus(); }
+  else if ($("solution-text")) $("solution-text").focus();
 }
 
 // ---------- photo of the written solution (from this computer or from a phone via QR) ----------
@@ -736,9 +855,11 @@ function updatePreview() {
 function fillFromPhoto(text) {
   const ta = $("solution-text"), t = T[lang];
   if (!ta) return;
-  ta.value = text; ta.disabled = false;
+  ta.value = text;
+  setSolutionEnabled(true);
   $("photo-note").innerHTML = `<p class="hint" style="margin-top:10px">✅ ${t.photoRead}<br><span class="muted">${t.privacyPhoto}</span></p>`;
-  updatePreview(); $("sol-preview-box").open = true; ta.focus();
+  if (boardActive()) { boardSet(text); focusSolution(); }
+  else { updatePreview(); $("sol-preview-box").open = true; ta.focus(); }
 }
 
 function photoError(code) { const t = T[lang]; return (t.photoErr && t.photoErr[code]) || t.errGeneric; }
