@@ -19,6 +19,7 @@ from app.llm import LLMError
 ROOT = Path(__file__).resolve().parent.parent
 STATIC_DIR = ROOT / "static"
 DATA_DIR = ROOT / "data"
+CROPS_DIR = ROOT / "index" / "crops"
 
 SUBJECTS = {"matematica", "informatica"}
 MAX_QUESTION_CHARS = 500
@@ -141,6 +142,22 @@ async def quiz_check(request):
     return JSONResponse(result)
 
 
+async def quiz_grade(request):
+    """Grade a full written solution step by step against the official barem (an estimate)."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    _, _, lang, client, country = _clean(body)
+    quiz_id = str(body.get("quiz_id", ""))[:64]
+    try:
+        result = await run_in_threadpool(quizzes.grade_solution, quiz_id, str(body.get("solution", "")))
+    except LLMError as exc:
+        return _ai_error(exc)
+    if "error" not in result:
+        db.log_event("quiz_grade", client, country, lang, "matematica", result["score"] == result["max"])
+    return JSONResponse(result)
+
+
 EVENT_KINDS = {"share_card", "level_up"}
 
 
@@ -185,10 +202,13 @@ app = Starlette(routes=[
     Route("/api/quiz", quiz, methods=["POST"]),
     Route("/api/quiz/solution", quiz_solution, methods=["POST"]),
     Route("/api/quiz/check", quiz_check, methods=["POST"]),
+    Route("/api/quiz/grade", quiz_grade, methods=["POST"]),
     Route("/api/event", event, methods=["POST"]),
     Route("/api/feedback", feedback, methods=["POST"]),
     Route("/api/stats", stats),
     Route("/health", health),
     Mount("/data", app=StaticFiles(directory=DATA_DIR), name="data"),
+    # images of each exam item cut from the official PDFs (python -m app.pdf_crops)
+    Mount("/crops", app=StaticFiles(directory=CROPS_DIR, check_dir=False), name="crops"),
     Mount("/static", app=StaticFiles(directory=STATIC_DIR), name="static"),
 ])

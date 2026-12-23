@@ -92,6 +92,19 @@
   .verdict { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-weight: 600; }
   .verdict.ok { background: #123a2a; border: 1px solid var(--good); }
   .verdict.no { background: #3a1620; border: 1px solid var(--bad); }
+  .verdict.mid { background: #3a3012; border: 1px solid var(--accent); }
+  .sol { width: 100%; min-height: 150px; margin-top: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+         border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+  .soon { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 6px; color: var(--muted); }
+  .orig { margin-top: 10px; } .orig summary { cursor: pointer; color: var(--muted); font-size: 13.5px; }
+  .orig img { display: block; max-width: 100%; margin-top: 8px; border-radius: 8px; background: #fff; }
+  .steps { margin-top: 12px; display: grid; gap: 8px; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px;
+          background: var(--panel-2); border: 1px solid var(--line); }
+  .step.lost { border-color: var(--bad); } .step.full { border-color: var(--good); }
+  .step .p { font-weight: 800; font-size: 17px; text-align: center; }
+  .step .c { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .big { font-size: 30px; font-weight: 800; }
   .modal { position: fixed; inset: 0; background: #000b; display: flex; align-items: center; justify-content: center; z-index: 50; padding: 12px; overflow-y: auto; }
   .modal-box { background: var(--panel); border: 1px solid var(--accent); border-radius: 16px; padding: 14px; max-width: 320px; width: 100%; max-height: calc(100dvh - 24px); overflow-y: auto; margin: auto; text-align: center; }
   .modal-box img { display: block; max-width: 70%; max-height: 38vh; margin: 8px auto; border-radius: 10px; border: 1px solid var(--line); }
@@ -224,6 +237,17 @@ const T = {
     cardLine: (p) => `${p} puncte la exerciții oficiale de Bac săptămâna asta`, cardCta: "Încearcă și tu:",
     expired: "Problema a expirat. Cere una nouă.",
     errGeneric: "A apărut o eroare. Încearcă din nou.",
+    solPh: "Scrie rezolvarea completă, pas cu pas, ca pe foaia de examen.\nFormulele le poți scrie simplu: x^2, sqrt(x), integrala de la 0 la 1 din f(x) dx, lim x->0 …",
+    sendSol: "Trimite rezolvarea", photo: "📷 Poză cu foaia", soon: "În curând",
+    photoSoon: "Încărcarea unei poze cu rezolvarea de pe foaie (și trimiterea ei de pe telefon prin cod QR) vine în curând.",
+    hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
+    hintLeft: (n) => `🔒 Indiciul se deschide după încă ${n} ${n === 1 ? "încercare" : "încercări"} sub maxim.`,
+    seeOriginal: "Vezi enunțul original (imagine din PDF)", seeBaremImg: "Vezi baremul oficial (imagine din PDF)",
+    estimate: "Estimare după barem", estimateNote: "Corectare automată după baremul oficial. Nota reală o dă examinatorul.",
+    lostWhere: "Unde ai pierdut puncte", allSteps: "Pașii din barem", altMethod: "Metodă diferită de barem: punctată pe echivalent.",
+    gradeFull: "Punctaj maxim!", tryAgain: "Corectează și trimite din nou", attemptsLeft: (n) => `${n} încercări rămase`,
+    noAttempts: "Ai folosit toate încercările pentru problema asta.", writeFirst: "Scrie întâi rezolvarea.",
+    openBaremPdf: "Baremul în PDF ↗",
     examples: ["Ce trebuie să știu despre funcții derivabile?", "Cum se punctează subiectul III la matematică?",
                "Ce algoritmi de sortare sunt în programă?", "Cum se punctează un subprogram la informatică?"]
   },
@@ -247,6 +271,17 @@ const T = {
     cardLine: (p) => `${p} points on official Bac exam problems this week`, cardCta: "Try it too:",
     expired: "This problem expired. Get a new one.",
     errGeneric: "Something went wrong. Please try again.",
+    solPh: "Write your full solution, step by step, as on the exam sheet.\nYou can type formulas plainly: x^2, sqrt(x), integral from 0 to 1 of f(x) dx, lim x->0 …",
+    sendSol: "Submit solution", photo: "📷 Photo of my sheet", soon: "Soon",
+    photoSoon: "Uploading a photo of your handwritten solution (and sending it from your phone with a QR code) is coming soon.",
+    hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
+    hintLeft: (n) => `🔒 The hint opens after ${n} more ${n === 1 ? "attempt" : "attempts"} below full marks.`,
+    seeOriginal: "See the original statement (image from the PDF)", seeBaremImg: "See the official grading scheme (image from the PDF)",
+    estimate: "Estimate based on the official grading scheme", estimateNote: "Automatic grading against the official barem. The real mark is the examiner's.",
+    lostWhere: "Where you lost points", allSteps: "Grading-scheme steps", altMethod: "Different method from the barem: graded by equivalent steps.",
+    gradeFull: "Full marks!", tryAgain: "Fix it and submit again", attemptsLeft: (n) => `${n} attempts left`,
+    noAttempts: "You have used all attempts for this problem.", writeFirst: "Write your solution first.",
+    openBaremPdf: "Grading scheme PDF ↗",
     examples: ["What topics about derivatives are in the curriculum?", "How is Subject III graded in Math?",
                "Which sorting algorithms are in the CS curriculum?", "How are subprograms graded in CS?"]
   }
@@ -535,7 +570,7 @@ async function newQuiz() {
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
       ${r.hint ? `<button class="btn ghost" id="hint-btn" style="margin-top:6px">${t.showHint}</button>
         <div class="hint hidden" id="hint-box"><strong>${t.hint}:</strong> ${render(r.hint, "q", false)}</div>` : ""}
-      ${r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(t.yourAnswer)}">
+      ${r.graded ? gradedHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(t.yourAnswer)}">
         <button class="btn" id="check-btn">${t.check}</button></div>`
         : `<p class="muted">${t.notCheckable}</p>`}
       <div id="verdict"></div>
@@ -545,6 +580,10 @@ async function newQuiz() {
     const hb = $("hint-btn");
     if (hb) hb.onclick = () => { $("hint-box").classList.remove("hidden"); hb.remove(); hintUsed = true; };
     $("barem-btn").onclick = showSolution;
+    if (r.graded) {
+      $("grade-btn").onclick = gradeSolution;
+      $("photo-btn").onclick = () => toast(t.photoSoon);
+    }
     if (r.checkable) {
       $("check-btn").onclick = checkAnswer;
       $("quiz-answer").addEventListener("keydown", e => { if (e.key === "Enter") checkAnswer(); });
@@ -576,6 +615,65 @@ async function checkAnswer() {
     renderMath(box);
     addPoints(delta);
     btn.remove();
+  } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
+}
+
+// ---------- full-solution grading (problems with official barem steps) ----------
+function origImg(src) { return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ""; }
+
+function gradedHtml(r, t) {
+  const o = r.originals || {};
+  return `${o.subiect ? `<details class="orig"><summary>${t.seeOriginal}</summary>${origImg(o.enunt)}${origImg(o.subiect)}</details>` : ""}
+    <p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
+    <div class="hint hidden" id="hint-box"></div>
+    <textarea id="solution-text" class="sol" maxlength="4000" placeholder="${esc(t.solPh)}"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" id="photo-btn" type="button">${t.photo}<span class="soon">${t.soon}</span></button>
+      <span class="grow"></span>
+      <button class="btn" id="grade-btn">${t.sendSol}</button>
+    </div>`;
+}
+
+async function gradeSolution() {
+  const input = $("solution-text"), btn = $("grade-btn"), box = $("verdict"), t = T[lang];
+  if (!input.value.trim()) { toast(t.writeFirst); input.focus(); return; }
+  btn.disabled = true; input.disabled = true; loading(box);
+  try {
+    const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: input.value });
+    if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
+    const full = r.score === r.max;
+    let detail = "";
+    if (r.first_full) {               // points only once per problem, fewer after retries or the hint
+      let delta = r.attempt === 1 ? 10 : r.attempt === 2 ? 6 : 4;
+      if (hintUsed) delta = Math.min(delta, 4);
+      score.streak += 1; detail = `+${delta}`;
+      if (score.streak % 3 === 0) { delta += 5; detail += ` · +5 ${t.streakBonus} 🔥`; }
+      addPoints(delta);
+    }
+    const lost = r.steps.filter(s => s.awarded < s.points);
+    const stepHtml = (s) => `<div class="step ${s.awarded < s.points ? "lost" : "full"}">
+        <div class="p">${s.awarded}/${s.points}p</div>
+        <div><div class="body">${render(s.text, "g", false)}</div>${s.comment ? `<div class="c">${esc(s.comment)}</div>` : ""}</div></div>`;
+    box.innerHTML = `<div class="verdict ${full ? "ok" : r.score > 0 ? "mid" : "no"}">
+        <span class="big">${r.score}/${r.max}p</span> ${full ? "✅ " + t.gradeFull : ""} ${detail ? `<span>${detail}</span>` : ""}
+        <div class="muted" style="font-weight:400;margin-top:4px">${t.estimate}. ${t.estimateNote}</div>
+        ${r.summary ? `<div style="font-weight:400;margin-top:8px">${esc(r.summary)}</div>` : ""}
+        ${r.method === "alternative" ? `<div class="muted" style="font-weight:400;margin-top:4px">${t.altMethod}</div>` : ""}</div>
+      ${lost.length ? `<h3 style="margin:16px 0 0;font-size:15px">${t.lostWhere}</h3><div class="steps">${lost.map(stepHtml).join("")}</div>` : ""}
+      <details class="orig" ${lost.length ? "" : "open"}><summary>${t.allSteps}</summary><div class="steps">${r.steps.map(stepHtml).join("")}</div></details>
+      ${currentQuiz.originals && currentQuiz.originals.barem ? `<details class="orig"><summary>${t.seeBaremImg}</summary>${origImg(currentQuiz.originals.barem)}</details>` : ""}
+      <p class="muted" style="margin-top:10px"><a href="${esc(r.barem_url)}" target="_blank" rel="noopener">${t.openBaremPdf}</a>
+        ${!full && r.attempts_left > 0 ? ` · ${t.attemptsLeft(r.attempts_left)}` : ""}</p>`;
+    renderMath(box);
+    if (r.hint_unlocked && r.hint) {
+      const hb = $("hint-box");
+      if (hb.classList.contains("hidden")) { hb.innerHTML = `<strong>${t.hint}:</strong> ${render(r.hint, "q", false)}`; renderMath(hb); hb.classList.remove("hidden"); hintUsed = true; }
+      const lock = $("hint-lock"); if (lock) lock.remove();
+    } else if (!full) {
+      const lock = $("hint-lock"); if (lock) lock.textContent = t.hintLeft(Math.max(1, currentQuiz.hint_after - r.misses));
+    }
+    if (full || r.attempts_left <= 0) { btn.remove(); input.disabled = true; }
+    else { btn.disabled = false; input.disabled = false; btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
 }
 

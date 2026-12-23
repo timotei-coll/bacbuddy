@@ -27,6 +27,14 @@ Write-Host "==> Uploading commit $commit"
 scp -q $tar "${Server}:/tmp/bacbuddy-deploy.tar"
 scp -q index/chunks.json index/exam_pages.json index/vectors.npy index/vectors_meta.json "${Server}:/tmp/"
 Remove-Item $tar
+# Images of each exam item cut from the official PDFs (python -m app.pdf_crops), shown next to
+# the problems so formulas look exactly like the original.
+$crops = Join-Path $env:TEMP "bacbuddy-crops.tar"
+if (Test-Path index/crops) {
+    tar -cf $crops -C index crops
+    scp -q $crops "${Server}:/tmp/bacbuddy-crops.tar"
+    Remove-Item $crops
+} else { Write-Warning "index/crops missing - run: python -m app.pdf_crops (problems will show without original images)" }
 
 Write-Host "==> Installing on the server"
 $remote = @"
@@ -35,6 +43,7 @@ cd $AppDir
 tar -xf /tmp/bacbuddy-deploy.tar -C $AppDir && rm /tmp/bacbuddy-deploy.tar
 mkdir -p index
 mv /tmp/chunks.json /tmp/exam_pages.json /tmp/vectors.npy /tmp/vectors_meta.json index/
+if [ -f /tmp/bacbuddy-crops.tar ]; then rm -rf index/crops && tar -xf /tmp/bacbuddy-crops.tar -C index && rm /tmp/bacbuddy-crops.tar; fi
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q --upgrade pip
 .venv/bin/pip install -q -r requirements.txt

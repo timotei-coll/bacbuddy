@@ -19,7 +19,7 @@ import time
 import uuid
 from pathlib import Path
 
-from app import llm
+from app import grader, llm
 from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source
 from app.search import BM25Index
 from app.text_utils import strip_diacritics
@@ -156,8 +156,38 @@ def _load_bank() -> list:
     return ok
 
 
+def _proof_items() -> list:
+    """'Arătați că' items: no short final answer, graded only from a full written solution."""
+    have = {b["id"] for b in BANK}
+    out = []
+    for pid, p in grader.PROBLEMS.items():
+        d = p.get("problem_data")
+        if pid in have or not d or not (d.get("problem", {}).get("ro") and d.get("problem", {}).get("en")):
+            continue
+        out.append({"id": pid, "ref": p["ref"], "subject": d["subject"], "file": d["file"], "page": d["page"],
+                    "item": d["item"], "problem": d["problem"], "hint": d["hint"], "answer": ""})
+    return out
+
+
 BANK = _load_bank()
+BANK += _proof_items()
 _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
+CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
+MAX_ATTEMPTS = 6            # full-solution attempts per problem
+HINT_AFTER = 2              # the hint opens after this many attempts below the maximum
+
+
+def _originals(problem_id: str) -> dict:
+    """URLs of the images cut from the official PDFs (exact formulas), if they exist."""
+    p = grader.PROBLEMS.get(problem_id)
+    if not p:
+        return {}
+    _, session, item = p["ref"].split("/")
+    group = ".".join(item.split(".")[:2])
+    names = {"subiect": f"{item}_subiect.png", "barem": f"{item}_barem.png"}
+    if item.count(".") == 2:
+        names["enunt"] = f"{group}_enunt.png"
+    return {k: f"/crops/{session}/{n}" for k, n in names.items() if (CROPS_DIR / session / n).exists()}
 
 
 def _page_for(item: dict) -> dict:
@@ -183,19 +213,63 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
     page = _page_for(item)
     ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
            "problem": item["problem"]["ro"][:600]}
+    # items with official barem steps (and no multiple-choice options) are answered with a full
+    # written solution, graded step by step; their hint opens only after a few tries
+    graded = grader.has_steps(item["id"]) and not item.get("options")
     quiz_id = _remember({"expected": item["answer"], "options": item.get("options") or {},
                          "ordered": bool(item.get("ordered")), "problem": item["problem"][lang],
-                         "ref": ref, "lang": lang})
+                         "problem_ro": item["problem"]["ro"], "hint": item["hint"][lang],
+                         "problem_id": item["id"], "graded": graded, "attempts": 0, "misses": 0,
+                         "best": 0, "ref": ref, "lang": lang})
     return {
         "quiz_id": quiz_id,
         "exercise_key": item["id"],
         "remaining": max(0, len(fresh) - 1),
         "problem": item["problem"][lang],
-        "hint": item["hint"][lang],
-        "checkable": True,
+        "hint": "" if graded else item["hint"][lang],
+        "checkable": bool(item["answer"]) and not graded,
+        "graded": graded,
+        "hint_after": HINT_AFTER if graded else 0,
+        "max_points": grader.PROBLEMS[item["id"]]["points"] if graded else None,
+        "originals": _originals(item["id"]) if graded else {},
         "source": _public_source(1, page),
         "quiz_ref": ref,
     }
+
+
+# ---------------------------------------------------------------- full-solution grading
+
+def grade_solution(quiz_id: str, solution: str) -> dict:
+    with _store_lock:
+        quiz = _store.get(quiz_id)
+        if quiz is None:
+            return {"error": "expired"}
+        if not quiz.get("graded"):
+            return {"error": "not_gradable"}
+        if quiz["attempts"] >= MAX_ATTEMPTS:
+            return {"error": "too_many_attempts"}
+        quiz["attempts"] += 1             # counted up front so parallel clicks can't exceed the cap
+    try:
+        result = grader.grade(quiz["problem_id"], quiz["problem_ro"], solution, quiz["lang"])
+    except llm.LLMError:
+        with _store_lock:
+            quiz["attempts"] -= 1         # the AI failed, not the student: the try doesn't count
+        raise
+    with _store_lock:
+        if "error" in result:
+            quiz["attempts"] -= 1
+            return result
+        first_full = result["score"] == result["max"] and quiz["best"] < result["max"]
+        quiz["best"] = max(quiz["best"], result["score"])
+        if result["score"] < result["max"]:
+            quiz["misses"] += 1
+        result.update(attempt=quiz["attempts"], attempts_left=MAX_ATTEMPTS - quiz["attempts"],
+                      first_full=first_full, hint_unlocked=quiz["misses"] >= HINT_AFTER,
+                      misses=quiz["misses"])
+        if result["hint_unlocked"]:
+            result["hint"] = quiz["hint"]
+    result["barem_url"] = f"/data/{result.pop('barem_file')}#page={result.pop('barem_page')}"
+    return result
 
 
 # ---------------------------------------------------------------- answer checking
