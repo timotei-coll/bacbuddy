@@ -536,6 +536,534 @@
      "en": "$=\\lim_{x\\to2}\\frac{x-2}{2f(x)}=\\lim_{x\\to2}\\frac{x\\ln x}{2(x+2)}=\\frac{\\ln2}{4}$"
     }
    ]
+  },
+  "b4aed9cd321c": {
+   "ref": "matematica/02_2026_iunie_rezerva/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$3i(2+i)+2(2-3i)=6i+3i^2+4-6i=$",
+     "en": "$3i(2+i)+2(2-3i)=6i+3i^2+4-6i=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=-3+4=1$",
+     "en": "$=-3+4=1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "I.1",
+    "problem": {
+     "ro": "Arătați că $3i(2+i)+2(2-3i)=1$, unde $i^2=-1$.",
+     "en": "Show that $3i(2+i)+2(2-3i)=1$, where $i^2=-1$."
+    },
+    "hint": {
+     "ro": "Desfă parantezele și folosește $i^2=-1$.",
+     "en": "Expand the brackets and use $i^2=-1$."
+    }
+   }
+  },
+  "1d80d572ba0e": {
+   "ref": "matematica/02_2026_iunie_rezerva/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f(a-1)=2a-7$, $f(a+1)=2a-3$, pentru orice număr real $a$",
+     "en": "$f(a-1)=2a-7$, $f(a+1)=2a-3$, for every real number $a$"
+    },
+    {
+     "points": 3,
+     "ro": "$a+2a-7+2a-3=0$, de unde obținem $a=2$",
+     "en": "$a+2a-7+2a-3=0$, which gives $a=2$"
+    }
+   ]
+  },
+  "846ab3c7304c": {
+   "ref": "matematica/02_2026_iunie_rezerva/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\log_2(6x-8)=\\log_2x^2$, de unde obținem $x^2-6x+8=0$",
+     "en": "$\\log_2(6x-8)=\\log_2x^2$, which gives $x^2-6x+8=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$x=2$ sau $x=4$, care convin",
+     "en": "$x=2$ or $x=4$, which both satisfy the equation"
+    }
+   ]
+  },
+  "48446989f9ea": {
+   "ref": "matematica/02_2026_iunie_rezerva/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Mulțimea $A$ are $20$ de elemente, deci sunt $20$ de cazuri posibile",
+     "en": "The set $A$ has $20$ elements, so there are $20$ possible cases"
+    },
+    {
+     "points": 3,
+     "ro": "În mulțimea $A$ sunt $4$ numere divizibile cu $5$, deci sunt $4$ cazuri favorabile, de unde obținem $p=\\frac{4}{20}=\\frac{1}{5}$",
+     "en": "$A$ contains $4$ numbers divisible by $5$, so there are $4$ favourable cases, which gives $p=\\frac{4}{20}=\\frac{1}{5}$"
+    }
+   ]
+  },
+  "fdff4d80b2f5": {
+   "ref": "matematica/02_2026_iunie_rezerva/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\overrightarrow{OA}=\\frac{1}{2}\\left(\\overrightarrow{OB}+\\overrightarrow{OC}\\right)$, deci punctul $A$ este mijlocul segmentului $BC$",
+     "en": "$\\overrightarrow{OA}=\\frac{1}{2}\\left(\\overrightarrow{OB}+\\overrightarrow{OC}\\right)$, so $A$ is the midpoint of segment $BC$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\frac{a+1}{2}=2$, $\\frac{0+b}{2}=2$, de unde obținem $a=3$ și $b=4$",
+     "en": "$\\frac{a+1}{2}=2$, $\\frac{0+b}{2}=2$, which gives $a=3$ and $b=4$"
+    }
+   ]
+  },
+  "4c75a49ca118": {
+   "ref": "matematica/02_2026_iunie_rezerva/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\mathrm{tg}B=\\frac{AC}{AB}$, deci $\\sqrt{3}=\\frac{6}{AB}$, de unde obținem $AB=2\\sqrt{3}$",
+     "en": "$\\tan B=\\frac{AC}{AB}$, so $\\sqrt{3}=\\frac{6}{AB}$, which gives $AB=2\\sqrt{3}$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\mathcal{A}_{\\Delta ABC}=\\frac{AB\\cdot AC}{2}=\\frac{2\\sqrt{3}\\cdot6}{2}=6\\sqrt{3}$",
+     "en": "$\\text{Area}_{\\Delta ABC}=\\frac{AB\\cdot AC}{2}=\\frac{2\\sqrt{3}\\cdot6}{2}=6\\sqrt{3}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, dreptunghic în $A$, cu $AC=6$ și $B=\\frac{\\pi}{3}$. Arătați că aria triunghiului $ABC$ este egală cu $6\\sqrt{3}$.",
+     "en": "Consider the triangle $ABC$, right-angled at $A$, with $AC=6$ and $B=\\frac{\\pi}{3}$. Show that the area of triangle $ABC$ equals $6\\sqrt{3}$."
+    },
+    "hint": {
+     "ro": "Folosește $\\mathrm{tg}B=\\frac{AC}{AB}$ ca să afli $AB$, apoi aria triunghiului dreptunghic $\\frac{AB\\cdot AC}{2}$.",
+     "en": "Use $\\tan B=\\frac{AC}{AB}$ to find $AB$, then the right-triangle area $\\frac{AB\\cdot AC}{2}$."
+    }
+   }
+  },
+  "5305cff4d8ee": {
+   "ref": "matematica/02_2026_iunie_rezerva/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(3)=\\begin{pmatrix}5&2&1\\\\ 0&-1&-3\\\\ 0&2&6\\end{pmatrix}\\Rightarrow\\det\\left(A(3)\\right)=\\begin{vmatrix}5&2&1\\\\ 0&-1&-3\\\\ 0&2&6\\end{vmatrix}=$",
+     "en": "$A(3)=\\begin{pmatrix}5&2&1\\\\ 0&-1&-3\\\\ 0&2&6\\end{pmatrix}\\Rightarrow\\det\\left(A(3)\\right)=\\begin{vmatrix}5&2&1\\\\ 0&-1&-3\\\\ 0&2&6\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=-30+0+0-0+30-0=0$",
+     "en": "$=-30+0+0-0+30-0=0$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ și $A(a)=\\begin{pmatrix}2a-1&2&1\\\\ 0&-1&-a\\\\ 0&2&2a\\end{pmatrix}$, unde $a$ este număr real. Arătați că $\\det\\left(A(3)\\right)=0$.",
+     "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $A(a)=\\begin{pmatrix}2a-1&2&1\\\\ 0&-1&-a\\\\ 0&2&2a\\end{pmatrix}$, where $a$ is a real number. Show that $\\det\\left(A(3)\\right)=0$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $a=3$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $a=3$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "c8c4cfd8e6da": {
+   "ref": "matematica/02_2026_iunie_rezerva/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$A(a)\\cdot A(a)=\\begin{pmatrix}(2a-1)^2&4a-2&2a-1\\\\ 0&1-2a&a-2a^2\\\\ 0&-2+4a&-2a+4a^2\\end{pmatrix}=$",
+     "en": "$A(a)\\cdot A(a)=\\begin{pmatrix}(2a-1)^2&4a-2&2a-1\\\\ 0&1-2a&a-2a^2\\\\ 0&-2+4a&-2a+4a^2\\end{pmatrix}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\begin{pmatrix}(2a-1)^2&2(2a-1)&2a-1\\\\ 0&-(2a-1)&-a(2a-1)\\\\ 0&2(2a-1)&2a(2a-1)\\end{pmatrix}=(2a-1)A(a)$, pentru orice număr real $a$",
+     "en": "$=\\begin{pmatrix}(2a-1)^2&2(2a-1)&2a-1\\\\ 0&-(2a-1)&-a(2a-1)\\\\ 0&2(2a-1)&2a(2a-1)\\end{pmatrix}=(2a-1)A(a)$, for every real number $a$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ și $A(a)=\\begin{pmatrix}2a-1&2&1\\\\ 0&-1&-a\\\\ 0&2&2a\\end{pmatrix}$, unde $a$ este număr real. Arătați că $A(a)\\cdot A(a)=(2a-1)A(a)$, pentru orice număr real $a$.",
+     "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\ 0&1&0\\\\ 0&0&1\\end{pmatrix}$ and $A(a)=\\begin{pmatrix}2a-1&2&1\\\\ 0&-1&-a\\\\ 0&2&2a\\end{pmatrix}$, where $a$ is a real number. Show that $A(a)\\cdot A(a)=(2a-1)A(a)$, for every real number $a$."
+    },
+    "hint": {
+     "ro": "Calculează produsul $A(a)\\cdot A(a)$ element cu element, apoi scoate factorul comun $2a-1$.",
+     "en": "Compute $A(a)\\cdot A(a)$ entry by entry, then factor out $2a-1$."
+    }
+   }
+  },
+  "1d35e8681c8b": {
+   "ref": "matematica/02_2026_iunie_rezerva/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$A(n)\\cdot B(n)=(3n-1)A(n)$, pentru orice număr natural $n$",
+     "en": "$A(n)\\cdot B(n)=(3n-1)A(n)$, for every natural number $n$"
+    },
+    {
+     "points": 2,
+     "ro": "$(3n-1)A(n)=2n^2A(n)$ și, cum $n$ este număr natural, obținem $n=1$",
+     "en": "$(3n-1)A(n)=2n^2A(n)$ and, since $n$ is a natural number, we get $n=1$"
+    }
+   ]
+  },
+  "ae06a7ca4ae7": {
+   "ref": "matematica/02_2026_iunie_rezerva/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f=X^4-X^3+4X^2-6\\Rightarrow f(-1)=(-1)^4-(-1)^3+4(-1)^2-6=$",
+     "en": "$f=X^4-X^3+4X^2-6\\Rightarrow f(-1)=(-1)^4-(-1)^3+4(-1)^2-6=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=1+1+4-6=0$",
+     "en": "$=1+1+4-6=0$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Se consideră polinomul $f=X^4-X^3+aX^2+bX-6$, unde $a$ și $b$ sunt numere reale. Pentru $a=4$ și $b=0$, arătați că $f(-1)=0$.",
+     "en": "Consider the polynomial $f=X^4-X^3+aX^2+bX-6$, where $a$ and $b$ are real numbers. For $a=4$ and $b=0$, show that $f(-1)=0$."
+    },
+    "hint": {
+     "ro": "Scrie $f$ pentru $a=4$, $b=0$ și înlocuiește $X=-1$.",
+     "en": "Write $f$ for $a=4$, $b=0$ and substitute $X=-1$."
+    }
+   }
+  },
+  "3f51221b7d96": {
+   "ref": "matematica/02_2026_iunie_rezerva/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f=X^4-X^3+X^2+X-6=\\left(X^2-X+1\\right)X^2+X-6$, deci câtul împărțirii este $X^2$",
+     "en": "$f=X^4-X^3+X^2+X-6=\\left(X^2-X+1\\right)X^2+X-6$, so the quotient is $X^2$"
+    },
+    {
+     "points": 2,
+     "ro": "Restul este $X-6$",
+     "en": "The remainder is $X-6$"
+    }
+   ]
+  },
+  "d905246c01b9": {
+   "ref": "matematica/02_2026_iunie_rezerva/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$x_2=-x_1$, deci $f(x_1)=f(-x_1)=0$, de unde rezultă $f(x_1)+f(-x_1)=0$ și $f(x_1)-f(-x_1)=0$, de unde obținem $x_1^4+ax_1^2-6=0$ și $x_1^3-bx_1=0$",
+     "en": "$x_2=-x_1$, so $f(x_1)=f(-x_1)=0$, hence $f(x_1)+f(-x_1)=0$ and $f(x_1)-f(-x_1)=0$, which give $x_1^4+ax_1^2-6=0$ and $x_1^3-bx_1=0$"
+    },
+    {
+     "points": 3,
+     "ro": "Cum $x_1\\neq0$, obținem $b=x_1^2$, deci $b(a+b)=6$ și, cum $a$ și $b$ sunt numere naturale, rezultă că perechile sunt $(1,2)$ și $(5,1)$, care convin",
+     "en": "Since $x_1\\neq0$, we get $b=x_1^2$, so $b(a+b)=6$ and, since $a$ and $b$ are natural numbers, the pairs are $(1,2)$ and $(5,1)$, which satisfy the condition"
+    }
+   ]
+  },
+  "4247a23b9d66": {
+   "ref": "matematica/02_2026_iunie_rezerva/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\frac{4x}{\\sqrt{2x^2+1}}-3\\cdot\\frac{4x}{2x^2+1}=$",
+     "en": "$f'(x)=\\frac{4x}{\\sqrt{2x^2+1}}-3\\cdot\\frac{4x}{2x^2+1}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{4x\\sqrt{2x^2+1}-12x}{2x^2+1}=\\frac{4x\\left(\\sqrt{2x^2+1}-3\\right)}{2x^2+1}$, $x\\in\\mathbb{R}$",
+     "en": "$=\\frac{4x\\sqrt{2x^2+1}-12x}{2x^2+1}=\\frac{4x\\left(\\sqrt{2x^2+1}-3\\right)}{2x^2+1}$, $x\\in\\mathbb{R}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2\\sqrt{2x^2+1}-3\\ln\\left(2x^2+1\\right)$. Arătați că $f'(x)=\\frac{4x\\left(\\sqrt{2x^2+1}-3\\right)}{2x^2+1}$, $x\\in\\mathbb{R}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2\\sqrt{2x^2+1}-3\\ln\\left(2x^2+1\\right)$. Show that $f'(x)=\\frac{4x\\left(\\sqrt{2x^2+1}-3\\right)}{2x^2+1}$, $x\\in\\mathbb{R}$."
+    },
+    "hint": {
+     "ro": "$\\left(\\sqrt{u}\\right)'=\\frac{u'}{2\\sqrt{u}}$ și $(\\ln u)'=\\frac{u'}{u}$, cu $u=2x^2+1$.",
+     "en": "$\\left(\\sqrt{u}\\right)'=\\frac{u'}{2\\sqrt{u}}$ and $(\\ln u)'=\\frac{u'}{u}$, with $u=2x^2+1$."
+    }
+   }
+  },
+  "12251da49796": {
+   "ref": "matematica/02_2026_iunie_rezerva/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f(0)=2$, $f'(0)=0$",
+     "en": "$f(0)=2$, $f'(0)=0$"
+    },
+    {
+     "points": 3,
+     "ro": "Ecuația tangentei este $y-f(0)=f'(0)(x-0)$, adică $y=2$",
+     "en": "The tangent line is $y-f(0)=f'(0)(x-0)$, that is $y=2$"
+    }
+   ]
+  },
+  "c58525f5a4f7": {
+   "ref": "matematica/02_2026_iunie_rezerva/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f'(x)=0\\Leftrightarrow x=-2$ sau $x=0$ sau $x=2$; pentru orice $x\\in(-\\infty,-2)$, $f'(x)<0$, deci $f$ este strict descrescătoare pe $(-\\infty,-2)$; pentru orice $x\\in[-2,0]$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $[-2,0]$; pentru orice $x\\in[0,2]$, $f'(x)\\leq0$, deci $f$ descrescătoare pe $[0,2]$; pentru orice $x\\in(2,+\\infty)$, $f'(x)>0$, deci $f$ este strict crescătoare pe $(2,+\\infty)$",
+     "en": "$f'(x)=0\\Leftrightarrow x=-2$ or $x=0$ or $x=2$; $f'<0$ on $(-\\infty,-2)$, so $f$ is strictly decreasing there; $f'\\geq0$ on $[-2,0]$, so $f$ is increasing there; $f'\\leq0$ on $[0,2]$, so $f$ is decreasing there; $f'>0$ on $(2,+\\infty)$, so $f$ is strictly increasing there"
+    },
+    {
+     "points": 3,
+     "ro": "Cum $\\lim\\limits_{x\\to-\\infty}f(x)=\\lim\\limits_{x\\to+\\infty}f(x)=+\\infty$, $f(0)=2$ și $f$ este continuă, obținem că ecuația $f(x)=m$ are exact două soluții pentru orice $m\\in(2,+\\infty)$",
+     "en": "Since $\\lim_{x\\to-\\infty}f(x)=\\lim_{x\\to+\\infty}f(x)=+\\infty$, $f(0)=2$ and $f$ is continuous, the equation $f(x)=m$ has exactly two solutions for every $m\\in(2,+\\infty)$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 1,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2\\sqrt{2x^2+1}-3\\ln\\left(2x^2+1\\right)$. Demonstrați că ecuația $f(x)=m$ are exact două soluții, pentru orice $m\\in(2,+\\infty)$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2\\sqrt{2x^2+1}-3\\ln\\left(2x^2+1\\right)$. Prove that the equation $f(x)=m$ has exactly two solutions, for every $m\\in(2,+\\infty)$."
+    },
+    "hint": {
+     "ro": "Află unde se anulează $f'$ (din a)), studiază monotonia și folosește $f(0)=2$ și limitele la $\\pm\\infty$.",
+     "en": "Find where $f'$ vanishes (from a)), study monotonicity and use $f(0)=2$ and the limits at $\\pm\\infty$."
+    }
+   }
+  },
+  "9565340f35c7": {
+   "ref": "matematica/02_2026_iunie_rezerva/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^2\\left(f(x)-\\frac{1}{x+2}\\right)dx=\\int_1^2 4x^3dx=\\left.x^4\\right|_1^2=$",
+     "en": "$\\int_1^2\\left(f(x)-\\frac{1}{x+2}\\right)dx=\\int_1^2 4x^3dx=\\left.x^4\\right|_1^2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=16-1=15$",
+     "en": "$=16-1=15$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 2,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-2,+\\infty)\\to\\mathbb{R}$, $f(x)=4x^3+\\frac{1}{x+2}$. Arătați că $\\int_1^2\\left(f(x)-\\frac{1}{x+2}\\right)dx=15$.",
+     "en": "Consider the function $f:(-2,+\\infty)\\to\\mathbb{R}$, $f(x)=4x^3+\\frac{1}{x+2}$. Show that $\\int_1^2\\left(f(x)-\\frac{1}{x+2}\\right)dx=15$."
+    },
+    "hint": {
+     "ro": "$f(x)-\\frac{1}{x+2}=4x^3$, iar o primitivă a lui $4x^3$ este $x^4$.",
+     "en": "$f(x)-\\frac{1}{x+2}=4x^3$, and an antiderivative of $4x^3$ is $x^4$."
+    }
+   }
+  },
+  "e0d89382b872": {
+   "ref": "matematica/02_2026_iunie_rezerva/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^e\\frac{4\\ln x}{f(x)-4x^3}dx=\\int_1^e(4x+8)\\ln x\\,dx=\\int_1^e\\left(2x^2+8x\\right)'\\ln x\\,dx=\\left.\\left(2x^2+8x\\right)\\ln x\\right|_1^e-\\left.\\left(x^2+8x\\right)\\right|_1^e=$",
+     "en": "$\\int_1^e\\frac{4\\ln x}{f(x)-4x^3}dx=\\int_1^e(4x+8)\\ln x\\,dx=\\int_1^e\\left(2x^2+8x\\right)'\\ln x\\,dx=\\left.\\left(2x^2+8x\\right)\\ln x\\right|_1^e-\\left.\\left(x^2+8x\\right)\\right|_1^e=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=2e^2+8e-e^2-8e+9=e^2+9$",
+     "en": "$=2e^2+8e-e^2-8e+9=e^2+9$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-2,+\\infty)\\to\\mathbb{R}$, $f(x)=4x^3+\\frac{1}{x+2}$. Arătați că $\\int_1^e\\frac{4\\ln x}{f(x)-4x^3}dx=e^2+9$.",
+     "en": "Consider the function $f:(-2,+\\infty)\\to\\mathbb{R}$, $f(x)=4x^3+\\frac{1}{x+2}$. Show that $\\int_1^e\\frac{4\\ln x}{f(x)-4x^3}dx=e^2+9$."
+    },
+    "hint": {
+     "ro": "$\\frac{1}{f(x)-4x^3}=x+2$; integrează $(4x+8)\\ln x$ prin părți.",
+     "en": "$\\frac{1}{f(x)-4x^3}=x+2$; integrate $(4x+8)\\ln x$ by parts."
+    }
+   }
+  },
+  "2ee3507be89c": {
+   "ref": "matematica/02_2026_iunie_rezerva/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/02_2026_iunie_rezerva_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$g(x)=\\frac{1}{e^x+2}$, $x\\in(-2,+\\infty)\\Rightarrow\\mathcal{A}=\\int_0^1\\left|g(x)\\right|dx=\\frac{1}{2}\\int_0^1\\left(1-\\frac{e^x}{e^x+2}\\right)dx=\\frac{1}{2}\\left(\\left.x\\right|_0^1-\\left.\\ln\\left(e^x+2\\right)\\right|_0^1\\right)=$",
+     "en": "$g(x)=\\frac{1}{e^x+2}$, $x\\in(-2,+\\infty)\\Rightarrow\\text{Area}=\\int_0^1\\left|g(x)\\right|dx=\\frac{1}{2}\\int_0^1\\left(1-\\frac{e^x}{e^x+2}\\right)dx=\\frac{1}{2}\\left(\\left.x\\right|_0^1-\\left.\\ln\\left(e^x+2\\right)\\right|_0^1\\right)=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{1}{2}\\left(1-\\ln\\frac{e+2}{3}\\right)=\\frac{1}{2}\\ln\\frac{3e}{e+2}$",
+     "en": "$=\\frac{1}{2}\\left(1-\\ln\\frac{e+2}{3}\\right)=\\frac{1}{2}\\ln\\frac{3e}{e+2}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/02_2026_iunie_rezerva_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-2,+\\infty)\\to\\mathbb{R}$, $f(x)=4x^3+\\frac{1}{x+2}$. Arătați că aria suprafeței plane delimitate de graficul funcției $g:(-2,+\\infty)\\to\\mathbb{R}$, $g(x)=f\\left(e^x\\right)-4e^{3x}$, axa $Ox$ și dreptele de ecuații $x=0$ și $x=1$ este egală cu $\\frac{1}{2}\\ln\\frac{3e}{e+2}$.",
+     "en": "Consider the function $f:(-2,+\\infty)\\to\\mathbb{R}$, $f(x)=4x^3+\\frac{1}{x+2}$. Show that the area of the region bounded by the graph of $g:(-2,+\\infty)\\to\\mathbb{R}$, $g(x)=f\\left(e^x\\right)-4e^{3x}$, the $Ox$ axis and the lines $x=0$ and $x=1$ equals $\\frac{1}{2}\\ln\\frac{3e}{e+2}$."
+    },
+    "hint": {
+     "ro": "$g(x)=\\frac{1}{e^x+2}$; scrie $\\frac{1}{e^x+2}=\\frac{1}{2}\\left(1-\\frac{e^x}{e^x+2}\\right)$.",
+     "en": "$g(x)=\\frac{1}{e^x+2}$; write $\\frac{1}{e^x+2}=\\frac{1}{2}\\left(1-\\frac{e^x}{e^x+2}\\right)$."
+    }
+   }
   }
  }
 }
