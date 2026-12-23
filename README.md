@@ -87,14 +87,16 @@ I didn't want to just pick a model and hope. I went through the code file by fil
 | Part | What I used |
 |---|---|
 | Backend | Python 3, Starlette, uvicorn (systemd service) |
-| AI models | **Vultr Serverless Inference**: `deepseek-v4.1-flash-1017` (chat), `qwen3-embedding-4b` (embeddings) |
+| AI models | Chat: `deepseek-v4.1-flash-1017` through **OpenRouter** (any OpenAI-compatible API works). Embeddings: `Qwen3-Embedding-0.6B` running **locally** on the server via fastembed/ONNX (no API, no cost) |
 | Retrieval | BM25 (own implementation), NumPy cosine similarity, Reciprocal Rank Fusion |
 | PDF parsing | pypdf |
 | Frontend | Plain HTML/CSS/JavaScript, KaTeX for math, Canvas for the achievement cards |
 | Storage | JSON index + NumPy vectors, SQLite for anonymous stats |
-| Hosting | **Vultr Cloud Compute** (Ubuntu 24.04), Caddy with a free Let's Encrypt HTTPS certificate |
+| Hosting | Own VPS (Ubuntu 24.04; Vultr Cloud Compute in the hackathon version), Caddy with a free Let's Encrypt HTTPS certificate, ufw + fail2ban + automatic security updates |
 
-## How I used Vultr
+## How I used Vultr (HackGlobal 2026 version)
+
+> Since December 2026 BacBuddy no longer depends on Vultr: it runs on its own server, chat goes through a configurable OpenAI-compatible provider (OpenRouter by default) and semantic search runs locally. This section describes the original hackathon build.
 
 - **Vultr Cloud Compute** hosts the whole backend: Python server, search index, official PDFs and stats database, behind Caddy with HTTPS
 - **Vultr Serverless Inference** runs both AI models: DeepSeek for answers, query rewriting, quiz problems and answer checking, and Qwen3 embeddings for semantic search
@@ -108,25 +110,32 @@ cd bacbuddy
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # add your Vultr Inference API key
-python -m app.ingest        # parse the PDFs and build the index
+cp .env.example .env        # add your OpenRouter (or other OpenAI-compatible) API key
+python -m app.ingest        # parse the PDFs and build the index (first run downloads the ~1 GB search model)
 uvicorn app.server:app --reload
 # open http://127.0.0.1:8000
 ```
 
-`.env` settings:
+`.env` settings (full list with comments in [`.env.example`](.env.example)):
 ```
-INFERENCE_API_KEY=your-key
-INFERENCE_MODEL=deepseek-v4.1-flash-1017
-INFERENCE_EMBED_MODEL=qwen3-embedding-4b
-INFERENCE_BASE_URL=https://api.vultrinference.com/v1
+AI_BASE_URL=https://openrouter.ai/api/v1
+AI_API_KEY=your-key
+AI_MODEL=deepseek/deepseek-v4.1-flash-1017
+EMBED_PROVIDER=local
 ```
 
-Deploy on a fresh Vultr Ubuntu server:
+To switch AI provider, change these lines only, no code changes. The older `INFERENCE_*` names still work.
+
+Deploy on any fresh Ubuntu 24.04 server (4 GB RAM is enough; the AI runs through the API):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/timotei-coll/bacbuddy/main/deploy/setup.sh -o setup.sh
-bash setup.sh
+# 1. on the server, as root (once): packages, firewall, service, HTTPS
+bash setup.sh                      # or: bash setup.sh yourdomain.com
 ```
+```powershell
+# 2. from your PC, every update: sends the last commit + the prebuilt index, restarts
+powershell -File deploy\deploy.ps1 -Server root@<server-ip>
+```
+Then put your API key in `/opt/bacbuddy/.env` on the server (see `.env.example`).
 
 ## Project structure
 
@@ -139,11 +148,13 @@ app/
   quiz_bank.json     139 hand-verified problems with official answers
   server.py          web server, API, rate limiting
   db.py              anonymous usage stats (SQLite)
-  llm.py             Vultr Serverless Inference client
+  llm.py             client for any OpenAI-compatible chat API (OpenRouter by default)
+  embeddings.py      local semantic-search embeddings (or API / off)
+  eval_search.py     compares search results between two embedding models
   compare_models.py  model benchmark   ·   test_reasoning.py / debug_quiz.py  diagnostics
 static/              web interface + stats page
 data/                official Bac PDFs (Math M_mate-info, CS C/C++, curricula)
-deploy/              setup and update scripts for Vultr
+deploy/              server setup (setup.sh) and deploy from PC (deploy.ps1)
 docs/                architecture diagram, model evaluation
 ```
 
@@ -157,8 +168,8 @@ docs/                architecture diagram, model evaluation
 ## Credits
 
 - Exam materials: official curricula, exam papers and grading schemes published by the Romanian Ministry of Education (subiecte.edu.ro)
-- Open-source libraries: pypdf, Starlette, uvicorn, requests, python-dotenv, NumPy, KaTeX, Caddy
-- AI models via Vultr Serverless Inference: DeepSeek, Qwen3 Embedding
+- Open-source libraries: pypdf, Starlette, uvicorn, requests, python-dotenv, NumPy, fastembed, KaTeX, Caddy
+- AI models: DeepSeek (via OpenRouter; via Vultr Serverless Inference in the hackathon version), Qwen3 Embedding
 - I used an AI coding assistant (Claude) while building this, as allowed by the HackGlobal rules. The idea, the product decisions, reviewing and analysing the code, testing on real exam questions, debugging and deployment were done by me during the hackathon.
 
 ## License
