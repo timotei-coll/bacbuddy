@@ -4,16 +4,18 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
-from app import llm
+from app import embeddings, llm
 from app.search import fuse, load_index, load_vectors, vector_search
 from app.text_utils import strip_diacritics
 
 INDEX = load_index()
 _PAGES_FILE = Path(__file__).resolve().parent.parent / "index" / "exam_pages.json"
 EXAM_PAGES = json.loads(_PAGES_FILE.read_text(encoding="utf-8")) if _PAGES_FILE.exists() else []
-VECTORS = load_vectors(len(INDEX.chunks))   # None -> keyword search only
-QUERY_INSTRUCT = "Instruct: Given a student's question about the Romanian Baccalaureate exam, " \
-                 "retrieve official curriculum, exam or grading-scheme passages that answer it\nQuery: "
+# None -> keyword search only (no vectors, or vectors built with a different embedding model)
+VECTORS = load_vectors(len(INDEX.chunks)) if embeddings.vectors_match() else None
+if VECTORS is None and embeddings.enabled():
+    print(f"[semantic search off: index/vectors.npy is missing or not built with "
+          f"{embeddings.describe()} -> run: python -m app.ingest]")
 TOP_K = 6
 MIN_SCORE = 1.0  # below this, sources are too weak to answer from
 
@@ -156,7 +158,7 @@ def retrieve(question: str, subject=None, year=None) -> list:
     qvec = None
     if VECTORS is not None:
         try:
-            qvec = llm.embed([QUERY_INSTRUCT + question])[0]
+            qvec = embeddings.embed_query(question)
         except llm.LLMError as exc:
             print("[embeddings unavailable, keyword search only]", exc)
     hits = _hybrid(query, qvec, TOP_K, subject, year)

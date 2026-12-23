@@ -219,17 +219,18 @@ def build_index() -> dict:
 
 def build_vectors(chunks: list) -> str:
     """Semantic embeddings for hybrid search. Optional: skipped if not configured."""
-    from app import llm
-    if VECTORS_FILE.exists():
-        VECTORS_FILE.unlink()
-    if not llm.EMBED_MODEL:
-        return "sărit (INFERENCE_EMBED_MODEL nu e setat) -> doar căutare BM25"
+    from app import embeddings, llm
+    for old in (VECTORS_FILE, embeddings.META_FILE):
+        if old.exists():
+            old.unlink()
+    if not embeddings.enabled():
+        return "sărit (EMBED_PROVIDER=none) -> doar căutare BM25"
     import numpy as np
     vectors = []
     try:
         for i in range(0, len(chunks), EMBED_BATCH):
             batch = [f"{c['label']}\n{c['text'][:2000]}" for c in chunks[i:i + EMBED_BATCH]]
-            vectors.extend(llm.embed(batch))
+            vectors.extend(embeddings.embed_documents(batch))
             print(f"   embeddings: {min(i + EMBED_BATCH, len(chunks))}/{len(chunks)}", end="\r")
     except llm.LLMError as exc:
         print()
@@ -238,7 +239,8 @@ def build_vectors(chunks: list) -> str:
     matrix = np.asarray(vectors, dtype=np.float32)
     matrix /= np.linalg.norm(matrix, axis=1, keepdims=True) + 1e-12
     np.save(VECTORS_FILE, matrix)
-    return f"{matrix.shape[0]} vectori x {matrix.shape[1]} dimensiuni ({llm.EMBED_MODEL})"
+    embeddings.save_meta(int(matrix.shape[1]))
+    return f"{matrix.shape[0]} vectori x {matrix.shape[1]} dimensiuni ({embeddings.describe()})"
 
 
 if __name__ == "__main__":

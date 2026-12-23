@@ -1,9 +1,12 @@
-"""Minimal client for Vultr Serverless Inference (OpenAI-compatible API).
+"""Minimal client for any OpenAI-compatible chat API (OpenRouter by default).
 
-Settings come from the .env file:
-    INFERENCE_API_KEY=...            (from my.vultr.com -> Serverless Inference)
-    INFERENCE_MODEL=...              (see: python -m app.llm models)
-    INFERENCE_BASE_URL=https://api.vultrinference.com/v1   (optional)
+Settings come from the .env file (see .env.example):
+    AI_BASE_URL=https://openrouter.ai/api/v1
+    AI_API_KEY=...
+    AI_MODEL=...                     (see: python -m app.llm models)
+
+The older INFERENCE_* names (from the Vultr version) still work as a fallback.
+Semantic-search embeddings live in app/embeddings.py and run locally by default.
 """
 import os
 import re
@@ -14,13 +17,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-BASE_URL = os.getenv("INFERENCE_BASE_URL", "https://api.vultrinference.com/v1").rstrip("/")
-API_KEY = os.getenv("INFERENCE_API_KEY", "")
-MODEL = os.getenv("INFERENCE_MODEL", "")
-EMBED_MODEL = os.getenv("INFERENCE_EMBED_MODEL", "")
-# Reasoning models can spend the whole token budget "thinking" and return an empty answer.
-# Tested on Vultr: chat_template_kwargs below turns thinking off (1.0s vs 3.7s, no empty replies).
-DISABLE_THINKING = os.getenv("INFERENCE_DISABLE_THINKING", "1") != "0"
+
+def _env(name: str, legacy: str, default: str = "") -> str:
+    return os.getenv(name) or os.getenv(legacy) or default
+
+
+BASE_URL = _env("AI_BASE_URL", "INFERENCE_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+API_KEY = _env("AI_API_KEY", "INFERENCE_API_KEY")
+MODEL = _env("AI_MODEL", "INFERENCE_MODEL")
+IS_OPENROUTER = "openrouter.ai" in BASE_URL
+# Reasoning models can spend the whole token budget "thinking" and return an empty answer,
+# so thinking is turned off by default (set AI_DISABLE_THINKING=0 to allow it).
+DISABLE_THINKING = _env("AI_DISABLE_THINKING", "INFERENCE_DISABLE_THINKING", "1") != "0"
 TIMEOUT = 60
 
 
@@ -30,8 +38,11 @@ class LLMError(Exception):
 
 def _headers() -> dict:
     if not API_KEY:
-        raise LLMError("Lipsește INFERENCE_API_KEY în fișierul .env")
-    return {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
+        raise LLMError("Lipsește AI_API_KEY în fișierul .env")
+    headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
+    if IS_OPENROUTER:
+        headers["X-Title"] = "BacBuddy"
+    return headers
 
 
 def list_models() -> list:
@@ -44,7 +55,7 @@ def list_models() -> list:
 
 def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500) -> str:
     if not MODEL:
-        raise LLMError("Lipsește INFERENCE_MODEL în fișierul .env (vezi: python -m app.llm models)")
+        raise LLMError("Lipsește AI_MODEL în fișierul .env (vezi: python -m app.llm models)")
     payload = {
         "model": MODEL,
         "messages": messages,
@@ -52,7 +63,10 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500) -> st
         "max_tokens": max_tokens,
     }
     if DISABLE_THINKING:
-        payload["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
+        if IS_OPENROUTER:
+            payload["reasoning"] = {"enabled": False}
+        else:
+            payload["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
     try:
         r = requests.post(f"{BASE_URL}/chat/completions", headers=_headers(),
                           json=payload, timeout=TIMEOUT)
@@ -69,13 +83,11 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500) -> st
     return content.strip()
 
 
-def embed(texts: list) -> list:
-    """Return one embedding vector per text (OpenAI-compatible /embeddings endpoint)."""
-    if not EMBED_MODEL:
-        raise LLMError("Lipsește INFERENCE_EMBED_MODEL în fișierul .env")
+def embed(texts: list, model: str) -> list:
+    """Embeddings through the same API (only used when EMBED_PROVIDER=api)."""
     try:
         r = requests.post(f"{BASE_URL}/embeddings", headers=_headers(),
-                          json={"model": EMBED_MODEL, "input": texts}, timeout=TIMEOUT)
+                          json={"model": model, "input": texts}, timeout=TIMEOUT)
     except requests.RequestException as exc:
         raise LLMError(f"Nu pot contacta serviciul de embeddings: {exc}") from exc
     if r.status_code != 200:
@@ -92,4 +104,5 @@ if __name__ == "__main__":
         for model_id in list_models():
             print(model_id)
     else:
+        print(f"{BASE_URL} · {MODEL}")
         print(chat([{"role": "user", "content": "Spune 'salut' în română, într-un cuvânt."}]))
