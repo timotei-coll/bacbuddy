@@ -239,6 +239,15 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
 
 # ---------------------------------------------------------------- full-solution grading
 
+def problem_of(quiz_id: str):
+    """(problem text, lang) of an open graded problem, or None. Used to give the photo reader context."""
+    with _store_lock:
+        quiz = _store.get(quiz_id)
+        if not quiz or not quiz.get("graded"):
+            return None
+        return quiz["problem"], quiz["lang"]
+
+
 def grade_solution(quiz_id: str, solution: str) -> dict:
     with _store_lock:
         quiz = _store.get(quiz_id)

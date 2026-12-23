@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BacBuddy · 📷</title>
+<style>
+  :root { --bg: #0b1020; --panel: #121a33; --panel-2: #18223f; --line: #26325a; --text: #e8ecf8; --muted: #9aa6c7;
+          --accent: #ffcc33; --accent-ink: #2a2100; --good: #3ccf8e; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+         background: var(--bg); line-height: 1.5; min-height: 100dvh; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 22px 18px 40px; display: grid; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+          display: grid; place-items: center; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 6px 0; color: var(--muted); }
+  .btn { display: block; width: 100%; padding: 15px; border-radius: 12px; border: 0; font: inherit; font-weight: 800;
+         font-size: 17px; background: var(--accent); color: var(--accent-ink); cursor: pointer; text-align: center; }
+  .btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: .6; }
+  img { display: block; width: 100%; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--line); }
+  .msg { padding: 12px 14px; border-radius: 10px; font-weight: 600; margin-top: 12px; }
+  .ok { background: #123a2a; border: 1px solid var(--good); }
+  .no { background: #3a1620; border: 1px solid var(--bad); }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent);
+             border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hidden { display: none !important; }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">B</div>BacBuddy</div>
+  <div class="card" id="main">
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <div id="preview-box" class="hidden"><img id="preview" alt=""></div>
+    <label class="btn" id="take-btn" for="file"></label>
+    <input type="file" id="file" accept="image/*" capture="environment">
+    <button class="btn hidden" id="send-btn"></button>
+    <div id="out"></div>
+  </div>
+  <p id="privacy" style="font-size:13px;text-align:center"></p>
+</div>
+<script>
+const T = {
+  ro: { title: "Poză cu rezolvarea", intro: "Fă o poză clară la foaia cu rezolvarea, de sus, cu lumină bună. Textul apare apoi pe laptop.",
+        take: "📷 Fă poza", retake: "📷 Altă poză", send: "Trimite pe laptop", reading: "Citesc rezolvarea…",
+        done: "Gata! Uită-te pe laptop: rezolvarea e în căsuță. Verific-o, apoi trimite-o la corectat.",
+        expired: "Codul a expirat sau a fost deja folosit. Pe laptop, apasă din nou „Trimite de pe telefon”.",
+        not_solution: "Nu se vede o rezolvare scrisă. Fă o poză mai clară, de aproape.",
+        too_big: "Poza e prea mare. Încearcă din nou.", not_image: "Fișierul nu e o poză.",
+        error: "N-a mers. Încearcă din nou.",
+        privacy: "Poza nu se salvează: e citită și ștearsă imediat. Se păstrează doar textul." },
+  en: { title: "Photo of your solution", intro: "Take a clear photo of your solution sheet, from above, in good light. The text then appears on your laptop.",
+        take: "📷 Take photo", retake: "📷 Another photo", send: "Send to laptop", reading: "Reading your solution…",
+        done: "Done! Look at your laptop: your solution is in the box. Check it, then submit it for grading.",
+        expired: "This code expired or was already used. On your laptop, press “Send from phone” again.",
+        not_solution: "No written solution is visible. Take a clearer photo, closer up.",
+        too_big: "The photo is too big. Please try again.", not_image: "This file is not a photo.",
+        error: "That didn't work. Please try again.",
+        privacy: "Your photo is not saved: it is read and deleted right away. Only the text is kept." }
+};
+const $ = (id) => document.getElementById(id);
+const code = decodeURIComponent(location.pathname.split("/").pop() || "");
+let lang = (navigator.language || "").startsWith("ro") ? "ro" : "en", blob = null;
+
+function texts() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $("title").textContent = t.title; $("intro").textContent = t.intro; $("privacy").textContent = t.privacy;
+  $("take-btn").textContent = blob ? t.retake : t.take; $("send-btn").textContent = t.send;
+}
+function say(kind, text) { $("out").innerHTML = `<div class="msg ${kind}">${text}</div>`; }
+function expired() {
+  say("no", T[lang].expired); $("take-btn").classList.add("hidden"); $("send-btn").classList.add("hidden");
+}
+
+// Make the photo small enough to send fast (longest side 1600 px, JPEG), keeping its orientation.
+async function shrink(file, max = 1600) {
+  let img;
+  try { img = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); });
+  }
+  const w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.85));
+}
+
+$("file").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  $("out").innerHTML = "";
+  try { blob = await shrink(f); } catch (err) { blob = null; say("no", T[lang].not_image); return; }
+  $("preview").src = URL.createObjectURL(blob);
+  $("preview-box").classList.remove("hidden"); $("send-btn").classList.remove("hidden");
+  $("take-btn").classList.add("ghost"); texts();
+};
+
+$("send-btn").onclick = async () => {
+  const t = T[lang], btn = $("send-btn");
+  if (!blob) return;
+  btn.disabled = true; $("take-btn").classList.add("hidden");
+  $("out").innerHTML = `<p><span class="spinner"></span>${t.reading}</p>`;
+  try {
+    const r = await fetch(`/api/photo/upload/${encodeURIComponent(code)}`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) {
+      say("ok", "✅ " + t.done); btn.classList.add("hidden"); $("preview-box").classList.add("hidden"); return;
+    }
+    if (d.error === "expired") { expired(); return; }
+    say("no", t[d.error] || t.error);
+  } catch (err) { say("no", t.error); }
+  btn.disabled = false; $("take-btn").classList.remove("hidden");
+};
+
+texts();
+fetch(`/api/photo/phone/${encodeURIComponent(code)}`).then(r => r.json()).then(d => {
+  if (d.lang) { lang = d.lang; texts(); }
+  if (d.status !== "waiting") expired();
+}).catch(() => {});
+</script>
+</body>
+</html>

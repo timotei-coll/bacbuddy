@@ -53,11 +53,13 @@ def list_models() -> list:
     return [m.get("id") for m in data if m.get("id")]
 
 
-def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500) -> str:
-    if not MODEL:
+def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "") -> str:
+    """messages may hold images too (OpenAI format: content = [{"type": "image_url", ...}])."""
+    model = model or MODEL
+    if not model:
         raise LLMError("Lipsește AI_MODEL în fișierul .env (vezi: python -m app.llm models)")
     payload = {
-        "model": MODEL,
+        "model": model,
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,

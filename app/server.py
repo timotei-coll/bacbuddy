@@ -13,7 +13,7 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import db, quiz as quizzes, rag
+from app import db, photos, quiz as quizzes, rag
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -158,6 +158,105 @@ async def quiz_grade(request):
     return JSONResponse(result)
 
 
+async def _read_capped(request, cap: int):
+    """The raw request body, or None if it is bigger than cap (checked while reading)."""
+    try:
+        if int(request.headers.get("content-length") or 0) > cap:
+            return None
+    except ValueError:
+        return None
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > cap:
+            return None
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+PHOTO_ERRORS = {"too_big": 413, "not_image": 415, "not_solution": 422}
+
+
+def _photo_error(code: str):
+    return JSONResponse({"error": code}, status_code=PHOTO_ERRORS.get(code, 400))
+
+
+async def photo_read(request):
+    """Photo sent from the laptop: body = the image bytes, ?quiz_id=…&client=…"""
+    qp = request.query_params
+    if _rate_limited(request, {"client": qp.get("client")}):
+        return _too_many()
+    info = quizzes.problem_of(str(qp.get("quiz_id", ""))[:64])
+    if info is None:
+        return JSONResponse({"error": "expired"}, status_code=404)
+    data = await _read_capped(request, photos.MAX_PHOTO_BYTES)
+    if data is None:
+        return _photo_error("too_big")
+    try:
+        result = await run_in_threadpool(photos.read_photo, data, info[0])
+    except LLMError as exc:
+        return _ai_error(exc)
+    db.log_event("photo", str(qp.get("client") or "anon"), str(qp.get("country") or ""), info[1],
+                 "matematica", "text" in result)
+    return JSONResponse(result) if "text" in result else _photo_error(result["error"])
+
+
+async def photo_session(request):
+    """The laptop asks for a one-time QR code so the photo can come from a phone."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    info = quizzes.problem_of(str(body.get("quiz_id", ""))[:64])
+    if info is None:
+        return JSONResponse({"error": "expired"}, status_code=404)
+    try:
+        code = photos.new_session(info[0], info[1])
+    except RuntimeError:
+        return _too_many()
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
+    url = f"{proto}://{request.headers.get('host', request.url.netloc)}/p/{code}"
+    return JSONResponse({"code": code, "url": url, "qr_svg": photos.qr_svg(url),
+                         "expires_in": photos.SESSION_TTL})
+
+
+async def photo_phone_page(request):
+    return FileResponse(STATIC_DIR / "phone.html", headers={"Cache-Control": "no-store"})
+
+
+async def photo_phone_info(request):
+    return JSONResponse(photos.phone_info(request.path_params["code"][:32]))
+
+
+async def photo_upload(request):
+    """The phone sends the photo for its code; the text waits for the laptop to pick it up."""
+    if _rate_limited(request, {}):
+        return _too_many()
+    code = request.path_params["code"][:32]
+    session = photos.claim(code)
+    if session is None:
+        return JSONResponse({"error": "expired"}, status_code=404)
+    data = await _read_capped(request, photos.MAX_PHOTO_BYTES)
+    if data is None:
+        photos.release(code)
+        return _photo_error("too_big")
+    try:
+        result = await run_in_threadpool(photos.read_photo, data, session["problem"])
+    except LLMError as exc:
+        photos.release(code)
+        return _ai_error(exc)
+    db.log_event("photo_qr", "phone", "", session["lang"], "matematica", "text" in result)
+    if "error" in result:
+        photos.release(code)                    # blurry / not a solution: the phone may retake it
+        return _photo_error(result["error"])
+    photos.finish(code, result)
+    return JSONResponse({"ok": True})
+
+
+async def photo_status(request):
+    return JSONResponse(photos.status(request.path_params["code"][:32]),
+                        headers={"Cache-Control": "no-store"})
+
+
 EVENT_KINDS = {"share_card", "level_up"}
 
 
@@ -203,6 +302,12 @@ app = Starlette(routes=[
     Route("/api/quiz/solution", quiz_solution, methods=["POST"]),
     Route("/api/quiz/check", quiz_check, methods=["POST"]),
     Route("/api/quiz/grade", quiz_grade, methods=["POST"]),
+    Route("/api/photo/read", photo_read, methods=["POST"]),
+    Route("/api/photo/session", photo_session, methods=["POST"]),
+    Route("/api/photo/upload/{code}", photo_upload, methods=["POST"]),
+    Route("/api/photo/status/{code}", photo_status),
+    Route("/api/photo/phone/{code}", photo_phone_info),
+    Route("/p/{code}", photo_phone_page),
     Route("/api/event", event, methods=["POST"]),
     Route("/api/feedback", feedback, methods=["POST"]),
     Route("/api/stats", stats),

@@ -238,8 +238,15 @@ const T = {
     expired: "Problema a expirat. Cere una nouă.",
     errGeneric: "A apărut o eroare. Încearcă din nou.",
     solPh: "Scrie rezolvarea completă, pas cu pas, ca pe foaia de examen.\nFormulele le poți scrie simplu: x^2, sqrt(x), integrala de la 0 la 1 din f(x) dx, lim x->0 …",
-    sendSol: "Trimite rezolvarea", photo: "📷 Poză cu foaia", soon: "În curând",
-    photoSoon: "Încărcarea unei poze cu rezolvarea de pe foaie (și trimiterea ei de pe telefon prin cod QR) vine în curând.",
+    sendSol: "Trimite rezolvarea", photo: "📷 Încarcă o poză", fromPhone: "📱 Trimite de pe telefon",
+    readingPhoto: "Citesc rezolvarea din poză…", photoRead: "Am citit poza. Verifică textul (mai ales cifrele și formulele), corectează ce e greșit, apoi trimite.",
+    preview: "Cum arată formulele", scanTitle: "Scanează cu telefonul",
+    scanText: "Deschide camera telefonului și îndreaptă-o spre cod. Fă poza pe telefon, iar rezolvarea apare aici.",
+    scanWait: "Aștept poza de pe telefon…", scanReading: "Am primit poza. O citesc…", cancel: "Anulează",
+    expiresIn: (m) => `Codul expiră în ${m} min.`, scanExpired: "Codul a expirat. Apasă din nou „Trimite de pe telefon”.",
+    photoErr: { too_big: "Poza e prea mare.", not_image: "Fișierul nu e o poză (JPG, PNG).",
+                not_solution: "Nu se vede o rezolvare scrisă. Fă o poză mai clară, de aproape.", expired: "Problema a expirat. Cere una nouă." },
+    privacyPhoto: "Poza nu se salvează: e citită și ștearsă imediat.",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
     hintLeft: (n) => `🔒 Indiciul se deschide după încă ${n} ${n === 1 ? "încercare" : "încercări"} sub maxim.`,
     seeOriginal: "Vezi enunțul original (imagine din PDF)", seeBaremImg: "Vezi baremul oficial (imagine din PDF)",
@@ -272,8 +279,15 @@ const T = {
     expired: "This problem expired. Get a new one.",
     errGeneric: "Something went wrong. Please try again.",
     solPh: "Write your full solution, step by step, as on the exam sheet.\nYou can type formulas plainly: x^2, sqrt(x), integral from 0 to 1 of f(x) dx, lim x->0 …",
-    sendSol: "Submit solution", photo: "📷 Photo of my sheet", soon: "Soon",
-    photoSoon: "Uploading a photo of your handwritten solution (and sending it from your phone with a QR code) is coming soon.",
+    sendSol: "Submit solution", photo: "📷 Upload a photo", fromPhone: "📱 Send from phone",
+    readingPhoto: "Reading the solution from your photo…", photoRead: "Photo read. Check the text (especially numbers and formulas), fix anything wrong, then submit.",
+    preview: "How the formulas look", scanTitle: "Scan with your phone",
+    scanText: "Open your phone camera and point it at the code. Take the photo on your phone and your solution appears here.",
+    scanWait: "Waiting for the photo from your phone…", scanReading: "Photo received. Reading it…", cancel: "Cancel",
+    expiresIn: (m) => `The code expires in ${m} min.`, scanExpired: "The code expired. Press “Send from phone” again.",
+    photoErr: { too_big: "The photo is too big.", not_image: "This file is not a photo (JPG, PNG).",
+                not_solution: "No written solution is visible. Take a clearer photo, closer up.", expired: "This problem expired. Get a new one." },
+    privacyPhoto: "Your photo is not saved: it is read and deleted right away.",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
     hintLeft: (n) => `🔒 The hint opens after ${n} more ${n === 1 ? "attempt" : "attempts"} below full marks.`,
     seeOriginal: "See the original statement (image from the PDF)", seeBaremImg: "See the official grading scheme (image from the PDF)",
@@ -582,7 +596,10 @@ async function newQuiz() {
     $("barem-btn").onclick = showSolution;
     if (r.graded) {
       $("grade-btn").onclick = gradeSolution;
-      $("photo-btn").onclick = () => toast(t.photoSoon);
+      $("photo-btn").onclick = () => $("photo-file").click();
+      $("photo-file").onchange = (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) uploadPhoto(f); };
+      $("phone-btn").onclick = phoneHandoff;
+      let pv; $("solution-text").addEventListener("input", () => { clearTimeout(pv); pv = setTimeout(updatePreview, 400); });
     }
     if (r.checkable) {
       $("check-btn").onclick = checkAnswer;
@@ -627,8 +644,12 @@ function gradedHtml(r, t) {
     <p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
     <div class="hint hidden" id="hint-box"></div>
     <textarea id="solution-text" class="sol" maxlength="4000" placeholder="${esc(t.solPh)}"></textarea>
+    <div id="photo-note"></div>
+    <details class="orig hidden" id="sol-preview-box"><summary>${t.preview}</summary><div class="body" id="sol-preview"></div></details>
     <div class="row" style="margin-top:8px">
-      <button class="btn ghost" id="photo-btn" type="button">${t.photo}<span class="soon">${t.soon}</span></button>
+      <button class="btn ghost" id="photo-btn" type="button">${t.photo}</button>
+      <button class="btn ghost" id="phone-btn" type="button">${t.fromPhone}</button>
+      <input type="file" id="photo-file" accept="image/*" class="hidden">
       <span class="grow"></span>
       <button class="btn" id="grade-btn">${t.sendSol}</button>
     </div>`;
@@ -675,6 +696,83 @@ async function gradeSolution() {
     if (full || r.attempts_left <= 0) { btn.remove(); input.disabled = true; }
     else { btn.disabled = false; input.disabled = false; btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
+}
+
+// ---------- photo of the written solution (from this computer or from a phone via QR) ----------
+// Longest side 1600 px, JPEG: fast to send and enough for the AI to read handwriting.
+async function shrinkImage(file, max = 1600) {
+  let img;
+  try { img = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); });
+  }
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.85));
+}
+
+function updatePreview() {
+  const ta = $("solution-text"), box = $("sol-preview-box");
+  if (!ta || !box) return;
+  const has = /\$|\\\(|\\\[/.test(ta.value);
+  box.classList.toggle("hidden", !has);
+  if (has) { $("sol-preview").innerHTML = render(ta.value, "p", false); renderMath($("sol-preview")); }
+}
+
+function fillFromPhoto(text) {
+  const ta = $("solution-text"), t = T[lang];
+  if (!ta) return;
+  ta.value = text; ta.disabled = false;
+  $("photo-note").innerHTML = `<p class="hint" style="margin-top:10px">✅ ${t.photoRead}<br><span class="muted">${t.privacyPhoto}</span></p>`;
+  updatePreview(); $("sol-preview-box").open = true; ta.focus();
+}
+
+function photoError(code) { const t = T[lang]; return (t.photoErr && t.photoErr[code]) || t.errGeneric; }
+
+async function uploadPhoto(file) {
+  const note = $("photo-note"), btn = $("photo-btn"), t = T[lang];
+  btn.disabled = true;
+  note.innerHTML = `<p class="muted"><span class="spinner"></span>${t.readingPhoto}</p>`;
+  try {
+    let blob;
+    try { blob = await shrinkImage(file); } catch (e) { throw new Error(photoError("not_image")); }
+    const q = new URLSearchParams({ quiz_id: currentQuiz.quiz_id, client, country: $("country").value });
+    const res = await fetch(`/api/photo/read?${q}`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.text) throw new Error(photoError(d.error));
+    fillFromPhoto(d.text);
+  } catch (e) { note.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  btn.disabled = false;
+}
+
+let phonePoll = null;
+async function phoneHandoff() {
+  const t = T[lang], quizAtStart = currentQuiz;
+  let s;
+  try { s = await post("/api/photo/session", { quiz_id: currentQuiz.quiz_id }); }
+  catch (e) { toast(photoError(e.message)); return; }
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="modal-box">
+      <h2>${t.scanTitle}</h2>
+      <div style="background:#fff;border-radius:12px;padding:6px;margin:10px auto;width:max-content;max-width:100%">${s.qr_svg}</div>
+      <p>${t.scanText}</p>
+      <p class="muted" id="scan-status"><span class="spinner"></span>${t.scanWait}</p>
+      <p class="muted" style="font-size:12px">${t.expiresIn(Math.round(s.expires_in / 60))} ${t.privacyPhoto}</p>
+      <button class="btn ghost" id="scan-cancel" style="margin-top:8px">${t.cancel}</button></div>`;
+  document.body.appendChild(m);
+  const close = () => { clearInterval(phonePoll); phonePoll = null; m.remove(); };
+  m.querySelector("#scan-cancel").onclick = close;
+  clearInterval(phonePoll);
+  phonePoll = setInterval(async () => {
+    if (currentQuiz !== quizAtStart || !document.body.contains(m)) { close(); return; }
+    let d;
+    try { d = await (await fetch(`/api/photo/status/${encodeURIComponent(s.code)}`, { cache: "no-store" })).json(); }
+    catch (e) { return; }                       // a missed poll is fine, try again
+    if (d.status === "reading") $("scan-status").innerHTML = `<span class="spinner"></span>${t.scanReading}`;
+    else if (d.status === "done") { close(); fillFromPhoto(d.text); }
+    else if (d.status === "expired" || d.status === "error") { close(); toast(d.status === "expired" ? t.scanExpired : photoError(d.error)); }
+  }, 2000);
 }
 
 async function showSolution() {
