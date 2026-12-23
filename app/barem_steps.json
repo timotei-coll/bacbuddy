@@ -3191,6 +3191,534 @@
      "en": "$f(x)-8x^3=1+\\ln^2x$, so in $I_{n+2}+I_n$ the denominator cancels. Then use $\\ln x\\leq2$ on $\\left[1,e^2\\right]$."
     }
    }
+  },
+  "b7c94f025fb0": {
+   "ref": "matematica/07_2025_august/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$3(4-5i)+5i(3+2i)=12-15i+15i+10i^2=$",
+     "en": "$3(4-5i)+5i(3+2i)=12-15i+15i+10i^2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=12-10=2$",
+     "en": "$=12-10=2$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "I.1",
+    "problem": {
+     "ro": "Arătați că $3(4-5i)+5i(3+2i)=2$, unde $i^2=-1$.",
+     "en": "Show that $3(4-5i)+5i(3+2i)=2$, where $i^2=-1$."
+    },
+    "hint": {
+     "ro": "Desfă parantezele și folosește $i^2=-1$.",
+     "en": "Expand the brackets and use $i^2=-1$."
+    }
+   }
+  },
+  "7dd475b39d56": {
+   "ref": "matematica/07_2025_august/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(1)=5$, $(g\\circ f)(1)=g(5)=10+a$, pentru orice număr real $a$",
+     "en": "$f(1)=5$, $(g\\circ f)(1)=g(5)=10+a$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$10+a=1$, de unde obținem $a=-9$",
+     "en": "$10+a=1$, which gives $a=-9$"
+    }
+   ]
+  },
+  "d676dd4b5965": {
+   "ref": "matematica/07_2025_august/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$6x-x^2=4+x$, de unde obținem $x^2-5x+4=0$",
+     "en": "$6x-x^2=4+x$, which gives $x^2-5x+4=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$x=1$ sau $x=4$, care convin",
+     "en": "$x=1$ or $x=4$, which both satisfy the equation"
+    }
+   ]
+  },
+  "ade81325d232": {
+   "ref": "matematica/07_2025_august/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Cifra unităților se poate alege în $4$ moduri",
+     "en": "The units digit can be chosen in $4$ ways"
+    },
+    {
+     "points": 3,
+     "ro": "Pentru fiecare alegere a cifrei unităților, cifra zecilor se poate alege în câte $4$ moduri, deci se pot forma $4\\cdot4=16$ numere",
+     "en": "For each choice of the units digit, the tens digit can be chosen in $4$ ways, so $4\\cdot4=16$ numbers can be formed"
+    }
+   ]
+  },
+  "7bc1f1977b47": {
+   "ref": "matematica/07_2025_august/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\overrightarrow{OB}=6\\vec{i}+4\\vec{j}$, $\\overrightarrow{AC}=x_C\\vec{i}+(y_C-2)\\vec{j}$",
+     "en": "$\\overrightarrow{OB}=6\\vec{i}+4\\vec{j}$, $\\overrightarrow{AC}=x_C\\vec{i}+(y_C-2)\\vec{j}$"
+    },
+    {
+     "points": 3,
+     "ro": "$2x_C\\vec{i}+2(y_C-2)\\vec{j}=6\\vec{i}+4\\vec{j}$, de unde obținem $x_C=3$ și $y_C=4$",
+     "en": "$2x_C\\vec{i}+2(y_C-2)\\vec{j}=6\\vec{i}+4\\vec{j}$, which gives $x_C=3$ and $y_C=4$"
+    }
+   ]
+  },
+  "d252121f3aac": {
+   "ref": "matematica/07_2025_august/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$BC=8$, de unde obținem $AC=4\\sqrt{3}$",
+     "en": "$BC=8$, which gives $AC=4\\sqrt{3}$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\mathcal{A}_{\\Delta ABC}=\\frac{4\\cdot4\\sqrt{3}}{2}=8\\sqrt{3}$",
+     "en": "$\\text{Area}_{\\Delta ABC}=\\frac{4\\cdot4\\sqrt{3}}{2}=8\\sqrt{3}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, dreptunghic în $A$, cu $AB=4$ și raza cercului circumscris egală cu $4$. Arătați că aria triunghiului $ABC$ este egală cu $8\\sqrt{3}$.",
+     "en": "Consider the triangle $ABC$, right-angled at $A$, with $AB=4$ and circumradius $4$. Show that the area of triangle $ABC$ equals $8\\sqrt{3}$."
+    },
+    "hint": {
+     "ro": "Într-un triunghi dreptunghic ipotenuza este diametrul cercului circumscris: $BC=2R$. Apoi Pitagora pentru $AC$.",
+     "en": "In a right triangle the hypotenuse is a diameter of the circumcircle: $BC=2R$. Then Pythagoras for $AC$."
+    }
+   }
+  },
+  "219475f0ccb9": {
+   "ref": "matematica/07_2025_august/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(2)=\\begin{pmatrix}2&1&4\\\\ 2&1&0\\\\ 1&1&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(2)\\right)=\\begin{vmatrix}2&1&4\\\\ 2&1&0\\\\ 1&1&-2\\end{vmatrix}=$",
+     "en": "$A(2)=\\begin{pmatrix}2&1&4\\\\ 2&1&0\\\\ 1&1&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(2)\\right)=\\begin{vmatrix}2&1&4\\\\ 2&1&0\\\\ 1&1&-2\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=-4+8+0-4-0+4=4$",
+     "en": "$=-4+8+0-4-0+4=4$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{pmatrix}$ și sistemul de ecuații $\\begin{cases}ax+y+2az=a+1\\\\ ax+y=0\\\\ x+y-az=-1\\end{cases}$, unde $a$ este număr real. Arătați că $\\det\\left(A(2)\\right)=4$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{pmatrix}$ and the system of equations $\\begin{cases}ax+y+2az=a+1\\\\ ax+y=0\\\\ x+y-az=-1\\end{cases}$, where $a$ is a real number. Show that $\\det\\left(A(2)\\right)=4$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $a=2$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $a=2$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "4cc8e8e81243": {
+   "ref": "matematica/07_2025_august/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$a=1\\Rightarrow\\begin{cases}x+y+2z=2\\\\ x+y=0\\\\ x+y-z=-1\\end{cases}$ și $\\begin{vmatrix}1&1&2\\\\ 1&1&0\\\\ 1&1&-1\\end{vmatrix}=0$",
+     "en": "$a=1\\Rightarrow\\begin{cases}x+y+2z=2\\\\ x+y=0\\\\ x+y-z=-1\\end{cases}$ and $\\begin{vmatrix}1&1&2\\\\ 1&1&0\\\\ 1&1&-1\\end{vmatrix}=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\begin{vmatrix}1&0\\\\ 1&-1\\end{vmatrix}\\neq0$ și $\\begin{vmatrix}1&2&2\\\\ 1&0&0\\\\ 1&-1&-1\\end{vmatrix}=0$, deci sistemul de ecuații are o infinitate de soluții",
+     "en": "$\\begin{vmatrix}1&0\\\\ 1&-1\\end{vmatrix}\\neq0$ and $\\begin{vmatrix}1&2&2\\\\ 1&0&0\\\\ 1&-1&-1\\end{vmatrix}=0$, so the system has infinitely many solutions"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{pmatrix}$ și sistemul de ecuații $\\begin{cases}ax+y+2az=a+1\\\\ ax+y=0\\\\ x+y-az=-1\\end{cases}$, unde $a$ este număr real. Pentru $a=1$, arătați că sistemul de ecuații are o infinitate de soluții.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{pmatrix}$ and the system of equations $\\begin{cases}ax+y+2az=a+1\\\\ ax+y=0\\\\ x+y-az=-1\\end{cases}$, where $a$ is a real number. For $a=1$, show that the system of equations has infinitely many solutions."
+    },
+    "hint": {
+     "ro": "Pentru $a=1$ determinantul sistemului este $0$; arată că există un minor principal de ordinul 2 nenul și că determinantul caracteristic este $0$.",
+     "en": "For $a=1$ the system's determinant is $0$; show that a 2×2 principal minor is nonzero and the characteristic determinant is $0$."
+    }
+   }
+  },
+  "5127bc7dc30b": {
+   "ref": "matematica/07_2025_august/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\det\\left(A(a)\\right)=\\begin{vmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{vmatrix}=2a^2-2a$, pentru orice număr real $a$ și, cum sistemul de ecuații are soluție unică, obținem $a\\in\\mathbb{R}\\setminus\\{0,1\\}$",
+     "en": "$\\det\\left(A(a)\\right)=\\begin{vmatrix}a&1&2a\\\\ a&1&0\\\\ 1&1&-a\\end{vmatrix}=2a^2-2a$ for every real number $a$ and, since the system has a unique solution, $a\\in\\mathbb{R}\\setminus\\{0,1\\}$"
+    },
+    {
+     "points": 3,
+     "ro": "Obținem $x_0=-\\frac{1}{2}$, deci $a=-\\frac{1}{2}$, care convine",
+     "en": "We get $x_0=-\\frac{1}{2}$, so $a=-\\frac{1}{2}$, which satisfies the condition"
+    }
+   ]
+  },
+  "6ab95b99a67c": {
+   "ref": "matematica/07_2025_august/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f=X^4-3X^3+X^2-2X+3\\Rightarrow f(1)=1^4-3\\cdot1^3+1^2-2\\cdot1+3=$",
+     "en": "$f=X^4-3X^3+X^2-2X+3\\Rightarrow f(1)=1^4-3\\cdot1^3+1^2-2\\cdot1+3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=1-3+1-2+3=0$",
+     "en": "$=1-3+1-2+3=0$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Se consideră polinomul $f=X^4-3X^3+X^2-2X+m$, unde $m$ este număr real. Pentru $m=3$, arătați că $f(1)=0$.",
+     "en": "Consider the polynomial $f=X^4-3X^3+X^2-2X+m$, where $m$ is a real number. For $m=3$, show that $f(1)=0$."
+    },
+    "hint": {
+     "ro": "Scrie $f$ pentru $m=3$ și înlocuiește $X=1$.",
+     "en": "Write $f$ for $m=3$ and substitute $X=1$."
+    }
+   }
+  },
+  "619e0f932ef5": {
+   "ref": "matematica/07_2025_august/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$x_1x_2x_3x_4=m$, $x_1+x_2+x_3+x_4=3\\Rightarrow\\left(x_1x_2x_3x_4\\right)^2-x_1-x_2-x_3-x_4=m^2-3$, pentru orice număr real $m$",
+     "en": "$x_1x_2x_3x_4=m$, $x_1+x_2+x_3+x_4=3\\Rightarrow\\left(x_1x_2x_3x_4\\right)^2-x_1-x_2-x_3-x_4=m^2-3$, for every real number $m$"
+    },
+    {
+     "points": 2,
+     "ro": "$m^2-3=1$, deci $m^2-4=0$, de unde obținem $m=-2$ sau $m=2$",
+     "en": "$m^2-3=1$, so $m^2-4=0$, which gives $m=-2$ or $m=2$"
+    }
+   ]
+  },
+  "bd4c44f3d6ad": {
+   "ref": "matematica/07_2025_august/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f=X^4-3X^3+X^2-2X$ și $f(a)=a$, de unde obținem $a^4-3a^3+a^2-3a=0$",
+     "en": "$f=X^4-3X^3+X^2-2X$ and $f(a)=a$, which gives $a^4-3a^3+a^2-3a=0$"
+    },
+    {
+     "points": 2,
+     "ro": "$a(a-3)\\left(a^2+1\\right)=0$ și, cum $a$ este număr real, obținem $a=0$ sau $a=3$",
+     "en": "$a(a-3)\\left(a^2+1\\right)=0$ and, since $a$ is real, we get $a=0$ or $a=3$"
+    }
+   ]
+  },
+  "d24fd5e29b20": {
+   "ref": "matematica/07_2025_august/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\frac{2x\\sqrt{x^2+1}-\\left(x^2+6\\right)\\cdot\\frac{2x}{2\\sqrt{x^2+1}}}{x^2+1}=$",
+     "en": "$f'(x)=\\frac{2x\\sqrt{x^2+1}-\\left(x^2+6\\right)\\cdot\\frac{2x}{2\\sqrt{x^2+1}}}{x^2+1}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{2x^3+2x-x^3-6x}{\\left(x^2+1\\right)\\sqrt{x^2+1}}=\\frac{x\\left(x^2-4\\right)}{\\left(x^2+1\\right)\\sqrt{x^2+1}}$, $x\\in\\mathbb{R}$",
+     "en": "$=\\frac{2x^3+2x-x^3-6x}{\\left(x^2+1\\right)\\sqrt{x^2+1}}=\\frac{x\\left(x^2-4\\right)}{\\left(x^2+1\\right)\\sqrt{x^2+1}}$, $x\\in\\mathbb{R}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^2+6}{\\sqrt{x^2+1}}$. Arătați că $f'(x)=\\frac{x\\left(x^2-4\\right)}{\\left(x^2+1\\right)\\sqrt{x^2+1}}$, $x\\in\\mathbb{R}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^2+6}{\\sqrt{x^2+1}}$. Show that $f'(x)=\\frac{x\\left(x^2-4\\right)}{\\left(x^2+1\\right)\\sqrt{x^2+1}}$, $x\\in\\mathbb{R}$."
+    },
+    "hint": {
+     "ro": "Regula câtului, cu $\\left(\\sqrt{x^2+1}\\right)'=\\frac{2x}{2\\sqrt{x^2+1}}$.",
+     "en": "Quotient rule, with $\\left(\\sqrt{x^2+1}\\right)'=\\frac{2x}{2\\sqrt{x^2+1}}$."
+    }
+   }
+  },
+  "eca3b031b2b9": {
+   "ref": "matematica/07_2025_august/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f(0)=6$, $f'(0)=0$",
+     "en": "$f(0)=6$, $f'(0)=0$"
+    },
+    {
+     "points": 3,
+     "ro": "Ecuația tangentei este $y-f(0)=f'(0)(x-0)$, adică $y=6$",
+     "en": "The tangent line is $y-f(0)=f'(0)(x-0)$, that is $y=6$"
+    }
+   ]
+  },
+  "0684fe25f719": {
+   "ref": "matematica/07_2025_august/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Pentru orice $x\\in[0,2]$, $f'(x)\\leq0$, deci $f$ este descrescătoare pe $[0,2]$ și, pentru orice $x\\in[2,+\\infty)$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $[2,+\\infty)$",
+     "en": "$f'\\leq0$ on $[0,2]$, so $f$ is decreasing there, and $f'\\geq0$ on $[2,+\\infty)$, so $f$ is increasing there"
+    },
+    {
+     "points": 3,
+     "ro": "$x\\in[0,1]\\Rightarrow7x\\in[0,7]$, $f(0)=6$, $f(1)=\\frac{7}{\\sqrt{2}}$, $f(7)=\\frac{11}{\\sqrt{2}}$, de unde obținem $\\frac{7}{\\sqrt{2}}\\leq f(x)$ și $f(7x)\\leq\\frac{11}{\\sqrt{2}}$, deci $f(7x)-f(x)\\leq2\\sqrt{2}$, pentru orice $x\\in[0,1]$",
+     "en": "$x\\in[0,1]\\Rightarrow7x\\in[0,7]$, $f(0)=6$, $f(1)=\\frac{7}{\\sqrt{2}}$, $f(7)=\\frac{11}{\\sqrt{2}}$, which gives $\\frac{7}{\\sqrt{2}}\\leq f(x)$ and $f(7x)\\leq\\frac{11}{\\sqrt{2}}$, so $f(7x)-f(x)\\leq2\\sqrt{2}$ for every $x\\in[0,1]$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 1,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^2+6}{\\sqrt{x^2+1}}$. Arătați că $f(7x)-f(x)\\leq2\\sqrt{2}$, pentru orice $x\\in[0,1]$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x^2+6}{\\sqrt{x^2+1}}$. Show that $f(7x)-f(x)\\leq2\\sqrt{2}$, for every $x\\in[0,1]$."
+    },
+    "hint": {
+     "ro": "Din a): $f$ descrește pe $[0,2]$ și crește pe $[2,+\\infty)$. Pentru $7x\\in[0,7]$ găsește valoarea maximă a lui $f(7x)$ și cea minimă a lui $f(x)$.",
+     "en": "From a): $f$ decreases on $[0,2]$ and increases on $[2,+\\infty)$. For $7x\\in[0,7]$ find the largest value of $f(7x)$ and the smallest value of $f(x)$."
+    }
+   }
+  },
+  "c6c4b70866a5": {
+   "ref": "matematica/07_2025_august/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^3\\left(f(x)-e^{2x}\\right)dx=\\int_0^3\\left(3x^2-1\\right)dx=\\left.\\left(x^3-x\\right)\\right|_0^3=$",
+     "en": "$\\int_0^3\\left(f(x)-e^{2x}\\right)dx=\\int_0^3\\left(3x^2-1\\right)dx=\\left.\\left(x^3-x\\right)\\right|_0^3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=24-0=24$",
+     "en": "$=24-0=24$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$. Arătați că $\\int_0^3\\left(f(x)-e^{2x}\\right)dx=24$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$. Show that $\\int_0^3\\left(f(x)-e^{2x}\\right)dx=24$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_0^3\\left(3x^2-1\\right)dx$; o primitivă este $x^3-x$.",
+     "en": "What remains is $\\int_0^3\\left(3x^2-1\\right)dx$; an antiderivative is $x^3-x$."
+    }
+   }
+  },
+  "e8fe81236daa": {
+   "ref": "matematica/07_2025_august/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^14x\\left(f(x)-3x^2+1\\right)dx=\\int_0^12x\\left(e^{2x}\\right)'dx=\\left.2xe^{2x}\\right|_0^1-\\left.e^{2x}\\right|_0^1=$",
+     "en": "$\\int_0^14x\\left(f(x)-3x^2+1\\right)dx=\\int_0^12x\\left(e^{2x}\\right)'dx=\\left.2xe^{2x}\\right|_0^1-\\left.e^{2x}\\right|_0^1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=2e^2-e^2+1=e^2+1$",
+     "en": "$=2e^2-e^2+1=e^2+1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$. Arătați că $\\int_0^14x\\left(f(x)-3x^2+1\\right)dx=e^2+1$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$. Show that $\\int_0^14x\\left(f(x)-3x^2+1\\right)dx=e^2+1$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_0^14xe^{2x}dx$; integrează prin părți cu $e^{2x}=\\frac{1}{2}\\left(e^{2x}\\right)'$.",
+     "en": "What remains is $\\int_0^14xe^{2x}dx$; integrate by parts with $e^{2x}=\\frac{1}{2}\\left(e^{2x}\\right)'$."
+    }
+   }
+  },
+  "73e9139af26f": {
+   "ref": "matematica/07_2025_august/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/07_2025_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to0}\\frac{1}{x^2}\\int_0^x\\frac{f(t)}{t+1}dt=\\lim\\limits_{x\\to0}\\frac{\\left(\\int_0^x\\frac{f(t)}{t+1}dt\\right)'}{\\left(x^2\\right)'}=\\lim\\limits_{x\\to0}\\frac{f(x)}{2x(x+1)}=$",
+     "en": "$\\lim\\limits_{x\\to0}\\frac{1}{x^2}\\int_0^x\\frac{f(t)}{t+1}dt=\\lim\\limits_{x\\to0}\\frac{\\left(\\int_0^x\\frac{f(t)}{t+1}dt\\right)'}{\\left(x^2\\right)'}=\\lim\\limits_{x\\to0}\\frac{f(x)}{2x(x+1)}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\lim\\limits_{x\\to0}\\frac{f'(x)}{4x+2}=\\lim\\limits_{x\\to0}\\frac{6x+2e^{2x}}{4x+2}=1$",
+     "en": "$=\\lim\\limits_{x\\to0}\\frac{f'(x)}{4x+2}=\\lim\\limits_{x\\to0}\\frac{6x+2e^{2x}}{4x+2}=1$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/07_2025_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$. Demonstrați că $\\lim\\limits_{x\\to0}\\frac{1}{x^2}\\int_0^x\\frac{f(t)}{t+1}dt=1$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=3x^2-1+e^{2x}$. Prove that $\\lim\\limits_{x\\to0}\\frac{1}{x^2}\\int_0^x\\frac{f(t)}{t+1}dt=1$."
+    },
+    "hint": {
+     "ro": "Cazul $\\frac{0}{0}$: aplică l'Hospital; derivata integralei cu limita superioară $x$ este $\\frac{f(x)}{x+1}$. Mai aplică o dată.",
+     "en": "A $\\frac{0}{0}$ case: apply l'Hôpital; the derivative of the integral with upper limit $x$ is $\\frac{f(x)}{x+1}$. Apply it once more."
+    }
+   }
   }
  }
 }
