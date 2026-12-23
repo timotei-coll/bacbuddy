@@ -19,7 +19,8 @@ import time
 import uuid
 from pathlib import Path
 
-from app import grader, llm
+from app import grader, judge, llm
+from app.pseudo_en import problem_text as _en_pseudocode
 from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source
 from app.search import BM25Index
 from app.text_utils import strip_diacritics
@@ -169,11 +170,25 @@ def _proof_items() -> list:
     return out
 
 
+PROGRAMS_FILE = Path(__file__).with_name("programs.json")
+
+
+def _program_items() -> list:
+    """'Write the C/C++ program' items (app/programs.json): checked by compiling and running tests."""
+    try:
+        items = json.loads(PROGRAMS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [dict(it, answer="") for it in items if it.get("tests") and it.get("problem", {}).get("en")]
+
+
 BANK = _load_bank()
 BANK += _proof_items()
+BANK += _program_items()
 _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
 CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
 MAX_ATTEMPTS = 6            # full-solution attempts per problem
+MAX_RUNS = 20               # program runs per problem
 HINT_AFTER = 2              # the hint opens after this many attempts below the maximum
 
 
@@ -211,6 +226,8 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
     fresh = [b for b in pool if b["id"] not in seen]
     item = random.choice(fresh or pool)   # everything seen -> start a new round
     page = _page_for(item)
+    if item.get("kind") == "program":
+        return _new_program(item, page, lang, fresh)
     ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
            "problem": item["problem"]["ro"][:600]}
     # items with official barem steps (and no multiple-choice options) are answered with a full
@@ -229,7 +246,7 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
         "quiz_id": quiz_id,
         "exercise_key": item["id"],
         "remaining": max(0, len(fresh) - 1),
-        "problem": item["problem"][lang],
+        "problem": _shown(item, lang),
         "hint": "" if graded else item["hint"][lang],
         "checkable": bool(item["answer"]) and not graded,
         "graded": graded,
@@ -241,6 +258,60 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
         "source": _public_source(1, page),
         "quiz_ref": ref,
     }
+
+
+def _shown(item: dict, lang: str) -> str:
+    """The statement as shown: in English, the pseudocode is in English too (read, while, if...)."""
+    text = item["problem"][lang]
+    return _en_pseudocode(text) if lang == "en" and item["subject"] == "informatica" else text
+
+
+def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
+    ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
+           "problem": item["problem"]["ro"][:600]}
+    quiz_id = _remember({"expected": "", "options": {}, "problem": _shown(item, lang), "problem_ro": item["problem"]["ro"],
+                         "hint": item["hint"][lang], "problem_id": item["id"], "graded": False, "program": True,
+                         "tests": item["tests"], "time": item.get("time", 1.0), "attempts": 0, "misses": 0,
+                         "best": 0, "ref": ref, "lang": lang,
+                         "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
+                         "subject": item["subject"], "kind": "program"})
+    return {
+        "quiz_id": quiz_id, "exercise_key": item["id"], "remaining": max(0, len(fresh) - 1),
+        "problem": _shown(item, lang), "hint": "", "checkable": False, "graded": False, "kind": "program",
+        "hint_after": HINT_AFTER, "max_points": None, "originals": {}, "tests": len(item["tests"]),
+        "max_runs": MAX_RUNS, "judge": judge.available(), "source": _public_source(1, page), "quiz_ref": ref,
+    }
+
+
+def run_program(quiz_id: str, source: str) -> dict:
+    """Compile and run the student's program on the item's tests (in the judge, never in the app)."""
+    with _store_lock:
+        quiz = _store.get(quiz_id)
+        if quiz is None:
+            return {"error": "expired"}
+        if not quiz.get("program"):
+            return {"error": "not_program"}
+        if quiz["attempts"] >= MAX_RUNS:
+            return {"error": "too_many_attempts"}
+        quiz["attempts"] += 1
+    try:
+        result = judge.run_tests(source, quiz["tests"], quiz["time"])
+    except judge.JudgeError:
+        result = {"error": "judge_failed"}
+    with _store_lock:
+        if "error" in result:
+            quiz["attempts"] -= 1         # not the student's fault: the run doesn't count
+            return result
+        full = result["passed"] == result["total"]
+        result["first_full"] = full and quiz["best"] < result["total"]
+        quiz["best"] = max(quiz["best"], result["passed"])
+        if not full:
+            quiz["misses"] += 1
+        result.update(attempt=quiz["attempts"], attempts_left=MAX_RUNS - quiz["attempts"], misses=quiz["misses"],
+                      hint_unlocked=quiz["misses"] >= HINT_AFTER)
+        if result["hint_unlocked"]:
+            result["hint"] = quiz["hint"]
+    return result
 
 
 # ---------------------------------------------------------------- full-solution grading

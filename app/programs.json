@@ -1,0 +1,442 @@
+[
+ {
+  "id": "d3601cf231a3",
+  "ref": "informatica/01_2026_iunie/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/01_2026_iunie_subiect.pdf",
+  "page": 2,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește n (număr natural nenul)\ns ← 0; x ← 0; p ← 1\nrepetă\n   citește y (număr natural nenul)\n   dacă y > x atunci\n      s ← s + y; x ← y\n   altfel\n      dacă x = y atunci s ← s - y\n   p ← p + 1\npână când p > n\nscrie s\n```",
+   "en": "Consider the algorithm below, written in pseudocode. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește n (număr natural nenul)\ns ← 0; x ← 0; p ← 1\nrepetă\n   citește y (număr natural nenul)\n   dacă y > x atunci\n      s ← s + y; x ← y\n   altfel\n      dacă x = y atunci s ← s - y\n   p ← p + 1\npână când p > n\nscrie s\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1 5",
+    "out": "5"
+   },
+   {
+    "in": "5 1 2 3 4 5",
+    "out": "15"
+   },
+   {
+    "in": "6 5 5 5 2 5 7",
+    "out": "-3"
+   },
+   {
+    "in": "4 9 9 9 9",
+    "out": "-18"
+   },
+   {
+    "in": "7 3 3 1 4 4 4 2",
+    "out": "-4"
+   },
+   {
+    "in": "3 10 20 20",
+    "out": "10"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "adb8a18ae6fd",
+  "ref": "informatica/02_2026_iunie_rezerva/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/02_2026_iunie_rezerva_subiect.pdf",
+  "page": 1,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește m,n,k\n   (numere naturale nenule, m≤n, 0≤k≤9)\nnr ← 0\npentru i ← m,n execută\n   x ← i\n   repetă\n      dacă x%10 = k atunci\n         nr ← nr+1\n      x ← [x/10]\n   până când x = 0\nscrie nr\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește m,n,k\n   (numere naturale nenule, m≤n, 0≤k≤9)\nnr ← 0\npentru i ← m,n execută\n   x ← i\n   repetă\n      dacă x%10 = k atunci\n         nr ← nr+1\n      x ← [x/10]\n   până când x = 0\nscrie nr\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1 20 1",
+    "out": "12"
+   },
+   {
+    "in": "100 199 0",
+    "out": "20"
+   },
+   {
+    "in": "5 5 5",
+    "out": "1"
+   },
+   {
+    "in": "998 1002 9",
+    "out": "5"
+   },
+   {
+    "in": "10 99 7",
+    "out": "19"
+   },
+   {
+    "in": "1 1 0",
+    "out": "0"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "c057b85af40d",
+  "ref": "informatica/03_2026_august/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/03_2026_august_subiect.pdf",
+  "page": 2,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește n (număr natural nenul)\ns ← 0; i ← 1\ncât timp s < n execută\n   j ← i; nr ← 0\n   cât timp j ≠ 0 execută\n      nr ← nr + j%2; j ← [j/2]\n   dacă nr = 1 atunci\n      s ← s + i\n   i ← i + 1\nscrie s\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește n (număr natural nenul)\ns ← 0; i ← 1\ncât timp s < n execută\n   j ← i; nr ← 0\n   cât timp j ≠ 0 execută\n      nr ← nr + j%2; j ← [j/2]\n   dacă nr = 1 atunci\n      s ← s + i\n   i ← i + 1\nscrie s\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1",
+    "out": "1"
+   },
+   {
+    "in": "2",
+    "out": "3"
+   },
+   {
+    "in": "7",
+    "out": "7"
+   },
+   {
+    "in": "100",
+    "out": "127"
+   },
+   {
+    "in": "1000",
+    "out": "1023"
+   },
+   {
+    "in": "64",
+    "out": "127"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "62c78b28a58b",
+  "ref": "informatica/04_2026_speciala/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/04_2026_speciala_subiect.pdf",
+  "page": 2,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește n (număr natural nenul)\nnr ← 0; d ← 2\ncât timp d*d ≤ n execută\n   p ← 0\n   cât timp n%d = 0 execută\n      p ← 1; n ← [n/d]\n   nr ← nr + p; d ← d + 1\ndacă n ≠ 1 atunci\n   nr ← nr + 1\nscrie nr\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește n (număr natural nenul)\nnr ← 0; d ← 2\ncât timp d*d ≤ n execută\n   p ← 0\n   cât timp n%d = 0 execută\n      p ← 1; n ← [n/d]\n   nr ← nr + p; d ← d + 1\ndacă n ≠ 1 atunci\n   nr ← nr + 1\nscrie nr\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "2",
+    "out": "1"
+   },
+   {
+    "in": "12",
+    "out": "2"
+   },
+   {
+    "in": "97",
+    "out": "1"
+   },
+   {
+    "in": "1024",
+    "out": "1"
+   },
+   {
+    "in": "30030",
+    "out": "6"
+   },
+   {
+    "in": "999999",
+    "out": "5"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "e716c477ade0",
+  "ref": "informatica/05_2025_iunie/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/05_2025_iunie_subiect.pdf",
+  "page": 1,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește m,n (numere naturale nenule, m≤n)\nnr ← 0; i ← m\nrepetă\n   x ← 1\n   cât timp x*x < i execută\n      x ← x + 1\n   dacă x*x = i atunci nr ← i\n   altfel i ← i + 1\npână când i > n sau nr ≠ 0\nscrie nr\n```",
+   "en": "Consider the algorithm below, written in pseudocode. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește m,n (numere naturale nenule, m≤n)\nnr ← 0; i ← m\nrepetă\n   x ← 1\n   cât timp x*x < i execută\n      x ← x + 1\n   dacă x*x = i atunci nr ← i\n   altfel i ← i + 1\npână când i > n sau nr ≠ 0\nscrie nr\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1 1",
+    "out": "1"
+   },
+   {
+    "in": "2 3",
+    "out": "0"
+   },
+   {
+    "in": "10 30",
+    "out": "16"
+   },
+   {
+    "in": "26 35",
+    "out": "0"
+   },
+   {
+    "in": "50 60",
+    "out": "0"
+   },
+   {
+    "in": "82 99",
+    "out": "0"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "dffeedb900ce",
+  "ref": "informatica/06_2025_iunie_rezerva/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/06_2025_iunie_rezerva_subiect.pdf",
+  "page": 2,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește n (număr natural, n≥2)\nd ← 2; x ← 1; y ← 1\ncât timp n > 1 execută\n   dacă n%d = 0 atunci\n      x ← d; y ← y*d\n      cât timp n%d = 0 execută\n         n ← [n/d]\n   d ← d + 1\nscrie x,' ',y\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește n (număr natural, n≥2)\nd ← 2; x ← 1; y ← 1\ncât timp n > 1 execută\n   dacă n%d = 0 atunci\n      x ← d; y ← y*d\n      cât timp n%d = 0 execută\n         n ← [n/d]\n   d ← d + 1\nscrie x,' ',y\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "2",
+    "out": "2 2"
+   },
+   {
+    "in": "13",
+    "out": "13 13"
+   },
+   {
+    "in": "360",
+    "out": "5 30"
+   },
+   {
+    "in": "1001",
+    "out": "13 1001"
+   },
+   {
+    "in": "1024",
+    "out": "2 2"
+   },
+   {
+    "in": "9699690",
+    "out": "19 9699690"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "160242e50b73",
+  "ref": "informatica/07_2025_august/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/07_2025_august_subiect.pdf",
+  "page": 1,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește x,y (numere naturale distincte)\ncx ← 0; cy ← 0\ncât timp x ≥ 10 sau y ≥ 10 execută\n   cât timp x+y ≠ 0 execută\n      cx ← cx + x%10; x ← [x/10]\n      cy ← cy + y%10; y ← [y/10]\n   x ← cx; cx ← 0; y ← cy; cy ← 0\ndacă x = y atunci scrie \"DA \",x\naltfel scrie \"NU \",x,\" \",y\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește x,y (numere naturale distincte)\ncx ← 0; cy ← 0\ncât timp x ≥ 10 sau y ≥ 10 execută\n   cât timp x+y ≠ 0 execută\n      cx ← cx + x%10; x ← [x/10]\n      cy ← cy + y%10; y ← [y/10]\n   x ← cx; cx ← 0; y ← cy; cy ← 0\ndacă x = y atunci scrie \"DA \",x\naltfel scrie \"NU \",x,\" \",y\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1 2",
+    "out": "NU 1 2"
+   },
+   {
+    "in": "5 50",
+    "out": "DA 5"
+   },
+   {
+    "in": "123 321",
+    "out": "DA 6"
+   },
+   {
+    "in": "99 18",
+    "out": "DA 9"
+   },
+   {
+    "in": "1000 1",
+    "out": "DA 1"
+   },
+   {
+    "in": "98765 4321",
+    "out": "NU 8 1"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "d8a49190b94e",
+  "ref": "informatica/08_2025_speciala/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/08_2025_speciala_subiect.pdf",
+  "page": 2,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește m,n (numere naturale nenule, m≤n)\npentru i ← n,m,-1 execută\n   x ← i\n   c ← x%10\n   repetă\n      x ← [x/10]\n   până când x%10 ≠ c\n   dacă x = 0 atunci\n      scrie i,' '\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește m,n (numere naturale nenule, m≤n)\npentru i ← n,m,-1 execută\n   x ← i\n   c ← x%10\n   repetă\n      x ← [x/10]\n   până când x%10 ≠ c\n   dacă x = 0 atunci\n      scrie i,' '\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1 20",
+    "out": "11 9 8 7 6 5 4 3 2 1"
+   },
+   {
+    "in": "100 120",
+    "out": "111"
+   },
+   {
+    "in": "1 9",
+    "out": "9 8 7 6 5 4 3 2 1"
+   },
+   {
+    "in": "200 230",
+    "out": "222"
+   },
+   {
+    "in": "990 1000",
+    "out": "999"
+   },
+   {
+    "in": "4440 4450",
+    "out": "4444"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "4529d226c9d4",
+  "ref": "informatica/09_2024_iulie/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/09_2024_iulie_subiect.pdf",
+  "page": 2,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește n (număr natural nenul)\np ← 1\npentru i ← 1,n execută\n   citește x (număr natural)\n   repetă\n      x ← [x/3]\n   până când x ≤ 3\n   dacă x ≠ 0 atunci\n      p ← p*x\nscrie p\n```",
+   "en": "Consider the algorithm below, written in pseudocode. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește n (număr natural nenul)\np ← 1\npentru i ← 1,n execută\n   citește x (număr natural)\n   repetă\n      x ← [x/3]\n   până când x ≤ 3\n   dacă x ≠ 0 atunci\n      p ← p*x\nscrie p\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "1 4",
+    "out": "1"
+   },
+   {
+    "in": "3 0 2 81",
+    "out": "3"
+   },
+   {
+    "in": "4 100 3 7 50",
+    "out": "6"
+   },
+   {
+    "in": "5 1 2 3 4 5",
+    "out": "1"
+   },
+   {
+    "in": "2 9 12",
+    "out": "3"
+   },
+   {
+    "in": "6 30 31 32 33 34 35",
+    "out": "729"
+   }
+  ],
+  "time": 1.0
+ },
+ {
+  "id": "4f8e9aea594c",
+  "ref": "informatica/10_2024_august/II.1.c",
+  "subject": "informatica",
+  "file": "informatica/10_2024_august_subiect.pdf",
+  "page": 1,
+  "item": "II.1.c",
+  "kind": "program",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți programul C/C++ corespunzător algoritmului dat. Programul citește datele de la tastatură și afișează rezultatul pe ecran, ca în algoritm.\n\n```\ncitește n (număr natural nenul)\nx ← -1; y ← -1\ncât timp n > 9 execută\n   dacă x = -1 atunci x ← n%100\n   altfel y ← n%100\n   n ← [n/10]\ndacă x < y atunci n ← (n*100+x)*100+y\naltfel n ← (n*100+y)*100+x\nscrie n\n```",
+   "en": "Consider the algorithm below, written in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the C/C++ program corresponding to the given algorithm. The program reads the data from the keyboard and prints the result on the screen, as in the algorithm.\n\n```\ncitește n (număr natural nenul)\nx ← -1; y ← -1\ncât timp n > 9 execută\n   dacă x = -1 atunci x ← n%100\n   altfel y ← n%100\n   n ← [n/10]\ndacă x < y atunci n ← (n*100+x)*100+y\naltfel n ← (n*100+y)*100+x\nscrie n\n```"
+  },
+  "hint": {
+   "ro": "Traduce fiecare structură pe rând: `citește` → `cin>>`, `scrie` → `cout<<`, `[a/b]` → `a/b` (numere întregi), `cât timp … execută` → `while(…)`, `repetă … până când C` → `do { … } while(!(C));`, `pentru i ← a,b execută` → `for(i=a; i<=b; i++)`.",
+   "en": "Translate each structure in turn: `read` → `cin>>`, `write` → `cout<<`, `[a/b]` → `a/b` (integers), `while … do` → `while(…)`, `repeat … until C` → `do { … } while(!(C));`, `for i ← a,b do` → `for(i=a; i<=b; i++)`."
+  },
+  "tests": [
+   {
+    "in": "7",
+    "out": "69899"
+   },
+   {
+    "in": "15",
+    "out": "9915"
+   },
+   {
+    "in": "1234",
+    "out": "11234"
+   },
+   {
+    "in": "90807",
+    "out": "90790"
+   },
+   {
+    "in": "100000",
+    "out": "10010"
+   },
+   {
+    "in": "987654",
+    "out": "95498"
+   }
+  ],
+  "time": 1.0
+ }
+]

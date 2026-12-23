@@ -1,0 +1,43 @@
+# One locked-down run per student program (see worker.py).
+[Unit]
+Description=BacBuddy C++ judge run
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/bacbuddy-judge/worker.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# a throw-away user that owns nothing on the server
+DynamicUser=yes
+# no network, no devices, nothing of the app or of other users
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=/opt /srv /root /var/lib /var/log /var/backups /etc/ssh
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+# caps for the whole run: memory, processes (no fork bombs), CPU, total time
+MemoryMax=768M
+MemorySwapMax=0
+TasksMax=24
+CPUQuota=100%
+RuntimeMaxSec=60
+Nice=10

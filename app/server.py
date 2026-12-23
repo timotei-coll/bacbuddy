@@ -178,6 +178,20 @@ async def quiz_grade(request):
     return JSONResponse(result)
 
 
+async def quiz_run(request):
+    """Compile and run a C/C++ program on the tests of a 'write the program' item (in the judge)."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    _, _, lang, client, country = _clean(body)
+    quiz_id = str(body.get("quiz_id", ""))[:64]
+    result = await run_in_threadpool(quizzes.run_program, quiz_id, str(body.get("source", "")))
+    if "error" not in result:
+        db.log_event("quiz_run", client, country, lang, "informatica", result["passed"] == result["total"])
+        _save_history(body, quiz_id, result["passed"], result["total"], [])
+    return JSONResponse(result)
+
+
 def _save_history(body, quiz_id, score, max_points, steps):
     """Scores only (never the solution or the photo), under the hash of the browser's secret token."""
     owner = db.owner_of(body.get("token"))
@@ -365,6 +379,7 @@ app = Starlette(routes=[
     Route("/api/quiz/solution", quiz_solution, methods=["POST"]),
     Route("/api/quiz/check", quiz_check, methods=["POST"]),
     Route("/api/quiz/grade", quiz_grade, methods=["POST"]),
+    Route("/api/quiz/run", quiz_run, methods=["POST"]),
     Route("/api/photo/read", photo_read, methods=["POST"]),
     Route("/api/photo/session", photo_session, methods=["POST"]),
     Route("/api/photo/upload/{code}", photo_upload, methods=["POST"]),

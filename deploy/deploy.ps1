@@ -48,6 +48,8 @@ if [ -f /tmp/bacbuddy-crops.tar ]; then rm -rf index/crops && tar -xf /tmp/bacbu
 .venv/bin/pip install -q --upgrade pip
 .venv/bin/pip install -q -r requirements.txt
 chown -R bacbuddy:bacbuddy $AppDir
+# The C++ judge for "write the program" problems: a separate locked service (deploy/judge).
+bash $AppDir/deploy/judge/install.sh
 # Download the local search model once (about 1 GB) so the first visitor doesn't wait for it.
 sudo -u bacbuddy .venv/bin/python -c "from app import embeddings as e; e.enabled() and e.embed_query('test'); print('search model:', e.describe())"
 systemctl restart bacbuddy

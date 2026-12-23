@@ -115,6 +115,16 @@
   .hscore { font-weight: 800; } .hscore.full { color: var(--good); } .hscore.mid { color: #ffcc33; } .hscore.zero { color: var(--bad); }
   .kind { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 8px; font-size: 13.5px;
           background: var(--panel-2); border: 1px solid var(--line); }
+  .kind-program { border-color: #b388ff; }
+  .code { width: 100%; min-height: 260px; margin-top: 12px; background: #0b1020; color: var(--text); border: 1px solid var(--line);
+          border-radius: 10px; padding: 10px 12px; font: 14px/1.45 ui-monospace, Consolas, "Courier New", monospace; tab-size: 4; resize: vertical; }
+  .code:focus { outline: none; border-color: var(--blue); }
+  .tests { margin-top: 12px; display: grid; gap: 6px; }
+  .test { padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); font-size: 14px; }
+  .test.ok { border-color: var(--good); } .test.no { border-color: var(--bad); }
+  .test pre, .cerr { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.4 ui-monospace, Consolas, monospace;
+          background: #0b1020; border-radius: 6px; padding: 6px 8px; }
+  .cerr { color: #ff9e9e; max-height: 260px; overflow: auto; }
   .kind-grila { border-color: var(--blue); } .kind-redactare { border-color: var(--accent); } .kind-raspuns { border-color: var(--good); }
   .soon { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 6px; color: var(--muted); }
   .orig { margin-top: 10px; } .orig summary { cursor: pointer; color: var(--muted); font-size: 13.5px; }
@@ -272,14 +282,24 @@ const T = {
     privacyPhoto: "Poza nu se salvează: e citită și ștearsă imediat.",
     kinds: { grila: ["🔘 Grilă", "alegi varianta corectă: scrii doar litera"],
              raspuns: ["🎯 Răspuns final", "scrii doar rezultatul"],
-             redactare: ["✍️ Rezolvare completă", "scrii toți pașii; se corectează pe etape, după barem"] },
+             redactare: ["✍️ Rezolvare completă", "scrii toți pașii; se corectează pe etape, după barem"],
+             program: ["💻 Program C/C++", "scrii programul; îl compilăm și îl rulăm pe teste"] },
+    codePh: "Scrie aici programul C/C++…", runTests: "▶ Compilează și rulează testele",
+    testsPassed: (p, n) => `${p}/${n} teste trecute`, allPassed: "Toate testele au trecut!",
+    compileErr: "Programul nu se compilează. Mesajul compilatorului:", testN: (n) => `Testul ${n}`,
+    tIn: "Date de intrare", tExp: "Trebuia să afișeze", tGot: "Programul tău a afișat", tEmpty: "(nimic)",
+    tStatus: { time: "⏱️ a depășit timpul (o buclă care nu se mai oprește?)", memory: "💾 a folosit prea multă memorie",
+               output: "📜 a afișat prea mult", error: "💥 s-a oprit cu o eroare (de ex. împărțire la 0)" },
+    runsLeft: (n) => `${n} rulări rămase`, noRuns: "Ai folosit toate rulările pentru problema asta.",
+    judgeOff: "Verificarea programelor nu e disponibilă acum. Încearcă mai târziu.", busy: "Sunt multe programe în coadă. Încearcă din nou peste câteva secunde.",
+    tooLong: "Programul e prea lung.", programNote: "Verificare prin rulare: arată dacă programul face ce cere algoritmul. Baremul oficial punctează și structurile folosite.",
     boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
     linePh: "Scrie aici un rând din rezolvare…",
     boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
     myHistory: "📒 Istoricul meu", historyEmpty: "Încă nu ai rezolvat nicio problemă aici. Punctajele apar după prima corectare.",
     historyTitle: "Istoricul tău", historyNote: "Doar punctajele, în acest browser. Rezolvările și pozele nu se păstrează.",
     historySummary: (n, p) => `${n} probleme · ${p}% din punctaje`, attemptsN: (n) => n === 1 ? "1 încercare" : `${n} încercări`,
-    kindShort: { grila: "grilă", raspuns: "răspuns", redactare: "redactare" },
+    kindShort: { grila: "grilă", raspuns: "răspuns", redactare: "redactare", program: "program" },
     deleteData: "🗑️ Șterge datele mele",
     deleteConfirm: "Ștergi definitiv istoricul punctajelor și statisticile acestui browser? Scorul, centura și problemele văzute se șterg și ele. Nu se poate anula.",
     deleted: "Gata, datele tale au fost șterse.",
@@ -327,14 +347,24 @@ const T = {
     privacyPhoto: "Your photo is not saved: it is read and deleted right away.",
     kinds: { grila: ["🔘 Multiple choice", "pick the right option: type only the letter"],
              raspuns: ["🎯 Final answer", "type only the result"],
-             redactare: ["✍️ Full solution", "write every step; graded step by step against the barem"] },
+             redactare: ["✍️ Full solution", "write every step; graded step by step against the barem"],
+             program: ["💻 C/C++ program", "write the program; we compile it and run it on tests"] },
+    codePh: "Write your C/C++ program here…", runTests: "▶ Compile and run the tests",
+    testsPassed: (p, n) => `${p}/${n} tests passed`, allPassed: "All tests passed!",
+    compileErr: "The program does not compile. The compiler says:", testN: (n) => `Test ${n}`,
+    tIn: "Input", tExp: "Expected output", tGot: "Your program printed", tEmpty: "(nothing)",
+    tStatus: { time: "⏱️ took too long (a loop that never stops?)", memory: "💾 used too much memory",
+               output: "📜 printed too much", error: "💥 stopped with an error (e.g. division by 0)" },
+    runsLeft: (n) => `${n} runs left`, noRuns: "You have used all the runs for this problem.",
+    judgeOff: "Program checking is not available right now. Please try later.", busy: "Many programs are waiting. Try again in a few seconds.",
+    tooLong: "The program is too long.", programNote: "Checked by running it: it shows whether the program does what the algorithm does. The official barem also gives points for the structures used.",
     boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
     linePh: "Write one line of your solution here…",
     boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
     myHistory: "📒 My history", historyEmpty: "You have not solved any problem here yet. Scores appear after your first grading.",
     historyTitle: "Your history", historyNote: "Scores only, in this browser. Solutions and photos are not kept.",
     historySummary: (n, p) => `${n} problems · ${p}% of points`, attemptsN: (n) => n === 1 ? "1 attempt" : `${n} attempts`,
-    kindShort: { grila: "multiple choice", raspuns: "answer", redactare: "full solution" },
+    kindShort: { grila: "multiple choice", raspuns: "answer", redactare: "full solution", program: "program" },
     deleteData: "🗑️ Delete my data",
     deleteConfirm: "Permanently delete the score history and statistics of this browser? Your score, belt and seen problems are deleted too. This cannot be undone.",
     deleted: "Done, your data has been deleted.",
@@ -642,7 +672,7 @@ async function newQuiz() {
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
       ${r.hint ? `<button class="btn ghost" id="hint-btn" style="margin-top:6px">${t.showHint}</button>
         <div class="hint hidden" id="hint-box"><strong>${t.hint}:</strong> ${render(r.hint, "q", false)}</div>` : ""}
-      ${r.graded ? gradedHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(r.kind === "grila" ? t.yourLetter : t.yourAnswer)}">
+      ${r.graded ? gradedHtml(r, t) : r.kind === "program" ? programHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(r.kind === "grila" ? t.yourLetter : t.yourAnswer)}">
         <button class="btn" id="check-btn">${t.check}</button></div>`
         : `<p class="muted">${t.notCheckable}</p>`}
       <div id="verdict"></div>
@@ -661,6 +691,7 @@ async function newQuiz() {
       $("add-line").onclick = () => addLine("", null, true);
       setupBoard();
     }
+    if (r.kind === "program") setupProgram();
     if (r.checkable) {
       $("check-btn").onclick = checkAnswer;
       $("quiz-answer").addEventListener("keydown", e => { if (e.key === "Enter") checkAnswer(); });
@@ -693,6 +724,66 @@ async function checkAnswer() {
     addPoints(delta);
     btn.remove();
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
+}
+
+// ---------- "write the program" problems: compiled and run on tests by the judge ----------
+const CODE_START = "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    \n    return 0;\n}\n";
+function programHtml(r, t) {
+  if (!r.judge) return `<p class="muted">${t.judgeOff}</p>`;
+  return `<p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
+    <div class="hint hidden" id="hint-box"></div>
+    <textarea id="code-text" class="code" maxlength="20000" spellcheck="false" autocapitalize="off" autocomplete="off"
+      placeholder="${esc(t.codePh)}">${esc(CODE_START)}</textarea>
+    <div class="row" style="margin-top:8px"><span class="muted" style="font-size:13px">${t.programNote}</span>
+      <span class="grow"></span><button class="btn" id="run-btn">${t.runTests}</button></div>`;
+}
+function setupProgram() {
+  const ta = $("code-text"); if (!ta) return;
+  $("run-btn").onclick = runProgram;
+  ta.addEventListener("keydown", (e) => {       // Tab indents instead of leaving the box; Ctrl+Enter runs
+    if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); }
+    else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runProgram(); }
+  });
+  const pos = CODE_START.indexOf("    \n    return"); ta.focus(); ta.setSelectionRange(pos + 4, pos + 4);
+}
+async function runProgram() {
+  const btn = $("run-btn"), box = $("verdict"), ta = $("code-text"), t = T[lang];
+  if (!ta.value.trim()) { ta.focus(); return; }
+  btn.disabled = true; loading(box);
+  try {
+    const r = await post("/api/quiz/run", { quiz_id: currentQuiz.quiz_id, source: ta.value, token });
+    if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noRuns
+      : r.error === "busy" ? t.busy : r.error === "too_long" ? t.tooLong : r.error === "judge_unavailable" || r.error === "judge_failed" ? t.judgeOff : t.errGeneric);
+    let detail = "";
+    if (r.first_full) {
+      let delta = r.attempt === 1 ? 10 : r.attempt <= 3 ? 6 : 4;
+      if (hintUsed) delta = Math.min(delta, 4);
+      score.streak += 1; detail = `+${delta}`;
+      if (score.streak % 3 === 0) { delta += 5; detail += ` · +5 ${t.streakBonus} 🔥`; }
+      addPoints(delta);
+    }
+    const full = r.compiled && r.passed === r.total;
+    const show = (x) => x && x.trim() ? esc(x) : `<span class="muted">${t.tEmpty}</span>`;
+    const testHtml = (x, i) => `<div class="test ${x.ok ? "ok" : "no"}"><strong>${x.ok ? "✅" : "❌"} ${t.testN(i + 1)}</strong>
+      ${x.ok ? `<span class="muted"> · ${esc(x.in)}</span>` : `${x.status !== "ok" ? ` · ${t.tStatus[x.status] || x.status}` : ""}
+        <div class="muted" style="margin-top:6px">${t.tIn}</div><pre>${show(x.in)}</pre>
+        <div class="muted">${t.tExp}</div><pre>${show(x.expected)}</pre>
+        <div class="muted">${t.tGot}</div><pre>${show(x.got)}</pre>`}</div>`;
+    box.innerHTML = !r.compiled
+      ? `<div class="verdict no">❌ ${t.compileErr}<pre class="cerr">${esc(r.compile_error)}</pre></div>`
+      : `<div class="verdict ${full ? "ok" : r.passed ? "mid" : "no"}"><span class="big">${t.testsPassed(r.passed, r.total)}</span>
+          ${full ? "✅ " + t.allPassed : ""} ${detail ? `<span>${detail}</span>` : ""}</div>
+        <div class="tests">${r.tests.map(testHtml).join("")}</div>`;
+    if (!full && r.attempts_left > 0) box.innerHTML += `<p class="muted" style="margin-top:8px">${t.runsLeft(r.attempts_left)}</p>`;
+    if (r.hint_unlocked && r.hint) {
+      const hb = $("hint-box");
+      if (hb.classList.contains("hidden")) { hb.innerHTML = `<strong>${t.hint}:</strong> ${render(r.hint, "q", false)}`; renderMath(hb); hb.classList.remove("hidden"); hintUsed = true; }
+      const lock = $("hint-lock"); if (lock) lock.remove();
+    } else if (!full) {
+      const lock = $("hint-lock"); if (lock) lock.textContent = t.hintLeft(Math.max(1, currentQuiz.hint_after - r.misses));
+    }
+    if (r.attempts_left <= 0) btn.remove(); else { btn.disabled = false; if (!full) btn.textContent = t.tryAgain; }
+  } catch (e) { showError(box, e.message); btn.disabled = false; }
 }
 
 // ---------- full-solution grading (problems with official barem steps) ----------
@@ -969,8 +1060,8 @@ async function toggleHistory() {
       <div class="hist">${items.map(x => {
         const cls = x.score === x.max ? "full" : x.score > 0 ? "mid" : "zero";
         return `<div class="hrow"><span class="hdate">${esc(date(x.ts))}</span>
-          <span class="hlabel">${esc(x.label)} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
-          <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : (x.score ? "✅" : "❌")}</span></div>`;
+          <span class="hlabel">${esc(x.label)} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" || x.kind === "program" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
+          <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : x.kind === "program" ? `${x.score}/${x.max} ✓` : (x.score ? "✅" : "❌")}</span></div>`;
       }).join("")}</div>`;
   } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }

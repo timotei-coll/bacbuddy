@@ -1,0 +1,14 @@
+# BacBuddy judge: the app (user bacbuddy) sends one C++ program per connection.
+[Unit]
+Description=BacBuddy C++ judge socket
+
+[Socket]
+ListenStream=/run/bacbuddy-judge.sock
+SocketUser=bacbuddy
+SocketGroup=bacbuddy
+SocketMode=0600
+Accept=yes
+MaxConnections=4
+
+[Install]
+WantedBy=sockets.target

@@ -245,30 +245,7 @@ def _auto(ro: str) -> str:
     return ""
 
 
-# Pseudocode keywords: Romanian -> English (the usual English pseudocode words).
-# Longest phrases first; quoted strings in code are never touched.
-KEYWORDS = [("până când", "until"), ("cât timp", "while"), ("execută", "do"), ("repetă", "repeat"),
-            ("pentru", "for"), ("dacă", "if"), ("atunci", "then"), ("altfel", "else"),
-            ("citește", "read"), ("scrie", "write")]
-LOGIC = [("sau", "or"), ("și", "and")]        # only on pseudocode lines that already have a keyword
-_KW_RE = [(re.compile(r"(?<![\wăâîșț])" + re.escape(ro).replace(r"\ ", r"\s+") + r"(?![\wăâîșț])"), en)
-          for ro, en in KEYWORDS]
-_LOGIC_RE = [(re.compile(r"(?<![\wăâîșț])" + ro + r"(?![\wăâîșț])"), en) for ro, en in LOGIC]
-
-
-def kw_text(s: str, logic=False) -> str:
-    """Romanian pseudocode keywords of s in English, outside "quoted strings"."""
-    parts = re.split(r'("[^"]*")', s.replace("ş", "ș").replace("ţ", "ț"))
-    for i in range(0, len(parts), 2):
-        p, hit = parts[i], False
-        for rx, en in _KW_RE:
-            p, n = rx.subn(en, p)
-            hit = hit or n > 0
-        if logic and hit:
-            for rx, en in _LOGIC_RE:
-                p = rx.sub(en, p)
-        parts[i] = p
-    return "".join(parts)
+from app.pseudo_en import kw_text   # noqa: E402  (pseudocode keywords in English)
 
 
 def kw_markup(s: str) -> str:
