@@ -1607,6 +1607,519 @@
      "en": "$V=\\pi\\int_2^3 f^2(x)\\,dx$ and $\\frac{(x-2)^2}{(x-2)^2+1}=1-\\frac{1}{(x-2)^2+1}$ (an $\\arctan$ appears)."
     }
    }
+  },
+  "b122763b08fa": {
+   "ref": "matematica/04_2026_speciala/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$a_2=\\frac{a_1+a_3}{2}=\\frac{6+30}{2}=$",
+     "en": "$a_2=\\frac{a_1+a_3}{2}=\\frac{6+30}{2}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{36}{2}=18$",
+     "en": "$=\\frac{36}{2}=18$"
+    }
+   ]
+  },
+  "6b1766b58500": {
+   "ref": "matematica/04_2026_speciala/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(0)=-1$, $(f\\circ f)(0)=-a-1$, pentru orice număr real $a$",
+     "en": "$f(0)=-1$, $(f\\circ f)(0)=-a-1$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$-a-1=0$, de unde obținem $a=-1$",
+     "en": "$-a-1=0$, which gives $a=-1$"
+    }
+   ]
+  },
+  "ab62f42fba34": {
+   "ref": "matematica/04_2026_speciala/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\log_2\\left(2x^2-4x+3\\right)=\\log_2x^2$, de unde obținem $x^2-4x+3=0$",
+     "en": "$\\log_2\\left(2x^2-4x+3\\right)=\\log_2x^2$, which gives $x^2-4x+3=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$x=1$ sau $x=3$, care convin",
+     "en": "$x=1$ or $x=3$, which both satisfy the equation"
+    }
+   ]
+  },
+  "e2a729ded2d9": {
+   "ref": "matematica/04_2026_speciala/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Cifra unităților se poate alege în $3$ moduri",
+     "en": "The units digit can be chosen in $3$ ways"
+    },
+    {
+     "points": 3,
+     "ro": "Pentru fiecare alegere a cifrei unităților, cifra zecilor se poate alege în câte $3$ moduri și, pentru fiecare alegere a cifrei unităților și a cifrei zecilor, cifra sutelor se poate alege în câte $2$ moduri, deci se pot forma $3\\cdot3\\cdot2=18$ numere",
+     "en": "For each choice of the units digit, the tens digit can be chosen in $3$ ways and, for each choice of those two, the hundreds digit in $2$ ways, so $3\\cdot3\\cdot2=18$ numbers can be formed"
+    }
+   ]
+  },
+  "66adc3f8df88": {
+   "ref": "matematica/04_2026_speciala/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\overrightarrow{OA}=6\\vec{i}+4\\vec{j}$, $\\overrightarrow{BC}=(x_C-1)\\vec{i}+(y_C-3)\\vec{j}$",
+     "en": "$\\overrightarrow{OA}=6\\vec{i}+4\\vec{j}$, $\\overrightarrow{BC}=(x_C-1)\\vec{i}+(y_C-3)\\vec{j}$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\overrightarrow{BC}=\\frac{1}{2}\\overrightarrow{OA}$, deci $(x_C-1)\\vec{i}+(y_C-3)\\vec{j}=3\\vec{i}+2\\vec{j}$, de unde obținem $C(4,5)$",
+     "en": "$\\overrightarrow{BC}=\\frac{1}{2}\\overrightarrow{OA}$, so $(x_C-1)\\vec{i}+(y_C-3)\\vec{j}=3\\vec{i}+2\\vec{j}$, which gives $C(4,5)$"
+    }
+   ]
+  },
+  "5481592c2f00": {
+   "ref": "matematica/04_2026_speciala/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\frac{AB}{6}=\\frac{1}{3}$, de unde obținem $AB=2$",
+     "en": "$\\frac{AB}{6}=\\frac{1}{3}$, which gives $AB=2$"
+    },
+    {
+     "points": 3,
+     "ro": "$BC=2\\sqrt{10}$ și, cum $R=\\frac{BC}{2}$, obținem $R=\\sqrt{10}$",
+     "en": "$BC=2\\sqrt{10}$ and, since $R=\\frac{BC}{2}$, we get $R=\\sqrt{10}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, dreptunghic în $A$, cu $AC=6$ și $\\mathrm{tg}C=\\frac{1}{3}$. Arătați că raza cercului circumscris triunghiului $ABC$ este egală cu $\\sqrt{10}$.",
+     "en": "Consider the triangle $ABC$, right-angled at $A$, with $AC=6$ and $\\tan C=\\frac{1}{3}$. Show that the circumradius of triangle $ABC$ equals $\\sqrt{10}$."
+    },
+    "hint": {
+     "ro": "$\\mathrm{tg}C=\\frac{AB}{AC}$ dă $AB$; ipotenuza $BC$ din Pitagora; într-un triunghi dreptunghic $R=\\frac{BC}{2}$.",
+     "en": "$\\tan C=\\frac{AB}{AC}$ gives $AB$; the hypotenuse $BC$ from Pythagoras; in a right triangle $R=\\frac{BC}{2}$."
+    }
+   }
+  },
+  "9daacfffa70f": {
+   "ref": "matematica/04_2026_speciala/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(1)=\\begin{pmatrix}-1&1&0\\\\ 2&0&0\\\\ 0&0&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}-1&1&0\\\\ 2&0&0\\\\ 0&0&-2\\end{vmatrix}=$",
+     "en": "$A(1)=\\begin{pmatrix}-1&1&0\\\\ 2&0&0\\\\ 0&0&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(1)\\right)=\\begin{vmatrix}-1&1&0\\\\ 2&0&0\\\\ 0&0&-2\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=0+0+0-0-0-(-4)=4$",
+     "en": "$=0+0+0-0-0-(-4)=4$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1-2a&a&0\\\\ 2a&1-a&0\\\\ 0&0&1-3a\\end{pmatrix}$, unde $a$ este număr real. Arătați că $\\det\\left(A(1)\\right)=4$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1-2a&a&0\\\\ 2a&1-a&0\\\\ 0&0&1-3a\\end{pmatrix}$, where $a$ is a real number. Show that $\\det\\left(A(1)\\right)=4$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $a=1$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $a=1$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "9c29ceb3af00": {
+   "ref": "matematica/04_2026_speciala/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$A(a)\\cdot A(b)=\\begin{pmatrix}1-2a-2b+4ab+2ab&b-2ab+a-ab&0\\\\ 2a-4ab+2b-2ab&2ab+1-a-b+ab&0\\\\ 0&0&1-3a-3b+9ab\\end{pmatrix}=$",
+     "en": "$A(a)\\cdot A(b)=\\begin{pmatrix}1-2a-2b+4ab+2ab&b-2ab+a-ab&0\\\\ 2a-4ab+2b-2ab&2ab+1-a-b+ab&0\\\\ 0&0&1-3a-3b+9ab\\end{pmatrix}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\begin{pmatrix}1-2(a+b-3ab)&a+b-3ab&0\\\\ 2(a+b-3ab)&1-(a+b-3ab)&0\\\\ 0&0&1-3(a+b-3ab)\\end{pmatrix}=A(a+b-3ab)$, pentru orice numere reale $a$ și $b$",
+     "en": "$=\\begin{pmatrix}1-2(a+b-3ab)&a+b-3ab&0\\\\ 2(a+b-3ab)&1-(a+b-3ab)&0\\\\ 0&0&1-3(a+b-3ab)\\end{pmatrix}=A(a+b-3ab)$, for all real numbers $a$ and $b$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1-2a&a&0\\\\ 2a&1-a&0\\\\ 0&0&1-3a\\end{pmatrix}$, unde $a$ este număr real. Arătați că $A(a)\\cdot A(b)=A(a+b-3ab)$, pentru orice numere reale $a$ și $b$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1-2a&a&0\\\\ 2a&1-a&0\\\\ 0&0&1-3a\\end{pmatrix}$, where $a$ is a real number. Show that $A(a)\\cdot A(b)=A(a+b-3ab)$, for all real numbers $a$ and $b$."
+    },
+    "hint": {
+     "ro": "Înmulțește matricele, apoi scrie fiecare element în funcție de $a+b-3ab$.",
+     "en": "Multiply the matrices, then write each entry in terms of $a+b-3ab$."
+    }
+   }
+  },
+  "7b1d3bf457c6": {
+   "ref": "matematica/04_2026_speciala/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(1)\\cdot A(a)=A(1-2a)$, $2A(4)-A(5)=A(3)$",
+     "en": "$A(1)\\cdot A(a)=A(1-2a)$, $2A(4)-A(5)=A(3)$"
+    },
+    {
+     "points": 3,
+     "ro": "$A(1-2a)=A(3)$, de unde obținem $1-2a=3$, deci $a=-1$",
+     "en": "$A(1-2a)=A(3)$, which gives $1-2a=3$, so $a=-1$"
+    }
+   ]
+  },
+  "829ef637614b": {
+   "ref": "matematica/04_2026_speciala/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(-1)=m(-1)^4-m(-1)^2+(-1)+1=$",
+     "en": "$f(-1)=m(-1)^4-m(-1)^2+(-1)+1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=m-m-1+1=0$, pentru orice număr real nenul $m$",
+     "en": "$=m-m-1+1=0$, for every nonzero real number $m$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Se consideră polinomul $f=mX^4-mX^2+X+1$, unde $m$ este număr real nenul. Arătați că $f(-1)=0$, pentru orice număr real nenul $m$.",
+     "en": "Consider the polynomial $f=mX^4-mX^2+X+1$, where $m$ is a nonzero real number. Show that $f(-1)=0$, for every nonzero real number $m$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $X=-1$; puterile pare ale lui $-1$ sunt $1$.",
+     "en": "Substitute $X=-1$; even powers of $-1$ equal $1$."
+    }
+   }
+  },
+  "dbbfad448f6a": {
+   "ref": "matematica/04_2026_speciala/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(-2)=12m-1$, pentru orice număr real nenul $m$",
+     "en": "$f(-2)=12m-1$, for every nonzero real number $m$"
+    },
+    {
+     "points": 2,
+     "ro": "$12m-1=11$, de unde obținem $m=1$",
+     "en": "$12m-1=11$, which gives $m=1$"
+    }
+   ]
+  },
+  "db4faf37a415": {
+   "ref": "matematica/04_2026_speciala/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$x_1+x_2+x_3+x_4=0$, $x_1x_2x_3+x_1x_2x_4+x_1x_3x_4+x_2x_3x_4=-\\frac{1}{m}$, $x_1x_2x_3x_4=\\frac{1}{m}\\neq0$, pentru orice număr real nenul $m$",
+     "en": "$x_1+x_2+x_3+x_4=0$, $x_1x_2x_3+x_1x_2x_4+x_1x_3x_4+x_2x_3x_4=-\\frac{1}{m}$, $x_1x_2x_3x_4=\\frac{1}{m}\\neq0$, for every nonzero real number $m$"
+    },
+    {
+     "points": 2,
+     "ro": "$m\\left(x_1^3+x_2^3+x_3^3+x_4^3\\right)=m\\left(x_1+x_2+x_3+x_4\\right)-4-\\left(\\frac{1}{x_1}+\\frac{1}{x_2}+\\frac{1}{x_3}+\\frac{1}{x_4}\\right)$, deci $m=-3$",
+     "en": "$m\\left(x_1^3+x_2^3+x_3^3+x_4^3\\right)=m\\left(x_1+x_2+x_3+x_4\\right)-4-\\left(\\frac{1}{x_1}+\\frac{1}{x_2}+\\frac{1}{x_3}+\\frac{1}{x_4}\\right)$, so $m=-3$"
+    }
+   ]
+  },
+  "bee6037a45cb": {
+   "ref": "matematica/04_2026_speciala/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\frac{\\left(e^x+2\\right)(x+1)-\\left(e^x+2x+1\\right)\\cdot1}{(x+1)^2}=$",
+     "en": "$f'(x)=\\frac{\\left(e^x+2\\right)(x+1)-\\left(e^x+2x+1\\right)\\cdot1}{(x+1)^2}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{xe^x+e^x+2x+2-e^x-2x-1}{(x+1)^2}=\\frac{xe^x+1}{(x+1)^2}$, $x\\in(-1,+\\infty)$",
+     "en": "$=\\frac{xe^x+e^x+2x+2-e^x-2x-1}{(x+1)^2}=\\frac{xe^x+1}{(x+1)^2}$, $x\\in(-1,+\\infty)$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{e^x+2x+1}{x+1}$. Arătați că $f'(x)=\\frac{xe^x+1}{(x+1)^2}$, $x\\in(-1,+\\infty)$.",
+     "en": "Consider the function $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{e^x+2x+1}{x+1}$. Show that $f'(x)=\\frac{xe^x+1}{(x+1)^2}$, $x\\in(-1,+\\infty)$."
+    },
+    "hint": {
+     "ro": "Regula câtului: $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$.",
+     "en": "Quotient rule: $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$."
+    }
+   }
+  },
+  "8a3186be9fcf": {
+   "ref": "matematica/04_2026_speciala/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$f(0)=2$, $f'(0)=1$",
+     "en": "$f(0)=2$, $f'(0)=1$"
+    },
+    {
+     "points": 3,
+     "ro": "Ecuația tangentei este $y-f(0)=f'(0)(x-0)$, adică $y=x+2$",
+     "en": "The tangent line is $y-f(0)=f'(0)(x-0)$, that is $y=x+2$"
+    }
+   ]
+  },
+  "098a64a6a69f": {
+   "ref": "matematica/04_2026_speciala/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "Considerând $g:[-1,+\\infty)\\to\\mathbb{R}$, $g(x)=xe^x+1$, obținem $g'(x)=(x+1)e^x\\geq0$, pentru orice $x\\in[-1,+\\infty)$, deci $g$ este crescătoare și, cum $g(-1)=1-\\frac{1}{e}>0$, rezultă că $g(x)>0$, pentru orice $x\\in(-1,+\\infty)$",
+     "en": "Taking $g:[-1,+\\infty)\\to\\mathbb{R}$, $g(x)=xe^x+1$, we get $g'(x)=(x+1)e^x\\geq0$ for every $x\\in[-1,+\\infty)$, so $g$ is increasing and, since $g(-1)=1-\\frac{1}{e}>0$, $g(x)>0$ for every $x\\in(-1,+\\infty)$"
+    },
+    {
+     "points": 2,
+     "ro": "Cum $(x+1)^2>0$, pentru orice $x\\in(-1,+\\infty)$, obținem că $f'(x)>0$, pentru orice $x\\in(-1,+\\infty)$, deci $f$ este strict crescătoare",
+     "en": "Since $(x+1)^2>0$ for every $x\\in(-1,+\\infty)$, $f'(x)>0$ for every $x\\in(-1,+\\infty)$, so $f$ is strictly increasing"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 1,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{e^x+2x+1}{x+1}$. Demonstrați că funcția $f$ este strict crescătoare.",
+     "en": "Consider the function $f:(-1,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{e^x+2x+1}{x+1}$. Prove that the function $f$ is strictly increasing."
+    },
+    "hint": {
+     "ro": "Numitorul lui $f'$ e pozitiv; studiază numărătorul $g(x)=xe^x+1$ cu ajutorul derivatei lui și a valorii $g(-1)$.",
+     "en": "The denominator of $f'$ is positive; study the numerator $g(x)=xe^x+1$ using its derivative and the value $g(-1)$."
+    }
+   }
+  },
+  "63a197720b18": {
+   "ref": "matematica/04_2026_speciala/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^3\\left(f(x)-\\frac{\\ln^2x}{x}\\right)dx=\\int_1^3\\left(6+\\frac{1}{x}\\right)dx=\\left.(6x+\\ln x)\\right|_1^3=$",
+     "en": "$\\int_1^3\\left(f(x)-\\frac{\\ln^2x}{x}\\right)dx=\\int_1^3\\left(6+\\frac{1}{x}\\right)dx=\\left.(6x+\\ln x)\\right|_1^3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=18+\\ln3-6-\\ln1=12+\\ln3$",
+     "en": "$=18+\\ln3-6-\\ln1=12+\\ln3$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 2,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=6+\\frac{1}{x}+\\frac{\\ln^2x}{x}$. Arătați că $\\int_1^3\\left(f(x)-\\frac{\\ln^2x}{x}\\right)dx=12+\\ln3$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=6+\\frac{1}{x}+\\frac{\\ln^2x}{x}$. Show that $\\int_1^3\\left(f(x)-\\frac{\\ln^2x}{x}\\right)dx=12+\\ln3$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_1^3\\left(6+\\frac{1}{x}\\right)dx$; o primitivă este $6x+\\ln x$.",
+     "en": "What remains is $\\int_1^3\\left(6+\\frac{1}{x}\\right)dx$; an antiderivative is $6x+\\ln x$."
+    }
+   }
+  },
+  "22a2d0e18503": {
+   "ref": "matematica/04_2026_speciala/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^e\\left(f(x)-6-\\frac{1}{x}\\right)dx=\\int_1^e\\frac{\\ln^2x}{x}dx=\\int_1^e(\\ln x)'\\cdot\\ln^2x\\,dx=\\left.\\frac{\\ln^3x}{3}\\right|_1^e=$",
+     "en": "$\\int_1^e\\left(f(x)-6-\\frac{1}{x}\\right)dx=\\int_1^e\\frac{\\ln^2x}{x}dx=\\int_1^e(\\ln x)'\\cdot\\ln^2x\\,dx=\\left.\\frac{\\ln^3x}{3}\\right|_1^e=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{\\ln^3e}{3}-\\frac{\\ln^31}{3}=\\frac{1}{3}$",
+     "en": "$=\\frac{\\ln^3e}{3}-\\frac{\\ln^31}{3}=\\frac{1}{3}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=6+\\frac{1}{x}+\\frac{\\ln^2x}{x}$. Arătați că $\\int_1^e\\left(f(x)-6-\\frac{1}{x}\\right)dx=\\frac{1}{3}$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=6+\\frac{1}{x}+\\frac{\\ln^2x}{x}$. Show that $\\int_1^e\\left(f(x)-6-\\frac{1}{x}\\right)dx=\\frac{1}{3}$."
+    },
+    "hint": {
+     "ro": "Rămâne $\\int_1^e\\frac{\\ln^2x}{x}dx$; observă că $\\frac{1}{x}=(\\ln x)'$.",
+     "en": "What remains is $\\int_1^e\\frac{\\ln^2x}{x}dx$; note that $\\frac{1}{x}=(\\ln x)'$."
+    }
+   }
+  },
+  "85939a737e3b": {
+   "ref": "matematica/04_2026_speciala/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/04_2026_speciala_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$g(x)=\\frac{1}{x^2}+\\frac{\\ln^2x}{x^2}$, $x\\in(0,+\\infty)\\Rightarrow\\mathcal{A}=\\int_1^e\\left|g(x)\\right|dx=\\left.-\\frac{1}{x}\\right|_1^e-\\int_1^e\\left(\\frac{1}{x}\\right)'\\ln^2x\\,dx=$",
+     "en": "$g(x)=\\frac{1}{x^2}+\\frac{\\ln^2x}{x^2}$, $x\\in(0,+\\infty)\\Rightarrow\\text{Area}=\\int_1^e\\left|g(x)\\right|dx=\\left.-\\frac{1}{x}\\right|_1^e-\\int_1^e\\left(\\frac{1}{x}\\right)'\\ln^2x\\,dx=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=-\\frac{1}{e}+1-\\left.\\frac{1}{x}\\ln^2x\\right|_1^e-\\left.\\frac{2}{x}(1+\\ln x)\\right|_1^e=3-\\frac{6}{e}$, deci $m\\left(1-\\frac{2}{e}\\right)=3-\\frac{6}{e}$, de unde obținem $m=3$",
+     "en": "$=-\\frac{1}{e}+1-\\left.\\frac{1}{x}\\ln^2x\\right|_1^e-\\left.\\frac{2}{x}(1+\\ln x)\\right|_1^e=3-\\frac{6}{e}$, so $m\\left(1-\\frac{2}{e}\\right)=3-\\frac{6}{e}$, which gives $m=3$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/04_2026_speciala_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=6+\\frac{1}{x}+\\frac{\\ln^2x}{x}$. Determinați numărul real $m$ pentru care aria suprafeței plane delimitate de graficul funcției $g:(0,+\\infty)\\to\\mathbb{R}$, $g(x)=\\frac{f(x)-6}{x}$, axa $Ox$ și dreptele de ecuații $x=1$ și $x=e$ este egală cu $m\\left(1-\\frac{2}{e}\\right)$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=6+\\frac{1}{x}+\\frac{\\ln^2x}{x}$. Find the real number $m$ for which the area of the region bounded by the graph of $g:(0,+\\infty)\\to\\mathbb{R}$, $g(x)=\\frac{f(x)-6}{x}$, the $Ox$ axis and the lines $x=1$ and $x=e$ equals $m\\left(1-\\frac{2}{e}\\right)$."
+    },
+    "hint": {
+     "ro": "$g(x)=\\frac{1}{x^2}+\\frac{\\ln^2x}{x^2}$; integrează $\\frac{\\ln^2x}{x^2}$ prin părți (de două ori), cu $\\frac{1}{x^2}=\\left(-\\frac{1}{x}\\right)'$.",
+     "en": "$g(x)=\\frac{1}{x^2}+\\frac{\\ln^2x}{x^2}$; integrate $\\frac{\\ln^2x}{x^2}$ by parts (twice), with $\\frac{1}{x^2}=\\left(-\\frac{1}{x}\\right)'$."
+    }
+   }
   }
  }
 }
