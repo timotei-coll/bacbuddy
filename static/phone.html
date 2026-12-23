@@ -45,7 +45,7 @@
     <button class="btn hidden" id="send-btn"></button>
     <div id="out"></div>
   </div>
-  <p id="privacy" style="font-size:13px;text-align:center"></p>
+  <p style="font-size:13px;text-align:center"><span id="privacy"></span> <a href="/privacy" id="privacy-link" style="color:#9db6ff"></a></p>
 </div>
 <script>
 const T = {
@@ -73,7 +73,7 @@ let lang = (navigator.language || "").startsWith("ro") ? "ro" : "en", blob = nul
 function texts() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  $("title").textContent = t.title; $("intro").textContent = t.intro; $("privacy").textContent = t.privacy;
+  $("title").textContent = t.title; $("intro").textContent = t.intro; $("privacy").textContent = t.privacy; $("privacy-link").textContent = lang === "ro" ? "Confidențialitate" : "Privacy";
   $("take-btn").textContent = blob ? t.retake : t.take; $("send-btn").textContent = t.send;
 }
 function say(kind, text) { $("out").innerHTML = `<div class="msg ${kind}">${text}</div>`; }

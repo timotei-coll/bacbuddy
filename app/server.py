@@ -294,9 +294,14 @@ async def stats_page(request):
     return FileResponse(STATIC_DIR / "stats.html")
 
 
+async def privacy_page(request):
+    return FileResponse(STATIC_DIR / "privacy.html")
+
+
 app = Starlette(routes=[
     Route("/", homepage),
     Route("/stats", stats_page),
+    Route("/privacy", privacy_page),
     Route("/api/ask", ask, methods=["POST"]),
     Route("/api/quiz", quiz, methods=["POST"]),
     Route("/api/quiz/solution", quiz_solution, methods=["POST"]),

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BacBuddy · Confidențialitate / Privacy</title>
+<meta name="description" content="What BacBuddy keeps, what it does not keep, and for how long.">
+<style>
+  :root { --bg: #0b1020; --panel: #121a33; --panel-2: #18223f; --line: #26325a; --text: #e8ecf8; --muted: #9aa6c7;
+          --accent: #ffcc33; --accent-ink: #2a2100; --good: #3ccf8e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+         background: var(--bg); line-height: 1.6; }
+  a { color: #9db6ff; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { background: none; border: 0; color: var(--muted); padding: 6px 14px; cursor: pointer; font-weight: 600; }
+  .lang button.on { background: var(--panel-2); color: var(--text); }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 14px; }
+  .card.good { border-color: var(--good); }
+  ul { margin: 6px 0; padding-left: 20px; } li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  td, th { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  [data-l] { display: none; } html[lang="ro"] [data-l="ro"], html[lang="en"] [data-l="en"] { display: revert; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="logo">B</span>BacBuddy</a>
+    <div class="lang" role="group" aria-label="Language"><button id="b-ro">RO</button><button id="b-en">EN</button></div>
+  </header>
+
+  <!-- ===================== ROMÂNĂ ===================== -->
+  <div data-l="ro">
+    <h1>Confidențialitate</h1>
+    <p class="muted">Ultima actualizare: 24 decembrie 2026 · Pe scurt: nu ai cont, nu îți cerem numele sau emailul și nu păstrăm ce scrii sau fotografiezi.</p>
+
+    <div class="card">
+      <h2>Ce păstrăm (statistici)</h2>
+      <p>La fiecare întrebare, problemă, corectare sau poză, salvăm doar:</p>
+      <ul>
+        <li>un <strong>cod anonim</strong> generat la întâmplare de browserul tău (nu e numele, emailul sau IP-ul tău);</li>
+        <li>țara aleasă de tine în josul paginii (dacă ai ales una), limba și materia;</li>
+        <li>tipul acțiunii (întrebare, problemă, corectare, poză), ora și dacă a mers;</li>
+        <li>răspunsul tău la „Ți-a fost util?” (👍 / 👎), dacă apeși.</li>
+      </ul>
+      <p>Din ele facem <a href="/stats">statisticile publice</a> (câte întrebări, din ce țări), fără date despre persoane.</p>
+    </div>
+
+    <div class="card good">
+      <h2>Ce NU păstrăm</h2>
+      <ul>
+        <li><strong>Întrebările</strong> pe care le scrii și <strong>rezolvările</strong> tale: sunt trimise la AI ca să primești răspunsul sau punctajul, apoi nu le salvăm.</li>
+        <li><strong>Pozele</strong> cu rezolvarea: sunt ținute doar în memorie cât le citește AI-ul, apoi șterse. Nu ajung niciodată pe disc.</li>
+        <li>Problema curentă și încercările tale stau câteva ore doar în memoria serverului (ca să știm punctajul și când se deschide indiciul), apoi dispar.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Jurnalele serverului</h2>
+      <p>Serverul notează automat adresa IP și paginile accesate, ca să putem repara erori și opri abuzurile. Aceste jurnale se <strong>șterg automat după 14 zile</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>În browserul tău</h2>
+      <p>Pe dispozitivul tău (localStorage) rămân: codul anonim, scorul și centura, problemele deja văzute, limba și țara. Nu ajung la noi decât codul, limba și țara. Le ștergi oricând din setările browserului („șterge datele site-ului”).</p>
+    </div>
+
+    <div class="card">
+      <h2>Cine ne ajută să funcționăm</h2>
+      <table>
+        <tr><th>Serviciu</th><th>De ce</th><th>Ce vede</th></tr>
+        <tr><td>OpenRouter și modelul AI ales</td><td>răspunsuri, corectare, citirea pozei</td><td>textul sau poza trimisă, fără cod anonim, IP sau țară. Folosim doar furnizori care nu se antrenează pe date.</td></tr>
+        <tr><td>Contabo</td><td>serverul pe care rulează site-ul</td><td>datele de mai sus, stocate pe server</td></tr>
+        <tr><td>Cloudflare</td><td>domeniul bacbuddy.app și emailul de contact</td><td>cererile DNS și emailurile trimise la contact</td></tr>
+        <tr><td>jsDelivr</td><td>încarcă scripturile pentru formule (KaTeX) și tabla de formule (MathLive)</td><td>adresa IP a browserului, ca la orice site care încarcă fișiere</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Cât timp</h2>
+      <ul>
+        <li>Statisticile anonime: cât timp există proiectul.</li>
+        <li>Jurnalele serverului: 14 zile.</li>
+        <li>Pozele, întrebările și rezolvările: nu se păstrează.</li>
+      </ul>
+      <p class="muted">Dacă vom adăuga un istoric al rezolvărilor, îl vom păstra cel mult 12 luni de la ultima folosire și vom actualiza pagina asta înainte.</p>
+    </div>
+
+    <div class="card">
+      <h2>Drepturile tale</h2>
+      <p>Poți cere oricând o copie a datelor legate de codul tău anonim sau ștergerea lor. Scrie-ne la <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>; codul îl găsim împreună (e în browserul tău). Un buton „Șterge datele mele” direct pe site vine în curând.</p>
+      <p class="muted">BacBuddy e un proiect de elev, în dezvoltare. Pagina descrie sincer cum funcționează site-ul acum; o vom actualiza când se schimbă ceva.</p>
+    </div>
+  </div>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <div data-l="en">
+    <h1>Privacy</h1>
+    <p class="muted">Last updated: 24 December 2026 · In short: no account, we never ask for your name or email, and we do not keep what you write or photograph.</p>
+
+    <div class="card">
+      <h2>What we keep (statistics)</h2>
+      <p>For each question, problem, grading or photo we only save:</p>
+      <ul>
+        <li>an <strong>anonymous code</strong> made up at random by your browser (not your name, email or IP address);</li>
+        <li>the country you picked at the bottom of the page (if any), the language and the subject;</li>
+        <li>the kind of action (question, problem, grading, photo), the time, and whether it worked;</li>
+        <li>your answer to “Was this helpful?” (👍 / 👎), if you click it.</li>
+      </ul>
+      <p>These make up the <a href="/stats">public statistics</a> (how many questions, from which countries), with no data about individuals.</p>
+    </div>
+
+    <div class="card good">
+      <h2>What we do NOT keep</h2>
+      <ul>
+        <li>The <strong>questions</strong> you type and your <strong>solutions</strong>: they are sent to the AI so you get an answer or a grade, and then not saved.</li>
+        <li><strong>Photos</strong> of your solution: held in memory only while the AI reads them, then dropped. They never reach the disk.</li>
+        <li>The current problem and your attempts stay a few hours in the server's memory only (for your score and to know when the hint opens), then disappear.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Server logs</h2>
+      <p>The server automatically records the IP address and the pages requested, so we can fix errors and stop abuse. These logs are <strong>deleted automatically after 14 days</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>In your browser</h2>
+      <p>Your device (localStorage) keeps: the anonymous code, your score and belt, the problems you have seen, the language and the country. Only the code, language and country reach us. Clear them any time in your browser settings (“clear site data”).</p>
+    </div>
+
+    <div class="card">
+      <h2>Who helps us run the site</h2>
+      <table>
+        <tr><th>Service</th><th>Why</th><th>What it sees</th></tr>
+        <tr><td>OpenRouter and the chosen AI model</td><td>answers, grading, reading photos</td><td>the text or photo you send, without the anonymous code, IP or country. We only use providers that do not train on data.</td></tr>
+        <tr><td>Contabo</td><td>the server the site runs on</td><td>the data above, stored on the server</td></tr>
+        <tr><td>Cloudflare</td><td>the bacbuddy.app domain and the contact email</td><td>DNS requests and emails sent to the contact address</td></tr>
+        <tr><td>jsDelivr</td><td>serves the scripts for formulas (KaTeX) and the formula board (MathLive)</td><td>your browser's IP address, as with any site that loads files</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>How long</h2>
+      <ul>
+        <li>Anonymous statistics: as long as the project exists.</li>
+        <li>Server logs: 14 days.</li>
+        <li>Photos, questions and solutions: not kept.</li>
+      </ul>
+      <p class="muted">If we add a solution history, it will be kept for at most 12 months after last use, and this page will be updated first.</p>
+    </div>
+
+    <div class="card">
+      <h2>Your rights</h2>
+      <p>You can ask at any time for a copy of the data linked to your anonymous code, or for its deletion. Write to <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>; we will find the code together (it is in your browser). A “Delete my data” button on the site is coming soon.</p>
+      <p class="muted">BacBuddy is a student project in development. This page honestly describes how the site works today; we will update it when anything changes.</p>
+    </div>
+  </div>
+</div>
+<script>
+  let lang = new URLSearchParams(location.search).get("lang");
+  try { lang = lang || localStorage.getItem("bb_lang"); } catch (e) {}
+  lang = lang === "en" || lang === "ro" ? lang : ((navigator.language || "").startsWith("ro") ? "ro" : "en");
+  function set(l) {
+    lang = l; document.documentElement.lang = l;
+    document.getElementById("b-ro").classList.toggle("on", l === "ro");
+    document.getElementById("b-en").classList.toggle("on", l === "en");
+    try { localStorage.setItem("bb_lang", l); } catch (e) {}
+  }
+  document.getElementById("b-ro").onclick = () => set("ro");
+  document.getElementById("b-en").onclick = () => set("en");
+  set(lang);
+</script>
+</body>
+</html>

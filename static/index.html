@@ -227,7 +227,7 @@
         <option>Kenya</option><option>Turkey</option><option>Other</option>
       </select>
     </div>
-    <div><a href="/stats" data-i18n="liveStats"></a> · HackGlobal 2026 · Powered by Vultr</div>
+    <div><a href="/stats" data-i18n="liveStats"></a> · <a href="/privacy" data-i18n="privacyLink"></a> · HackGlobal 2026 · Powered by Vultr</div>
   </footer>
 </div>
 
@@ -243,7 +243,7 @@ const T = {
     openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
     quizIntro: "Primești o problemă dintr-un subiect oficial de Bac. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
     newProblem: "Problemă nouă", hint: "Indiciu", showHint: "Arată indiciul", showBarem: "Arată baremul oficial",
-    fromExam: "Din", whereFrom: "Din ce țară ești? ", liveStats: "📊 Statistici live",
+    fromExam: "Din", whereFrom: "Din ce țară ești? ", liveStats: "📊 Statistici live", privacyLink: "🔒 Confidențialitate",
     pts: "puncte", yourAnswer: "Răspunsul tău final (ex.: 3, x=2, {1,4}, b)", check: "Verifică",
     correct: "Corect!", wrong: "Nu chiar.", officialAnswer: "Răspuns din baremul oficial",
     notCheckable: "Exercițiul ăsta nu are un rezultat de verificat automat. Vezi baremul oficial.",
@@ -291,7 +291,7 @@ const T = {
     openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
     quizIntro: "Get a problem from a real Bac exam paper. Try it, then reveal the official grading scheme from the same session.",
     newProblem: "New problem", hint: "Hint", showHint: "Show hint", showBarem: "Show official grading",
-    fromExam: "From", whereFrom: "Where are you from? ", liveStats: "📊 Live stats",
+    fromExam: "From", whereFrom: "Where are you from? ", liveStats: "📊 Live stats", privacyLink: "🔒 Privacy",
     pts: "points", yourAnswer: "Your final answer (e.g. 3, x=2, {1,4}, b)", check: "Check",
     correct: "Correct!", wrong: "Not quite.", officialAnswer: "Answer from the official grading scheme",
     notCheckable: "This exercise has no final result to check automatically. See the official grading.",
@@ -857,7 +857,7 @@ function fillFromPhoto(text) {
   if (!ta) return;
   ta.value = text;
   setSolutionEnabled(true);
-  $("photo-note").innerHTML = `<p class="hint" style="margin-top:10px">✅ ${t.photoRead}<br><span class="muted">${t.privacyPhoto}</span></p>`;
+  $("photo-note").innerHTML = `<p class="hint" style="margin-top:10px">✅ ${t.photoRead}<br><span class="muted">${t.privacyPhoto} <a href="/privacy" target="_blank" rel="noopener">${t.privacyLink}</a></span></p>`;
   if (boardActive()) { boardSet(text); focusSolution(); }
   else { updatePreview(); $("sol-preview-box").open = true; ta.focus(); }
 }
