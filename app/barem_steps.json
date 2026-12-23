@@ -1064,6 +1064,549 @@
      "en": "$g(x)=\\frac{1}{e^x+2}$; write $\\frac{1}{e^x+2}=\\frac{1}{2}\\left(1-\\frac{e^x}{e^x+2}\\right)$."
     }
    }
+  },
+  "a9e51c71adb4": {
+   "ref": "matematica/03_2026_august/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$q=\\frac{b_2}{b_1}=5$, unde $q$ este rația progresiei geometrice",
+     "en": "$q=\\frac{b_2}{b_1}=5$, where $q$ is the common ratio of the geometric progression"
+    },
+    {
+     "points": 2,
+     "ro": "$b_3=b_1q^2=50$",
+     "en": "$b_3=b_1q^2=50$"
+    }
+   ]
+  },
+  "a3f76c88b39f": {
+   "ref": "matematica/03_2026_august/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$g(2)=2a-1$, $(f\\circ g)(2)=2a-6$, pentru orice număr real $a$",
+     "en": "$g(2)=2a-1$, $(f\\circ g)(2)=2a-6$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$2a-6=2$, de unde obținem $a=4$",
+     "en": "$2a-6=2$, which gives $a=4$"
+    }
+   ]
+  },
+  "11738cf32ee4": {
+   "ref": "matematica/03_2026_august/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\log_8\\left(8x-x^2\\right)=\\log_8(6+x)$, de unde obținem $x^2-7x+6=0$",
+     "en": "$\\log_8\\left(8x-x^2\\right)=\\log_8(6+x)$, which gives $x^2-7x+6=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$x=1$ sau $x=6$, care convin",
+     "en": "$x=1$ or $x=6$, which both satisfy the equation"
+    }
+   ]
+  },
+  "73d46937797e": {
+   "ref": "matematica/03_2026_august/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Cifra unităților se poate alege în $4$ moduri",
+     "en": "The units digit can be chosen in $4$ ways"
+    },
+    {
+     "points": 3,
+     "ro": "Pentru fiecare alegere a cifrei unităților, cifra zecilor se poate alege în câte $5$ moduri, deci se pot forma $4\\cdot5=20$ de numere",
+     "en": "For each choice of the units digit, the tens digit can be chosen in $5$ ways, so $4\\cdot5=20$ numbers can be formed"
+    }
+   ]
+  },
+  "6574e64b8718": {
+   "ref": "matematica/03_2026_august/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$m_{AC}=1$, deci $m_d=1$",
+     "en": "$m_{AC}=1$, so $m_d=1$"
+    },
+    {
+     "points": 2,
+     "ro": "Ecuația dreptei $d$ este $y-2=x-2$, adică $y=x$",
+     "en": "The equation of line $d$ is $y-2=x-2$, that is $y=x$"
+    }
+   ]
+  },
+  "9e075cf344a2": {
+   "ref": "matematica/03_2026_august/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\mathrm{tg}\\frac{\\pi}{6}=\\frac{1}{\\sqrt{3}}$, $\\sin\\frac{\\pi}{2}=1$, $\\sin\\frac{\\pi}{3}=\\frac{\\sqrt{3}}{2}$",
+     "en": "$\\tan\\frac{\\pi}{6}=\\frac{1}{\\sqrt{3}}$, $\\sin\\frac{\\pi}{2}=1$, $\\sin\\frac{\\pi}{3}=\\frac{\\sqrt{3}}{2}$"
+    },
+    {
+     "points": 2,
+     "ro": "$E\\left(\\frac{\\pi}{2}\\right)=3\\cdot\\frac{1}{\\sqrt{3}}+1-2\\cdot\\frac{\\sqrt{3}}{2}=\\sqrt{3}+1-\\sqrt{3}=1$",
+     "en": "$E\\left(\\frac{\\pi}{2}\\right)=3\\cdot\\frac{1}{\\sqrt{3}}+1-2\\cdot\\frac{\\sqrt{3}}{2}=\\sqrt{3}+1-\\sqrt{3}=1$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "I.6",
+    "problem": {
+     "ro": "Se consideră expresia $E(x)=3\\,\\mathrm{tg}\\frac{x}{3}+\\sin x-2\\sin\\frac{2x}{3}$, unde $x\\in\\left(0,\\frac{3\\pi}{2}\\right)$. Arătați că $E\\left(\\frac{\\pi}{2}\\right)=1$.",
+     "en": "Consider the expression $E(x)=3\\tan\\frac{x}{3}+\\sin x-2\\sin\\frac{2x}{3}$, where $x\\in\\left(0,\\frac{3\\pi}{2}\\right)$. Show that $E\\left(\\frac{\\pi}{2}\\right)=1$."
+    },
+    "hint": {
+     "ro": "Pentru $x=\\frac{\\pi}{2}$ apar $\\mathrm{tg}\\frac{\\pi}{6}$, $\\sin\\frac{\\pi}{2}$ și $\\sin\\frac{\\pi}{3}$ — valori din tabel.",
+     "en": "For $x=\\frac{\\pi}{2}$ you get $\\tan\\frac{\\pi}{6}$, $\\sin\\frac{\\pi}{2}$ and $\\sin\\frac{\\pi}{3}$ — table values."
+    }
+   }
+  },
+  "4859907ccefe": {
+   "ref": "matematica/03_2026_august/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(2)=\\begin{pmatrix}1&2&-4\\\\ 2&-1&-2\\\\ 1&-2&0\\end{pmatrix}\\Rightarrow\\det\\left(A(2)\\right)=\\begin{vmatrix}1&2&-4\\\\ 2&-1&-2\\\\ 1&-2&0\\end{vmatrix}=$",
+     "en": "$A(2)=\\begin{pmatrix}1&2&-4\\\\ 2&-1&-2\\\\ 1&-2&0\\end{pmatrix}\\Rightarrow\\det\\left(A(2)\\right)=\\begin{vmatrix}1&2&-4\\\\ 2&-1&-2\\\\ 1&-2&0\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=0+16-4-4-4-0=4$",
+     "en": "$=0+16-4-4-4-0=4$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1&a&-2a\\\\ 2&-1&-a\\\\ 1&-a&0\\end{pmatrix}$ și sistemul de ecuații liniare $\\begin{cases}x+ay-2az=-1\\\\ 2x-y-az=a\\\\ x-ay=a\\end{cases}$, unde $a$ este număr real. Arătați că $\\det\\left(A(2)\\right)=4$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1&a&-2a\\\\ 2&-1&-a\\\\ 1&-a&0\\end{pmatrix}$ and the system of linear equations $\\begin{cases}x+ay-2az=-1\\\\ 2x-y-az=a\\\\ x-ay=a\\end{cases}$, where $a$ is a real number. Show that $\\det\\left(A(2)\\right)=4$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $a=2$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $a=2$ and compute the 3×3 determinant (Sarrus' rule)."
+    }
+   }
+  },
+  "4a9f63d2f096": {
+   "ref": "matematica/03_2026_august/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\begin{cases}x+y-2z=-1\\\\ 2x-y-z=1\\\\ x-y=1\\end{cases}$ și $\\begin{vmatrix}1&1&-2\\\\ 2&-1&-1\\\\ 1&-1&0\\end{vmatrix}=0$",
+     "en": "$\\begin{cases}x+y-2z=-1\\\\ 2x-y-z=1\\\\ x-y=1\\end{cases}$ and $\\begin{vmatrix}1&1&-2\\\\ 2&-1&-1\\\\ 1&-1&0\\end{vmatrix}=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\begin{vmatrix}1&1\\\\ 2&-1\\end{vmatrix}\\neq0$ și $\\begin{vmatrix}1&1&-1\\\\ 2&-1&1\\\\ 1&-1&1\\end{vmatrix}=0$, deci sistemul de ecuații are o infinitate de soluții",
+     "en": "$\\begin{vmatrix}1&1\\\\ 2&-1\\end{vmatrix}\\neq0$ and $\\begin{vmatrix}1&1&-1\\\\ 2&-1&1\\\\ 1&-1&1\\end{vmatrix}=0$, so the system has infinitely many solutions"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1&a&-2a\\\\ 2&-1&-a\\\\ 1&-a&0\\end{pmatrix}$ și sistemul de ecuații liniare $\\begin{cases}x+ay-2az=-1\\\\ 2x-y-az=a\\\\ x-ay=a\\end{cases}$, unde $a$ este număr real. Pentru $a=1$, arătați că sistemul de ecuații are o infinitate de soluții.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1&a&-2a\\\\ 2&-1&-a\\\\ 1&-a&0\\end{pmatrix}$ and the system of linear equations $\\begin{cases}x+ay-2az=-1\\\\ 2x-y-az=a\\\\ x-ay=a\\end{cases}$, where $a$ is a real number. For $a=1$, show that the system of equations has infinitely many solutions."
+    },
+    "hint": {
+     "ro": "Pentru $a=1$ determinantul sistemului este $0$; arată că există un minor principal de ordinul 2 nenul și că determinantul caracteristic este $0$ (sistem compatibil nedeterminat).",
+     "en": "For $a=1$ the system's determinant is $0$; show that a 2×2 principal minor is nonzero and the characteristic determinant is $0$ (consistent, with infinitely many solutions)."
+    }
+   }
+  },
+  "b8596a9f787f": {
+   "ref": "matematica/03_2026_august/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\det\\left(A(a)\\right)=2a^2-2a$; cum $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, obținem că $\\det\\left(A(a)\\right)\\neq0$, deci sistemul de ecuații are soluție unică",
+     "en": "$\\det\\left(A(a)\\right)=2a^2-2a$; since $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, $\\det\\left(A(a)\\right)\\neq0$, so the system has a unique solution"
+    },
+    {
+     "points": 3,
+     "ro": "Pentru $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, $x_0=\\frac{a}{2}$, $z_0=\\frac{1}{2a}$, deci $4x_0z_0=1$, pentru orice $a\\in\\mathbb{R}\\setminus\\{0,1\\}$",
+     "en": "For $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, $x_0=\\frac{a}{2}$, $z_0=\\frac{1}{2a}$, so $4x_0z_0=1$, for every $a\\in\\mathbb{R}\\setminus\\{0,1\\}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "II.1.c",
+    "problem": {
+     "ro": "Se consideră matricea $A(a)=\\begin{pmatrix}1&a&-2a\\\\ 2&-1&-a\\\\ 1&-a&0\\end{pmatrix}$ și sistemul de ecuații liniare $\\begin{cases}x+ay-2az=-1\\\\ 2x-y-az=a\\\\ x-ay=a\\end{cases}$, unde $a$ este număr real. Arătați că, pentru orice $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, sistemul de ecuații are soluție unică $(x_0,y_0,z_0)$ și $4x_0z_0=1$.",
+     "en": "Consider the matrix $A(a)=\\begin{pmatrix}1&a&-2a\\\\ 2&-1&-a\\\\ 1&-a&0\\end{pmatrix}$ and the system of linear equations $\\begin{cases}x+ay-2az=-1\\\\ 2x-y-az=a\\\\ x-ay=a\\end{cases}$, where $a$ is a real number. Show that, for every $a\\in\\mathbb{R}\\setminus\\{0,1\\}$, the system has a unique solution $(x_0,y_0,z_0)$ and $4x_0z_0=1$."
+    },
+    "hint": {
+     "ro": "Calculează $\\det\\left(A(a)\\right)$ în funcție de $a$, apoi află $x_0$ și $z_0$ (de exemplu cu regula lui Cramer).",
+     "en": "Compute $\\det\\left(A(a)\\right)$ in terms of $a$, then find $x_0$ and $z_0$ (e.g. with Cramer's rule)."
+    }
+   }
+  },
+  "4047f9809848": {
+   "ref": "matematica/03_2026_august/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(0)=0^3+0^2+a\\cdot0+8=$",
+     "en": "$f(0)=0^3+0^2+a\\cdot0+8=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=0+0+0+8=8$, pentru orice număr real $a$",
+     "en": "$=0+0+0+8=8$, for every real number $a$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Se consideră polinomul $f=X^3+X^2+aX+8$, unde $a$ este număr real. Arătați că $f(0)=8$, pentru orice număr real $a$.",
+     "en": "Consider the polynomial $f=X^3+X^2+aX+8$, where $a$ is a real number. Show that $f(0)=8$, for every real number $a$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $X=0$ în $f$.",
+     "en": "Substitute $X=0$ in $f$."
+    }
+   }
+  },
+  "b2a08ad7e1cd": {
+   "ref": "matematica/03_2026_august/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(-2)=4-2a$, pentru orice număr real $a$",
+     "en": "$f(-2)=4-2a$, for every real number $a$"
+    },
+    {
+     "points": 2,
+     "ro": "$4-2a=0$, de unde obținem $a=2$",
+     "en": "$4-2a=0$, which gives $a=2$"
+    }
+   ]
+  },
+  "9170ca48b789": {
+   "ref": "matematica/03_2026_august/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "Pentru $\\frac{x_2}{x_1}=2$, cum $x_1+x_2+x_3=-1$ și $x_1x_2x_3=-8$, obținem $3x_1^3+x_1^2-4=0$",
+     "en": "For $\\frac{x_2}{x_1}=2$, since $x_1+x_2+x_3=-1$ and $x_1x_2x_3=-8$, we get $3x_1^3+x_1^2-4=0$"
+    },
+    {
+     "points": 2,
+     "ro": "$(x_1-1)\\left(3x_1^2+4x_1+4\\right)=0$; cum $f$ este polinom de gradul 3 cu coeficienți reali și $x_2=2x_1$, rezultă că $x_1$ este număr real, deci $x_1=1$ și $f(1)=0$, de unde obținem $a=-10$, care convine",
+     "en": "$(x_1-1)\\left(3x_1^2+4x_1+4\\right)=0$; since $f$ is a degree-3 polynomial with real coefficients and $x_2=2x_1$, $x_1$ is real, so $x_1=1$ and $f(1)=0$, which gives $a=-10$, which satisfies the condition"
+    }
+   ]
+  },
+  "22cec14cc1e4": {
+   "ref": "matematica/03_2026_august/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=4x-4-2e^{2x}-(2x-3)\\cdot2e^{2x}=$",
+     "en": "$f'(x)=4x-4-2e^{2x}-(2x-3)\\cdot2e^{2x}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=4(x-1)-4(x-1)e^{2x}=4(x-1)\\left(1-e^{2x}\\right)$, $x\\in\\mathbb{R}$",
+     "en": "$=4(x-1)-4(x-1)e^{2x}=4(x-1)\\left(1-e^{2x}\\right)$, $x\\in\\mathbb{R}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x^2-4x-3-(2x-3)e^{2x}$. Arătați că $f'(x)=4(x-1)\\left(1-e^{2x}\\right)$, $x\\in\\mathbb{R}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x^2-4x-3-(2x-3)e^{2x}$. Show that $f'(x)=4(x-1)\\left(1-e^{2x}\\right)$, $x\\in\\mathbb{R}$."
+    },
+    "hint": {
+     "ro": "Derivează produsul $(2x-3)e^{2x}$ cu regula $(uv)'=u'v+uv'$, unde $\\left(e^{2x}\\right)'=2e^{2x}$.",
+     "en": "Differentiate the product $(2x-3)e^{2x}$ with $(uv)'=u'v+uv'$, where $\\left(e^{2x}\\right)'=2e^{2x}$."
+    }
+   }
+  },
+  "2f7533eeafef": {
+   "ref": "matematica/03_2026_august/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=\\lim\\limits_{x\\to0}\\frac{f'(x)}{\\left(x^2\\right)'}=\\lim\\limits_{x\\to0}\\frac{4(x-1)\\left(1-e^{2x}\\right)}{2x}$",
+     "en": "$\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=\\lim\\limits_{x\\to0}\\frac{f'(x)}{\\left(x^2\\right)'}=\\lim\\limits_{x\\to0}\\frac{4(x-1)\\left(1-e^{2x}\\right)}{2x}$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\lim\\limits_{x\\to0}\\frac{1-e^{2x}}{2x}=-1$, de unde obținem $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=4(-1)(-1)=4$",
+     "en": "$\\lim\\limits_{x\\to0}\\frac{1-e^{2x}}{2x}=-1$, which gives $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=4(-1)(-1)=4$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "III.1.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x^2-4x-3-(2x-3)e^{2x}$. Arătați că $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=4$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x^2-4x-3-(2x-3)e^{2x}$. Show that $\\lim\\limits_{x\\to0}\\frac{f(x)}{x^2}=4$."
+    },
+    "hint": {
+     "ro": "Cazul $\\frac{0}{0}$: aplică regula lui l'Hospital și folosește $\\lim\\limits_{x\\to0}\\frac{e^{2x}-1}{2x}=1$.",
+     "en": "A $\\frac{0}{0}$ case: apply l'Hôpital's rule and use $\\lim\\limits_{x\\to0}\\frac{e^{2x}-1}{2x}=1$."
+    }
+   }
+  },
+  "b51bb177c2fc": {
+   "ref": "matematica/03_2026_august/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=0\\Leftrightarrow x=0$ sau $x=1$; pentru orice $x\\in(-\\infty,0]$, $f'(x)\\leq0$, deci $f$ este descrescătoare pe $(-\\infty,0]$, pentru orice $x\\in[0,1]$, $f'(x)\\geq0$, deci $f$ este crescătoare pe $[0,1]$ și, pentru orice $x\\in(1,+\\infty)$, $f'(x)<0$, deci $f$ este strict descrescătoare pe $(1,+\\infty)$",
+     "en": "$f'(x)=0\\Leftrightarrow x=0$ or $x=1$; $f'\\leq0$ on $(-\\infty,0]$, so $f$ is decreasing there; $f'\\geq0$ on $[0,1]$, so $f$ is increasing there; $f'<0$ on $(1,+\\infty)$, so $f$ is strictly decreasing there"
+    },
+    {
+     "points": 2,
+     "ro": "Cum $f(0)=0$, $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$ și $f$ este continuă, obținem că ecuația $f(x)+n=0$ are soluție unică pentru orice număr natural nenul $n$",
+     "en": "Since $f(0)=0$, $\\lim_{x\\to+\\infty}f(x)=-\\infty$ and $f$ is continuous, the equation $f(x)+n=0$ has a unique solution for every nonzero natural number $n$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x^2-4x-3-(2x-3)e^{2x}$. Demonstrați că ecuația $f(x)+n=0$ are soluție unică, pentru orice număr natural nenul $n$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=2x^2-4x-3-(2x-3)e^{2x}$. Prove that the equation $f(x)+n=0$ has a unique solution, for every nonzero natural number $n$."
+    },
+    "hint": {
+     "ro": "Studiază semnul lui $f'$ (din a)), deci monotonia lui $f$; folosește $f(0)=0$ și $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$.",
+     "en": "Study the sign of $f'$ (from a)), hence the monotonicity of $f$; use $f(0)=0$ and $\\lim\\limits_{x\\to+\\infty}f(x)=-\\infty$."
+    }
+   }
+  },
+  "8935d7e3f6ac": {
+   "ref": "matematica/03_2026_august/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_2^4 f(x)\\sqrt{x^2-4x+5}\\,dx=\\int_2^4(x-2)\\,dx=\\left.\\left(\\frac{x^2}{2}-2x\\right)\\right|_2^4=$",
+     "en": "$\\int_2^4 f(x)\\sqrt{x^2-4x+5}\\,dx=\\int_2^4(x-2)\\,dx=\\left.\\left(\\frac{x^2}{2}-2x\\right)\\right|_2^4=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=0-(-2)=2$",
+     "en": "$=0-(-2)=2$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 1,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x-2}{\\sqrt{x^2-4x+5}}$. Arătați că $\\int_2^4 f(x)\\sqrt{x^2-4x+5}\\,dx=2$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x-2}{\\sqrt{x^2-4x+5}}$. Show that $\\int_2^4 f(x)\\sqrt{x^2-4x+5}\\,dx=2$."
+    },
+    "hint": {
+     "ro": "Radicalii se simplifică: $f(x)\\sqrt{x^2-4x+5}=x-2$.",
+     "en": "The roots cancel: $f(x)\\sqrt{x^2-4x+5}=x-2$."
+    }
+   }
+  },
+  "d8d2038a0f11": {
+   "ref": "matematica/03_2026_august/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_1^3 f(x)\\,dx=\\int_1^3\\frac{\\left(x^2-4x+5\\right)'}{2\\sqrt{x^2-4x+5}}dx=\\left.\\sqrt{x^2-4x+5}\\right|_1^3=$",
+     "en": "$\\int_1^3 f(x)\\,dx=\\int_1^3\\frac{\\left(x^2-4x+5\\right)'}{2\\sqrt{x^2-4x+5}}dx=\\left.\\sqrt{x^2-4x+5}\\right|_1^3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\sqrt{2}-\\sqrt{2}=0$",
+     "en": "$=\\sqrt{2}-\\sqrt{2}=0$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x-2}{\\sqrt{x^2-4x+5}}$. Arătați că $\\int_1^3 f(x)\\,dx=0$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x-2}{\\sqrt{x^2-4x+5}}$. Show that $\\int_1^3 f(x)\\,dx=0$."
+    },
+    "hint": {
+     "ro": "$x-2=\\frac{1}{2}\\left(x^2-4x+5\\right)'$, deci o primitivă a lui $f$ este $\\sqrt{x^2-4x+5}$.",
+     "en": "$x-2=\\frac{1}{2}\\left(x^2-4x+5\\right)'$, so an antiderivative of $f$ is $\\sqrt{x^2-4x+5}$."
+    }
+   }
+  },
+  "1c34e04d99c8": {
+   "ref": "matematica/03_2026_august/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/03_2026_august_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$V=\\pi\\int_2^3 f^2(x)\\,dx=\\pi\\int_2^3\\frac{x^2-4x+4}{x^2-4x+5}dx=\\pi\\int_2^3\\left(1-\\frac{1}{(x-2)^2+1}\\right)dx=\\left.\\pi\\left(x-\\mathrm{arctg}(x-2)\\right)\\right|_2^3=$",
+     "en": "$V=\\pi\\int_2^3 f^2(x)\\,dx=\\pi\\int_2^3\\frac{x^2-4x+4}{x^2-4x+5}dx=\\pi\\int_2^3\\left(1-\\frac{1}{(x-2)^2+1}\\right)dx=\\left.\\pi\\left(x-\\arctan(x-2)\\right)\\right|_2^3=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\pi\\left(1-\\frac{\\pi}{4}\\right)$, deci $\\pi\\left(1-\\frac{\\pi}{m}\\right)=\\pi\\left(1-\\frac{\\pi}{4}\\right)$, de unde obținem $m=4$",
+     "en": "$=\\pi\\left(1-\\frac{\\pi}{4}\\right)$, so $\\pi\\left(1-\\frac{\\pi}{m}\\right)=\\pi\\left(1-\\frac{\\pi}{4}\\right)$, which gives $m=4$"
+    }
+   ],
+   "kind": "new",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/03_2026_august_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x-2}{\\sqrt{x^2-4x+5}}$. Determinați numărul real nenul $m$ pentru care volumul corpului obținut prin rotația graficului funcției $g:[2,3]\\to\\mathbb{R}$, $g(x)=f(x)$, în jurul axei $Ox$ este egal cu $\\pi\\left(1-\\frac{\\pi}{m}\\right)$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\frac{x-2}{\\sqrt{x^2-4x+5}}$. Find the nonzero real number $m$ for which the volume of the solid obtained by rotating the graph of $g:[2,3]\\to\\mathbb{R}$, $g(x)=f(x)$, about the $Ox$ axis equals $\\pi\\left(1-\\frac{\\pi}{m}\\right)$."
+    },
+    "hint": {
+     "ro": "$V=\\pi\\int_2^3 f^2(x)\\,dx$ și $\\frac{(x-2)^2}{(x-2)^2+1}=1-\\frac{1}{(x-2)^2+1}$ (apare $\\mathrm{arctg}$).",
+     "en": "$V=\\pi\\int_2^3 f^2(x)\\,dx$ and $\\frac{(x-2)^2}{(x-2)^2+1}=1-\\frac{1}{(x-2)^2+1}$ (an $\\arctan$ appears)."
+    }
+   }
   }
  }
 }
