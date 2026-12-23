@@ -9,7 +9,7 @@ time, memory and file-size limits here.
 Protocol (on the socket): one JSON line in
     {"source": "<C++ code>", "inputs": ["<stdin of test 1>", ...], "time": 1.0}
 and one JSON line out
-    {"compiled": true|false, "compile_error": "...", "runs": [{"out": "...", "status": "ok|time|memory|output|error", "code": 0}]}
+    {"compiled": true|false, "compile_error": "...", "runs": [{"out": "...", "status": "ok|time|memory|output|error|skipped", "code": 0}]}
 The expected outputs never come here: the app compares them.
 """
 import json
@@ -77,8 +77,11 @@ def main():
             msg = "compilation took too long" if timed_out else err
             print(json.dumps({"compiled": False, "compile_error": msg.replace(work + "/", "")[:3000]}), flush=True)
             return
-        runs = []
+        runs, slow = [], 0
         for text in inputs:
+            if slow >= 2:                       # it hangs: don't make the student wait for every test
+                runs.append({"out": "", "status": "skipped", "code": None})
+                continue
             code, timed_out, out, err = _run(["./prog"], work, text, cpu=int(tlimit) + 1, mem=256 << 20,
                                              fsize=1 << 20, wall=tlimit + 1.0)
             if timed_out or code == -signal.SIGXCPU or code == -signal.SIGKILL:
@@ -93,6 +96,7 @@ def main():
                 status = "error"
             else:
                 status = "ok"
+            slow += status == "time"
             runs.append({"out": out, "status": status, "code": code})
         print(json.dumps({"compiled": True, "runs": runs}), flush=True)
 
