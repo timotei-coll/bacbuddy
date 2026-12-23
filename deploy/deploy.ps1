@@ -10,8 +10,6 @@ param(
     [string]$AppDir = "/opt/bacbuddy"
 )
 $ErrorActionPreference = "Stop"
-# Pipe text to ssh as UTF-8 without a BOM (Windows PowerShell adds one by default, which breaks bash).
-$OutputEncoding = New-Object System.Text.UTF8Encoding $false
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 foreach ($f in "index/chunks.json", "index/exam_pages.json", "index/vectors.npy", "index/vectors_meta.json") {
@@ -44,9 +42,17 @@ chown -R bacbuddy:bacbuddy $AppDir
 # Download the local search model once (about 1 GB) so the first visitor doesn't wait for it.
 sudo -u bacbuddy .venv/bin/python -c "from app import embeddings as e; e.enabled() and e.embed_query('test'); print('search model:', e.describe())"
 systemctl restart bacbuddy
-sleep 5
+for i in `$(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 2; done
+echo
 systemctl is-active bacbuddy
-curl -s http://127.0.0.1:8000/health
+rm -f /tmp/bacbuddy-deploy.sh
 "@
-$remote -replace "`r", "" | ssh $Server "bash -s"
+# Written to a file (LF, no BOM) and run with bash: piping text into ssh from Windows
+# PowerShell adds a byte-order mark that breaks the first line.
+$script = Join-Path $env:TEMP "bacbuddy-deploy.sh"
+[System.IO.File]::WriteAllText($script, ($remote -replace "`r", ""), (New-Object System.Text.UTF8Encoding $false))
+scp -q $script "${Server}:/tmp/bacbuddy-deploy.sh"
+Remove-Item $script
+ssh $Server "bash /tmp/bacbuddy-deploy.sh"
+if ($LASTEXITCODE -ne 0) { throw "Deploy failed on the server (exit $LASTEXITCODE)" }
 Write-Host "`n==> Deployed $commit"
