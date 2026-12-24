@@ -875,7 +875,7 @@ async function runProgram() {
       addPoints(delta);
     }
     if (r.practice) detail = t.practice;
-    const full = r.compiled && r.passed === r.total;
+    const full = r.full !== undefined ? r.full : r.compiled && r.passed === r.total;
     const show = (x) => x && x.trim() ? esc(x) : `<span class="muted">${t.tEmpty}</span>`;
     const testHtml = (x, i) => `<div class="test ${x.ok ? "ok" : "no"}"><strong>${x.ok ? "✅" : "❌"} ${t.testN(i + 1)}</strong>
       ${x.ok ? `<span class="muted"> · ${esc(x.in.length > 80 ? x.in.slice(0, 80) + " …" : x.in)}</span>` : `${x.status !== "ok" ? ` · ${t.tStatus[x.status] || x.status}` : ""}

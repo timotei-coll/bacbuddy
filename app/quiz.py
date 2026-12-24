@@ -329,8 +329,12 @@ def run_program(quiz_id: str, source: str) -> dict:
             result["rubric"] = program_check.rubric(item, str(source), result)
             if item.get("mode") == "function" and not result["compiled"]:
                 result["missing_func"] = "" if re.search(r"\b" + re.escape(item["func"]) + r"\s*\(", str(source)) else item["func"]
-        full = result["passed"] == result["total"]
-        result["first_full"] = full and quiz["best"] < result["total"] and not quiz.get("solution_seen")
+        rb = result.get("rubric")
+        # solved = full barem points when the item has a barem (all tests passing is not enough:
+        # e.g. the given algorithm copied unchanged, or a solution that breaks a requirement)
+        full = bool(result["compiled"]) and (rb["score"] == rb["max"] if rb else result["passed"] == result["total"])
+        result["full"] = full
+        result["first_full"] = full and not quiz.get("solved") and not quiz.get("solution_seen")
         quiz["best"] = max(quiz["best"], result["passed"])
         quiz["last"] = str(source)[:3000]
         if result.get("rubric"):

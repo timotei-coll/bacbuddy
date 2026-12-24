@@ -450,9 +450,12 @@ def run_pseudo(item: dict, source: str) -> dict:
     passed = sum(x["ok"] for x in out)
     total = len(out)
     lines = []
+    # the barem gives the 3p only for "the sequence obtained by replacing" the loop: the algorithm
+    # copied unchanged runs right on every test, but earns only the global-correctness point
+    replaced = _structure_ok(prog.loops, item["loops"])
     for ro, en, pts, check in item["rubric"]:
-        got = (pts if _structure_ok(prog.loops, item["loops"]) else 0) if check == "structure" else \
-            (pts * passed // total if check == "tests" else (pts if passed == total else 0))
+        got = (pts if replaced else 0) if check == "structure" else \
+            ((pts * passed // total if replaced else 0) if check == "tests" else (pts if passed == total else 0))
         lines.append({"ro": ro, "en": en, "got": got, "max": pts})
     return {"compiled": True, "compile_error": "", "passed": passed, "total": total, "tests": out, "pseudo": True,
             "rubric": {"lines": lines, "score": sum(x["got"] for x in lines), "max": sum(x["max"] for x in lines)}}
@@ -611,7 +614,7 @@ def check_exact(key: str, answer: str, lang: str) -> dict:
     spec, t = EXACT[key], CHECK_TEXT[lang]
     if spec.get("check") == "euler":
         text = str(answer)
-        pairs = re.findall(r"[\[(]\s*(\d)\s*,\s*(\d)\s*[\])]", text) + re.findall(r"\b(\d)\s*-\s*(\d)\b", text)
+        pairs = re.findall(r"[\[(]\s*(\d)\s*[,; ]\s*(\d)\s*[\])]", text) + re.findall(r"\b(\d)\s*-\s*(\d)\b", text)
         edges = {tuple(sorted((int(a), int(b)))) for a, b in pairs if a != b}
         given = re.search(r"\{\s*(\d(?:\s*,\s*\d)*)\s*\}", text)       # {1,2,3}: the set of nodes
         nodes = set(map(int, re.findall(r"\d", given.group(1)))) if given else {v for e in edges for v in e}
