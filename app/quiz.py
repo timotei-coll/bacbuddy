@@ -19,7 +19,7 @@ import time
 import uuid
 from pathlib import Path
 
-from app import grader, info_ii, judge, llm, program_check
+from app import chapters, grader, info_ii, judge, llm, program_check
 from app.pseudo_en import problem_text as _en_pseudocode
 from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source, cite_pages
 from app.text_utils import strip_diacritics
@@ -248,6 +248,7 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
                          "best": 0, "ref": ref, "lang": lang,
                          # for the student's score history (shown as e.g. "Matematică, 2024, august · II.2.c")
                          "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
+                         "chapter": chapters.of(item["subject"], item.get("item", ""), item["problem"]["ro"]),
                          "subject": item["subject"], "limit": MAX_ATTEMPTS if graded else ANSWER_TRIES["grila" if item.get("options") else "raspuns"],
                          "kind": "grila" if item.get("options") else ("redactare" if graded else "raspuns")})
     return {
@@ -282,6 +283,7 @@ def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
                          "hint": item["hint"][lang], "problem_id": item["id"], "graded": False, "program": True,
                          "attempts": 0, "misses": 0, "best": 0, "best_score": 0, "ref": ref, "lang": lang, "limit": MAX_RUNS,
                          "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
+                         "chapter": chapters.of(item["subject"], item.get("item", ""), item["problem"]["ro"]),
                          "subject": item["subject"], "kind": "program"})
     return {
         "quiz_id": quiz_id, "exercise_key": item["id"], "remaining": max(0, len(fresh) - 1),
@@ -350,7 +352,8 @@ def history_info(quiz_id: str):
         if not quiz:
             return None
         return {"label": quiz.get("label", ""), "subject": quiz.get("subject", ""),
-                "kind": quiz.get("kind", ""), "attempts": quiz.get("attempts", 0) or 1}
+                "kind": quiz.get("kind", ""), "attempts": quiz.get("attempts", 0) or 1,
+                "chapter": quiz.get("chapter", ""), "hint": bool(quiz.get("hint_used"))}
 
 
 def problem_of(quiz_id: str):

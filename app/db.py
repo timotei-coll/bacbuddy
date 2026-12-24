@@ -27,6 +27,10 @@ def _connect():
         kind TEXT, score INTEGER, max INTEGER, steps TEXT, attempts INTEGER,
         PRIMARY KEY (owner, quiz_id))""")
     conn.execute("CREATE INDEX IF NOT EXISTS history_last ON history (owner, ts_last)")
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(history)")}
+    if "chapter" not in cols:          # added for the progress panel (older rows have none)
+        conn.execute("ALTER TABLE history ADD COLUMN chapter TEXT DEFAULT ''")
+        conn.execute("ALTER TABLE history ADD COLUMN hint INTEGER DEFAULT 0")
     return conn
 
 
@@ -43,20 +47,20 @@ def owner_of(token) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def save_score(owner, quiz_id, label, subject, kind, score, max_points, steps, attempts):
+def save_score(owner, quiz_id, label, subject, kind, score, max_points, steps, attempts, chapter="", hint=False):
     if not owner:
         return
     now = time.time()
     with _lock:
         _conn.execute(
-            """INSERT INTO history (owner, quiz_id, ts_first, ts_last, label, subject, kind, score, max, steps, attempts)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?)
+            """INSERT INTO history (owner, quiz_id, ts_first, ts_last, label, subject, kind, score, max, steps, attempts, chapter, hint)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(owner, quiz_id) DO UPDATE SET ts_last=excluded.ts_last,
                    score=MAX(history.score, excluded.score),
                    steps=CASE WHEN excluded.score >= history.score THEN excluded.steps ELSE history.steps END,
-                   attempts=excluded.attempts""",
+                   attempts=excluded.attempts, hint=MAX(history.hint, excluded.hint)""",
             (owner, quiz_id[:64], now, now, label[:120], subject[:20], kind[:12], int(score),
-             int(max_points), json.dumps(steps)[:400], int(attempts)))
+             int(max_points), json.dumps(steps)[:400], int(attempts), str(chapter)[:24], int(bool(hint))))
         _conn.commit()
 
 
@@ -69,6 +73,19 @@ def history(owner) -> list:
             "WHERE owner=? ORDER BY ts_last DESC LIMIT ?", (owner, HISTORY_SHOWN)).fetchall()
     return [{"ts": r[0], "label": r[1], "subject": r[2], "kind": r[3], "score": r[4], "max": r[5],
              "steps": json.loads(r[6] or "[]"), "attempts": r[7]} for r in rows]
+
+
+def progress(owner) -> list:
+    """Per (subject, chapter): exercises tried, average share of the points (best try of each),
+    solved fully, with the hint. Rows saved before chapters existed come with chapter ''."""
+    if not owner:
+        return []
+    with _lock:
+        rows = _conn.execute(
+            "SELECT subject, chapter, COUNT(*), AVG(CAST(score AS REAL) / max), SUM(score >= max), SUM(hint) "
+            "FROM history WHERE owner=? AND max > 0 GROUP BY subject, chapter", (owner,)).fetchall()
+    return [{"subject": r[0], "chapter": r[1] or "", "n": r[2], "avg": round(r[3] or 0, 3),
+             "solved": r[4] or 0, "hint": r[5] or 0} for r in rows]
 
 
 def delete_data(owner, client) -> dict:

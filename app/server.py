@@ -15,7 +15,7 @@ from starlette.responses import FileResponse, JSONResponse, RedirectResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import db, photos, quiz as quizzes, rag
+from app import chapters, db, photos, quiz as quizzes, rag
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -165,7 +165,10 @@ async def quiz_check(request):
         return _ai_error(exc)
     if "error" not in result and not result.get("practice"):
         db.log_event("quiz_answer", client, country, lang, None, result["correct"])
-        _save_history(body, quiz_id, 1 if result["correct"] else 0, 1, [])
+        if "points" in result:          # checked item by item (II.1.b, II.2): the barem points out of 6
+            _save_history(body, quiz_id, result["points"], result.get("max", 6), [])
+        else:
+            _save_history(body, quiz_id, 1 if result["correct"] else 0, 1, [])
     return JSONResponse(result)
 
 
@@ -208,7 +211,7 @@ def _save_history(body, quiz_id, score, max_points, steps):
     info = quizzes.history_info(quiz_id) if owner else None
     if info:
         db.save_score(owner, quiz_id, info["label"], info["subject"], info["kind"],
-                      score, max_points, steps, info["attempts"])
+                      score, max_points, steps, info["attempts"], info["chapter"], info["hint"])
 
 
 async def history(request):
@@ -217,6 +220,35 @@ async def history(request):
     if _rate_limited(request, body):
         return _too_many()
     return JSONResponse({"items": db.history(db.owner_of(body.get("token")))})
+
+
+WEAK_BELOW, WEAK_MIN = 0.6, 2       # a chapter is weak under 60% of the points, from 2+ exercises
+
+
+async def progress(request):
+    """The progress panel: overall summary + chapters from weakest to strongest, per subject."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    _, _, lang, _, _ = _clean(body)
+    rows = db.progress(db.owner_of(body.get("token")))
+    n = sum(r["n"] for r in rows)
+    out = {"total": n, "avg": round(sum(r["avg"] * r["n"] for r in rows) / n, 3) if n else 0,
+           "solved": sum(r["solved"] for r in rows), "hint": sum(r["hint"] for r in rows),
+           "weak_below": WEAK_BELOW, "weak_min": WEAK_MIN, "subjects": {}}
+    for r in rows:
+        if not r["chapter"]:
+            continue                    # tried before chapters were recorded: in the totals only
+        r["name"] = chapters.name(r["chapter"], lang)
+        r["weak"] = r["avg"] < WEAK_BELOW and r["n"] >= WEAK_MIN
+        out["subjects"].setdefault(r["subject"], []).append(r)
+    for lst in out["subjects"].values():
+        lst.sort(key=lambda r: (r["avg"], -r["n"]))
+    ranked = [r for lst in out["subjects"].values() for r in lst if r["n"] >= WEAK_MIN]
+    if ranked:
+        out["weakest"] = min(ranked, key=lambda r: r["avg"])["name"]
+        out["strongest"] = max(ranked, key=lambda r: r["avg"])["name"]
+    return JSONResponse(out)
 
 
 async def delete_my_data(request):
@@ -391,6 +423,7 @@ app = Starlette(routes=[
     Route("/api/quiz/grade", quiz_grade, methods=["POST"]),
     Route("/api/quiz/run", quiz_run, methods=["POST"]),
     Route("/api/quiz/hint", quiz_hint, methods=["POST"]),
+    Route("/api/progress", progress, methods=["POST"]),
     Route("/api/photo/read", photo_read, methods=["POST"]),
     Route("/api/photo/session", photo_session, methods=["POST"]),
     Route("/api/photo/upload/{code}", photo_upload, methods=["POST"]),

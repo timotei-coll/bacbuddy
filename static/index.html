@@ -27,6 +27,34 @@
           display: grid; place-items: center; font-weight: 800; font-size: 20px; }
   .brand h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
   .brand p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .pbtn { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 6px 12px;
+          cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600; }
+  .pbtn:hover { border-color: var(--accent); }
+  .pback { position: fixed; inset: 0; background: rgba(5, 8, 18, .72); z-index: 50; display: flex;
+           align-items: flex-start; justify-content: center; padding: 6vh 14px; overflow-y: auto; }
+  .ppanel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); width: 100%;
+            max-width: 620px; padding: 20px; }
+  .phead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .phead h2 { margin: 0; font-size: 19px; }
+  .pclose { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 4px 8px; }
+  .pstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }
+  .pstat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .pstat b { display: block; font-size: 21px; }
+  .pstat span { color: var(--muted); font-size: 12.5px; }
+  .pnote { color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
+  .psub { margin: 18px 0 8px; font-size: 15px; }
+  .pch { padding: 8px 0; border-top: 1px solid var(--line); }
+  .pch .top { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+  .pch .top b { white-space: nowrap; }
+  .pch .meta { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .pbar { height: 7px; background: var(--bg); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .pbar i { display: block; height: 100%; border-radius: 99px; background: var(--good); }
+  .pch.weak .pbar i { background: var(--bad); }
+  .pch.mid .pbar i { background: var(--accent); }
+  .ptag { font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 1px 7px; margin-left: 6px;
+          background: rgba(255, 107, 107, .15); color: var(--bad); }
+  @media (max-width: 520px) { .pstats { grid-template-columns: 1fr 1fr; } }
   .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
   .lang button { background: none; border: 0; color: var(--muted); padding: 6px 14px; cursor: pointer; font-weight: 600; }
   .lang button.on { background: var(--panel-2); color: var(--text); }
@@ -172,10 +200,20 @@
         <p data-i18n="tagline"></p>
       </div>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="lang-ro">RO</button><button id="lang-en">EN</button>
+    <div class="top-right">
+      <button class="pbtn" id="progress-btn" type="button" data-i18n="progressBtn"></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-ro">RO</button><button id="lang-en">EN</button>
+      </div>
     </div>
   </header>
+  <div class="pback hidden" id="progress-back">
+    <div class="ppanel" role="dialog" aria-modal="true" aria-labelledby="progress-title">
+      <div class="phead"><h2 id="progress-title" data-i18n="progressTitle"></h2>
+        <button class="pclose" id="progress-close" type="button" aria-label="Close">✕</button></div>
+      <div id="progress-out"></div>
+    </div>
+  </div>
 
   <div class="badges">
     <span class="badge" data-i18n="b1"></span>
@@ -317,6 +355,14 @@ const T = {
     boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
     linePh: "Scrie aici un rând din rezolvare…",
     boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
+    progressBtn: "📊 Progres", progressTitle: "📊 Progresul meu",
+    pTotal: "exerciții încercate", pAvg: "media punctajelor", pSolved: "rezolvate complet",
+    pWeakest: "Cel mai slab capitol", pStrongest: "Cel mai bun capitol", pWeak: "slab",
+    pMeta: (n, s, h) => `${n} ${n === 1 ? "exercițiu" : "exerciții"} · ${s} rezolvate complet${h ? ` · ${h} cu indiciu` : ""}`,
+    pEmpty: "Încă nu ai rezolvat nimic. Fă câteva exerciții în Quiz și aici apar capitolele tale slabe și tari.",
+    pRule: "Un capitol e „slab” când media lui e sub 60% din punctaj, din cel puțin 2 exerciții.",
+    pOld: "Exercițiile făcute înainte de această actualizare intră doar în totaluri.",
+    pSubjects: { matematica: "Mate", informatica: "Info" },
     myHistory: "📒 Istoricul meu", historyEmpty: "Încă nu ai rezolvat nicio problemă aici. Punctajele apar după prima corectare.",
     historyTitle: "Istoricul tău", historyNote: "Doar punctajele, în acest browser. Rezolvările și pozele nu se păstrează.",
     historySummary: (n, p) => `${n} probleme · ${p}% din punctaje`, attemptsN: (n) => n === 1 ? "1 încercare" : `${n} încercări`,
@@ -396,6 +442,14 @@ const T = {
     boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
     linePh: "Write one line of your solution here…",
     boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
+    progressBtn: "📊 Progress", progressTitle: "📊 My progress",
+    pTotal: "exercises tried", pAvg: "average score", pSolved: "fully solved",
+    pWeakest: "Weakest chapter", pStrongest: "Strongest chapter", pWeak: "weak",
+    pMeta: (n, s, h) => `${n} ${n === 1 ? "exercise" : "exercises"} · ${s} fully solved${h ? ` · ${h} with a hint` : ""}`,
+    pEmpty: "You have not solved anything yet. Do a few exercises in Quiz and your weak and strong chapters show up here.",
+    pRule: "A chapter is \u201cweak\u201d when its average is below 60% of the points, from at least 2 exercises.",
+    pOld: "Exercises done before this update count only in the totals.",
+    pSubjects: { matematica: "Math", informatica: "CS" },
     myHistory: "📒 My history", historyEmpty: "You have not solved any problem here yet. Scores appear after your first grading.",
     historyTitle: "Your history", historyNote: "Scores only, in this browser. Solutions and photos are not kept.",
     historySummary: (n, p) => `${n} problems · ${p}% of points`, attemptsN: (n) => n === 1 ? "1 attempt" : `${n} attempts`,
@@ -1120,6 +1174,36 @@ function docUrl(u) {
   return lang === "en" && typeof u === "string" && u.startsWith("/data/") ? "/doc/en/" + u.slice(6) : u;
 }
 
+// ---------- progress panel: summary + chapters from weakest to strongest ----------
+function closeProgress() { $("progress-back").classList.add("hidden"); document.body.style.overflow = ""; }
+async function openProgress() {
+  const back = $("progress-back"), box = $("progress-out"), t = T[lang];
+  back.classList.remove("hidden"); document.body.style.overflow = "hidden";
+  box.innerHTML = `<p class="muted" style="margin-top:14px"><span class="spinner"></span></p>`;
+  try {
+    const r = await post("/api/progress", { token, lang });
+    if (r.error) throw new Error(t.errGeneric);
+    if (!r.total) { box.innerHTML = `<p class="pnote" style="margin-top:14px">${t.pEmpty}</p>`; return; }
+    const pct = (x) => Math.round(x * 100) + "%";
+    const chapter = (c) => {
+      const cls = c.weak ? "weak" : c.avg < 0.8 ? "mid" : "";
+      return `<div class="pch ${cls}"><div class="top"><span>${esc(c.name)}${c.weak ? `<span class="ptag">${t.pWeak}</span>` : ""}</span><b>${pct(c.avg)}</b></div>
+        <div class="pbar"><i style="width:${Math.max(3, Math.round(c.avg * 100))}%"></i></div>
+        <div class="meta">${t.pMeta(c.n, c.solved, c.hint)}</div></div>`;
+    };
+    const subs = ["matematica", "informatica"].filter(s => r.subjects[s]);
+    const listed = subs.reduce((a, s) => a + r.subjects[s].reduce((b, c) => b + c.n, 0), 0);
+    box.innerHTML = `<div class="pstats">
+        <div class="pstat"><b>${r.total}</b><span>${t.pTotal}</span></div>
+        <div class="pstat"><b>${pct(r.avg)}</b><span>${t.pAvg}</span></div>
+        <div class="pstat"><b>${r.solved}</b><span>${t.pSolved}</span></div></div>
+      ${r.weakest ? `<p class="pnote">⚠️ ${t.pWeakest}: <strong style="color:var(--text)">${esc(r.weakest)}</strong>
+        ${r.strongest && r.strongest !== r.weakest ? `<br>💪 ${t.pStrongest}: <strong style="color:var(--text)">${esc(r.strongest)}</strong>` : ""}</p>` : ""}
+      ${subs.map(s => `<h3 class="psub">${t.pSubjects[s]}</h3>${r.subjects[s].map(chapter).join("")}`).join("")}
+      <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>`;
+  } catch (e) { showError(box, e.message); }
+}
+
 // ---------- score history + delete my data ----------
 async function toggleHistory() {
   const box = $("history-out"), t = T[lang];
@@ -1195,6 +1279,10 @@ function guessCountry() {
 $("country").value = store("bb_country") || guessCountry();
 $("country").onchange = () => store("bb_country", $("country").value);
 $("history-btn").onclick = toggleHistory;
+$("progress-btn").onclick = openProgress;
+$("progress-close").onclick = closeProgress;
+$("progress-back").onclick = (e) => { if (e.target.id === "progress-back") closeProgress(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProgress(); });
 $("delete-data").onclick = deleteMyData;
 applyLang();
 </script>
