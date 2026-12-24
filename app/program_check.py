@@ -25,8 +25,17 @@ template<class R, class A, class B> void bb_out(R (*f)(A, B), long long n) {
 """
 
 
+HEAD = "#include <bits/stdc++.h>\nusing namespace std;\n"
+
+
 def source_for(item: dict, student: str) -> str:
-    if item.get("mode") != "function":
+    mode = item.get("mode")
+    if mode == "snippet":       # only a sequence: inside our main, after the given variables
+        return (HEAD + item.get("globals", "") + "\nint main() {\n" + item.get("pre", "") + "\n#line 1\n" + student
+                + "\n;\n" + item.get("post", "") + "\n}\n")
+    if mode == "global":        # a definition (struct + variable); our main uses it
+        return HEAD + "#line 1\n" + student + "\n" + item["harness"] + "\n"
+    if mode != "function":
         return student
     return PRELUDE + student + "\n#undef main\n" + (OUT_CALL if item.get("out_param") else "") + item["harness"] + "\n"
 
@@ -74,6 +83,11 @@ def _facts(src: str, item: dict) -> dict:
     return f
 
 
+def _assignments(src: str) -> int:
+    c = re.sub(r"\bfor\s*\([^)]*\)", " ", _clean(src))
+    return len(re.findall(r"(?<![=!<>+\-*/%])=(?!=)|\+\+|--|[-+*/%]=", c))
+
+
 def rubric(item: dict, student: str, result: dict) -> dict:
     """The estimated barem points: {"lines": [{"ro", "en", "got", "max"}], "score", "max"}."""
     lines = []
@@ -87,6 +101,13 @@ def rubric(item: dict, student: str, result: dict) -> dict:
             got = pts
         elif check == "tests":
             got = math.floor(pts * ratio + 1e-9)
+            # "at most k assignments" (the for headers don't count): more -> only half
+            if item.get("max_assign") and _assignments(student) > item["max_assign"]:
+                got = min(got, pts // 2)
+        elif check.startswith("re:"):
+            got = pts if re.search(check[3:], _clean(student)) else 0
+        elif check == "all_novars":
+            got = pts if passed == total and not re.search(r"\b(int|long|short|char|bool|float|double|unsigned|auto)\b", _clean(student)) else 0
         elif check == "all":
             got = pts if passed == total else 0
         elif check in ("ifs", "loops"):

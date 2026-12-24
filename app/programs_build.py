@@ -164,6 +164,7 @@ def build():
         })
         print(f"{session}: ok, {len(tests)} tests (official input {official!r} -> {first['got'].strip()!r})")
     items += build_iii()
+    items += build_ii3()
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUT, len(items))
 
@@ -243,6 +244,34 @@ def build_iii() -> list:
                 item["idea"] = dict(zip(("ro", "en"), OFFICIAL_IDEA[session]))
             items.append(item)
             print(f"{session}/{key}: ok, {len(specs)} tests ({len(cfg.get('gen', []))} big), page {page}")
+    return items
+
+
+def build_ii3() -> list:
+    """II.3 items with C/C++ code: the model solution is run on every test to make the expected outputs."""
+    from .programs_ii import ITEMS as II3, S as PREFIX
+    items = []
+    for session, cfg in II3.items():
+        ref = f"{PREFIX}{session}/II.3"
+        item = {"id": hashlib.sha1(ref.encode()).hexdigest()[:12], "ref": ref, "subject": "informatica",
+                "file": f"{PREFIX}{session}_subiect.pdf", "page": cfg["page"], "item": "II.3", "kind": "program",
+                "mode": cfg["mode"], "problem": cfg["problem"], "hint": cfg["hint"], "time": 1.0, "rubric": cfg["rubric"],
+                "starter": {"ro": cfg.get("starter", ""), "en": cfg.get("starter_en", cfg.get("starter", ""))},
+                "solution": cfg["model"]}
+        for k in ("globals", "pre", "post", "harness", "max_assign", "compare"):
+            if cfg.get(k):
+                item[k] = cfg[k]
+        source = program_check.source_for(item, cfg["model"])
+        reply = judge._ask(source, cfg["tests"], 1.0)
+        runs = reply.get("runs") or []
+        if not reply.get("compiled") or len(runs) != len(cfg["tests"]) or any(r["status"] != "ok" for r in runs):
+            raise SystemExit(f"{ref}: the model fails: {reply.get('compile_error') or [r.get('status') for r in runs]}")
+        item["tests"] = [{"in": t, "out": _norm(r["out"])} for t, r in zip(cfg["tests"], runs)]
+        full = program_check.rubric(item, cfg["model"], {"compiled": True, "passed": len(runs), "total": len(runs)})
+        if full["score"] != full["max"]:
+            raise SystemExit(f"{ref}: the model does not get all the points: {full}")
+        items.append(item)
+        print(f"{ref}: ok, {len(runs)} tests: {[t['out'] for t in item['tests']][:3]}")
     return items
 
 

@@ -19,7 +19,7 @@ import time
 import uuid
 from pathlib import Path
 
-from app import grader, judge, llm, program_check
+from app import grader, info_ii, judge, llm, program_check
 from app.pseudo_en import problem_text as _en_pseudocode
 from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source, cite_pages
 from app.text_utils import strip_diacritics
@@ -174,6 +174,8 @@ def _program_items() -> list:
 BANK = _load_bank()
 BANK += _proof_items()
 BANK += _program_items()
+BANK += info_ii.bank_items()       # II.1.b, II.2, II.3 with a final answer: checked by running / comparing
+BANK += info_ii.pseudo_items()     # II.1.d: written in pseudocode, run on tests here
 PROGRAMS = {b["id"]: b for b in BANK if b.get("kind") == "program"}
 _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
 CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
@@ -223,7 +225,8 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
     # items with official barem steps (and no multiple-choice options) are answered with a full
     # written solution, graded step by step; their hint opens only after a few tries
     graded = grader.has_steps(item["id"]) and not item.get("options")
-    quiz_id = _remember({"expected": item["answer"], "options": item.get("options") or {},
+    quiz_id = _remember({"expected": item.get("answer_en", item["answer"]) if lang == "en" else item["answer"],
+                         "check": item.get("check", ""), "options": item.get("options") or {},
                          "ordered": bool(item.get("ordered")), "problem": item["problem"][lang],
                          "problem_ro": item["problem"]["ro"], "hint": item["hint"][lang],
                          "problem_id": item["id"], "graded": graded, "attempts": 0, "misses": 0,
@@ -275,6 +278,7 @@ def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
         # with a file, the tests are put in / read from it
         "mode": item.get("mode", "program"), "func": item.get("func", ""), "infile": item.get("infile", ""),
         "outfile": item.get("outfile", ""), "item": item.get("item", ""),
+        "starter": (item.get("starter") or {}).get(lang, ""), "judge": judge.available() or item.get("mode") == "pseudo",
     }
 
 
@@ -291,8 +295,12 @@ def run_program(quiz_id: str, source: str) -> dict:
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1
     item = PROGRAMS[quiz["problem_id"]]
+    if item.get("mode") == "pseudo":
+        result = info_ii.run_pseudo(item, str(source or "")[:20000]) if str(source or "").strip() else {"error": "empty"}
+    else:
+        result = None
     try:
-        result = judge.run_tests(program_check.source_for(item, str(source or "")), item["tests"], item.get("time", 1.0),
+        result = result or judge.run_tests(program_check.source_for(item, str(source or "")), item["tests"], item.get("time", 1.0),
                                  item.get("infile", ""), item.get("outfile", ""), item.get("compare", "tokens"))
     except judge.JudgeError:
         result = {"error": "judge_failed"}
@@ -300,7 +308,7 @@ def run_program(quiz_id: str, source: str) -> dict:
         if "error" in result:
             quiz["attempts"] -= 1         # not the student's fault: the run doesn't count
             return result
-        if item.get("rubric"):
+        if item.get("rubric") and not result.get("pseudo"):
             result["rubric"] = program_check.rubric(item, str(source), result)
             if item.get("mode") == "function" and not result["compiled"]:
                 result["missing_func"] = "" if re.search(r"\b" + re.escape(item["func"]) + r"\s*\(", str(source)) else item["func"]
@@ -446,6 +454,11 @@ def check_answer(quiz_id: str, student: str) -> dict:
             return {"error": "not_checkable"}
         quiz["answered"] = True
     expected, lang = quiz["expected"], quiz["lang"]
+    if quiz.get("check"):           # checked exactly: the algorithm is run on the values / compared value by value
+        res = info_ii.check(quiz["check"], str(student or "")[:300], lang)
+        word = "Punctaj estimat după barem" if lang == "ro" else "Estimated points from the grading scheme"
+        return {"correct": res["points"] == 6, "expected": expected, "method": "run", "explanation": "",
+                "lines": res["lines"], "points": res["points"], "max": 6, "points_label": word}
     options = quiz.get("options") or {}
     language = "English" if lang == "en" else "Romanian"
     student = str(student or "").strip()[:200]
@@ -601,8 +614,24 @@ def _program_solution(quiz: dict, ref: dict, lang: str) -> dict:
     if item.get("idea"):
         answer += f"\n\n**{t['idea']}**\n\n{item['idea'][lang]}"
     if item.get("solution"):
-        answer += f"\n\n**{t['model']}**\n\n```cpp\n{item['solution']}\n```"
+        code = item["solution"]
+        if item.get("mode") == "pseudo" and lang == "en":
+            code = info_ii.pseudo_en(code)
+        fence = "" if item.get("mode") == "pseudo" else "cpp"
+        answer += f"\n\n**{t['model']}**\n\n```{fence}\n{code}\n```"
     answer += f"\n\n_{t['note']}_"
+    return {"answer": answer, "sources": [_public_source(1, page)] if page else [], "found": True}
+
+
+def _checked_solution(quiz: dict, ref: dict, lang: str) -> dict:
+    """II.1.b / II.2 / II.3 with a final answer: the official answer and how to get there, from our data (instant)."""
+    t = SOLUTION_TEXT[lang]
+    page = _barem_page(ref)
+    why = "Cum ajungi la el" if lang == "ro" else "How to get there"
+    pts = "câte 3p pentru fiecare valoare corectă" if lang == "ro" else "3p for each right value"
+    answer = f"**{t['official']}: {quiz['expected']}** (6p) [1]\n\n{why}: {quiz.get('hint', '')}"
+    if quiz.get("check", "").startswith("b:"):
+        answer += f"\n\n_{'Barem: ' if lang == 'ro' else 'Grading scheme: '}{pts}._"
     return {"answer": answer, "sources": [_public_source(1, page)] if page else [], "found": True}
 
 
@@ -631,6 +660,8 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
         ref = quiz["ref"]
         if quiz.get("program") and quiz.get("problem_id") in PROGRAMS:
             return _program_solution(quiz, ref, lang)
+        if quiz.get("check"):
+            return _checked_solution(quiz, ref, lang)
         if quiz.get("expected") and (quiz.get("options") or ref.get("subject") == "informatica"):
             return _grila_solution(quiz, ref, lang)
     chunks = _session_barem(ref)
