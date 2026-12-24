@@ -358,7 +358,7 @@ const T = {
     progressBtn: "📊 Progres", progressTitle: "📊 Progresul meu",
     pTotal: "exerciții încercate", pAvg: "media punctajelor", pSolved: "rezolvate complet",
     pWeakest: "Cel mai slab capitol", pStrongest: "Cel mai bun capitol", pWeak: "slab",
-    pMeta: (n, s, h) => `${n} ${n === 1 ? "exercițiu" : "exerciții"} · ${s} rezolvate complet${h ? ` · ${h} cu indiciu` : ""}`,
+    pMeta: (n, s, h) => `${n} ${n === 1 ? "exercițiu" : "exerciții"} · ${s} ${s === 1 ? "rezolvat" : "rezolvate"} complet${h ? ` · ${h} cu indiciu` : ""}`,
     pEmpty: "Încă nu ai rezolvat nimic. Fă câteva exerciții în Quiz și aici apar capitolele tale slabe și tari.",
     pRule: "Un capitol e „slab” când media lui e sub 60% din punctaj, din cel puțin 2 exerciții.",
     pOld: "Exercițiile făcute înainte de această actualizare intră doar în totaluri.",
