@@ -31,7 +31,8 @@ def send(to: str, subject: str, html: str, attachments=(), dry_run_dir: Path = N
     body = {"from": SENDER, "to": [to], "subject": subject, "html": html,
             "attachments": [{"filename": f.name, "content": base64.b64encode(f.read_bytes()).decode()} for f in files]}
     req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(), method="POST",
-                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                          "User-Agent": "bacbuddy-mailer/1.0"})  # Cloudflare blocks "Python-urllib"
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             r.read()
