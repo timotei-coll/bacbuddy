@@ -689,9 +689,9 @@
 </div>
 
 <script src="/static/sim.js?v=7"></script>
-<script src="/static/tutor.js?v=6"></script>
+<script src="/static/tutor.js?v=7"></script>
 <script src="/static/prof.js?v=12"></script>
-<script src="/static/hero.js?v=2"></script>
+<script src="/static/hero.js?v=3"></script>
 <script src="/static/ring.js?v=4"></script>
 <script>
 const T = {
@@ -770,7 +770,8 @@ const T = {
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
-    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", askHint: "Cere un indiciu",
+    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.",
+    gradeGood: "Rezolvat!", improveLabel: "Unde mai puteai lua puncte", askHint: "Cere un indiciu",
     hintCost: "scorul pe problemă va fi mai mic", noHint: "Indiciul nu e disponibil acum. Încearcă din nou.",
     baremLocked: (n) => `🔒 Baremul oficial se deschide după ce rezolvi sau după încă ${n} ${n === 1 ? "încercare greșită" : "încercări greșite"}.`,
     practice: "fără puncte: ai văzut deja baremul", triesLeft: (n) => `Mai ai ${n} ${n === 1 ? "încercare" : "încercări"}.`,
@@ -859,7 +860,8 @@ const T = {
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
-    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", askHint: "Ask for a hint",
+    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.",
+    gradeGood: "Solved!", improveLabel: "Where you could still gain points", askHint: "Ask for a hint",
     hintCost: "your score on this problem will be lower", noHint: "The hint is not available right now. Try again.",
     baremLocked: (n) => `🔒 The official grading opens once you solve it or after ${n} more wrong ${n === 1 ? "attempt" : "attempts"}.`,
     practice: "no points: you have already seen the grading", triesLeft: (n) => `${n} ${n === 1 ? "try" : "tries"} left.`,
@@ -1285,10 +1287,10 @@ async function newQuiz(opts = {}) {
       ${r.graded ? gradedHtml(r, t) : r.kind === "program" ? programHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(r.kind === "grila" ? t.yourLetter : t.yourAnswer)}">
         <button class="btn" id="check-btn">${t.check}</button></div>`
         : `<p class="muted">${t.notCheckable}</p>`}</div>
-      ${r.checkable || r.graded || r.kind === "program" ? `<div id="hint-zone" class="zone zh" data-tag="${t.zHint}"><p class="muted" style="margin:0">${t.hintFirst}</p></div>` : ""}
+      ${r.checkable || r.graded || r.kind === "program" ? `<div id="hint-zone" class="zone zh" data-tag="${t.zHint}"></div>` : ""}
       <div id="verdict" class="zone zc" data-tag="${t.zCorr}"></div>
       <div class="row"><button class="btn ghost${r.checkable || r.graded || r.kind === "program" ? " hidden" : ""}" id="barem-btn">${t.showBarem}</button>
-        ${r.checkable || r.graded || r.kind === "program" ? `<span class="muted" id="barem-lock" style="font-size:14px">${t.baremLocked(2)}</span>` : ""}</div>
+</div>
       <div id="solution" class="zone zb" data-tag="${t.zBarem}"></div></div></div>`;
     const flip = out.querySelector(".qflip");    // once it has turned, drop the 3D so the editors behave normally
     flip.addEventListener("animationend", () => flip.classList.remove("deal-in"), { once: true });
@@ -1341,6 +1343,8 @@ async function checkAnswer() {
     if (delta) addPoints(delta);
     afterAttempt(r);
     if (done) btn.remove();
+    if (!done) { box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`; autoHint(); }
+    else if (!r.correct && $("barem-btn")) showSolution();
     else { btn.disabled = false; input.disabled = false; input.select(); btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
 }
@@ -1444,7 +1448,14 @@ async function gradeSolution() {
   try {
     const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: text, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
-    const full = r.score === r.max;
+    if (r.stage === "hint") {                // not yet: only a hint, and one more try
+      showHint(r.hint);
+      box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
+      btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain;
+      if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
+      return;
+    }
+    const full = r.score === r.max, good = r.good || full;
     let detail = "";
     if (r.first_full) {               // points only once per problem, fewer after retries or the hint
       let delta = r.attempt === 1 ? 10 : r.attempt === 2 ? 6 : 4;
@@ -1459,10 +1470,10 @@ async function gradeSolution() {
         <div class="p">${s.awarded}/${s.points}p</div>
         <div><div class="body">${s.text ? render(s.text, "g", false) : `<p><strong>${t.stepN(s.n)}</strong> <span class="muted">· ${t.stepHidden}</span></p>`}</div>${s.comment ? `<div class="c">${esc(s.comment)}</div>` : ""}</div></div>`;
     box.innerHTML = `<div class="verdict ${full ? "ok" : r.score > 0 ? "mid" : "no"}">
-        <span class="big">${r.score}/${r.max}p</span> ${full ? "✅ " + t.gradeFull : ""} ${detail ? `<span>${detail}</span>` : ""}
+        <span class="big">${r.score}/${r.max}p</span> ${full ? "✅ " + t.gradeFull : good ? "✅ " + t.gradeGood : ""} ${detail ? `<span>${detail}</span>` : ""}
         <div class="muted" style="font-weight:400;margin-top:4px">${t.estimate}. ${t.estimateNote}</div>
         ${r.summary ? `<div style="font-weight:400;margin-top:8px">${esc(r.summary)}</div>` : ""}
-        ${r.next ? `<div class="hint" style="font-weight:400;margin-top:10px"><strong>👉 ${t.nextLabel}:</strong> ${esc(r.next)}</div>` : ""}
+        ${r.next ? `<div class="hint" style="font-weight:400;margin-top:10px"><strong>👉 ${good ? t.improveLabel : t.nextLabel}:</strong> ${esc(r.next)}</div>` : ""}
         ${r.method === "alternative" ? `<div class="muted" style="font-weight:400;margin-top:4px">${t.altMethod}</div>` : ""}</div>
       ${lost.length ? `<h3 style="margin:16px 0 0;font-size:15px">${t.lostWhere}</h3><div class="steps">${lost.map(stepHtml).join("")}</div>` : ""}
       <details class="orig" ${lost.length ? "" : "open"}><summary>${t.allSteps}</summary><div class="steps">${r.steps.map(stepHtml).join("")}</div></details>
@@ -1471,8 +1482,8 @@ async function gradeSolution() {
         ${!full && r.attempts_left > 0 ? `${r.barem_url ? " · " : ""}${t.attemptsLeft(r.attempts_left)}` : ""}</p>`;
     renderMath(box);
     afterAttempt(r);
-    if (full || r.attempts_left <= 0) { btn.remove(); setSolutionEnabled(false); }
-    else { btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain; }
+    btn.remove(); setSolutionEnabled(false);
+    if (!good) showSolution();                 // two misses: the official grading scheme opens by itself
   } catch (e) { showError(box, e.message); btn.disabled = false; setSolutionEnabled(true); }
 }
 
@@ -1650,9 +1661,17 @@ async function phoneHandoff() {
 
 // after every attempt: the hint button (after the first miss) and the official grading (after two
 // misses, or once solved). The server decides; the page only shows what it allows.
+function showHint(text) {
+  const z = $("hint-zone"); if (!z || !text) return;
+  z.innerHTML = `<div class="hint" id="hint-text">${render(text, "q", false)}</div>`;
+  renderMath(z);
+}
+async function autoHint() {                    // the hint that comes after a first miss, without asking
+  try { const r = await post("/api/quiz/hint", { quiz_id: currentQuiz.quiz_id }); if (r.hint) showHint(r.hint); } catch (e) {}
+}
 function afterAttempt(r) {
   const t = T[lang], z = $("hint-zone");
-  if (z && r.hint_unlocked && !$("ask-hint") && !$("hint-text")) {
+  if (z && r.hint_unlocked && currentQuiz.kind === "program" && !$("ask-hint") && !$("hint-text")) {
     z.innerHTML = `<button class="btn ghost" id="ask-hint">💡 ${t.askHint}</button> <span class="muted" style="font-size:13px">· ${t.hintCost}</span>`;
     $("ask-hint").onclick = askHint;
   }

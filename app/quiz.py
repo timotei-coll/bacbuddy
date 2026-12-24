@@ -179,11 +179,12 @@ BANK += info_ii.pseudo_items()     # II.1.d: written in pseudocode, run on tests
 PROGRAMS = {b["id"]: b for b in BANK if b.get("kind") == "program"}
 _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
 CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
-MAX_ATTEMPTS = 6            # full-solution attempts per problem
+MAX_ATTEMPTS = 2            # full-solution attempts per problem: after the first miss a hint, after the second the answer
+GOOD_ENOUGH = 0.7           # a solution with the right final result and at least 70% of the points counts as solved
 MAX_RUNS = 20               # program runs per problem
 HINT_AFTER = 1              # the (AI) hint can be asked for after the first wrong attempt
 SOLUTION_AFTER = 2          # the official barem opens after 2 wrong attempts, or once it is solved
-ANSWER_TRIES = {"grila": 2, "raspuns": 3}   # tries for a multiple-choice / final-answer item
+ANSWER_TRIES = {"grila": 2, "raspuns": 2}   # tries for a multiple-choice / final-answer item
 
 
 def in_simulation(quiz: dict) -> bool:
@@ -442,17 +443,28 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
         if "error" in result:
             quiz["attempts"] -= 1
             return result
-        first_full = result["score"] == result["max"] and quiz["best"] < result["max"] and not quiz.get("solution_seen")
+        good = result.pop("final_ok", False) and result["score"] >= GOOD_ENOUGH * result["max"]
+        good = good or result["score"] == result["max"]
+        first_full = good and not quiz.get("solved") and not quiz.get("solution_seen")
         quiz["best"] = max(quiz["best"], result["score"])
         quiz["last"] = str(solution)[:3000]
-        if result["score"] < result["max"]:
-            quiz["misses"] += 1
-        else:
+        if good:
             quiz["solved"] = True
-        result.update(_progress(quiz), first_full=first_full)
-    # The barem text of missed steps holds the answer: it is only shown at the end (full marks or
-    # no attempts left). Before that the student gets the step number, the comment and what to do.
-    result["revealed"] = result["score"] == result["max"] or result["attempts_left"] <= 0
+        else:
+            quiz["misses"] += 1
+        result.update(_progress(quiz), first_full=first_full, good=good)
+        # after a first miss the student sees only a hint: the grader's "what to do", kept as the item's hint
+        if not good and result["attempts_left"] > 0:
+            quiz["ai_hint"] = _no_answer(result.get("next") or result.get("summary") or "") or quiz.get("hint", "")
+    # The barem text of missed steps holds the answer: it is only shown at the end (solved or
+    # no attempts left). Before that the student gets only the hint.
+    result["revealed"] = good or result["attempts_left"] <= 0
+    if not result["revealed"]:
+        file, page = result.pop("barem_file"), result.pop("barem_page")
+        return {"stage": "hint", "hint": quiz.get("ai_hint", ""), "attempt": result["attempt"],
+                "attempts_left": result["attempts_left"], "first_full": False, "good": False,
+                "hint_unlocked": True, "solution_unlocked": False, "practice": result.get("practice", False)}
+    result["stage"] = "final"
     for n, s in enumerate(result["steps"], 1):
         s["n"] = n
         if not result["revealed"] and s["awarded"] < s["points"]:

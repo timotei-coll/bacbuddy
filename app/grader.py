@@ -85,6 +85,7 @@ Reply with JSON only, one entry per barem step, in order:
 {{"steps": [{{"n": 1, "awarded": <whole number>, "comment": "<one short sentence in {language}: what the \
 student did for this step or what is missing>"}}], "method": "barem" or "alternative", \
 "summary": "<one or two short sentences in {language} for the student>", \
+"final_ok": <true if the student's final result or conclusion is correct (equal or equivalent to the barem's), else false>, \
 "next": "<if points were lost: in {language}, what the student should do to earn them, as concrete \
 directions (which formula or step to use, which mistake to fix), WITHOUT writing the solution or the \
 final result; empty string if full marks>"}}"""
@@ -134,5 +135,8 @@ def grade(problem_id: str, problem_text: str, solution: str, lang: str = "ro") -
     return {"score": total, "max": p["points"], "steps": out_steps,
             "method": "alternative" if data.get("method") == "alternative" else "barem",
             "summary": str(data.get("summary", ""))[:500],
+            # the final result is right: the AI says so, or (if it didn't answer) the last step got full points
+            "final_ok": bool(data["final_ok"]) if isinstance(data.get("final_ok"), bool)
+                        else out_steps[-1]["awarded"] == out_steps[-1]["points"],
             "next": "" if total == p["points"] else str(data.get("next", ""))[:600],
             "barem_page": p["barem"]["page"], "barem_file": p["barem"]["file"]}

@@ -28,12 +28,8 @@
     document.addEventListener("visibilitychange", update);
   }
 
-  // the intro: once a day, skippable with a click, Escape or the » button
-  const today = new Date().toISOString().slice(0, 10);
-  let seen = "";
-  try { seen = localStorage.getItem("bb_intro") || ""; } catch (e) {}
-  if (!intro || still || saveData || seen === today) { intro && intro.remove(); showTitle(); update(); return; }
-  try { localStorage.setItem("bb_intro", today); } catch (e) {}
+  // the intro: on every visit, skippable with a click, Escape or the » button
+  if (!intro || still || saveData) { intro && intro.remove(); showTitle(); update(); return; }
 
   let done = false;
   function finish() {

@@ -180,7 +180,7 @@ function tutorInit() {
   if (typeof profInit === "function") profInit();
   $("tutor-btn").onclick = () => tutorOpen ? closeTutor() : openTutor();
   $("tutor-mini").onclick = () => tutorMobile(true);
-  if (store("bb_tutor_on") === "1") openTutor(); else tutorNudge();
+  tutorNudge();                       // every visit starts on the main site, after the intro; the conversation is kept
   setInterval(tutorNudge, 90000);
 }
 function tutorLang() {
