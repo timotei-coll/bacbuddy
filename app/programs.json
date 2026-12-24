@@ -90,7 +90,8 @@
   "need": {
    "ifs": 2,
    "loops": 1
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long n,y,s=0,x=0,p=1;\n    cin>>n;\n    do {\n        cin>>y;\n        if(y>x) {\n            s=s+y;\n            x=y;\n        } else if(x==y) s=s-y;\n        p=p+1;\n    } while(!(p>n));\n    cout<<s;\n}"
  },
  {
   "id": "adb8a18ae6fd",
@@ -183,7 +184,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long m,n,k,nr=0,x;\n    cin>>m>>n>>k;\n    for(long long i=m;i<=n;i++) {\n        x=i;\n        do {\n            if(x%10==k) nr++;\n            x=x/10;\n        } while(x!=0);\n    }\n    cout<<nr;\n}"
  },
  {
   "id": "c057b85af40d",
@@ -276,7 +278,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long n,s=0,i=1,j,nr;\n    cin>>n;\n    while(s<n) {\n        j=i;\n        nr=0;\n        while(j!=0) {\n            nr=nr+j%2;\n            j=j/2;\n        }\n        if(nr==1) s=s+i;\n        i=i+1;\n    }\n    cout<<s;\n}"
  },
  {
   "id": "62c78b28a58b",
@@ -369,7 +372,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long n,nr=0,d=2,p;\n    cin>>n;\n    while(d*d<=n) {\n        p=0;\n        while(n%d==0) {\n            p=1;\n            n=n/d;\n        }\n        nr=nr+p;\n        d=d+1;\n    }\n    if(n!=1) nr=nr+1;\n    cout<<nr;\n}"
  },
  {
   "id": "e716c477ade0",
@@ -462,7 +466,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long m,n,nr=0,i,x;\n    cin>>m>>n;\n    i=m;\n    do {\n        x=1;\n        while(x*x<i) x=x+1;\n        if(x*x==i) nr=i;\n        else i=i+1;\n    } while(!(i>n || nr!=0));\n    cout<<nr;\n}"
  },
  {
   "id": "dffeedb900ce",
@@ -555,7 +560,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long n,d=2,x=1,y=1;\n    cin>>n;\n    while(n>1) {\n        if(n%d==0) {\n            x=d;\n            y=y*d;\n            while(n%d==0) n=n/d;\n        }\n        d=d+1;\n    }\n    cout<<x<<' '<<y;\n}"
  },
  {
   "id": "160242e50b73",
@@ -648,7 +654,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long x,y,cx=0,cy=0;\n    cin>>x>>y;\n    while(x>=10 || y>=10) {\n        while(x+y!=0) {\n            cx=cx+x%10;\n            x=x/10;\n            cy=cy+y%10;\n            y=y/10;\n        }\n        x=cx;\n        cx=0;\n        y=cy;\n        cy=0;\n    }\n    if(x==y) cout<<\"DA \"<<x;\n    else cout<<\"NU \"<<x<<\" \"<<y;\n}"
  },
  {
   "id": "d8a49190b94e",
@@ -741,7 +748,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long m,n,x,c;\n    cin>>m>>n;\n    for(long long i=n;i>=m;i--) {\n        x=i;\n        c=x%10;\n        do {\n            x=x/10;\n        } while(x%10==c);\n        if(x==0) cout<<i<<' ';\n    }\n}"
  },
  {
   "id": "4529d226c9d4",
@@ -834,7 +842,8 @@
   "need": {
    "ifs": 1,
    "loops": 2
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long n,p=1,x;\n    cin>>n;\n    for(long long i=1;i<=n;i++) {\n        cin>>x;\n        do {\n            x=x/3;\n        } while(!(x<=3));\n        if(x!=0) p=p*x;\n    }\n    cout<<p;\n}"
  },
  {
   "id": "4f8e9aea594c",
@@ -927,7 +936,8 @@
   "need": {
    "ifs": 2,
    "loops": 1
-  }
+  },
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    long long n,x=-1,y=-1;\n    cin>>n;\n    while(n>9) {\n        if(x==-1) x=n%100;\n        else y=n%100;\n        n=n/10;\n    }\n    if(x<y) n=(n*100+x)*100+y;\n    else n=(n*100+y)*100+x;\n    cout<<n;\n}"
  },
  {
   "id": "5f95daf6630a",
@@ -1001,7 +1011,8 @@
     "in": "123456789\n999999992\n",
     "out": "135792468\n999999992"
    }
-  ]
+  ],
+  "solution": "long long ImparPar(long long n) {\n    long long imp=0,par=0,pi=1,pp=1;\n    while(n) {\n        int c=n%10;\n        if(c%2) {\n            imp=c*pi+imp;\n            pi*=10;\n        } else {\n            par=c*pp+par;\n            pp*=10;\n        }\n        n/=10;\n    }\n    return imp*pp+par;\n}"
  },
  {
   "id": "506a0870e8a1",
@@ -1082,7 +1093,8 @@
     "in": "zuzuzuzy\n",
     "out": "nu alterneaza"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint vocala(char c) {\n    return strchr(\"aeiou\",c)!=NULL;\n}\nint main() {\n    char s[101];\n    int ok=1;\n    cin>>s;\n    for(int i=1;s[i]!='\\0';i++) if(vocala(s[i])==vocala(s[i-1])) ok=0;\n    if(ok) cout<<\"alterneaza\";\n    else cout<<\"nu alterneaza\";\n    return 0;\n}"
  },
  {
   "id": "c5d0c85006a5",
@@ -1155,7 +1167,12 @@
     "seed": 1,
     "out": "1237 1239"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    ifstream f(\"bac.txt\");\n    int p,c,ups=-1,upg=-1,ns=0,ng=0;\n    while(f>>p>>c) {\n        if(c==1) {\n            if(ups!=-1&&p<ups) ns++;\n            ups=p;\n        } else {\n            if(upg!=-1&&p<upg) ng++;\n            upg=p;\n        }\n    }\n    cout<<ns<<' '<<ng;\n}",
+  "idea": {
+   "ro": "O soluţie posibilă determină, pe măsura citirii datelor, cele două numere cerute (ns și ng), și memorează poziția în clasamentul ultimului concurs de șah (ups, inițializată cu -1), respectiv de go (upg, inițializată cu -1); la fiecare pas se citesc câte două valori, p și c, și după caz, se incrementează ns (dacă c=1 și p<ups) și ng (dacă c=2 și p<upg) și se actualizează ups (dacă c=1) și upg (dacă c=2).",
+   "en": "A possible solution finds the two numbers (ns and ng) while reading the data, and remembers the ranking position of the last chess competition (ups, starting at -1) and of the last go competition (upg, starting at -1); at each step it reads two values, p and c, increments ns (if c=1 and p<ups) or ng (if c=2 and p<upg), and updates ups (if c=1) or upg (if c=2)."
+  }
  },
  {
   "id": "37e40a1ac00f",
@@ -1229,7 +1246,8 @@
     "in": "7\n68\n100\n",
     "out": "0\n1\n0"
    }
-  ]
+  ],
+  "solution": "int pagini(int n) {\n    if(n%4) return 0;\n    int p=n/4;\n    if(p<2) return 0;\n    for(int d=2;d*d<=p;d++) if(p%d==0) return 0;\n    return 1;\n}"
  },
  {
   "id": "22f3e17d0462",
@@ -1307,7 +1325,8 @@
     "in": "5 12\n0 0 0 1 0 0 1 0 0 1 0 1\n0 1 0 0 1 1 1 0 0 0 0 1\n1 1 0 1 1 0 1 1 0 1 0 1\n0 1 1 1 1 1 0 1 1 1 0 1\n1 1 0 0 1 1 0 1 1 0 0 0\n",
     "out": "5 6\n6 7"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int m,n,a[21][21],s[21]={0};\n    cin>>m>>n;\n    for(int i=0;i<m;i++) for(int j=0;j<n;j++) {\n        cin>>a[i][j];\n        s[j]+=a[i][j];\n    }\n    bool any=false;\n    for(int j=0;j+1<n;j++) if(s[j]==s[j+1]) {\n        cout<<j<<' '<<j+1<<'\\n';\n        any=true;\n    }\n    if(!any) cout<<\"nu exista\";\n}"
  },
  {
   "id": "5e492a1acacf",
@@ -1380,7 +1399,12 @@
     "in": "805306367\n",
     "out": "805306367 268435456 402653183 134217728 201326591 67108864 100663295 33554432 50331647 16777216 25165823 8388608 12582911 4194304 6291455 2097152 3145727 1048576 1572863 524288 786431 262144 393215 131072 196607 65536 98303 32768 49151 16384 24575 8192 12287 4096 6143 2048 3071 1024 1535 512 767 256 383 128 191 64 95 32 47 16 23 8 11 4 5 2 2 1"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    long long x,p;\n    cin>>x;\n    ofstream g(\"bac.txt\");\n    if(x%2==0) {\n        p=x;\n        g<<p;\n    } else {\n        p=(x+1)/3;\n        g<<x<<' '<<p;\n    }\n    while(p>1) {\n        p/=2;\n        g<<' '<<3*p-1<<' '<<p;\n    }\n}",
+  "idea": {
+   "ro": "O soluție posibilă scrie valoarea x și o actualizează la [x/2]·3-1, doar dacă aceasta este pară, apoi, la fiecare pas scrie câte o pereche de termeni, x și [(x+1)/3], și actualizează valoarea lui x la [(x-1)/2]. Generarea se repetă cât timp x≥2.",
+   "en": "A possible solution writes the value x and changes it to [x/2]·3-1, only if x is even; then at each step it writes a pair of terms, x and [(x+1)/3], and changes x to [(x-1)/2]. This repeats while x≥2."
+  }
  },
  {
   "id": "c1aea311f396",
@@ -1454,7 +1478,8 @@
     "in": "987654321 10\n",
     "out": "1"
    }
-  ]
+  ],
+  "solution": "int baza(long long n,int b) {\n    do {\n        if(n%10>=b) return -1;\n        n/=10;\n    } while(n);\n    return 1;\n}"
  },
  {
   "id": "344997b9f36c",
@@ -1531,7 +1556,8 @@
     "in": "orhidee 6 orhideea 6 cala 9 \n",
     "out": "orhidee"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[201],*p,nume[21],best[21]=\"\";\n    int v,bv=10;\n    cin.getline(s,201);\n    p=strtok(s,\" \");\n    while(p!=NULL) {\n        strcpy(nume,p);\n        p=strtok(NULL,\" \");\n        v=p[0]-'0';\n        if(v<bv||(v==bv&&strcmp(nume,best)<0)) {\n            strcpy(best,nume);\n            bv=v;\n        }\n        p=strtok(NULL,\" \");\n    }\n    cout<<best;\n    return 0;\n}"
  },
  {
   "id": "8a64e8511090",
@@ -1604,7 +1630,12 @@
     "seed": 1,
     "out": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    ifstream f(\"bac.txt\");\n    int b;\n    long long before=0,after=0,best=-1,bb=0,ba=0;\n    bool seen=false;\n    while(f>>b) {\n        if(b==1) after++;\n        else {\n            if(seen&&before+1+after>best) {\n                best=before+1+after;\n                bb=before;\n                ba=after;\n            }\n            before=after;\n            after=0;\n            seen=true;\n        }\n    }\n    if(seen&&before+1+after>best) {\n        best=before+1+after;\n        bb=before;\n        ba=after;\n    }\n    for(long long i=0;i<bb;i++) cout<<\"1 \";\n    cout<<0;\n    for(long long i=0;i<ba;i++) cout<<\" 1\";\n}",
+  "idea": {
+   "ro": "O soluție posibilă determină, pe măsura citirii din fișier, poziția curentă (pcrt), pozițiile ultimilor trei termeni nuli (p1, p2, p3, inițializate cu 0), precum și pozițiile termenilor nuli care permit identificarea secvenței de lungime maximă (p1m, p2m, p3m). La fiecare apariție a unei valori nule se actualizează p1, p2 și p3 și, după caz, p1m, p2m și p3m (dacă p3-p1>p3m-p1m). La final se afișează p2m-p1m-1 valori 1, urmate de un 0, apoi de alte p3m-p2m-1 valori 1.",
+   "en": "A possible solution keeps, while reading the file, the current position (pcrt), the positions of the last three zeros (p1, p2, p3, starting at 0), and the positions of the zeros that mark the longest message (p1m, p2m, p3m). At every zero it updates p1, p2, p3 and, if p3-p1>p3m-p1m, also p1m, p2m, p3m. At the end it prints p2m-p1m-1 ones, then a 0, then p3m-p2m-1 ones."
+  }
  },
  {
   "id": "350b7cc0b4eb",
@@ -1673,7 +1704,8 @@
     "in": "24\n42\n312\n",
     "out": "1\n1\n3"
    }
-  ]
+  ],
+  "solution": "void moda(long long n,int &pc) {\n    int len=0;\n    long long t=n;\n    do {\n        len++;\n        t/=10;\n    } while(t);\n    t=n;\n    int i=len;\n    do {\n        if(t%10%2==0) pc=i;\n        i--;\n        t/=10;\n    } while(t);\n}"
  },
  {
   "id": "cdf57e17a05a",
@@ -1750,7 +1782,8 @@
     "in": "7 2\n4 85\n36 89\n89 12\n97 58\n18 76\n59 63\n47 77\n",
     "out": "4 12\n36 89\n89 85\n97 58\n18 76\n59 63\n47 77"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int m,n,a[51][51],k,t,aux;\n    cin>>m>>n;\n    for(int i=0;i<m;i++) for(int j=0;j<n;j++) cin>>a[i][j];\n    for(int j=0;j<n;j++) {\n        k=0;\n        for(int i=1;i<m;i++) if(a[i][j]<a[k][j]) k=i;\n        if(a[k][j]%2==0) t=0;\n        else t=m-1;\n        aux=a[k][j];\n        a[k][j]=a[t][j];\n        a[t][j]=aux;\n    }\n    for(int i=0;i<m;i++) {\n        for(int j=0;j<n;j++) cout<<a[i][j]<<' ';\n        cout<<'\\n';\n    }\n    return 0;\n}"
  },
  {
   "id": "867dd318be2c",
@@ -1823,7 +1856,12 @@
     "in": "12285 6141\n",
     "out": "12285 6141 3069 1533 765 381 189 93 45 21 9 3 0"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    long long a,b;\n    cin>>a>>b;\n    ofstream g(\"bac.txt\");\n    g<<a<<' '<<b;\n    while(b!=0) {\n        long long c=b-(a-b)/2;\n        g<<' '<<c;\n        a=b;\n        b=c;\n    }\n}",
+  "idea": {
+   "ro": "O soluţie posibilă utilizează trei valori corespunzătoare ultimelor trei numere din șir (x, y, z), care se actualizează la fiecare pas; inițial se afișează, în ordinea cerută, valorile date, apoi la fiecare pas se determină valoarea curentă (x) pe baza valorilor ultimelor două numere afișate (x=[(3·y-z)/2]), procedeu care se încheie după ce s-a afișat valoarea 0.",
+   "en": "A possible solution uses three values for the last three numbers of the sequence (x, y, z), updated at each step; first it writes the given values in the required order, then at each step it computes the current value (x) from the last two values written (x=[(3·y-z)/2]), and stops after writing 0."
+  }
  },
  {
   "id": "b5e463bfe902",
@@ -1897,7 +1935,8 @@
     "in": "56 60 70\n3 300 333\n",
     "out": "270\n333"
    }
-  ]
+  ],
+  "solution": "int ascendent(int n,int x,int y) {\n    int u=n%10,s=0;\n    for(int a=x;a<=y;a++) {\n        int t=a;\n        bool ok=true;\n        do {\n            if(t%10<u) ok=false;\n            t/=10;\n        } while(t);\n        if(ok) s+=a;\n    }\n    return s;\n}"
  },
  {
   "id": "f70003def596",
@@ -1974,7 +2013,8 @@
     "in": "informatica este frumoasa la bac\n",
     "out": "informatica tees oasafrum al bac"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[201],r[202]=\"\",*p,aux;\n    int n,gasit=0;\n    cin.getline(s,201);\n    p=strtok(s,\" \");\n    while(p!=NULL) {\n        n=strlen(p);\n        if(n%2==0) {\n            gasit=1;\n            for(int i=0;i<n/2;i++) {\n                aux=p[i];\n                p[i]=p[i+n/2];\n                p[i+n/2]=aux;\n            }\n        }\n        if(r[0]!='\\0') strcat(r,\" \");\n        strcat(r,p);\n        p=strtok(NULL,\" \");\n    }\n    if(gasit) cout<<r;\n    else cout<<\"nu exista\";\n    return 0;\n}"
  },
  {
   "id": "5dbc25ca733b",
@@ -2043,7 +2083,12 @@
     "seed": 1,
     "out": "66097 99999"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    ifstream f(\"bac.in\");\n    int h1,h2,c1,c2,v1,v2,nrCrt=0,nr=0,ultim=0;\n    f>>h1>>h2;\n    while(f>>c1>>c2) {\n        nrCrt++;\n        if(c1>h1) v1=c1;\n        else v1=h1;\n        if(c2<h2) v2=c2;\n        else v2=h2;\n        if(v2-v1>=1) {\n            nr++;\n            ultim=nrCrt;\n        }\n    }\n    cout<<nr<<' '<<ultim;\n    return 0;\n}",
+  "idea": {
+   "ro": "O soluţie posibilă citește prima pereche din fișier (h1, h2), apoi, pe măsura citirii celorlalte perechi, se incrementează numărul de ordine al muzeului (nrCrt) și se calculează intersecția [v1,v2] dintre intervalul [h1,h2] și intervalul curent [crt1,crt2], unde v1=max(h1,crt1) și v2=min(h2,crt2); dacă intersecția permite cel puțin o oră de vizită (v1<v2) se incrementează contorul cerut (nrVizitate) și se actualizează numărul de ordine al muzeului cerut (ultim=nrCrt).",
+   "en": "A possible solution reads the first pair (h1, h2), then, while reading the other pairs, increments the museum number (nrCrt) and computes the intersection [v1,v2] of [h1,h2] with the current interval [crt1,crt2], where v1=max(h1,crt1) and v2=min(h2,crt2); if it allows at least one hour (v1<v2), it increments the counter (nrVizitate) and sets ultim=nrCrt."
+  }
  },
  {
   "id": "d3dda9c06d6f",
@@ -2112,7 +2157,8 @@
     "in": "5000\n42\n43\n",
     "out": "71\n6\n7"
    }
-  ]
+  ],
+  "solution": "void consecutiv(int n,int &f) {\n    f=1;\n    while(f*(f+1)<n) f++;\n}"
  },
  {
   "id": "938373bdb095",
@@ -2189,7 +2235,8 @@
     "in": "50 50\n1 1 1 1 1 0 1 0 0 0 1 0 1 0 0 0 1 0 1 0 0 0 0 1 1 1 1 0 0 0 0 1 1 0 0 0 0 1 1 0 1 0 1 0 1 1 0 1 0 0\n0 1 1 0 0 1 0 1 1 0 1 1 0 1 0 1 0 0 1 0 1 0 0 0 1 0 1 1 1 0 1 0 0 1 0 1 1 0 0 1 1 1 0 0 1 1 0 1 1 0\n1 1 0 1 1 0 1 1 0 1 1 1 1 1 1 1 1 0 0 1 0 1 1 0 0 1 1 0 0 0 1 0 1 1 1 1 1 0 0 1 0 1 1 1 0 0 0 0 0 1\n1 1 0 1 1 0 1 1 1 1 1 0 0 1 1 0 1 1 0 0 1 0 1 0 1 1 1 0 1 1 1 0 0 1 1 0 0 1 1 1 0 1 1 0 1 0 0 0 0 1\n1 0 0 1 1 1 1 1 0 1 1 1 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 1 1 1 1 1 0 1 1 0 1 0 1 1 0 0 1 0 1 0 1 1 0 1\n0 1 1 0 1 0 0 0 0 0 1 0 1 0 1 1 0 1 0 0 0 1 0 0 0 1 1 1 1 0 1 0 0 1 1 0 0 0 1 0 1 0 0 1 0 0 0 1 1 0\n1 0 1 0 0 1 0 0 1 1 0 1 1 1 1 1 0 1 1 1 1 1 0 1 0 0 1 0 0 0 0 0 1 0 0 1 1 1 0 1 1 1 0 1 0 0 1 0 0 0\n0 0 1 0 1 1 0 1 1 0 1 1 0 0 1 0 1 0 1 0 0 0 1 1 0 0 1 0 0 1 0 1 1 1 1 1 0 0 1 0 1 0 0 1 1 0 1 1 0 0\n0 1 1 1 0 0 1 1 0 1 1 1 0 0 1 0 1 0 0 0 1 0 0 0 1 1 0 0 0 0 0 1 0 0 1 1 1 0 0 0 0 0 0 0 1 1 0 0 1 1\n0 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 1 1 1 1 0 1 1 0 0 1 0 0 1 0 1 0 0 1 1 1 1 0 0 0 1 0 0 1 1 1 1 0 0\n0 0 1 1 0 0 1 1 1 1 0 1 0 1 1 0 0 1 0 1 0 1 0 1 0 1 0 0 0 1 1 0 1 1 1 0 0 1 0 1 1 1 1 0 1 0 0 0 0 1\n0 0 0 1 0 0 0 1 1 1 1 0 1 1 0 0 0 1 0 1 1 0 0 1 1 1 1 1 1 1 0 0 1 1 1 1 1 0 1 0 1 0 0 0 1 1 1 0 1 1\n1 0 1 1 1 0 0 1 0 1 0 1 0 1 0 0 0 1 1 1 0 0 0 1 0 1 0 1 1 1 0 0 1 1 0 0 1 0 1 0 1 1 1 0 0 1 1 0 1 1\n1 1 0 0 1 0 0 1 0 1 0 0 1 0 0 1 1 1 0 1 0 0 1 0 1 1 0 0 1 1 0 1 1 1 1 0 1 1 1 1 0 1 0 0 1 1 1 0 1 1\n1 0 1 0 0 1 0 1 0 0 0 0 0 0 0 1 0 1 0 0 1 1 1 1 1 1 0 0 1 0 0 0 1 1 0 0 1 0 1 1 1 1 1 0 1 0 1 0 1 0\n1 0 0 1 1 1 0 0 0 0 1 0 0 0 1 1 0 1 1 1 1 0 0 0 0 1 0 0 0 1 1 1 0 0 1 0 0 0 0 1 0 1 0 1 1 0 0 0 1 0\n0 0 0 0 1 1 1 1 0 1 1 0 1 1 1 0 0 1 0 0 1 1 0 1 0 0 0 1 0 1 0 1 1 1 1 0 0 1 0 0 1 0 0 1 1 0 0 1 1 1\n0 0 0 1 0 0 1 0 0 1 1 0 0 0 1 1 1 0 0 1 0 0 0 0 1 1 0 0 1 0 1 0 1 0 0 1 1 0 0 0 1 0 0 0 0 1 0 1 1 1\n1 0 1 0 1 0 1 1 1 0 1 0 1 0 0 0 1 1 1 0 1 1 1 0 1 1 1 1 0 0 1 0 0 1 0 1 1 1 1 1 0 1 1 1 0 0 1 1 0 0\n0 0 1 0 0 0 0 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 0 0 1 1 0 1 0 1 0 1 1 0 0 0 1 1 1 1 1 0 1 0 1 0 0 1 0 0\n0 1 1 0 1 1 1 1 0 1 0 0 0 0 0 1 1 0 0 0 0 0 1 1 0 0 1 1 1 1 0 0 0 0 0 1 0 0 1 0 0 1 1 0 1 1 1 1 1 0\n1 0 0 1 1 0 0 1 0 1 1 1 1 0 1 0 0 0 0 0 1 1 0 1 1 1 0 1 1 1 0 0 1 0 1 1 1 1 1 1 0 1 1 1 0 0 1 1 1 0\n1 0 1 1 1 1 1 0 1 0 1 1 1 0 0 0 0 0 0 0 0 0 1 1 1 0 0 0 0 0 0 1 1 1 1 1 0 1 1 1 1 1 1 0 1 0 0 1 0 0\n0 1 0 1 1 1 1 0 1 1 1 1 1 0 1 0 0 1 1 1 0 0 0 0 0 1 1 0 0 0 0 0 0 1 1 0 1 1 1 1 0 0 0 1 1 0 1 1 1 1\n0 1 1 0 1 1 0 0 0 0 1 0 1 0 0 1 0 1 0 0 0 0 1 1 1 1 0 0 1 1 0 1 0 0 0 0 1 0 1 1 1 1 0 0 1 0 1 1 1 0\n1 0 1 1 0 1 1 1 1 0 1 1 0 1 1 0 1 1 0 1 1 0 1 0 1 0 0 0 1 0 1 0 0 1 0 1 0 0 0 0 1 1 0 0 0 0 1 0 0 1\n1 0 1 0 0 0 0 1 1 1 0 1 0 0 1 1 0 0 0 1 0 1 1 0 1 0 1 0 0 1 1 0 1 1 1 1 1 0 0 1 0 1 0 0 0 1 0 1 0 1\n1 1 0 1 1 1 1 0 1 1 0 0 0 1 1 0 1 0 1 1 0 0 0 1 0 0 1 1 1 1 0 0 0 0 1 1 1 0 0 0 0 0 1 1 1 1 0 0 1 0\n0 0 1 1 1 0 1 1 1 1 1 1 1 0 0 0 1 0 1 0 1 0 0 0 0 0 1 1 0 1 0 0 1 0 1 1 0 0 0 1 0 1 1 1 1 1 1 1 0 1\n0 0 1 1 1 0 0 0 0 0 0 1 0 1 1 1 1 0 0 0 0 1 0 0 1 0 1 1 0 0 1 1 1 1 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0\n0 1 1 1 1 0 1 0 1 0 0 0 1 1 1 0 1 1 0 1 1 1 1 0 1 0 1 1 1 1 0 1 0 1 1 1 1 0 0 1 1 1 0 0 1 1 0 0 0 0\n0 0 0 1 0 0 1 1 0 0 1 1 1 0 0 1 0 0 1 0 1 1 0 0 1 1 0 0 1 1 1 1 1 0 0 1 1 0 0 0 1 0 1 0 0 0 0 1 0 1\n0 1 1 0 0 1 1 0 0 1 0 1 0 0 1 0 0 0 0 0 0 0 1 1 0 1 0 1 1 0 1 0 1 1 1 0 0 0 1 1 0 1 1 0 0 0 1 0 1 1\n0 1 0 1 0 1 1 0 1 0 0 0 1 1 1 1 0 1 0 0 1 0 1 1 0 0 1 1 0 1 0 0 1 0 1 1 0 0 0 0 1 1 0 1 1 1 0 1 1 0\n0 1 1 1 0 1 0 0 0 1 0 0 1 0 1 1 1 1 0 1 0 1 1 0 0 1 0 1 0 0 0 0 0 1 1 0 1 1 1 0 1 1 1 0 0 0 0 1 0 1\n0 1 1 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 1 0 0 0 1 1 0 0 1 0 0 0 1 0 0 1 0 1 1 0 1 1 1 0 0 0 0 0 0 1 1\n0 0 1 1 0 1 1 0 0 1 0 1 0 1 1 1 0 0 1 1 1 0 1 1 0 0 0 0 1 1 1 0 0 0 0 0 1 1 1 0 0 1 0 1 1 1 1 1 1 0\n1 0 1 1 1 1 1 0 0 0 1 1 0 1 0 1 1 1 1 1 0 1 1 0 1 1 0 0 1 1 1 1 1 1 1 0 0 0 1 1 0 1 0 1 0 1 0 1 1 0\n1 1 0 0 1 0 0 0 0 0 1 1 0 0 1 0 0 0 0 0 0 0 0 1 1 1 1 0 1 1 1 1 0 1 1 0 0 0 1 1 0 0 0 1 0 1 0 0 1 1\n1 0 1 0 0 1 1 1 1 0 1 0 0 1 0 0 1 0 1 1 1 1 1 0 1 0 0 0 0 0 0 1 1 0 1 0 1 0 0 1 1 0 1 0 0 1 1 0 1 1\n1 1 1 1 0 0 1 1 1 1 1 0 1 0 1 0 1 0 1 0 1 1 0 1 1 0 0 1 0 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0 1 0 0 0 0 1\n0 0 0 1 1 0 0 0 0 0 0 1 0 0 0 0 1 1 1 0 0 0 0 1 0 0 1 0 0 1 1 1 1 0 0 1 0 1 1 0 0 1 1 1 1 0 0 0 0 1\n1 0 1 0 1 0 0 1 1 1 1 0 1 1 0 0 1 1 0 1 1 1 0 0 1 0 0 1 1 0 1 0 0 1 0 0 0 1 0 1 1 1 0 1 0 1 0 1 1 0\n1 1 0 1 1 0 0 0 1 0 1 1 1 0 1 0 0 1 0 1 0 1 0 1 1 1 0 1 1 0 1 1 0 1 0 0 0 1 1 0 0 1 0 1 0 0 1 1 1 1\n0 0 1 1 0 0 1 0 1 1 0 1 0 1 0 1 1 0 1 0 1 1 1 0 1 0 0 0 0 1 0 1 1 0 1 1 1 1 1 0 0 1 0 0 0 1 1 1 0 1\n1 0 1 0 0 1 0 1 1 1 1 1 0 1 1 0 0 0 0 1 0 0 1 1 0 1 1 0 1 0 1 0 0 1 0 0 1 1 1 1 0 0 1 0 1 1 1 1 0 0\n0 1 0 1 0 0 0 0 0 0 0 0 1 1 0 0 0 1 0 1 1 0 0 0 1 1 0 1 1 1 0 0 0 0 1 1 1 0 0 0 0 1 0 1 0 0 0 1 1 0\n0 1 0 0 1 1 0 1 0 0 1 1 0 1 1 0 0 0 0 1 0 1 1 1 0 1 0 1 1 0 0 0 1 0 1 1 1 1 0 1 0 0 0 0 0 1 0 0 1 0\n1 1 1 1 0 1 0 0 1 1 0 0 1 0 0 1 0 1 1 0 0 0 1 1 1 1 0 0 1 0 0 0 0 1 0 1 0 0 1 0 1 0 0 1 0 0 0 0 1 1\n1 1 1 1 0 1 0 0 1 1 1 1 0 0 0 0 1 1 0 1 1 0 0 0 0 0 0 1 1 0 1 0 0 0 0 1 0 0 0 0 1 1 1 0 0 1 0 1 0 0\n",
     "out": "18"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int nr,np,a[51][51],t=0;\n    cin>>nr>>np;\n    for(int i=0;i<nr;i++) for(int j=0;j<np;j++) cin>>a[i][j];\n    for(int j=0;j+2<np;j++) {\n        if(a[0][j]==0&&a[0][j+1]==0&&a[0][j+2]==0) t++;\n        if(a[nr-1][j]==0&&a[nr-1][j+1]==0&&a[nr-1][j+2]==0) t++;\n    }\n    cout<<t;\n    return 0;\n}"
  },
  {
   "id": "b4ea36d8d439",
@@ -2262,7 +2309,12 @@
     "seed": 1,
     "out": "1001 9999 1002"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint v[10000];\nint main() {\n    ifstream f(\"bac.in\");\n    int x,y,min1=0,min2=0,mx=0;\n    while(f>>x) {\n        y=0;\n        while(x!=0) {\n            y=y*10+x%10;\n            x=x/10;\n        }\n        v[y]=1;\n    }\n    for(int i=1000;i<=9999;i++) if(v[i]) {\n        if(min1==0) min1=i;\n        else if(min2==0) min2=i;\n        mx=i;\n    }\n    if(min2==0||mx==min2) cout<<\"nu exista\";\n    else cout<<min1<<' '<<mx<<' '<<min2;\n    return 0;\n}",
+  "idea": {
+   "ro": "O soluţie posibilă determină, pe măsura citirii datelor din fișier, cele mai mici două valori, respectiv cea mai mare valoare dintre cele distincte, obținute după inversarea cifrelor (min1, min2 și max, min1<min2<max). Pentru fiecare valoare x citită se determină valoarea obținută prin inversarea ordinii cifrelor (y); dacă y<min1, se actualizează atât min2, cât și min1, altfel, dacă y>min1 și y<min2, se actualizează min2, iar altfel dacă y>max și y>min2 se actualizează max.",
+   "en": "A possible solution finds, while reading the file, the two smallest and the largest distinct values obtained by reversing the digits (min1, min2 and max, min1<min2<max). For each value x it computes its reverse y; if y<min1 it updates min2 and min1, else if min1<y<min2 it updates min2, else if y>max and y>min2 it updates max."
+  }
  },
  {
   "id": "51079a6e4c1b",
@@ -2341,7 +2393,8 @@
     "in": "2 4\n",
     "out": "2 parcele de arie 4"
    }
-  ]
+  ],
+  "solution": "void teren(int x,int y) {\n    int A=x*y;\n    bool any=false;\n    for(int p=2;p*p<A;p+=2) if(A%p==0) {\n        cout<<p<<\" parcele de arie \"<<A/p<<'\\n';\n        any=true;\n    }\n    if(!any) cout<<\"nu exista\";\n}"
  },
  {
   "id": "869e1d8b197c",
@@ -2418,7 +2471,8 @@
     "in": "100 2\n300449577 131222510\n539169193 515636563\n605749104 196640779\n494954029 319612339\n630003585 79064231\n523163291 434076145\n556090117 537414409\n217145143 484135397\n118535231 23730611\n273914141 441947624\n837320836 917226665\n27283087 446257596\n378157944 598803552\n453504164 534958300\n593844246 465496125\n193636447 918488258\n60111043 284617131\n610645239 638705654\n217413701 845428627\n939577843 764616735\n918754441 97508401\n498485981 769647781\n856807322 375334304\n949610109 317550723\n139890898 245871236\n25740225 233329656\n931881221 861934271\n863878999 290886001\n998123377 294585789\n760279161 52537392\n996233038 818413375\n917146243 254370809\n541903768 182618748\n973582872 658644577\n461540390 90492999\n88838975 842250178\n729648429 87960766\n699783292 205185332\n141635759 597523504\n153072006 471539145\n496344725 824925205\n822294309 960925253\n523013319 875416056\n760900096 601878120\n259646049 375390702\n921279550 326256828\n217838156 59851195\n440329101 116439517\n862442732 459747606\n421680068 905128706\n63325898 711496444\n771958486 96408949\n388386335 440791292\n179990912 368462036\n836799564 525414846\n99586773 146584197\n258334665 992153347\n132617549 872550411\n588665535 322474623\n918782205 414443489\n442649157 278012899\n764710764 437609670\n86997827 524585027\n35958897 804492072\n824805053 102487614\n112397034 680275955\n963539838 280957031\n574502617 501285665\n587978679 97093548\n688229054 234659566\n347549664 48324061\n244741331 117484983\n51048449 775856503\n312320413 212431550\n936157508 746017032\n835785732 146406183\n445866508 28768493\n730095572 763757688\n633852413 910071403\n664586266 433591401\n634299934 699859370\n691268333 724528513\n166848542 18620069\n949151247 220704606\n813379866 143815602\n567551661 256176175\n877955219 708775732\n411667837 144671399\n865878912 411969761\n881300640 808968061\n77137410 117990122\n654554920 442642200\n273004195 607924320\n405290029 292689502\n211158513 321488276\n823691670 509641519\n371973919 144290945\n472954173 959423890\n438754674 505524406\n417265311 183422849\n",
     "out": "300449577 183422849\n539169193 183422849\n605749104 183422849\n494954029 183422849\n630003585 183422849\n523163291 183422849\n556090117 183422849\n217145143 183422849\n118535231 183422849\n273914141 183422849\n837320836 183422849\n27283087 183422849\n378157944 183422849\n453504164 183422849\n593844246 183422849\n193636447 183422849\n60111043 183422849\n610645239 183422849\n217413701 183422849\n939577843 183422849\n918754441 183422849\n498485981 183422849\n856807322 183422849\n949610109 183422849\n139890898 183422849\n25740225 183422849\n931881221 183422849\n863878999 183422849\n998123377 183422849\n760279161 183422849\n996233038 183422849\n917146243 183422849\n541903768 183422849\n973582872 183422849\n461540390 183422849\n88838975 183422849\n729648429 183422849\n699783292 183422849\n141635759 183422849\n153072006 183422849\n496344725 183422849\n822294309 183422849\n523013319 183422849\n760900096 183422849\n259646049 183422849\n921279550 183422849\n217838156 183422849\n440329101 183422849\n862442732 183422849\n421680068 183422849\n63325898 183422849\n771958486 183422849\n388386335 183422849\n179990912 183422849\n836799564 183422849\n99586773 183422849\n258334665 183422849\n132617549 183422849\n588665535 183422849\n918782205 183422849\n442649157 183422849\n764710764 183422849\n86997827 183422849\n35958897 183422849\n824805053 183422849\n112397034 183422849\n963539838 183422849\n574502617 183422849\n587978679 183422849\n688229054 183422849\n347549664 183422849\n244741331 183422849\n51048449 183422849\n312320413 183422849\n936157508 183422849\n835785732 183422849\n445866508 183422849\n730095572 183422849\n633852413 183422849\n664586266 183422849\n634299934 183422849\n691268333 183422849\n166848542 183422849\n949151247 183422849\n813379866 183422849\n567551661 183422849\n877955219 183422849\n411667837 183422849\n865878912 183422849\n881300640 183422849\n77137410 183422849\n654554920 183422849\n273004195 183422849\n405290029 183422849\n211158513 183422849\n823691670 183422849\n371973919 183422849\n472954173 183422849\n438754674 183422849\n417265311 183422849"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\nusing namespace std;\nint a[101][101];\nint main() {\n    int m,n,mi=0,mj=0,v;\n    cin>>m>>n;\n    for(int i=0;i<m;i++) for(int j=0;j<n;j++) {\n        cin>>a[i][j];\n        if(a[i][j]<a[mi][mj]) {\n            mi=i;\n            mj=j;\n        }\n    }\n    v=a[m-1][n-1];\n    for(int i=0;i<m;i++) a[i][mj]=v;\n    for(int i=0;i<m;i++) {\n        for(int j=0;j<n;j++) cout<<a[i][j]<<' ';\n        cout<<'\\n';\n    }\n    return 0;\n}"
  },
  {
   "id": "d69ff575929f",
@@ -2491,7 +2545,12 @@
     "seed": 1,
     "out": "247 249 2729\n876 878 2715\n1882 1884 2536\n2353 2355 2722\n3579 3581 2619\n8238 8240 2712\n8635 8637 2685\n9877 9879 2684\n11040 11042 2783\n12048 12050 2649\n17305 17307 2704\n19190 19192 2316\n21609 21611 2689\n24785 24787 2647\n25883 25885 2392\n25947 25949 2573\n26467 26469 2751\n26684 26686 2735\n29803 29805 2526\n30298 30300 2582\n32147 32149 2414\n32994 32996 2555\n33094 33096 2381\n33289 33291 2853\n35153 35155 2565\n35302 35304 2588\n36541 36544 3215\n41443 41445 2241\n42520 42522 2701\n44914 44916 2584\n46925 46927 2816\n47129 47131 2392\n47403 47405 2573\n50815 50817 2275\n51392 51394 2422\n51998 52000 2788\n52065 52068 3728\n53066 53068 2744\n53228 53230 2612\n54505 54507 2563\n55089 55091 2513\n55258 55260 2299\n59079 59081 2438\n59111 59113 2272\n60045 60047 2830\n60795 60797 2449\n62772 62774 2458\n65705 65707 2751\n67797 67799 2465\n68402 68404 2238\n71342 71344 2530\n72091 72093 2477\n72145 72147 2539\n74319 74321 2561\n75968 75970 2470\n77112 77114 2654\n77424 77426 2367\n78072 78074 2407\n79721 79723 2736\n79750 79752 2406\n80829 80831 2295\n81171 81173 2388\n82172 82174 2519\n82199 82201 2545\n83285 83288 3444\n85477 85479 2372\n85846 85848 2653\n86114 86117 3370\n91688 91690 2403\n93193 93195 2641\n93379 93381 2719\n95085 95087 2669"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    ifstream f(\"bac.in\");\n    int minZ,minP,x,zi=0,prima=0,ultima=0,stoc=0,gasit=0;\n    f>>minZ>>minP;\n    while(f>>x) {\n        zi++;\n        if(x>=minZ) {\n            if(stoc==0) prima=zi;\n            ultima=zi;\n            stoc=stoc+x;\n        } else {\n            if(stoc>=minP&&ultima-prima>=1) {\n                cout<<prima<<' '<<ultima<<' '<<stoc<<'\\n';\n                gasit=1;\n            }\n            stoc=0;\n        }\n    }\n    if(stoc>=minP&&ultima-prima>=1) {\n        cout<<prima<<' '<<ultima<<' '<<stoc<<'\\n';\n        gasit=1;\n    }\n    if(!gasit) cout<<\"nu exista\";\n    return 0;\n}",
+  "idea": {
+   "ro": "O soluţie posibilă citește primele două valori din fișier (minZ și minP), apoi, pe măsura citirii stocurilor zilnice, se incrementează numărul zilei curente (ziCrt), iar dacă stocul curent (x) corespunde unei zile validate (x≥minZ), se actualizează prima zi (prima=ziCrt, doar dacă stocCrt=0), ultima zi (ultima=ziCrt) și stocul total (stocCrt=stocCrt+x). Dacă ziua nu este validată sau s-a încheiat citirea, se afișează tripletul (prima, ultima, stocCrt), dacă stocCrt≥minP și ultima-prima≥1, apoi se reinițializează aceste trei valori cu 0.",
+   "en": "A possible solution reads minZ and minP, then, while reading the daily values, increments the current day (ziCrt); if the value x is a validated day (x≥minZ), it updates the first day (prima=ziCrt, only if stocCrt=0), the last day (ultima=ziCrt) and the total (stocCrt=stocCrt+x). When a day is not validated or the file ends, it prints (prima, ultima, stocCrt) if stocCrt≥minP and ultima-prima≥1, then resets the three values to 0."
+  }
  },
  {
   "id": "e01e399f76f0",
@@ -2565,7 +2624,8 @@
     "in": "720\n97\n",
     "out": "144\n1"
    }
-  ]
+  ],
+  "solution": "long long diviz(long long n) {\n    long long b=1;\n    for(long long d=1;d*d<=n;d++) if(n%(d*d)==0) b=d*d;\n    return b;\n}"
  },
  {
   "id": "345a7b4ebff6",
@@ -2638,7 +2698,8 @@
     "in": "x y z t u v w\n",
     "out": "x - y - z - t - u - v - w"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[101],r[301]=\"\",*p;\n    cin.getline(s,101);\n    p=strtok(s,\" \");\n    while(p!=NULL) {\n        if(r[0]!='\\0') strcat(r,\" - \");\n        strcat(r,p);\n        p=strtok(NULL,\" \");\n    }\n    strcpy(s,r);\n    cout<<s;\n    return 0;\n}"
  },
  {
   "id": "892835e27ab3",
@@ -2707,7 +2768,12 @@
     "seed": 1,
     "out": "2853"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint v[101];\nint main() {\n    ifstream f(\"bac.txt\");\n    int a,b,c,aux,mx=0;\n    while(f>>a>>b>>c) {\n        if(a>c) {\n            aux=a;\n            a=c;\n            c=aux;\n        }\n        if(b>c) {\n            aux=b;\n            b=c;\n            c=aux;\n        }\n        if(a*a+b*b==c*c) {\n            v[c]++;\n            if(v[c]>mx) mx=v[c];\n        }\n    }\n    cout<<mx;\n    return 0;\n}",
+  "idea": {
+   "ro": "O soluţie posibilă utilizează un vector de apariții v, în care vi este numărul de triunghiuri dreptunghice din fișier care au lungimea ipotenuzei egală cu i. Pentru fiecare triplet se identifică cea mai mare latură (i) și, dacă tripletul respectă proprietatea de triunghi dreptunghic, se incrementează vi. Numărul cerut este cea mai mare valoare din vectorul v.",
+   "en": "A possible solution uses a frequency array v, where v[i] is the number of right triangles in the file with hypotenuse i. For each triplet it finds the largest side (i) and, if the triplet is a right triangle, increments v[i]. The answer is the largest value in v."
+  }
  },
  {
   "id": "7415aa28f282",
@@ -2781,7 +2847,8 @@
     "in": "7 8\n100 120\n",
     "out": "0\n102"
    }
-  ]
+  ],
+  "solution": "int majImp(int a,int b) {\n    for(int x=a;x<=b;x++) {\n        int si=0,sp=0;\n        for(int d=2;d<x;d++) if(x%d==0) {\n            if(d%2) si+=d;\n            else sp+=d;\n        }\n        if(si>sp) return x;\n    }\n    return 0;\n}"
  },
  {
   "id": "6abf46f34845",
@@ -2858,7 +2925,8 @@
     "in": "unu doi trei\n",
     "out": "NU"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[101],*p;\n    int n=-1,ok=1;\n    cin.getline(s,101);\n    p=strtok(s,\" \");\n    while(p!=NULL) {\n        if(n==-1) n=strlen(p);\n        else if((int)strlen(p)!=n) ok=0;\n        p=strtok(NULL,\" \");\n    }\n    if(ok) cout<<\"DA \"<<n;\n    else cout<<\"NU\";\n    return 0;\n}"
  },
  {
   "id": "321bede3b904",
@@ -2931,7 +2999,12 @@
     "seed": 1,
     "out": "5000 5001 5002 5003 5004 5005 5006 5007 5008 5009 5010 5011 5012 5013 5014 5015 5016 5017 5018 5019 5020 5021 5022 5023 5024 5025 5026 5027 5028 5029"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    ifstream f(\"bac.txt\");\n    long long x,prev=-5,len=0,best=0,bend=0;\n    while(f>>x) {\n        if(x==prev+1) len++;\n        else len=1;\n        if(len>best) {\n            best=len;\n            bend=x;\n        }\n        prev=x;\n    }\n    if(best<2) cout<<\"nu exista\";\n    else for(long long v=bend-best+1;v<=bend;v++) cout<<v<<' ';\n}",
+  "idea": {
+   "ro": "O soluţie posibilă parcurge o dată fişierul, memorând pentru scara curentă și pentru cea căutată lungimea (lgCrt, respectiv lgMax, inițial 0) și ultimul termen (ultCrt, inițializat cu 0, respectiv ultMax); dacă x=ultCrt+1 se actualizează lgCrt, altfel lgCrt=1. La fiecare pas ultCrt=x și, după caz, lgMax și ultMax. Se afișează lgMax numere consecutive, primul fiind ultMax-lgMax+1. Mesajul se afișează dacă lgMax<2.",
+   "en": "A possible solution reads the file once, keeping for the current ladder and for the best one the length (lgCrt, lgMax, starting at 0) and the last term (ultCrt, starting at 0, and ultMax); if x=ultCrt+1, lgCrt grows, otherwise lgCrt=1. At each step ultCrt=x and, if needed, lgMax and ultMax are updated. It prints lgMax consecutive numbers starting with ultMax-lgMax+1, or the message if lgMax<2."
+  }
  },
  {
   "id": "e28267f2c6d1",
@@ -3005,7 +3078,8 @@
     "in": "143\n221\n391\n",
     "out": "1\n1\n0"
    }
-  ]
+  ],
+  "solution": "int prim(int x) {\n    if(x<2) return 0;\n    for(int d=2;d*d<=x;d++) if(x%d==0) return 0;\n    return 1;\n}\nint moderat(int n) {\n    int p=2;\n    while(p*p<=n && n%p) p++;\n    if(p*p>n) return 0;\n    int q=n/p;\n    if(q==p||!prim(q)) return 0;\n    for(int k=p+1;k<q;k++) if(prim(k)) return 0;\n    return 1;\n}"
  },
  {
   "id": "45705fa627e0",
@@ -3082,7 +3156,8 @@
     "in": "2 100\n9 5 3 3 8 9 7 3 9 3 4 5 2 2 5 3 4 10 6 4 8 8 5 5 3 7 5 5 10 9 6 6 5 10 9 10 5 10 6 2 9 4 4 8 10 6 3 9 7 3 3 6 9 3 3 8 6 2 10 9 8 8 9 6 3 4 9 2 7 6 2 10 5 5 5 5 8 4 3 8 2 9 9 7 3 10 4 2 7 6 5 10 3 9 6 8 4 4 6 7\n10 2 9 7 4 7 3 2 8 4 8 8 6 6 10 7 8 6 6 10 2 8 9 7 8 4 4 9 9 10 2 3 9 2 7 4 5 9 8 3 6 2 10 10 3 2 4 4 10 7 2 10 6 5 6 8 3 6 8 9 6 5 8 10 9 5 7 3 7 6 10 6 3 9 9 8 2 6 9 2 4 4 10 3 5 7 6 7 8 7 5 3 3 3 7 9 6 4 9 7\n",
     "out": "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n10 2 9 7 4 7 3 2 8 4 8 8 6 6 10 7 8 6 6 10 2 8 9 7 8 4 4 9 9 10 2 3 9 2 7 4 5 9 8 3 6 2 10 10 3 2 4 4 10 7 2 10 6 5 6 8 3 6 8 9 6 5 8 10 9 5 7 3 7 6 10 6 3 9 9 8 2 6 9 2 4 4 10 3 5 7 6 7 8 7 5 3 3 3 7 9 6 4 9 7"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\nusing namespace std;\nint main() {\n    int m,n,a[101][101],mn;\n    cin>>m>>n;\n    for(int i=0;i<m;i++) for(int j=0;j<n;j++) cin>>a[i][j];\n    for(int i=1;i<m;i+=2) {\n        mn=a[i][0];\n        for(int j=1;j<n;j++) if(a[i][j]<mn) mn=a[i][j];\n        for(int j=0;j<n;j++) if(a[i-1][j]>mn-1) a[i-1][j]=mn-1;\n    }\n    for(int i=0;i<m;i++) {\n        for(int j=0;j<n;j++) cout<<a[i][j]<<' ';\n        cout<<'\\n';\n    }\n    return 0;\n}"
  },
  {
   "id": "e3d839651015",
@@ -3155,6 +3230,11 @@
     "in": "6362965 15470140 37565389\n",
     "out": "37565389 15470140 6362965 2613138 1071153 438064 178641 72590 29365 11812 4717 1866 729 280 105 38 13 4 1 0 0"
    }
-  ]
+  ],
+  "solution": "#include <iostream>\n#include <fstream>\nusing namespace std;\nint main() {\n    long long x,y,z;\n    cin>>x>>y>>z;\n    ofstream g(\"bac.txt\");\n    g<<z<<' '<<y<<' '<<x;\n    while(!(x==0&&y==0)) {\n        long long w=(4*y-3*x-z)/2;\n        g<<' '<<w;\n        z=y;\n        y=x;\n        x=w;\n    }\n}",
+  "idea": {
+   "ro": "O soluție posibilă memorează ultimii trei termeni afișați, în ordine descrescătoare, z, y și x (z>y≥x) și determină termenul curent cu formula crt=[(4·y-3·x-z)/2]; inițial se afișează cei trei termeni citiți, apoi la fiecare pas se determină și se afișează termenul curent și se actualizează z, y și x; algoritmul se încheie după afișarea a două valori 0.",
+   "en": "A possible solution keeps the last three terms written, in decreasing order, z, y and x (z>y≥x), and computes the current term with crt=[(4·y-3·x-z)/2]; first it writes the three terms read, then at each step it computes and writes the current term and updates z, y and x; it stops after writing two zeros."
+  }
  }
 ]
