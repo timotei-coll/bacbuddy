@@ -1033,7 +1033,7 @@ async function showSolution() {
   const box = $("solution"), btn = $("barem-btn");
   btn.disabled = true; loading(box);
   try {
-    const r = await post("/api/quiz/solution", { quiz_ref: currentQuiz.quiz_ref });
+    const r = await post("/api/quiz/solution", { quiz_ref: currentQuiz.quiz_ref, quiz_id: currentQuiz.quiz_id });
     box.innerHTML = `<div style="margin-top:14px" class="body">${render(r.answer, "s")}</div>
       ${sourcesHtml(r.sources, "s")}${feedbackHtml("quiz")}`;
     renderMath(box); wireCitations(box); wireFeedback(box); btn.remove();

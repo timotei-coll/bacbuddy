@@ -22,7 +22,6 @@ from pathlib import Path
 from app import grader, judge, llm
 from app.pseudo_en import problem_text as _en_pseudocode
 from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source
-from app.search import BM25Index
 from app.text_utils import strip_diacritics
 
 # ---------------------------------------------------------------- exercise selection
@@ -105,16 +104,6 @@ def _remember(data: dict) -> str:
                 _store.pop(key, None)
         _store[quiz_id] = {**data, "created": now, "answered": False}
     return quiz_id
-
-
-def _barem_for(page: dict, exercise: str, k: int = 3) -> list:
-    """Grading-scheme chunks from the same exam session, ranked by similarity to the exercise."""
-    candidates = [c for c in INDEX.chunks
-                  if c["doc_type"] == "barem" and c["subject"] == page["subject"]
-                  and c["year"] == page["year"] and c["session"] == page["session"]]
-    if not candidates:
-        return []
-    return BM25Index(candidates).search(exercise, k=k) or candidates[:k]
 
 
 def _parse(raw: str) -> dict:
@@ -229,7 +218,7 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
     if item.get("kind") == "program":
         return _new_program(item, page, lang, fresh)
     ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
-           "problem": item["problem"]["ro"][:600]}
+           "item": item.get("item", ""), "problem": item["problem"]["ro"][:600]}
     # items with official barem steps (and no multiple-choice options) are answered with a full
     # written solution, graded step by step; their hint opens only after a few tries
     graded = grader.has_steps(item["id"]) and not item.get("options")
@@ -268,7 +257,7 @@ def _shown(item: dict, lang: str) -> str:
 
 def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
     ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
-           "problem": item["problem"]["ro"][:600]}
+           "item": item.get("item", ""), "problem": item["problem"]["ro"][:600]}
     quiz_id = _remember({"expected": "", "options": {}, "problem": _shown(item, lang), "problem_ro": item["problem"]["ro"],
                          "hint": item["hint"][lang], "problem_id": item["id"], "graded": False, "program": True,
                          "tests": item["tests"], "time": item.get("time", 1.0), "attempts": 0, "misses": 0,
@@ -486,22 +475,110 @@ def check_answer(quiz_id: str, student: str) -> dict:
 
 # ---------------------------------------------------------------- official solution
 
-def solution(ref: dict, lang: str = "ro") -> dict:
+def _session_barem(ref: dict) -> list:
+    """The WHOLE grading scheme of the exam session, in page order (each one is only a few
+    thousand characters). Searching it by words failed: a multiple-choice barem is just
+    '1a 2d 3c 4d 5b', with no word of the statement in it, so the search fell back to
+    unrelated chunks and the model rightly answered NOT_FOUND."""
+    return [c for c in INDEX.chunks
+            if c["doc_type"] == "barem" and c["subject"] == ref.get("subject")
+            and c["year"] == ref.get("year") and c["session"] == ref.get("session")]
+
+
+_GRILA_POINTS = re.compile(r"(\d)\s*[x×]\s*(\d+)\s*p")
+
+SOLUTION_TEXT = {
+    "ro": {"official": "Răspuns corect (barem oficial)", "points": "punctaj", "explain": "Explicație BacBuddy",
+           "note": "explicație scrisă de AI, nu face parte din barem"},
+    "en": {"official": "Correct answer (official grading scheme)", "points": "points", "explain": "BacBuddy explanation",
+           "note": "written by AI, not part of the official grading scheme"},
+}
+
+EXPLAIN_GRILA = """A student practises this multiple-choice item from the Romanian Baccalaureate:
+
+{problem}
+
+The official answer is {answer}. Explain in {language}, in at most 5 short lines, why {answer} is \
+correct (the key reasoning only). Do not contradict the official answer. Write math in LaTeX \
+between single dollar signs."""
+
+
+def _grila_solution(quiz: dict, ref: dict, lang: str) -> dict:
+    """Multiple choice: the answer comes from the verified bank, never from a search."""
+    t = SOLUTION_TEXT[lang]
+    letter, options = quiz["expected"], quiz.get("options") or {}
+    chunks = _session_barem(ref)
+    # the barem line with all the letters ("1a 2d 3c 4d 5b 5x4p") and its points per item
+    line = next((c for c in chunks if _GRILA_POINTS.search(c["text"])), None)
+    pts = _GRILA_POINTS.search(line["text"]).group(2) if line else ""
+    shown = f"{letter}. {options[letter]}" if letter in options else letter
+    answer = f"**{t['official']}: {shown}**" + (f" ({pts}p)" if pts else "") + (" [1]" if line else "")
+    try:
+        why = llm.chat([{"role": "user", "content": EXPLAIN_GRILA.format(
+            problem=quiz["problem"][:1500], answer=shown, language="English" if lang == "en" else "Romanian")}],
+            temperature=0.0, max_tokens=500).strip()
+    except llm.LLMError:
+        why = ""
+    if why:
+        answer += f"\n\n**{t['explain']}** ({t['note']}):\n\n{why}"
+    sources = [_public_source(1, line)] if line else []
+    return {"answer": answer, "sources": sources, "found": True}
+
+
+_ROMAN = {"I": "SUBIECTUL I", "II": "SUBIECTUL al II-lea", "III": "SUBIECTUL al III-lea"}
+
+
+def _item_words(item: str) -> str:
+    """'II.1.a' -> ' (SUBIECTUL al II-lea, exercise 1, part a.)': the barem never writes 'II.1.a'."""
+    parts = item.split(".") if item else []
+    if not parts or parts[0] not in _ROMAN:
+        return ""
+    words = [_ROMAN[parts[0]]]
+    if len(parts) > 1:
+        words.append(f"exercise {parts[1]}.")
+    if len(parts) > 2:
+        words.append(f"part {parts[2]}.")
+    return " (" + ", ".join(words) + " in the grading scheme)"
+
+
+def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
     """Explain the official grading scheme (barem) of the same exam session."""
     lang = "en" if lang == "en" else "ro"
-    page = {"subject": ref.get("subject"), "year": ref.get("year"), "session": ref.get("session")}
-    ranked = _barem_for(page, ref.get("problem", ""))
-    if not ranked:
+    with _store_lock:
+        quiz = _store.get(quiz_id) if quiz_id else None
+    if quiz:                      # trust the server's copy over what the page sent
+        ref = quiz["ref"]
+        if quiz.get("options") and quiz.get("expected"):
+            return _grila_solution(quiz, ref, lang)
+    chunks = _session_barem(ref)
+    if not chunks:
         return {"answer": NOT_FOUND[lang], "sources": [], "found": False}
+
+    item = ref.get("item", "")
+    known = []
+    if quiz and quiz.get("expected"):
+        known.append(f"Official final answer (verified from the barem): {quiz['expected']}")
+    steps = grader.PROBLEMS.get(quiz["problem_id"], {}).get("steps") if quiz else None
+    if steps:
+        known.append("Official barem steps for this item (verified transcription):\n" + "\n".join(
+            f"- {s['ro']} ({s['points']}p)" for s in steps))
+    known_text = ("\n\n" + "\n\n".join(known)) if known else ""
     language = "English" if lang == "en" else "Romanian"
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT.format(language=language)},
         {"role": "user", "content":
-            f"SOURCES:\n\n{_format_sources(ranked)}\n\nQUESTION: Using the official grading scheme, "
-            f"show how this exercise is solved and how many points each step gets:\n{ref.get('problem', '')}"},
+            f"SOURCES (the whole official grading scheme of this exam session):\n\n{_format_sources(chunks)}"
+            f"{known_text}\n\nQUESTION: This is item {item or '(number unknown)'} of the exam"
+            f"{_item_words(item)}. Find exactly that item in the grading scheme (ignore the other items) and "
+            f"show how the exercise is solved and how many points each step gets.\n\nOFFICIAL STATEMENT "
+            f"of the item (from the exam paper, you may use it):\n{ref.get('problem', '')}\n\n"
+            f"Start with the official answer and its points. If the grading scheme gives only the final "
+            f"answer for this item, say so in one line, then explain briefly how the statement leads to "
+            f"that answer. Do not reply NOT_FOUND when the official answer is given above."},
     ]
     answer = llm.chat(messages, max_tokens=1500)
-    sources = [_public_source(i, c) for i, c in enumerate(ranked, 1)]
     if not answer or "NOT_FOUND" in answer[:40]:
-        return {"answer": NOT_FOUND[lang], "sources": sources, "found": False}
-    return {"answer": answer, "sources": sources, "found": True}
+        return {"answer": NOT_FOUND[lang], "sources": [], "found": False}
+    # show only the sources the model cited (fallback: none rather than unrelated ones)
+    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(chunks)})
+    return {"answer": answer, "sources": [_public_source(n, chunks[n - 1]) for n in cited], "found": True}

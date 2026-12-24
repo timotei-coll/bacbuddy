@@ -139,7 +139,8 @@ async def quiz_solution(request):
     ref = body.get("quiz_ref") if isinstance(body.get("quiz_ref"), dict) else {}
     _, _, lang, _, _ = _clean(body)
     try:
-        return JSONResponse(await run_in_threadpool(quizzes.solution, ref, lang))
+        quiz_id = str(body.get("quiz_id") or "")[:64]
+        return JSONResponse(await run_in_threadpool(quizzes.solution, ref, lang, quiz_id))
     except LLMError as exc:
         return _ai_error(exc)
 
