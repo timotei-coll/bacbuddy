@@ -230,10 +230,17 @@ def _page_for(item: dict) -> dict:
             "label": f"Subiect {name}, {year}, {session.replace('_', ' ')}"}
 
 
-def new_quiz(subject=None, lang: str = "ro", seen=None, item_id: str = "") -> dict:
-    """Opens one exercise: a random one not seen yet, or item_id (used by the exam simulation)."""
+def chapter_of(item: dict) -> str:
+    return chapters.of(item["subject"], item.get("item", ""), item["problem"]["ro"])
+
+
+def new_quiz(subject=None, lang: str = "ro", seen=None, item_id: str = "", chapter: str = "") -> dict:
+    """Opens one exercise: a random one not seen yet, or item_id (used by the exam simulation),
+    optionally from one chapter of the syllabus (asked for by the AI tutor)."""
     lang = "en" if lang == "en" else "ro"
     pool = [b for b in BANK if not subject or b["subject"] == subject]
+    if chapter:
+        pool = [b for b in pool if chapter_of(b) == chapter] or pool
     if not pool:
         return {"error": "no_subjects"}
     seen = set(seen or [])
@@ -764,6 +771,7 @@ def hint(quiz_id: str) -> dict:
         if not _progress(quiz)["hint_unlocked"] or in_simulation(quiz):
             return {"error": "locked"}
         if quiz.get("ai_hint"):
+            quiz["hint_used"] = True
             return {"hint": quiz["ai_hint"]}
     lang = quiz["lang"]
     try:
@@ -822,6 +830,8 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
             return {"error": "locked"}
         with _store_lock:
             quiz["solution_seen"] = True
+        if quiz.get("generated"):         # an exercise made by the AI tutor: its own checked solution
+            return {"answer": quiz["gen_solution"], "sources": [], "found": True}
         ref = quiz["ref"]
         if quiz.get("program") and quiz.get("problem_id") in PROGRAMS:
             return _program_solution(quiz, ref, lang)

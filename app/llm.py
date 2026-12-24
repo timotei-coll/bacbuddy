@@ -53,8 +53,9 @@ def list_models() -> list:
     return [m.get("id") for m in data if m.get("id")]
 
 
-def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "") -> str:
-    """messages may hold images too (OpenAI format: content = [{"type": "image_url", ...}])."""
+def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "", think: str = "") -> str:
+    """messages may hold images too (OpenAI format: content = [{"type": "image_url", ...}]).
+    think = "low" / "medium": let a reasoning model think first (some models require it)."""
     model = model or MODEL
     if not model:
         raise LLMError("Lipsește AI_MODEL în fișierul .env (vezi: python -m app.llm models)")
@@ -64,7 +65,9 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
-    if DISABLE_THINKING:
+    if think and IS_OPENROUTER:
+        payload["reasoning"] = {"effort": think}
+    elif DISABLE_THINKING:
         if IS_OPENROUTER:
             payload["reasoning"] = {"enabled": False}
         else:

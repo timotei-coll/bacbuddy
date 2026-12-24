@@ -31,6 +31,9 @@ def _connect():
     conn.execute("""CREATE TABLE IF NOT EXISTS sims (
         owner TEXT, sim_id TEXT, ts REAL, subject TEXT, part TEXT, points INTEGER, max INTEGER, nota REAL,
         PRIMARY KEY (owner, sim_id))""")
+    # the AI tutor: messages per day (limit) and the student's study plan
+    conn.execute("CREATE TABLE IF NOT EXISTS tutor_use (key TEXT, day TEXT, n INTEGER, PRIMARY KEY (key, day))")
+    conn.execute("CREATE TABLE IF NOT EXISTS tutor_plan (owner TEXT PRIMARY KEY, ts REAL, plan TEXT)")
     cols = {r[1] for r in conn.execute("PRAGMA table_info(history)")}
     if "chapter" not in cols:          # added for the progress panel (older rows have none)
         conn.execute("ALTER TABLE history ADD COLUMN chapter TEXT DEFAULT ''")
@@ -97,6 +100,46 @@ def sims(owner) -> list:
     return [{"ts": r[0], "subject": r[1], "part": r[2], "points": r[3], "max": r[4], "nota": r[5]} for r in rows]
 
 
+def recent(owner, limit: int = 30, since: float = 0) -> list:
+    """The last exercises tried (newest first): what the tutor reads about the student."""
+    if not owner:
+        return []
+    with _lock:
+        rows = _conn.execute("SELECT ts_last, label, subject, kind, score, max, chapter, hint, steps, attempts "
+                             "FROM history WHERE owner=? AND ts_last > ? ORDER BY ts_last DESC LIMIT ?",
+                             (owner, since, limit)).fetchall()
+    return [{"ts": r[0], "label": r[1], "subject": r[2], "kind": r[3], "score": r[4], "max": r[5],
+             "chapter": r[6] or "", "hint": bool(r[7]), "steps": r[8] or "", "attempts": r[9]} for r in rows]
+
+
+def tutor_use(key: str, day: str, add: int = 0) -> int:
+    """Messages to the tutor today for this student (add=1 counts one more)."""
+    with _lock:
+        if add:
+            _conn.execute("INSERT INTO tutor_use VALUES (?,?,?) ON CONFLICT(key, day) DO UPDATE SET n = n + ?",
+                          (key, day, add, add))
+            _conn.execute("DELETE FROM tutor_use WHERE day < ?", (day,))
+            _conn.commit()
+        row = _conn.execute("SELECT n FROM tutor_use WHERE key=? AND day=?", (key, day)).fetchone()
+    return row[0] if row else 0
+
+
+def plan_get(owner):
+    if not owner:
+        return None
+    with _lock:
+        row = _conn.execute("SELECT ts, plan FROM tutor_plan WHERE owner=?", (owner,)).fetchone()
+    return {"ts": row[0], "plan": row[1]} if row else None
+
+
+def plan_set(owner, plan: str):
+    if not owner:
+        return
+    with _lock:
+        _conn.execute("INSERT OR REPLACE INTO tutor_plan VALUES (?,?,?)", (owner, time.time(), plan[:8000]))
+        _conn.commit()
+
+
 def progress(owner) -> list:
     """Per (subject, chapter): exercises tried, average share of the points (best try of each),
     solved fully, with the hint. Rows saved before chapters existed come with chapter ''."""
@@ -117,6 +160,7 @@ def delete_data(owner, client) -> dict:
         h = _conn.execute("DELETE FROM history WHERE owner=?", (owner,)).rowcount if owner else 0
         if owner:
             h += _conn.execute("DELETE FROM sims WHERE owner=?", (owner,)).rowcount
+            h += _conn.execute("DELETE FROM tutor_plan WHERE owner=?", (owner,)).rowcount
         e = f = 0
         if len(client) >= 8:            # never a blank/"anon" code that many browsers share
             e = _conn.execute("DELETE FROM events WHERE client=?", (client,)).rowcount

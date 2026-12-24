@@ -26,7 +26,7 @@ const ST = {
     judgeFailed: "compilatorul n-a mers la corectare", tests: (p, t) => `${p}/${t} teste`, notCompiled: "nu se compilează",
     again: "Simulare nouă", locked: "Ai o simulare în desfășurare. Termin-o întâi (sau predă lucrarea).",
     resume: "Am găsit simularea începută: continui de unde ai rămas.", gone: "Simularea a expirat pe server.",
-    mySims: "Simulările mele", partName: { all: "lucrare completă", I: "subiectul I", II: "subiectul II", III: "subiectul III" },
+    mySims: "Simulările mele", partName: { all: "lucrare completă", I: "subiectul I", II: "subiectul II", III: "subiectul III", diag: "test scurt (diagnostic)" },
   },
   en: {
     tab: "🎓 Mock exam",
@@ -52,7 +52,7 @@ const ST = {
     judgeFailed: "the compiler failed during grading", tests: (p, t) => `${p}/${t} tests`, notCompiled: "does not compile",
     again: "New mock exam", locked: "You have a mock exam running. Finish it first (or hand it in).",
     resume: "Found the mock exam you started: continuing where you left off.", gone: "The mock exam expired on the server.",
-    mySims: "My mock exams", partName: { all: "whole paper", I: "subject I", II: "subject II", III: "subject III" },
+    mySims: "My mock exams", partName: { all: "whole paper", I: "subject I", II: "subject II", III: "subject III", diag: "short test (diagnostic)" },
   },
 };
 let sim = null, simTimer = null, simSaveTimer = null, simDirty = false, simPoll = null;
@@ -79,6 +79,17 @@ function simShowStart() {
   $("sim-subject").value = $("quiz-subject").value; rules();
   $("sim-subject").onchange = rules;
   $("sim-start").onclick = simStart;
+}
+
+// started by the tutor: a chosen subject / part (also the 15-minute diagnostic test, "diag")
+function simStartWith(subject, part, go) {
+  if (simRunning()) return;
+  simShowStart();
+  $("sim-subject").value = subject; $("sim-subject").onchange();
+  if (part === "diag" && !$("sim-part").querySelector('[value="diag"]'))
+    $("sim-part").insertAdjacentHTML("beforeend", `<option value="diag">🧪 ${simT().partName.diag} · 15 min</option>`);
+  $("sim-part").value = part;
+  if (go) simStart();
 }
 
 async function simStart() {
@@ -144,6 +155,7 @@ function simRenderPaper() {
   }));
   $("sim-hand").onclick = () => { if (confirm(t.handConfirm)) simSubmit(false); };
   clearInterval(simTimer); simTimer = setInterval(simTick, 1000); simTick();
+  if (typeof tutorRender === "function" && tutorOpen) tutorRender();      // the tutor goes quiet
   clearInterval(simSaveTimer); simSaveTimer = setInterval(simSave, 15000);
 }
 function simLocal() { try { store("bb_sim_answers", JSON.stringify({ id: sim.id, a: sim.answers })); } catch (e) {} }
@@ -302,6 +314,7 @@ function simShowResult(r) {
     } catch (er) { box.innerHTML = `<p class="err">${esc(er.message)}</p>`; b.disabled = false; }
   });
   if (typeof renderScore === "function") renderScore();
+  if (typeof tutorAfterSim === "function") tutorAfterSim(r.part);
   window.scrollTo({ top: $("view-sim").offsetTop - 10, behavior: "smooth" });
 }
 

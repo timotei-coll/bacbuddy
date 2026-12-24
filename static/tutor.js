@@ -1,0 +1,188 @@
+// "Profesorul": the site turns into an agent; the chat with the AI tutor stays on the right.
+// Uses the helpers of index.html (T, lang, post, render, renderMath, sourcesHtml, wireCitations, esc,
+// toast, store, token, showTab, newQuiz, currentQuiz) and of sim.js (simRunning, simStartWith).
+const PT = {
+  ro: {
+    btn: "🧑‍🏫 Profesor", title: "Profesorul tău", close: "Închide modul profesor", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
+    ph: "Scrie-i profesorului… (ex.: „ce să lucrez azi?”, „explică-mi Viète”)", send: "Trimite",
+    left: (n) => `${n} mesaje rămase azi`, thinking: "Profesorul se gândește…",
+    act: { quiz: "📘 Exercițiu oficial", similar: "✨ Exercițiu creat de mine", sim: "🎓 Simulare", diag: "🧪 Test scurt", plan: "🗺️ Planul de bătaie" },
+    subj: { matematica: "mate", informatica: "info" },
+    making: "Creez un exercițiu nou și îl verific cu un al doilea AI…", notVerified: "N-am reușit să creez un exercițiu verificat de data asta. Mai încearcă o dată.",
+    planMaking: "Scriu planul de bătaie…", myPlan: "🗺️ Planul tău", newPlan: "Actualizează planul",
+    explainMiss: "❓ Explică-mi unde am greșit", explainMissMsg: "Am greșit la exercițiul deschis acum. Unde am greșit și cum ar trebui să gândesc? (fără să-mi dai răspunsul final dacă e încă blocat)",
+    analyzeSim: "📊 Analizează simularea", analyzeSimMsg: "Tocmai am terminat o simulare. Analizeaz-o: unde am pierdut puncte, ce să repar întâi?",
+    level: "📍 Spune-mi nivelul meu", levelMsg: "Am terminat testul scurt. Unde mă aflu acum și ce să lucrez?",
+    simLock: "🔒 În timpul simulării profesorul tace (dar notează tot).", reset: "Conversație nouă",
+    errAi: "Profesorul nu răspunde acum. Mai încearcă puțin mai târziu.",
+    hello: "Bună! Te ajut să înveți pentru BAC: îți spun unde ești, ce să lucrezi și îți dau exerciții. Scrie-mi ce vrei.",
+  },
+  en: {
+    btn: "🧑‍🏫 Tutor", title: "Your tutor", close: "Close tutor mode", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
+    ph: "Write to your tutor… (e.g. \"what should I do today?\", \"explain Vieta\")", send: "Send",
+    left: (n) => `${n} messages left today`, thinking: "Your tutor is thinking…",
+    act: { quiz: "📘 Official exercise", similar: "✨ Exercise made by me", sim: "🎓 Mock exam", diag: "🧪 Short test", plan: "🗺️ Study plan" },
+    subj: { matematica: "math", informatica: "CS" },
+    making: "Making a new exercise and checking it with a second AI…", notVerified: "I couldn't make a checked exercise this time. Try again.",
+    planMaking: "Writing your study plan…", myPlan: "🗺️ Your plan", newPlan: "Update the plan",
+    explainMiss: "❓ Explain my mistake", explainMissMsg: "I got the open exercise wrong. Where is my mistake and how should I think? (don't give me the final answer if it's still locked)",
+    analyzeSim: "📊 Analyse the mock exam", analyzeSimMsg: "I just finished a mock exam. Analyse it: where did I lose points, what should I fix first?",
+    level: "📍 Tell me my level", levelMsg: "I finished the short test. Where do I stand now and what should I work on?",
+    simLock: "🔒 During a mock exam the tutor is silent (but notes everything).", reset: "New conversation",
+    errAi: "The tutor isn't answering right now. Try again a bit later.",
+    hello: "Hi! I help you prepare for the Bac: I tell you where you stand, what to work on, and give you exercises. Write to me.",
+  },
+};
+let tutorOpen = false, tutorBusy = false, tutorMsgs = [], tutorChipsFor = new Set(), tutorChips = [];
+const pt = () => PT[lang];
+function tutorLoad() { try { tutorMsgs = JSON.parse(store("bb_tutor") || "[]"); } catch (e) { tutorMsgs = []; } }
+function tutorStore() { store("bb_tutor", JSON.stringify(tutorMsgs.slice(-40))); }
+
+function tutorPanelHtml() {
+  const t = pt();
+  return `<div class="tp-head"><strong>${t.title}</strong><span class="grow"></span>
+      <button class="linkbtn" id="tp-reset" title="${t.reset}">↺</button>
+      <button class="linkbtn tp-mobile" id="tp-site">${t.toSite}</button>
+      <button class="pclose" id="tp-close" aria-label="${t.close}">✕</button></div>
+    <div class="tp-msgs" id="tp-msgs"></div>
+    <div class="tp-in"><textarea id="tp-text" maxlength="1500" rows="2" placeholder="${esc(t.ph)}"></textarea>
+      <div class="row" style="margin:6px 0 0"><span class="muted" id="tp-left" style="font-size:12px"></span><span class="grow"></span>
+      <button class="btn" id="tp-send">${t.send}</button></div></div>`;
+}
+
+function tutorMsgHtml(m, i) {
+  if (m.role === "user") return `<div class="tp-msg me">${esc(m.content)}</div>`;
+  const acts = (m.actions || []).map((a, k) => `<button class="tp-act" data-m="${i}" data-a="${k}">${pt().act[a.type]}${a.subject ? " · " + pt().subj[a.subject] : ""}</button>`).join("");
+  return `<div class="tp-msg bot"><div class="body">${render(m.content, "t" + i, !!(m.sources && m.sources.length))}</div>
+    ${m.sources && m.sources.length ? sourcesHtml(m.sources, "t" + i) : ""}${acts ? `<div class="tp-acts">${acts}</div>` : ""}</div>`;
+}
+function tutorRender() {
+  const box = $("tp-msgs"); if (!box) return;
+  const t = pt();
+  box.innerHTML = (tutorMsgs.length ? "" : `<div class="tp-msg bot">${esc(t.hello)}</div>`)
+    + tutorMsgs.map(tutorMsgHtml).join("")
+    + (simRunning() ? `<div class="tp-note">${t.simLock}</div>` : tutorChips.map((c, k) => `<button class="tp-chip" data-k="${k}">${esc(c.label)}</button>`).join(""))
+    + (tutorBusy ? `<div class="tp-msg bot muted"><span class="spinner"></span>${tutorBusy === true ? t.thinking : tutorBusy}</div>` : "");
+  renderMath(box); wireCitations(box);
+  box.querySelectorAll(".tp-act").forEach(b => b.onclick = () => tutorAction(tutorMsgs[+b.dataset.m].actions[+b.dataset.a]));
+  box.querySelectorAll(".tp-chip").forEach(b => b.onclick = () => { const c = tutorChips.splice(+b.dataset.k, 1)[0]; tutorSend(c.msg); });
+  box.scrollTop = box.scrollHeight;
+  const locked = simRunning();
+  $("tp-text").disabled = locked || !!tutorBusy; $("tp-send").disabled = locked || !!tutorBusy;
+}
+function tutorChip(label, msg) {         // a suggestion that costs nothing until it is clicked
+  if (!tutorOpen) return;
+  tutorChips = tutorChips.filter(c => c.label !== label).concat({ label, msg }).slice(-3);
+  tutorRender();
+}
+
+async function tutorCall(body) {
+  const r = await post("/api/tutor/chat", { token, ...body, quiz_id: !$("view-quiz").classList.contains("hidden") && currentQuiz ? currentQuiz.quiz_id : "" });
+  if (r.error) throw new Error(pt().errAi);
+  if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
+  return r;
+}
+async function tutorSend(text) {
+  text = String(text || $("tp-text").value || "").trim();
+  if (!text || tutorBusy || simRunning()) return;
+  $("tp-text").value = "";
+  tutorMsgs.push({ role: "user", content: text, ts: Date.now() }); tutorBusy = true; tutorRender();
+  try {
+    const r = await tutorCall({ messages: tutorMsgs.slice(-12).map(m => ({ role: m.role, content: m.content })) });
+    tutorMsgs.push({ role: "assistant", content: r.reply, actions: r.actions || [], sources: r.sources || [], ts: Date.now() });
+  } catch (e) { tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now() }); }
+  tutorBusy = false; tutorStore(); tutorRender();
+}
+async function tutorGreet() {
+  tutorBusy = true; tutorRender();
+  try {
+    const r = await tutorCall({ greeting: true, messages: [] });
+    tutorMsgs.push({ role: "assistant", content: r.reply, actions: r.actions || [], ts: Date.now(), greet: true });
+  } catch (e) { tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now() }); }
+  tutorBusy = false; tutorStore(); tutorRender();
+}
+
+async function tutorAction(a) {
+  if (!a) return;
+  if (simRunning()) { toast(pt().simLock); return; }
+  tutorMobile(false);
+  if (a.type === "quiz") {
+    showTab("quiz"); if (a.subject) $("quiz-subject").value = a.subject;
+    newQuiz({ chapter: a.chapter || "" });
+  } else if (a.type === "similar") {
+    tutorBusy = pt().making; tutorRender();
+    try {
+      const r = await post("/api/tutor/similar", { token, subject: a.subject, chapter: a.chapter || "" });
+      if (r.error) throw new Error(r.reply || pt().notVerified);
+      if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
+      showTab("quiz"); $("quiz-subject").value = a.subject; newQuiz({ given: r });
+    } catch (e) { toast(e.message); }
+    tutorBusy = false; tutorRender();
+  } else if (a.type === "sim" || a.type === "diag") {
+    showTab("sim"); simStartWith(a.subject || "matematica", a.type === "diag" ? "diag" : (a.part || "all"), a.type === "diag");
+  } else if (a.type === "plan") {
+    tutorBusy = pt().planMaking; tutorRender();
+    try {
+      const r = await post("/api/tutor/plan", { token });
+      if (r.error) throw new Error(pt().errAi);
+      tutorMsgs.push({ role: "assistant", content: r.plan ? `**${pt().myPlan}**\n\n${r.plan}` : r.reply, ts: Date.now() });
+      if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
+    } catch (e) { toast(e.message); }
+    tutorBusy = false; tutorStore(); tutorRender();
+  }
+}
+
+// ---------- the mode: open / close, phone layout, nudges ----------
+function tutorMobile(chat) { document.body.classList.toggle("tp-chat", !!chat); }
+function openTutor() {
+  tutorOpen = true; document.body.classList.add("prof"); tutorMobile(true);
+  $("tutor-panel").innerHTML = tutorPanelHtml(); $("tutor-dot").classList.add("hidden");
+  store("bb_tutor_on", "1");
+  tutorLoad(); openTutorWire();
+  const last = tutorMsgs.length ? tutorMsgs[tutorMsgs.length - 1].ts || 0 : 0;
+  // a fresh look at the student when the tutor opens after a break (or after something new happened)
+  if (!simRunning() && (Date.now() - last > 30 * 60 * 1000 || tutorNudged)) tutorGreet();
+  tutorNudged = false; store("bb_tutor_seen", String(Date.now() / 1000));
+}
+function closeTutor() { tutorOpen = false; document.body.classList.remove("prof", "tp-chat"); store("bb_tutor_on", ""); }
+
+let tutorNudged = false;
+async function tutorNudge() {
+  if (tutorOpen || !token) return;
+  try {
+    const r = await post("/api/tutor/nudge", { token, since: +(store("bb_tutor_seen") || 0) });
+    tutorNudged = !!r.nudge; $("tutor-dot").classList.toggle("hidden", !r.nudge);
+  } catch (e) {}
+}
+
+// hooks called by the Quiz and the simulation
+function tutorAfterAttempt(r) {
+  const wrong = r && (r.correct === false || (r.points !== undefined && r.max && r.points < r.max) || r.full === false);
+  if (!wrong) { setTimeout(tutorNudge, 500); return; }
+  if (!tutorOpen) { setTimeout(tutorNudge, 500); return; }
+  const id = currentQuiz && currentQuiz.quiz_id;
+  if (id && !tutorChipsFor.has(id)) { tutorChipsFor.add(id); tutorChip(pt().explainMiss, pt().explainMissMsg); }
+}
+function tutorAfterSim(part) {
+  if (!tutorOpen) { tutorNudge(); return; }
+  tutorRender();
+  if (part === "diag") tutorChip(pt().level, pt().levelMsg); else tutorChip(pt().analyzeSim, pt().analyzeSimMsg);
+}
+
+function tutorInit() {
+  $("tutor-btn").onclick = () => tutorOpen ? closeTutor() : openTutor();
+  $("tutor-mini").onclick = () => tutorMobile(true);
+  if (store("bb_tutor_on") === "1") openTutor(); else tutorNudge();
+  setInterval(tutorNudge, 90000);
+}
+function tutorLang() {
+  $("tutor-btn-label").textContent = pt().btn; $("tutor-mini").textContent = pt().toChat;
+  if (tutorOpen) { $("tutor-panel").innerHTML = tutorPanelHtml(); openTutorWire(); }
+}
+function openTutorWire() {
+  $("tp-close").onclick = closeTutor; $("tp-site").onclick = () => tutorMobile(false);
+  $("tp-reset").onclick = () => { tutorMsgs = []; tutorChips = []; tutorStore(); tutorGreet(); };
+  $("tp-send").onclick = () => tutorSend();
+  $("tp-text").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); tutorSend(); } });
+  tutorRender();
+}

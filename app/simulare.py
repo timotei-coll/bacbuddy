@@ -25,7 +25,8 @@ SLOTS = {
                     ("II.1.a", 6), ("II.1.b", 6), ("II.1.c", 10), ("II.1.d", 6), ("II.2", 6), ("II.3", 6),
                     ("III.1", 10), ("III.2", 10), ("III.3", 10)],
 }
-MINUTES = {"all": 180, "I": 60, "II": 60, "III": 60}
+MINUTES = {"all": 180, "I": 60, "II": 60, "III": 60, "diag": 15}
+DIAG_ITEMS = 8                # the tutor's short test: one quick exercise per chapter, graded instantly
 PHOTO_MINUTES = 15            # after the time is up: to photograph the written solutions
 GRACE = 90                    # seconds of network delay accepted after the deadline
 KEEP = 8 * 3600
@@ -66,24 +67,38 @@ def start(subject: str, part: str, lang: str, seen=(), owner: str = "", client: 
     part = part if part in MINUTES else "all"
     lang = "en" if lang == "en" else "ro"
     seen = set(seen or [])
-    items, used_sessions = [], {}
-    for slot, points in SLOTS[subject]:
-        if part != "all" and _part_of(slot) != part:
+    items, used_sessions, used_chapters = [], {}, set()
+    slots = SLOTS[subject]
+    if part == "diag":
+        slots = Q.random.sample(slots, len(slots))
+    for slot, points in slots:
+        if part == "diag" and len(items) >= DIAG_ITEMS:
+            break
+        if part not in ("all", "diag") and _part_of(slot) != part:
             continue
         pool = [b for b in Q.BANK if b["subject"] == subject and b.get("item") == slot and _gradable(b)]
         if not pool:
             continue
+        if part == "diag":            # quick, graded without AI, one per chapter
+            # (math II / III too: only their final result is asked, typed in a box)
+            pool = [b for b in pool if b.get("answer") and b.get("kind") != "program" and not b.get("check")
+                    and Q.chapter_of(b) not in used_chapters]
+            if not pool:
+                continue
         fresh = [b for b in pool if b["id"] not in seen] or pool
         # exercises of a group (II.1.a-c, III.2.a-c ...) share one statement: take them from one session
         group = slot.rsplit(".", 1)[0] if slot.count(".") == 2 else ""
         same = [b for b in fresh if group and b["ref"].split("/")[1] == used_sessions.get(group)]
         item = Q.random.choice(same or fresh)
+        used_chapters.add(Q.chapter_of(item))
         if group:
             used_sessions.setdefault(group, item["ref"].split("/")[1])
         opened = Q.new_quiz(subject, lang, item_id=item["id"])
         with Q._store_lock:
             Q._store[opened["quiz_id"]]["sim"] = True
         kind = _input_kind(subject, item)
+        if part == "diag" and kind == "photo":
+            kind = "box"
         entry = {"slot": slot, "points": points, "input": kind, "quiz_id": opened["quiz_id"],
                  "exercise_key": item["id"], "problem": opened["problem"], "source": opened.get("source"),
                  "options": {}, "quiz_ref": opened.get("quiz_ref")}
@@ -93,6 +108,9 @@ def start(subject: str, part: str, lang: str, seen=(), owner: str = "", client: 
             for k in ("mode", "func", "infile", "outfile", "starter", "item"):
                 entry[k] = opened.get(k, "")
         items.append(entry)
+    if part == "diag":
+        order = [s for s, _ in SLOTS[subject]]
+        items.sort(key=lambda e: order.index(e["slot"]))
     sim_id = uuid.uuid4().hex
     now = time.time()
     sim = {"id": sim_id, "subject": subject, "part": part, "lang": lang, "owner": owner, "client": client,

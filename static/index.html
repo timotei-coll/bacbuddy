@@ -100,6 +100,36 @@
   .fb button.on { border-color: var(--good); }
   .muted { color: var(--muted); font-size: 13.5px; }
   .sim-item { margin-top: 12px; }
+  /* tutor mode: the site on the left, the chat on the right */
+  .tbtn { position: relative; border-color: var(--accent); }
+  .tdot { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #ff5a5a; box-shadow: 0 0 0 2px var(--bg); }
+  .tpanel { display: none; }
+  body.prof .tpanel { display: flex; flex-direction: column; position: fixed; top: 0; right: 0; bottom: 0; width: 400px; z-index: 40;
+    background: var(--panel); border-left: 1px solid var(--line); box-shadow: -10px 0 30px #0007; }
+  body.prof .wrap { margin-right: 420px; margin-left: max(18px, calc((100vw - 420px - 860px) / 2)); }
+  .tp-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .tp-msgs { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .tp-msg { padding: 10px 12px; border-radius: 12px; max-width: 92%; line-height: 1.45; font-size: 14.5px; }
+  .tp-msg.bot { background: var(--panel-2); border: 1px solid var(--line); align-self: flex-start; }
+  .tp-msg.me { background: var(--accent); color: var(--accent-ink); align-self: flex-end; white-space: pre-wrap; }
+  .tp-msg .body p:first-child { margin-top: 0; } .tp-msg .body p:last-child { margin-bottom: 0; }
+  .tp-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tp-act, .tp-chip { background: var(--bg); color: var(--text); border: 1px solid var(--accent); border-radius: 99px; padding: 6px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tp-act:hover, .tp-chip:hover { background: var(--accent); color: var(--accent-ink); }
+  .tp-chip { align-self: flex-end; border-style: dashed; }
+  .tp-note { font-size: 13px; color: var(--muted); text-align: center; padding: 8px; border: 1px dashed var(--line); border-radius: 10px; }
+  .tp-in { padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+  .tp-in textarea { min-height: 46px; }
+  .tp-mobile, .tmini { display: none; }
+  @media (max-width: 1000px) {
+    body.prof .wrap { margin: 0 auto; }
+    body.prof .tpanel { width: 100%; display: none; }
+    body.prof.tp-chat .tpanel { display: flex; }
+    body.prof.tp-chat { overflow: hidden; }
+    .tp-mobile { display: inline-block; }
+    body.prof:not(.tp-chat) .tmini { display: block; position: fixed; right: 14px; bottom: 14px; z-index: 39; background: var(--accent);
+      color: var(--accent-ink); border: 0; border-radius: 99px; padding: 12px 16px; font: inherit; font-weight: 700; box-shadow: 0 6px 20px #0009; }
+  }
   .sim-bar { position: sticky; top: 8px; z-index: 5; box-shadow: 0 6px 20px #0008; }
   .sim-clock { font-size: 26px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
   .sim-clock.low { color: #ff6b6b; }
@@ -210,6 +240,7 @@
       </div>
     </div>
     <div class="top-right">
+      <button class="pbtn tbtn" id="tutor-btn" type="button"><span id="tutor-btn-label"></span><i id="tutor-dot" class="tdot hidden"></i></button>
       <button class="pbtn" id="progress-btn" type="button" data-i18n="progressBtn"></button>
       <div class="lang" role="group" aria-label="Language">
         <button id="lang-ro">RO</button><button id="lang-en">EN</button>
@@ -290,6 +321,9 @@
   <!-- EXAM SIMULATION (static/sim.js) -->
   <section id="view-sim" class="hidden"><div id="sim-out" class="answer"></div></section>
   <canvas id="confetti" class="hidden"></canvas>
+  <!-- the AI tutor (static/tutor.js): a chat on the right in "Profesor" mode -->
+  <aside id="tutor-panel" class="tpanel" aria-label="Profesor"></aside>
+  <button id="tutor-mini" class="tmini" type="button"></button>
 
   <footer>
     <div>
@@ -309,7 +343,8 @@
   </footer>
 </div>
 
-<script src="/static/sim.js?v=3"></script>
+<script src="/static/sim.js?v=5"></script>
+<script src="/static/tutor.js?v=3"></script>
 <script>
 const T = {
   ro: {
@@ -772,12 +807,14 @@ function levelUp(i) {
 
 // ---------- QUIZ ----------
 let currentQuiz = null, hintUsed = false;
-async function newQuiz() {
+async function newQuiz(opts = {}) {
+  if (!opts || opts instanceof Event) opts = {};
   const out = $("quiz-out"), btn = $("quiz-btn");
   btn.disabled = true; loading(out); hintUsed = false;
   try {
     let seen = []; try { seen = JSON.parse(store("bb_seen") || "[]"); } catch (e) {}
-    const r = await post("/api/quiz", { subject: $("quiz-subject").value, seen: seen.slice(-250) });
+    // opts.given: an exercise made by the tutor; opts.chapter: an official one from that chapter
+    const r = opts.given || await post("/api/quiz", { subject: $("quiz-subject").value, seen: seen.slice(-250), chapter: opts.chapter || "" });
     if (r.error) throw new Error(T[lang].errGeneric);
     currentQuiz = r;
     if (r.exercise_key) {   // remember it; when every exercise was seen, start a new round
@@ -786,7 +823,8 @@ async function newQuiz() {
     }
     const t = T[lang];
     out.innerHTML = `<div class="card">
-      <div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(srcLabel(r.source.label))}, ${t.page} ${r.source.page} ↗</a></div>
+      ${r.source ? `<div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(srcLabel(r.source.label))}, ${t.page} ${r.source.page} ↗</a></div>`
+        : `<div class="muted">✨ ${lang === "ro" ? "Creat de Profesor" : "Made by the Tutor"}${r.chapter ? " · " + esc(r.chapter) : ""}</div>`}
       ${r.kind ? `<div class="kind kind-${r.kind}"><strong>${t.kinds[r.kind][0]}</strong> · ${t.kinds[r.kind][1]}</div>` : ""}
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
       ${r.checkable || r.graded || r.kind === "program" ? `<div id="hint-zone" style="margin-top:8px"><p class="muted" style="margin:0">${t.hintFirst}</p></div>` : ""}
@@ -1162,6 +1200,7 @@ function afterAttempt(r) {
   const bb = $("barem-btn"), lock = $("barem-lock");
   if (r.solution_unlocked) { bb.classList.remove("hidden"); if (lock) lock.remove(); }
   else if (lock) lock.textContent = t.baremLocked(Math.max(1, 2 - (r.misses || 0)));
+  if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
 }
 async function askHint() {
   const t = T[lang], z = $("hint-zone"), b = $("ask-hint");
@@ -1278,6 +1317,7 @@ function applyLang() {
   $("examples").innerHTML = t.examples.map(x => `<button class="chip">${esc(x)}</button>`).join("");
   $("examples").querySelectorAll(".chip").forEach(c => c.onclick = () => ask(c.textContent));
   $("tab-sim").textContent = ST[lang].tab;
+  tutorLang();
   if (!simRunning() && sim === null && $("sim-out").innerHTML.trim()) simShowStart();   // the start card in the new language
   renderScore();
 }
@@ -1324,6 +1364,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProgr
 $("delete-data").onclick = deleteMyData;
 applyLang();
 simResume();
+tutorInit();
 </script>
 <script>
 (() => {                                   // "Filtre": shows the subject / year lists only on request

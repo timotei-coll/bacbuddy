@@ -16,7 +16,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Redire
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, db, photos, quiz as quizzes, rag, review, simulare
+from app import chapters, db, photos, quiz as quizzes, rag, review, simulare, tutor
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,7 +131,9 @@ async def quiz(request):
     subject, _, lang, client, country = _clean(body)
     try:
         seen = [str(x)[:16] for x in body.get("seen", [])][:300] if isinstance(body.get("seen"), list) else []
-        result = await run_in_threadpool(quizzes.new_quiz, subject, lang, seen)
+        chapter = str(body.get("chapter", ""))[:20]
+        chapter = chapter if chapter in chapters.NAMES else ""
+        result = await run_in_threadpool(quizzes.new_quiz, subject, lang, seen, "", chapter)
     except LLMError as exc:
         return _ai_error(exc)
     db.log_event("quiz", client, country, lang, subject, "error" not in result)
@@ -268,6 +270,41 @@ async def sim_action(request):
                 db.save_score(s["owner"], qid, label, subject, kind, score, mx, [], 1, chapter, False)
         return JSONResponse(r)
     return JSONResponse({"error": "action"}, status_code=404)
+
+
+async def tutor_api(request):
+    """The AI tutor: chat (also the greeting), plan, similar exercise, nudge."""
+    body = await _json_body(request)
+    action = request.path_params["action"]
+    _, _, lang, client, country = _clean(body)
+    owner = db.owner_of(body.get("token"))
+    if action == "nudge":                     # a cheap database look, polled by the page
+        try:
+            since = float(body.get("since") or 0)
+        except (TypeError, ValueError):
+            since = 0
+        return JSONResponse(tutor.nudge(owner, since))
+    if action == "plan" and body.get("get"):
+        return JSONResponse(db.plan_get(owner) or {})
+    if _rate_limited(request, body):
+        return _too_many()
+    try:
+        if action == "chat":
+            msgs = body.get("messages") if isinstance(body.get("messages"), list) else []
+            result = await run_in_threadpool(tutor.chat, owner, client, lang, msgs,
+                                             str(body.get("quiz_id", ""))[:64], bool(body.get("greeting")))
+        elif action == "plan":
+            result = await run_in_threadpool(tutor.plan, owner, client, lang)
+        elif action == "similar":
+            chapter = str(body.get("chapter", ""))[:20]
+            result = await run_in_threadpool(tutor.similar, owner, client, lang, str(body.get("subject", "")),
+                                             chapter if chapter in chapters.NAMES else "")
+        else:
+            return JSONResponse({"error": "action"}, status_code=404)
+    except LLMError as exc:
+        return _ai_error(exc)
+    db.log_event("tutor_" + action, client, country, lang, "", "error" not in result)
+    return JSONResponse(result)
 
 
 WEAK_BELOW, WEAK_MIN = 0.6, 2       # a chapter is weak under 60% of the points, from 2+ exercises
@@ -490,6 +527,7 @@ app = Starlette(routes=[
     Route("/api/quiz/hint", quiz_hint, methods=["POST"]),
     Route("/api/progress", progress, methods=["POST"]),
     Route("/api/sim/start", sim_start, methods=["POST"]),
+    Route("/api/tutor/{action}", tutor_api, methods=["POST"]),
     Route("/api/sim/{action}", sim_action, methods=["POST"]),
     Route("/api/photo/read", photo_read, methods=["POST"]),
     Route("/api/photo/session", photo_session, methods=["POST"]),
