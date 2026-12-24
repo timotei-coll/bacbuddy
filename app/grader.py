@@ -55,6 +55,10 @@ How to grade, step by step:
 reasoning. Alternative methods and a different order are fine: map the student's work to the steps \
 by how far it gets (the last step is usually the correct final result or conclusion, justified).
 - A result that is only stated, without the work the step requires, gets partial points or 0.
+- Check EVERY expression the student writes against the barem: a result that is not equal (or \
+algebraically equivalent) to the step's result is wrong, even if it differs by one sign, digit or \
+letter (a typo in the final result is an error, not a detail). Verify equivalence by computing, not \
+by how similar it looks.
 - A calculation error: no points for the step where it happens, nor for later steps that rely on the \
 wrong value. A correct final answer reached by wrong reasoning gets no points for that step.
 - For "Arătați că" / "Show that" items the conclusion is given in the statement: writing it is not \
