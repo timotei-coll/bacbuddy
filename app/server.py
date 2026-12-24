@@ -189,7 +189,8 @@ async def quiz_run(request):
     result = await run_in_threadpool(quizzes.run_program, quiz_id, str(body.get("source", "")))
     if "error" not in result:
         db.log_event("quiz_run", client, country, lang, "informatica", result["passed"] == result["total"])
-        _save_history(body, quiz_id, result["passed"], result["total"], [])
+        r = result.get("rubric")         # the estimated barem points, else the tests passed
+        _save_history(body, quiz_id, r["score"] if r else result["passed"], r["max"] if r else result["total"], [])
     return JSONResponse(result)
 
 

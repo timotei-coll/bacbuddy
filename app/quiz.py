@@ -19,7 +19,7 @@ import time
 import uuid
 from pathlib import Path
 
-from app import grader, judge, llm
+from app import grader, judge, llm, program_check
 from app.pseudo_en import problem_text as _en_pseudocode
 from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source
 from app.text_utils import strip_diacritics
@@ -174,6 +174,7 @@ def _program_items() -> list:
 BANK = _load_bank()
 BANK += _proof_items()
 BANK += _program_items()
+PROGRAMS = {b["id"]: b for b in BANK if b.get("kind") == "program"}
 _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
 CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
 MAX_ATTEMPTS = 6            # full-solution attempts per problem
@@ -257,23 +258,29 @@ def _shown(item: dict, lang: str) -> str:
 
 def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
     ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
-           "item": item.get("item", ""), "problem": item["problem"]["ro"][:600]}
+           "problem": item["problem"]["ro"][:600]}
+    # the tests stay in PROGRAMS (a big generated one is ~0.5 MB): the open problem keeps only the id
     quiz_id = _remember({"expected": "", "options": {}, "problem": _shown(item, lang), "problem_ro": item["problem"]["ro"],
                          "hint": item["hint"][lang], "problem_id": item["id"], "graded": False, "program": True,
-                         "tests": item["tests"], "time": item.get("time", 1.0), "attempts": 0, "misses": 0,
-                         "best": 0, "ref": ref, "lang": lang,
+                         "attempts": 0, "misses": 0, "best": 0, "best_score": 0, "ref": ref, "lang": lang,
                          "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
                          "subject": item["subject"], "kind": "program"})
     return {
         "quiz_id": quiz_id, "exercise_key": item["id"], "remaining": max(0, len(fresh) - 1),
         "problem": _shown(item, lang), "hint": "", "checkable": False, "graded": False, "kind": "program",
-        "hint_after": HINT_AFTER, "max_points": None, "originals": {}, "tests": len(item["tests"]),
-        "max_runs": MAX_RUNS, "judge": judge.available(), "source": _public_source(1, page), "quiz_ref": ref,
+        "hint_after": HINT_AFTER, "max_points": sum(r[2] for r in item.get("rubric", [])) or None, "originals": {},
+        "tests": len(item["tests"]), "max_runs": MAX_RUNS, "judge": judge.available(), "source": _public_source(1, page),
+        "quiz_ref": ref,
+        # how the answer is written: a whole program, or only the subprogram (we add the main);
+        # with a file, the tests are put in / read from it
+        "mode": item.get("mode", "program"), "func": item.get("func", ""), "infile": item.get("infile", ""),
+        "outfile": item.get("outfile", ""), "item": item.get("item", ""),
     }
 
 
 def run_program(quiz_id: str, source: str) -> dict:
-    """Compile and run the student's program on the item's tests (in the judge, never in the app)."""
+    """Compile and run the student's program on the item's tests (in the judge, never in the app),
+    then estimate its barem points."""
     with _store_lock:
         quiz = _store.get(quiz_id)
         if quiz is None:
@@ -283,17 +290,25 @@ def run_program(quiz_id: str, source: str) -> dict:
         if quiz["attempts"] >= MAX_RUNS:
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1
+    item = PROGRAMS[quiz["problem_id"]]
     try:
-        result = judge.run_tests(source, quiz["tests"], quiz["time"])
+        result = judge.run_tests(program_check.source_for(item, str(source or "")), item["tests"], item.get("time", 1.0),
+                                 item.get("infile", ""), item.get("outfile", ""), item.get("compare", "tokens"))
     except judge.JudgeError:
         result = {"error": "judge_failed"}
     with _store_lock:
         if "error" in result:
             quiz["attempts"] -= 1         # not the student's fault: the run doesn't count
             return result
+        if item.get("rubric"):
+            result["rubric"] = program_check.rubric(item, str(source), result)
+            if item.get("mode") == "function" and not result["compiled"]:
+                result["missing_func"] = "" if re.search(r"\b" + re.escape(item["func"]) + r"\s*\(", str(source)) else item["func"]
         full = result["passed"] == result["total"]
         result["first_full"] = full and quiz["best"] < result["total"]
         quiz["best"] = max(quiz["best"], result["passed"])
+        if result.get("rubric"):
+            quiz["best_score"] = max(quiz.get("best_score", 0), result["rubric"]["score"])
         if not full:
             quiz["misses"] += 1
         result.update(attempt=quiz["attempts"], attempts_left=MAX_RUNS - quiz["attempts"], misses=quiz["misses"],

@@ -125,6 +125,10 @@
   .test pre, .cerr { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.4 ui-monospace, Consolas, monospace;
           background: #0b1020; border-radius: 6px; padding: 6px 8px; }
   .cerr { color: #ff9e9e; max-height: 260px; overflow: auto; }
+  .rubric { margin-top: 12px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; }
+  .rline { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .rline:last-of-type { border-bottom: 0; }
+  .rline b { white-space: nowrap; } .rline.full b { color: var(--good); } .rline.mid b { color: #ffcc33; } .rline.lost b { color: var(--bad); }
   .kind-grila { border-color: var(--blue); } .kind-redactare { border-color: var(--accent); } .kind-raspuns { border-color: var(--good); }
   .soon { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; margin-left: 6px; color: var(--muted); }
   .orig { margin-top: 10px; } .orig summary { cursor: pointer; color: var(--muted); font-size: 13.5px; }
@@ -293,7 +297,12 @@ const T = {
                skipped: "⏭️ nu s-a mai rulat: testele de dinainte au depășit timpul" },
     runsLeft: (n) => `${n} rulări rămase`, noRuns: "Ai folosit toate rulările pentru problema asta.",
     judgeOff: "Verificarea programelor nu e disponibilă acum. Încearcă mai târziu.", busy: "Sunt multe programe în coadă. Încearcă din nou peste câteva secunde.",
-    tooLong: "Programul e prea lung.", programNote: "Verificare prin rulare: arată dacă programul face ce cere algoritmul. Baremul oficial punctează și structurile folosite.",
+    tooLong: "Programul e prea lung.", programNote: "Îl rulăm pe teste și estimăm punctajul după barem: structurile (citire, bucle, fișiere…) le vedem în cod, „valorile determinate” se numără din teste. La examen corectează un profesor.",
+    funcNote: (f) => `Scrii doar subprogramul <code>${f}</code>, fără <code>main</code>: îl apelăm noi la fiecare test. La teste, fiecare rând din „Date de intrare” e un apel (valorile parametrilor).`,
+    fileNote: (inf, outf) => inf ? `La fiecare test, datele sunt puse în fișierul <code>${inf}</code>: programul tău le citește de acolo.` : `Programul tău scrie rezultatul în fișierul <code>${outf}</code>; după rulare, noi citim fișierul.`,
+    funcStart: (f) => `// Scrie aici doar subprogramul ${f}.\n// main-ul îl adăugăm noi, ca să-l apelăm pe teste.\n\n`,
+    rubricTitle: (s, m) => `Punctaj estimat după barem: ${s}/${m}p`, partA: "Punctul a) (descrierea în limbaj natural, 2p) nu se verifică aici: aici e punctul b).",
+    missingFunc: (f) => `Nu găsesc subprogramul ${f}. Scrie-l cu exact acest nume (contează literele mari și mici).`,
     boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
     linePh: "Scrie aici un rând din rezolvare…",
     boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
@@ -359,7 +368,12 @@ const T = {
                skipped: "⏭️ not run: the tests before it took too long" },
     runsLeft: (n) => `${n} runs left`, noRuns: "You have used all the runs for this problem.",
     judgeOff: "Program checking is not available right now. Please try later.", busy: "Many programs are waiting. Try again in a few seconds.",
-    tooLong: "The program is too long.", programNote: "Checked by running it: it shows whether the program does what the algorithm does. The official barem also gives points for the structures used.",
+    tooLong: "The program is too long.", programNote: "We run it on tests and estimate the barem points: the structures (reading, loops, files…) are seen in the code, the \"values computed\" are counted from the tests. At the exam a teacher grades it.",
+    funcNote: (f) => `Write only the subprogram <code>${f}</code>, without <code>main</code>: we call it on every test. In the tests, each line of "Input" is one call (the parameter values).`,
+    fileNote: (inf, outf) => inf ? `For each test, the data is put in the file <code>${inf}</code>: your program reads it from there.` : `Your program writes the result into the file <code>${outf}</code>; after the run, we read the file.`,
+    funcStart: (f) => `// Write only the subprogram ${f} here.\n// We add the main, to call it on the tests.\n\n`,
+    rubricTitle: (s, m) => `Estimated barem points: ${s}/${m}`, partA: "Part a) (the description in natural language, 2p) is not checked here: this is part b).",
+    missingFunc: (f) => `I can't find the subprogram ${f}. Write it with exactly this name (upper and lower case matter).`,
     boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
     linePh: "Write one line of your solution here…",
     boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
@@ -730,12 +744,18 @@ async function checkAnswer() {
 
 // ---------- "write the program" problems: compiled and run on tests by the judge ----------
 const CODE_START = "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    \n    return 0;\n}\n";
+function codeStart(r, t) {
+  if (r.mode === "function") return t.funcStart(r.func) + "#include <iostream>\nusing namespace std;\n\n";
+  return r.infile || r.outfile ? CODE_START.replace("#include <iostream>\n", "#include <iostream>\n#include <fstream>\n") : CODE_START;
+}
 function programHtml(r, t) {
   if (!r.judge) return `<p class="muted">${t.judgeOff}</p>`;
-  return `<p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
+  const note = r.mode === "function" ? t.funcNote(esc(r.func)) : r.infile || r.outfile ? t.fileNote(esc(r.infile), esc(r.outfile)) : "";
+  return `${note ? `<p class="muted" style="margin:10px 0 0;font-size:14px">ℹ️ ${note}</p>` : ""}
+    <p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
     <div class="hint hidden" id="hint-box"></div>
     <textarea id="code-text" class="code" maxlength="20000" spellcheck="false" autocapitalize="off" autocomplete="off"
-      placeholder="${esc(t.codePh)}">${esc(CODE_START)}</textarea>
+      placeholder="${esc(t.codePh)}">${esc(codeStart(r, t))}</textarea>
     <div class="row" style="margin-top:8px"><span class="muted" style="font-size:13px">${t.programNote}</span>
       <span class="grow"></span><button class="btn" id="run-btn">${t.runTests}</button></div>`;
 }
@@ -746,7 +766,8 @@ function setupProgram() {
     if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); }
     else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runProgram(); }
   });
-  const pos = CODE_START.indexOf("    \n    return"); ta.focus(); ta.setSelectionRange(pos + 4, pos + 4);
+  const pos = ta.value.indexOf("    \n    return"); ta.focus();
+  if (pos >= 0) ta.setSelectionRange(pos + 4, pos + 4); else ta.setSelectionRange(ta.value.length, ta.value.length);
 }
 async function runProgram() {
   const btn = $("run-btn"), box = $("verdict"), ta = $("code-text"), t = T[lang];
@@ -767,14 +788,19 @@ async function runProgram() {
     const full = r.compiled && r.passed === r.total;
     const show = (x) => x && x.trim() ? esc(x) : `<span class="muted">${t.tEmpty}</span>`;
     const testHtml = (x, i) => `<div class="test ${x.ok ? "ok" : "no"}"><strong>${x.ok ? "✅" : "❌"} ${t.testN(i + 1)}</strong>
-      ${x.ok ? `<span class="muted"> · ${esc(x.in)}</span>` : `${x.status !== "ok" ? ` · ${t.tStatus[x.status] || x.status}` : ""}
+      ${x.ok ? `<span class="muted"> · ${esc(x.in.length > 80 ? x.in.slice(0, 80) + " …" : x.in)}</span>` : `${x.status !== "ok" ? ` · ${t.tStatus[x.status] || x.status}` : ""}
         <div class="muted" style="margin-top:6px">${t.tIn}</div><pre>${show(x.in)}</pre>
         <div class="muted">${t.tExp}</div><pre>${show(x.expected)}</pre>
         <div class="muted">${t.tGot}</div><pre>${show(x.got)}</pre>`}</div>`;
+    const rb = r.rubric, part = currentQuiz.item === "III.3" ? `<p class="muted" style="margin:6px 0 0;font-size:13px">${t.partA}</p>` : "";
+    const rubricHtml = rb && rb.lines.length ? `<div class="rubric"><strong>📋 ${t.rubricTitle(rb.score, rb.max)}</strong>
+        ${rb.lines.map(l => `<div class="rline ${l.got === l.max ? "full" : l.got ? "mid" : "lost"}"><span>${esc(l[lang] || l.ro)}</span><b>${l.got}/${l.max}p</b></div>`).join("")}${part}</div>` : "";
     box.innerHTML = !r.compiled
-      ? `<div class="verdict no">❌ ${t.compileErr}<pre class="cerr">${esc(r.compile_error)}</pre></div>`
+      ? `<div class="verdict no">❌ ${r.missing_func ? esc(t.missingFunc(r.missing_func)) + "<br>" : ""}${t.compileErr}<pre class="cerr">${esc(r.compile_error)}</pre></div>
+         ${rb ? `<p class="muted" style="margin-top:8px">${t.rubricTitle(0, rb.max)}</p>` : ""}`
       : `<div class="verdict ${full ? "ok" : r.passed ? "mid" : "no"}"><span class="big">${t.testsPassed(r.passed, r.total)}</span>
           ${full ? "✅ " + t.allPassed : ""} ${detail ? `<span>${detail}</span>` : ""}</div>
+        ${rubricHtml}
         <div class="tests">${r.tests.map(testHtml).join("")}</div>`;
     if (!full && r.attempts_left > 0) box.innerHTML += `<p class="muted" style="margin-top:8px">${t.runsLeft(r.attempts_left)}</p>`;
     if (r.hint_unlocked && r.hint) {
@@ -1063,7 +1089,7 @@ async function toggleHistory() {
         const cls = x.score === x.max ? "full" : x.score > 0 ? "mid" : "zero";
         return `<div class="hrow"><span class="hdate">${esc(date(x.ts))}</span>
           <span class="hlabel">${esc(x.label)} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" || x.kind === "program" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
-          <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : x.kind === "program" ? `${x.score}/${x.max} ✓` : (x.score ? "✅" : "❌")}</span></div>`;
+          <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : x.kind === "program" ? `${x.score}/${x.max}p` : (x.score ? "✅" : "❌")}</span></div>`;
       }).join("")}</div>`;
   } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }

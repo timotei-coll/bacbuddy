@@ -7,20 +7,24 @@ private /tmp, a memory and process cap for the whole unit. On top of that each s
 time, memory and file-size limits here.
 
 Protocol (on the socket): one JSON line in
-    {"source": "<C++ code>", "inputs": ["<stdin of test 1>", ...], "time": 1.0}
+    {"source": "<C++ code>", "inputs": ["<stdin of test 1>", ...], "time": 1.0,
+     "infile": "bac.txt", "outfile": "bac.txt"}
+("infile": each input is put in that file instead of on the keyboard; "outfile": the output is read
+from that file instead of the screen; both optional, as in the BAC subject III.3 problems)
 and one JSON line out
     {"compiled": true|false, "compile_error": "...", "runs": [{"out": "...", "status": "ok|time|memory|output|error|skipped", "code": 0}]}
 The expected outputs never come here: the app compares them.
 """
 import json
 import os
+import re
 import resource
 import signal
 import subprocess
 import sys
 import tempfile
 
-MAX_IN = 200_000           # bytes of request
+MAX_IN = 8 << 20           # bytes of request (one big test can have 10^5 numbers)
 MAX_OUT = 64 * 1024        # bytes of program output kept per test
 MAX_TESTS = 20
 GPP = "/usr/bin/g++"
@@ -65,6 +69,9 @@ def main():
         source = str(req["source"])
         inputs = [str(x) for x in req.get("inputs", [])][:MAX_TESTS]
         tlimit = min(max(float(req.get("time", 1.0)), 0.2), 3.0)
+        infile, outfile = req.get("infile") or "", req.get("outfile") or ""
+        if not all(f == "" or re.fullmatch(r"[a-z]{1,12}\.(txt|in|out)", f) for f in (infile, outfile)):
+            raise ValueError("bad file name")
     except (ValueError, KeyError, TypeError):
         print(json.dumps({"error": "bad_request"}), flush=True)
         return
@@ -82,8 +89,22 @@ def main():
             if slow >= 2:                       # it hangs: don't make the student wait for every test
                 runs.append({"out": "", "status": "skipped", "code": None})
                 continue
-            code, timed_out, out, err = _run(["./prog"], work, text, cpu=int(tlimit) + 1, mem=256 << 20,
-                                             fsize=1 << 20, wall=tlimit + 1.0)
+            for name in {infile, outfile} - {""}:      # nothing left over from the test before
+                try:
+                    os.remove(os.path.join(work, name))
+                except FileNotFoundError:
+                    pass
+            if infile:
+                with open(os.path.join(work, infile), "w", encoding="utf-8") as f:
+                    f.write(text)
+            code, timed_out, out, err = _run(["./prog"], work, "" if infile else text, cpu=int(tlimit) + 1,
+                                             mem=256 << 20, fsize=1 << 20, wall=tlimit + 1.0)
+            if outfile:
+                try:
+                    with open(os.path.join(work, outfile), "rb") as f:
+                        out = f.read(MAX_OUT).decode("utf-8", "replace")
+                except OSError:
+                    out = ""
             if timed_out or code == -signal.SIGXCPU or code == -signal.SIGKILL:
                 status = "time"
             elif code == -signal.SIGSEGV and "bad_alloc" not in err:

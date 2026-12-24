@@ -1,8 +1,11 @@
-"""Build app/programs.json: the "write the C/C++ program" items (II.1.c) checked by running tests.
+"""Build app/programs.json: the "write the C/C++ program" items checked by running tests.
 
-For each II.1 algorithm of the quiz bank there is a reference program written from the official
-pseudocode and a set of inputs. The expected outputs come from running the reference in the judge,
-and the reference must also give the official answer of II.1.a on its input, or the build stops.
+* II.1.c: for each II.1 algorithm of the quiz bank there is a reference program written from the
+  official pseudocode and a set of inputs; the reference must give the official answer of II.1.a.
+* III.1, III.2, III.3: the subject III problems of app/programs_iii.py; the reference must give the
+  official example's answer, and where the statement allows several answers our tests have one.
+The expected outputs come from running the reference in the judge. Each item also gets the lines
+of its official barem (app/program_check.py turns them into estimated points).
 
 Run on the server (it needs the judge):  python3 -m app.programs_build
 """
@@ -11,7 +14,9 @@ import json
 import re
 from pathlib import Path
 
-from app import judge
+from app import judge, program_check
+from app.program_gen import generate
+from app.programs_iii import ITEMS as III
 
 ROOT = Path(__file__).resolve().parent
 BANK = ROOT / "quiz_bank.json"
@@ -63,6 +68,53 @@ HINT = {
 }
 
 
+# the barem of II.1.c: (points for decisions, points for loops) differ between sessions
+II_POINTS = {"informatica/01_2026_iunie": (3, 2), "informatica/03_2026_august": (2, 3), "informatica/10_2024_august": (3, 2)}
+
+
+def _rubric_ii(session: str) -> list:
+    ifs, loops = II_POINTS.get(session, (2, 3))
+    return [["variabile declarate", "variables declared", 1, "compiled"],
+            ["date citite", "data read", 1, "read"],
+            ["date afișate", "data printed", 1, "write"],
+            ["instrucțiuni de decizie", "decision statements", ifs, "ifs"],
+            ["instrucțiuni repetitive", "loop statements", loops, "loops"],
+            ["atribuiri", "assignments", 1, "assign"],
+            ["corectitudine globală (toate testele)", "overall correctness (all tests)", 1, "all"]]
+
+
+def _rubric_iii(key: str, cfg: dict) -> list:
+    if key == "III.1":
+        lines = [["antetul subprogramului", "subprogram header", 3 if cfg.get("out_param") else 2, "header"],
+                 ["valoarea determinată conform cerinței (teste)", "value computed as required (tests)", 6, "tests"]]
+        if cfg.get("prints"):
+            lines.append(["afișarea datelor și cazul „nu exista”", "printing and the \"nu exista\" case", 1, "write"])
+        elif not cfg.get("out_param"):
+            lines.append(["returnarea rezultatului", "returning the result", 1, "return"])
+        return lines + [["variabile locale, corectitudine globală (toate testele)",
+                         "local variables, overall correctness (all tests)", 1, "all"]]
+    if key == "III.2":
+        what = ("o variabilă pentru tabloul bidimensional", "a variable for the 2D array") if cfg["data"] == "array2d" else \
+               ("o variabilă pentru șirul de caractere", "a variable for the string")
+        return [[what[0], what[1], 1, cfg["data"]],
+                ["date citite", "data read", 1, "read"],
+                ["prelucrare conform cerinței (teste)", "processing as required (tests)", 6, "tests"],
+                ["date afișate", "data printed", 1, "write"],
+                ["variabile simple, corectitudine globală (toate testele)", "simple variables, overall correctness (all tests)", 1, "all"]]
+    op = ("citire din fișier", "reading from the file") if cfg.get("infile") else ("scriere în fișier", "writing to the file")
+    return [[f"operații cu fișiere: declarare, deschidere, {op[0]}", f"file operations: declaring, opening, {op[1]}", 1, "files"],
+            ["valori determinate conform cerinței (teste)", "values computed as required (tests)", 5, "tests"],
+            ["algoritm eficient (testul mare, memorie)", "efficient algorithm (big test, memory)", 1, "efficient"],
+            ["variabile, afișare, corectitudine globală (toate testele)", "variables, output, overall correctness (all tests)", 1, "all"]]
+
+
+def _need(text: str) -> dict:
+    """How many decisions and loops the pseudocode has (the C++ program needs as many)."""
+    block = text.split("```")[1] if "```" in text else text
+    return {"ifs": len(re.findall(r"\bdacă\b", block)),
+            "loops": len(re.findall(r"\bcât timp\b|\brepetă\b|\bpentru\b", block))}
+
+
 def _statement(text: str, lang: str) -> str:
     """The II.1.a text without its question: the algorithm, the notes, and the II.1.c task."""
     head, block = text.split("```", 1)
@@ -104,13 +156,84 @@ def build():
         items.append({
             "id": hashlib.sha1((session + "/II.1.c").encode()).hexdigest()[:12],
             "ref": session + "/II.1.c", "subject": "informatica", "file": a["file"], "page": a["page"],
-            "item": "II.1.c", "kind": "program",
+            "item": "II.1.c", "kind": "program", "mode": "program",
             "problem": {"ro": _statement(a["problem"]["ro"], "ro"), "en": _statement(a["problem"]["en"], "en")},
-            "hint": HINT, "tests": tests, "time": 1.0,
+            "hint": HINT, "tests": tests, "time": 1.0, "rubric": _rubric_ii(session), "need": _need(a["problem"]["ro"]),
         })
         print(f"{session}: ok, {len(tests)} tests (official input {official!r} -> {first['got'].strip()!r})")
+    items += build_iii()
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote", OUT, len(items))
+
+
+def _norm(out: str) -> str:
+    return "\n".join(" ".join(line.split()) for line in out.splitlines() if line.strip())
+
+
+def _unique(kind: str, text: str):
+    """Where the statement accepts several answers, our tests must have only one (else they'd be unfair)."""
+    if kind == "bits":
+        b = list(map(int, text.split()))
+        zeros = [i for i, x in enumerate(b) if x == 0]
+        lens = []
+        for k, z in enumerate(zeros):
+            left = z - (zeros[k - 1] + 1 if k else 0)
+            right = (zeros[k + 1] if k + 1 < len(zeros) else len(b)) - z - 1
+            lens.append(left + 1 + right)
+        return lens.count(max(lens)) == 1
+    if kind == "ladder":
+        v = list(map(int, text.split()))
+        runs, cur = [], 1
+        for i in range(1, len(v)):
+            cur = cur + 1 if v[i] == v[i - 1] + 1 else 1
+            runs.append(cur)
+        best = max(runs + [1])
+        return best < 2 or runs.count(best) == 1      # each longest ladder reaches its length once
+    if kind == "colmin":
+        nums = list(map(int, text.split()))
+        m, n, a = nums[0], nums[1], nums[2:]
+        return all(sorted(a[i * n + j] for i in range(m)).count(min(a[i * n + j] for i in range(m))) == 1 for j in range(n))
+    return True
+
+
+PAGE_III = 2       # subject III starts on page 2 of every informatics subject 2024–2026
+
+
+def build_iii() -> list:
+    items = []
+    for session, problems in III.items():
+        page = PAGE_III
+        for key, cfg in problems.items():
+            item = {
+                "id": hashlib.sha1(f"{session}/{key}".encode()).hexdigest()[:12],
+                "ref": f"{session}/{key}", "subject": "informatica", "file": f"{session}_subiect.pdf", "page": page,
+                "item": key, "kind": "program", "mode": cfg.get("mode", "program"),
+                "problem": cfg["problem"], "hint": cfg["hint"], "time": 1.0, "rubric": _rubric_iii(key, cfg),
+            }
+            for k in ("func", "params", "out_param", "harness", "infile", "outfile", "compare", "no_array"):
+                if cfg.get(k):
+                    item[k] = cfg[k]
+            source = program_check.source_for(item, cfg["ref"])
+            compare = item.get("compare", "tokens")
+            io = (item.get("infile", ""), item.get("outfile", ""))
+            ex = judge.run_tests(source, [{"in": i, "out": o} for i, o in cfg["examples"]], 1.0, *io, compare)
+            if not ex.get("compiled"):
+                raise SystemExit(f"{session}/{key}: reference does not compile: {ex.get('compile_error')}")
+            if ex["passed"] != ex["total"]:
+                raise SystemExit(f"{session}/{key}: reference fails the official example: {ex['tests']}")
+            specs = [{"in": t} for t in cfg["tests"]] + [{"gen": g, "seed": sd} for g, sd in cfg.get("gen", [])]
+            inputs = [judge.test_input(t) for t in specs]
+            for t, text in zip(specs, inputs):
+                if not _unique(cfg.get("unique", ""), text):
+                    raise SystemExit(f"{session}/{key}: a test has several right answers: {text[:200]!r}")
+            reply = judge._ask(source, inputs, 1.0, *io)
+            runs = reply.get("runs") or []
+            if len(runs) != len(specs) or any(r["status"] != "ok" for r in runs):
+                raise SystemExit(f"{session}/{key}: reference failed a test: {[r.get('status') for r in runs]} {reply}")
+            item["tests"] = [dict(t, out=_norm(r["out"])) for t, r in zip(specs, runs)]
+            items.append(item)
+            print(f"{session}/{key}: ok, {len(specs)} tests ({len(cfg.get('gen', []))} big), page {page}")
+    return items
 
 
 if __name__ == "__main__":
