@@ -4,6 +4,7 @@ Run locally:   uvicorn app.server:app --reload
 Then open:     http://127.0.0.1:8000
 """
 import threading
+from urllib.parse import parse_qs
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -11,11 +12,11 @@ from urllib.parse import quote
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, JSONResponse, RedirectResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, db, photos, quiz as quizzes, rag
+from app import chapters, db, photos, quiz as quizzes, rag, review
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -254,6 +255,21 @@ async def progress(request):
     return JSONResponse(out)
 
 
+async def review_page(request):
+    """Approve / reject a package of new exam material (link from the owner's e-mail)."""
+    pid = request.path_params["pid"]
+    if request.method == "POST":
+        if _rate_limited(request, {}):
+            return _too_many()
+        raw = await _read_capped(request, 4096) or b""     # a tiny url-encoded form (t, d)
+        form = {k: v[0] for k, v in parse_qs(raw.decode("utf-8", "replace")).items()}
+        token, wanted = form.get("t", ""), form.get("d", "")
+    else:
+        token, wanted = request.query_params.get("t", ""), request.query_params.get("d", "")
+    body, status = review.page(pid, token[:100], wanted, request.method == "POST")
+    return HTMLResponse(body, status_code=status, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+
 async def delete_my_data(request):
     """'Delete my data': score history + anonymous statistics of this browser."""
     body = await _json_body(request)
@@ -418,6 +434,7 @@ app = Starlette(routes=[
     Route("/", homepage),
     Route("/stats", stats_page),
     Route("/privacy", privacy_page),
+    Route("/review/{pid}", review_page, methods=["GET", "POST"]),
     Route("/doc/en/{path:path}", doc_en),
     Route("/api/ask", ask, methods=["POST"]),
     Route("/api/quiz", quiz, methods=["POST"]),

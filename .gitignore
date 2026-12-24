@@ -230,3 +230,7 @@ bac_pdfs/
 
 # Local review pages (generated)
 review/
+
+# new exam material: waiting room on the server, downloads of the exam watcher
+staging/
+data/incoming/

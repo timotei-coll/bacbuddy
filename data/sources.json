@@ -1,0 +1,383 @@
+{
+ "zips": {
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Ec_2026_ses_speciala.zip": {
+   "sha256": "d108e79a7e1ea6b881c6fce76399d77b637e0c65d3760d409acfd022d69a77d5",
+   "size": 1137091,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Ed_2026_ses_speciala.zip": {
+   "sha256": "9320bd67efd03cca1640821ec120102af6db70ed0cfccce8d20e0f08ebcf854c",
+   "size": 2763963,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Ec_2026_ses_iunie-iulie_01072026.zip": {
+   "sha256": "e0184bccb53b1649239f4c0d9de61c273cdaa63359977575ce007565255ec0e0",
+   "size": 2561116,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Ec_2026_ses_iunie-iulie_Rezerva.zip": {
+   "sha256": "309e7927e256d5c1142530782fe80148f8c9bc9511a7178926052dffed79cf03",
+   "size": 989699,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Ed_2026_ses_iunie-iulie.zip": {
+   "sha256": "fe0a4f2ddf3d93664effbe12f17107b705678a37a7df812822ac2b21f9b6abcb",
+   "size": 8031177,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Ed_2026_ses_iunie-iulie_Rezerva.zip": {
+   "sha256": "aa13fc3b424b4724717e7ceff678a0b2908192919429c025c36c5b8a28a00add",
+   "size": 808367,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Bac_E_c_sesiune_august_2026.zip": {
+   "sha256": "e95e671c6a3ddb5c57163cd7132cb8aa44527366462236ecbf887a98f1300d82",
+   "size": 2065880,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Bac_E_c_sesiune_august_2026_Rezerva.zip": {
+   "sha256": "7fd2017cff359a155877877b1714a218a6d50c4c6b62b888c0486d3098998f36",
+   "size": 409926,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/Bac_E_d_sesiune_august_2026.zip": {
+   "sha256": "0b605f87340e6901a28ff4f70768eecc0755d1ce0249f52fe0d06c92ec558773",
+   "size": 7201419,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/Subiecte_si_bareme/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/E_c_2026_Simulare.zip": {
+   "sha256": "d11e4697f61f23ceb73658e9f068204f1dc670b14bdebd40bd6694798eb391cc",
+   "size": 3305533,
+   "page": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/",
+   "checked": "2026-12-24",
+   "new_pdfs": [
+    "E_c_matematica_M_mate-info_2026_bar_simulare_LRO.pdf",
+    "E_c_matematica_M_mate-info_2026_var_simulare_LRO.pdf"
+   ]
+  },
+  "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/E_d_2026_Simulare.zip": {
+   "sha256": "cb8d40e0d19b43a6aa4544dae39687ffc3689a424dd5458924d188be430257ae",
+   "size": 11192538,
+   "page": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/",
+   "checked": "2026-12-24",
+   "new_pdfs": [
+    "E_d_Informatica_2026_sp_MI_bar_simulare_LRO.pdf",
+    "E_d_Informatica_2026_sp_MI_C_var_simulare_LRO.pdf"
+   ]
+  },
+  "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/Ec_2026_simulare_II.zip": {
+   "sha256": "71719d2af7eb4de4b32793d7cf68a41d16b92e9e0ec8c97da20e354ba057da20",
+   "size": 817974,
+   "page": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/Ed_2026_simulare_II.zip": {
+   "sha256": "e4119d2a5e6883a0d11f75c20d01e29fc960e0145570f3b4f1d24e294abcbbb9",
+   "size": 2973195,
+   "page": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/",
+   "checked": "2026-12-24",
+   "new_pdfs": []
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/Bac_2026_E_c_Matematica_modele.zip": {
+   "sha256": "d5cbb4f5c539a1ca8f1fff8caa02f665a20899f229076461e713d1faa27a2d7c",
+   "size": 896053,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/",
+   "checked": "2026-12-24",
+   "new_pdfs": [
+    "E_c_matematica_M_mate-info_2026_bar_model.pdf",
+    "E_c_matematica_M_mate-info_2026_var_model.pdf"
+   ]
+  },
+  "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/Bac_2026_E_d_Informatica_modele.zip": {
+   "sha256": "55d25b2f22c5aadfc2ae50dcf92ad947be243831d75c836a1096e62a29e11c2d",
+   "size": 1365869,
+   "page": "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/",
+   "checked": "2026-12-24",
+   "new_pdfs": [
+    "E_d_informatica_2026_sp_MI_bar_model.pdf",
+    "E_d_informatica_2026_sp_MI_C_var_model.pdf"
+   ]
+  },
+  "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_c_Matematica_modele.zip": {
+   "sha256": "253a567be59a2774ccbb1e0df67ed4ee57135b8e9cfc3a59d1514dfe00d3f6fb",
+   "size": 1600710,
+   "page": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/",
+   "checked": "2026-12-24",
+   "new_pdfs": [
+    "E_c_matematica_M_mate-info_2027_bar_model.pdf",
+    "E_c_matematica_M_mate-info_2027_var_model.pdf"
+   ]
+  },
+  "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_d_Informatica_modele.zip": {
+   "sha256": "cd3c5fd77d5509c35741c10c7327d04040ee0ebc52f6d0897dde51d025f434b3",
+   "size": 841105,
+   "page": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/",
+   "checked": "2026-12-24",
+   "new_pdfs": [
+    "E_d_informatica_2027_sp_MI_bar_model.pdf",
+    "E_d_Informatica_2027_sp_MI_C_var_model.pdf"
+   ]
+  }
+ },
+ "pdfs": {
+  "b5f3be3d460d40c85b8eca4377a3681f9384d301e50eb9359373ce7ac53456f9": {
+   "name": "01_2026_iunie_barem.pdf",
+   "used_as": "informatica/01_2026_iunie_barem.pdf"
+  },
+  "a640f9798d4063e1b8820e2796702ca4adcab4e3e7d29223d625f2cb780f24c7": {
+   "name": "01_2026_iunie_subiect.pdf",
+   "used_as": "informatica/01_2026_iunie_subiect.pdf"
+  },
+  "1c1bf9a5a4331ec6cea8637dca4c446eb9c53badd2064e01787b32c4c8eaec46": {
+   "name": "02_2026_iunie_rezerva_barem.pdf",
+   "used_as": "informatica/02_2026_iunie_rezerva_barem.pdf"
+  },
+  "98cf1a95a4b9c6e45b91e01d56d95f6145e81e97fccbdf7014382094b54e02ed": {
+   "name": "02_2026_iunie_rezerva_subiect.pdf",
+   "used_as": "informatica/02_2026_iunie_rezerva_subiect.pdf"
+  },
+  "da9ba4c3673a31b53b395e1200342f683c6d317dabc713d089f36c41acb85e3b": {
+   "name": "03_2026_august_barem.pdf",
+   "used_as": "informatica/03_2026_august_barem.pdf"
+  },
+  "9f24b23865a49adafc6707cf418a335d1f13fac08690b5e51a8409392b416a98": {
+   "name": "03_2026_august_subiect.pdf",
+   "used_as": "informatica/03_2026_august_subiect.pdf"
+  },
+  "403b6d31bfc4052abb59361ee43408b7c0e98b6d03da061de77c8b5610de9dba": {
+   "name": "04_2026_speciala_barem.pdf",
+   "used_as": "informatica/04_2026_speciala_barem.pdf"
+  },
+  "fdab4dcea08a4de7e5a6269d5deeb9dcce7f859f903dfbf63cc59434f31891af": {
+   "name": "04_2026_speciala_subiect.pdf",
+   "used_as": "informatica/04_2026_speciala_subiect.pdf"
+  },
+  "710aa56a1ef7e420199909b8b9663db7a15e1166b68b011984823a6aee5c4fb6": {
+   "name": "05_2025_iunie_barem.pdf",
+   "used_as": "informatica/05_2025_iunie_barem.pdf"
+  },
+  "76ebb9daf094b6ec02f88ccdc919160a6805229a4efd1af08a6e34e6542cf0f5": {
+   "name": "05_2025_iunie_subiect.pdf",
+   "used_as": "informatica/05_2025_iunie_subiect.pdf"
+  },
+  "08d1185dfb30c7e7e6150f2c8860f2df2872cbfdde9c5a07766a8e2649e97e5d": {
+   "name": "06_2025_iunie_rezerva_barem.pdf",
+   "used_as": "informatica/06_2025_iunie_rezerva_barem.pdf"
+  },
+  "315aacdbc997d15e4749814b4342a1ad8c2b0bdfea90a2802049282941963304": {
+   "name": "06_2025_iunie_rezerva_subiect.pdf",
+   "used_as": "informatica/06_2025_iunie_rezerva_subiect.pdf"
+  },
+  "0399dd60cd20120e4b48fd693b8de7cd23f07f5c2f6bf8a518175c03f1aa60f4": {
+   "name": "07_2025_august_barem.pdf",
+   "used_as": "informatica/07_2025_august_barem.pdf"
+  },
+  "cff828bc250b853c8f374d5061f1979f50e3df5583d592550e192c88095d393a": {
+   "name": "07_2025_august_subiect.pdf",
+   "used_as": "informatica/07_2025_august_subiect.pdf"
+  },
+  "a012bc5d49448a3e5845ba5eb10cb150cb05b44689a1db46a24ac4c3b59a0655": {
+   "name": "08_2025_speciala_barem.pdf",
+   "used_as": "informatica/08_2025_speciala_barem.pdf"
+  },
+  "e4a76779763d19e7dd0afe6a809ce13b3e61c96b54066b92b875641da87a41ad": {
+   "name": "08_2025_speciala_subiect.pdf",
+   "used_as": "informatica/08_2025_speciala_subiect.pdf"
+  },
+  "7122811231d3052fdf0ea9053371d225b0f22e783d6c509252818c0358d3e47b": {
+   "name": "09_2024_iulie_barem.pdf",
+   "used_as": "informatica/09_2024_iulie_barem.pdf"
+  },
+  "5d6802c0151cf46c9bb20a74813defbb797a2257719482b539748640552478ee": {
+   "name": "09_2024_iulie_subiect.pdf",
+   "used_as": "informatica/09_2024_iulie_subiect.pdf"
+  },
+  "4d9e62e722e51d2eb02a8405fb522a280393e7f9fcce42032a3f60d8ff1ee053": {
+   "name": "10_2024_august_barem.pdf",
+   "used_as": "informatica/10_2024_august_barem.pdf"
+  },
+  "0cf9f871cccdd86c7249f783c322cba721067acc0e41fd17670d2790d30908b3": {
+   "name": "10_2024_august_subiect.pdf",
+   "used_as": "informatica/10_2024_august_subiect.pdf"
+  },
+  "5c64be892479b7ff09e873a1a012a6e930ddd8fe86ea2cf3a3fc60ad4b15db74": {
+   "name": "01_2026_iunie_barem.pdf",
+   "used_as": "matematica/01_2026_iunie_barem.pdf"
+  },
+  "f5d650f5b34717745eeee097a8b8161a83298304327e8132dd0935907bc558ea": {
+   "name": "01_2026_iunie_subiect.pdf",
+   "used_as": "matematica/01_2026_iunie_subiect.pdf"
+  },
+  "6a27a9e3fccde58fddaf0c429e48f05fd2c4df822aa14f837453980d0a4c76c9": {
+   "name": "02_2026_iunie_rezerva_barem.pdf",
+   "used_as": "matematica/02_2026_iunie_rezerva_barem.pdf"
+  },
+  "fcf3ef4e4ede7ded4463a387ee4292452dbaa2b91d3b4b2ef3233def1e3fe6dd": {
+   "name": "02_2026_iunie_rezerva_subiect.pdf",
+   "used_as": "matematica/02_2026_iunie_rezerva_subiect.pdf"
+  },
+  "1898e9b3b8ffe80e1d000242dfc1af33965740cb9205284712b1c7c5116225aa": {
+   "name": "03_2026_august_barem.pdf",
+   "used_as": "matematica/03_2026_august_barem.pdf"
+  },
+  "f2d942047ba99d36c06d18ce8bf87bab7dc027a69af8dc76d6b703f2f87a0bd6": {
+   "name": "03_2026_august_subiect.pdf",
+   "used_as": "matematica/03_2026_august_subiect.pdf"
+  },
+  "97076a6a3ffc0939a7ba960bb65df549345d7e5a94346b203a3d7219da987a7d": {
+   "name": "04_2026_speciala_barem.pdf",
+   "used_as": "matematica/04_2026_speciala_barem.pdf"
+  },
+  "936eb74b8a9bb56e16c40ac1c7dd9990a37dc6d33a24885bf88caa44524983e2": {
+   "name": "04_2026_speciala_subiect.pdf",
+   "used_as": "matematica/04_2026_speciala_subiect.pdf"
+  },
+  "11338e98b9f2035a4c2a59b9b4cdb0fa4cc0bd5de49ce62fa5f7a30103bcfeb8": {
+   "name": "05_2025_iunie_barem.pdf",
+   "used_as": "matematica/05_2025_iunie_barem.pdf"
+  },
+  "f93975956d4d3fff8251c7459eed1ef9280ae773e40d1f0de49fdb0bfe048372": {
+   "name": "05_2025_iunie_subiect.pdf",
+   "used_as": "matematica/05_2025_iunie_subiect.pdf"
+  },
+  "897e345b8acf4c15159bc8cd14ad8ba1c226cf81a8d942cb10a0b0e737826a3c": {
+   "name": "06_2025_iunie_rezerva_barem.pdf",
+   "used_as": "matematica/06_2025_iunie_rezerva_barem.pdf"
+  },
+  "5b924322cbdff97e77376281e98b03698c9d6517a916729bd15572fe4d6e61c2": {
+   "name": "06_2025_iunie_rezerva_subiect.pdf",
+   "used_as": "matematica/06_2025_iunie_rezerva_subiect.pdf"
+  },
+  "89725d2b773ee16fba35d8db92d79254c8fcb7f2455f4add22cbf0566bf0252b": {
+   "name": "07_2025_august_barem.pdf",
+   "used_as": "matematica/07_2025_august_barem.pdf"
+  },
+  "f907c539af1ca62c593fa3b82e13221fdbd77e797a90e402b620388a8b723297": {
+   "name": "07_2025_august_subiect.pdf",
+   "used_as": "matematica/07_2025_august_subiect.pdf"
+  },
+  "7c9805b203ba405d70c856e790fcb5cdb97303acc107fa6a00a66aae0ec54a09": {
+   "name": "08_2025_speciala_barem.pdf",
+   "used_as": "matematica/08_2025_speciala_barem.pdf"
+  },
+  "86e029a027d966d4b651647738482f6b9936d9fd4967c7fb0d47ce16377be561": {
+   "name": "08_2025_speciala_subiect.pdf",
+   "used_as": "matematica/08_2025_speciala_subiect.pdf"
+  },
+  "11cf12929c74f41cce20c2044b67b80d9e2efd465e0519d779c6540329582869": {
+   "name": "09_2024_iulie_barem.pdf",
+   "used_as": "matematica/09_2024_iulie_barem.pdf"
+  },
+  "8815cf3cf74e28935c75b1c0c49531b9ddf642e4ba923f5c8d1f5d07b0e42748": {
+   "name": "09_2024_iulie_subiect.pdf",
+   "used_as": "matematica/09_2024_iulie_subiect.pdf"
+  },
+  "b98d1ad1effa0b064bbe97d15e45e8241e6f75bbace184361f77b36ce2ce7c28": {
+   "name": "10_2024_august_barem.pdf",
+   "used_as": "matematica/10_2024_august_barem.pdf"
+  },
+  "8d28267b6631589ee3eefa8225a15197f38f5c8c32b724ed1b38a906a38ce483": {
+   "name": "10_2024_august_subiect.pdf",
+   "used_as": "matematica/10_2024_august_subiect.pdf"
+  },
+  "85d895f1f99d6930a5530674b4fca443b1217528fb21b5f732ce8afcac141008": {
+   "name": "Programa_BAC_2026_Informatica.pdf",
+   "used_as": "programe/Programa_BAC_2026_Informatica.pdf"
+  },
+  "7cc9db06939433808825bceb50e1a892cdffd9f0601163897dd600aabaa1c86b": {
+   "name": "Programa_BAC_2026_Matematica.pdf",
+   "used_as": "programe/Programa_BAC_2026_Matematica.pdf"
+  },
+  "0c90e20cc3df0d40d8674c53f8bcfa4e8259ee3d1fc310081bc8346c478c828c": {
+   "name": "E_c_matematica_M_mate-info_2026_bar_simulare_LRO.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/E_c_2026_Simulare.zip",
+   "status": "incoming"
+  },
+  "2814b1edcf94dfa3bc0a3ca865ddde6de62fc146abeb566ef4a311dc00428ffc": {
+   "name": "E_c_matematica_M_mate-info_2026_var_simulare_LRO.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/E_c_2026_Simulare.zip",
+   "status": "incoming"
+  },
+  "d46ce51381c5568efa54aa8bfb458b60cb37f01794674c317f773ac00cb9b544": {
+   "name": "E_d_Informatica_2026_sp_MI_bar_simulare_LRO.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/E_d_2026_Simulare.zip",
+   "status": "incoming"
+  },
+  "1d5f95622cb7fa32d9661bccb7b7ede3be547426ce8d4dbea029ffd17c364bdb": {
+   "name": "E_d_Informatica_2026_sp_MI_C_var_simulare_LRO.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/simulare/simulare_bac_XII/E_d_2026_Simulare.zip",
+   "status": "incoming"
+  },
+  "6360867d159a71cc0cd912ad441c8d9de852633058c05e541c5c8f04b3c99950": {
+   "name": "E_c_matematica_M_mate-info_2026_bar_model.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/Bac_2026_E_c_Matematica_modele.zip",
+   "status": "incoming"
+  },
+  "afefbfe1ec6ca0ed8eb342692f265fd2740cab85e197e188b3979a1522224714": {
+   "name": "E_c_matematica_M_mate-info_2026_var_model.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/Bac_2026_E_c_Matematica_modele.zip",
+   "status": "incoming"
+  },
+  "82e91db18e0b6615dafae9b3061338f222703b0bc7a74e1c7fb772c6f0d1fa92": {
+   "name": "E_d_informatica_2026_sp_MI_bar_model.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/Bac_2026_E_d_Informatica_modele.zip",
+   "status": "incoming"
+  },
+  "64726ea5935d471ff44365504403c6021e77944958992c863798d31020e02ccb": {
+   "name": "E_d_informatica_2026_sp_MI_C_var_model.pdf",
+   "used_as": "",
+   "from": "http://subiecte2026.edu.ro/2026/bacalaureat/modeledesubiecte/probescrise/Bac_2026_E_d_Informatica_modele.zip",
+   "status": "incoming"
+  },
+  "bb4f8ea0b2ea1e1d743278b935eafd0244a1119e21a9986bfe6089c80cbdaf92": {
+   "name": "E_c_matematica_M_mate-info_2027_bar_model.pdf",
+   "used_as": "",
+   "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_c_Matematica_modele.zip",
+   "status": "incoming"
+  },
+  "65dc13a10b7f7cddc434ab02869457a187aacd2677c1152cd1e8d55dd6fb9fdf": {
+   "name": "E_c_matematica_M_mate-info_2027_var_model.pdf",
+   "used_as": "",
+   "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_c_Matematica_modele.zip",
+   "status": "incoming"
+  },
+  "9cfab7744789cc3d575404525ce01e2c669cda84bc0fff91e5e25b8aecce3fde": {
+   "name": "E_d_informatica_2027_sp_MI_bar_model.pdf",
+   "used_as": "",
+   "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_d_Informatica_modele.zip",
+   "status": "incoming"
+  },
+  "8348e3af458e7b3f2152686e78019ddc7d27472bf282f76531d05890c0ae8328": {
+   "name": "E_d_Informatica_2027_sp_MI_C_var_model.pdf",
+   "used_as": "",
+   "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_d_Informatica_modele.zip",
+   "status": "incoming"
+  }
+ }
+}

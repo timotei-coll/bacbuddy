@@ -1,0 +1,57 @@
+---
+name: bac-subiecte-noi
+description: Caută pe site-urile oficiale (subiecte{an}.edu.ro) subiecte și modele noi de BAC la Matematică M_mate-info și Informatică C/C++, le pregătește pentru BacBuddy (exerciții, răspunsuri, pași, programe, traducere EN, căutare), rulează toate verificările și trimite pachetul la aprobare pe mail. Folosește la rularea trimestrială programată (15 ian/apr/iul/oct) sau când utilizatorul scrie /bac-subiecte-noi.
+---
+
+# Agentul de subiecte noi (BacBuddy)
+
+Lucrezi în `C:\Users\User\Desktop\Claude\bacbuddy`. Răspunzi în română, simplu.
+Scopul: material oficial nou → gata de pus pe site → **aprobat de proprietar pe mail** → abia apoi pe site.
+
+## Reguli care nu se încalcă
+- **Nimic nu ajunge pe site fără „Aprob” din mail.** Nu rula `deploy\deploy.ps1` pentru material nou; folosești doar `deploy\stage.ps1` (sala de așteptare).
+- Lucrezi pe o ramură separată `subiecte-noi/<data>` (ex. `subiecte-noi/2027-01-15`), niciodată direct pe `main`.
+- Nu folosi `git add .` (folderele `2/` și `bac_pdfs/` nu se adaugă); adaugi fișierele pe nume.
+- Nu ceri și nu atingi chei, parole, `.env`. Mailul îl trimite serverul (cheia e acolo).
+- Doar Matematică **M_mate-info** și Informatică **C/C++, specializarea mate-info (MI)**.
+- Un exercițiu intră pe site doar dacă trece verificările automate. Ce nu trece se lasă deoparte și se scrie în raport — nu se „repară” răspunsul ca să treacă.
+- Costuri AI: dacă ai nevoie de apeluri plătite (OpenRouter) pentru teste, plafon 0,50 $ pe rulare; verifici suma reală pe OpenRouter.
+
+## Pasul 0 — întâi verifici pachetul anterior
+`ssh root@213.199.42.42 "ls /opt/bacbuddy/staging; cat /opt/bacbuddy/staging/*/DECISION /opt/bacbuddy/staging/*/DONE 2>/dev/null"`
+- Dacă un pachet are `DECISION=approved` și `DONE`: e pe site. Unește ramura lui în `main` (`git checkout main; git merge --ff-only subiecte-noi/<data>`), apoi `git push`. Spune-i utilizatorului.
+- `rejected`: întreabă-l ce n-a fost bine (dacă e în conversație) și notează în raportul următor.
+- Încă fără decizie: amintește-i utilizatorului că așteaptă mailul; nu face pachet nou peste el.
+
+## Pasul 1 — caută
+`python -m app.exam_watch scan` (cu `.venv\Scripts\python`).
+- Descarcă arhivele noi de pe `subiecte{an}.edu.ro/{an}/bacalaureat/Subiecte_si_bareme/`, `.../modeledesubiecte/probescrise/`, `.../simulare/simulare_bac_XII/` (anul curent și următorul) și păstrează în `data/incoming/` doar PDF-urile noi (după SHA-256; lista în `data/sources.json`).
+- Dacă `new` e gol: scrie-i utilizatorului „Nimic nou pe site-urile oficiale” și te oprești.
+- Fiecare set = subiect + barem (aceeași arhivă, aceeași variantă). Set incomplet → îl treci în raport, nu îl procesezi.
+
+## Pasul 2 — verifici că e bun
+Pentru fiecare set: deschide PDF-urile și confirmă că e M_mate-info / informatică MI C/C++, că baremul corespunde subiectului (aceeași variantă) și că nu e o copie a unei sesiuni existente cu alt nume.
+
+## Pasul 3 — îl pregătești (ca la sesiunile existente)
+Denumire: `data/<materie>/NN_AAAA_<sesiune>_subiect.pdf` / `_barem.pdf`, NN = următorul număr liber (ex. `11_2027_model`, `12_2026_simulare`). Apoi, în ordinea asta:
+1. **Căutare (tabul Întreabă):** `python -m app.ingest` → `index/`; apoi `python -m app.pdf_crops <sesiune>` (imaginile itemilor).
+2. **Exerciții Quiz** — urmează exact forma intrărilor existente:
+   - `app/quiz_bank.json`: enunț RO+EN, răspuns din barem, hint RO+EN, `ref` = `materie/sesiune/item`;
+   - `app/barem_steps.json`: pașii din barem cu punctaje (mate), apoi `python -m app.barem_review` → 0 erori;
+   - informatică II.1.b / II.1.d / II.2 / II.3: specificațiile din `app/info_ii.py` (B, D, EXACT) și `app/programs_ii.py`;
+   - informatică II.1.c și III: `app/programs_iii.py` (model + idee oficială), apoi pe server `programs_build` (comanda din memorie/README) — refuză orice model care nu ia tot punctajul pe teste;
+   - capitolele vin singure din `app/chapters.py`; verifică noul exercițiu în distribuție.
+3. **Engleză:** subiect + barem — informatică prin `python -m app.en_overlay extract/apply`, matematică prin `app/en_docs.py` (JSON tradus de mână → PDF). Fiecare segment tradus complet.
+
+## Pasul 4 — verifici tot
+- `python -m app.verify_all` → `problems: 0` (grile = barem, II.1.a = barem, verificări exacte RO+EN, II.1.d, pașii din barem).
+- Mate: pentru fiecare răspuns scurt nou, compară-l cu rândul din barem (cum s-a făcut la verificarea din 24 dec 2026) și scrie comparația în raport.
+- Programele: rezultatul `programs_build` de pe server (toate modelele „full”).
+- Pornește serverul local dacă e nevoie de o privire (NU pe portul 8000 — e ocupat de HIT-LAB).
+
+## Pasul 5 — trimiți la aprobare
+1. Commit pe ramura `subiecte-noi/<data>` (fișiere pe nume).
+2. Scrie `staging-report.md` (în română, scurt): ce s-a găsit (arhivă, URL), ce exerciții au intrat (pe item), ce a fost lăsat deoparte și de ce, rezultatele verificărilor, costul AI.
+3. `powershell -File deploy\stage.ps1 -Server root@213.199.42.42 -Id <data> -Summary "<ex: modelele 2027 la mate și info>" -Pdfs <subiectele și baremele noi>`
+4. Spune-i utilizatorului: pachetul așteaptă, a primit mail pe adresa de verificare (sau, dacă serverul nu are încă cheia Resend, mailul e în `/opt/bacbuddy/staging/<id>/mail.eml`).
+După „Aprob” serverul publică singur (deploy/approvals/apply.sh) și trimite mail de confirmare; ramura se unește în `main` la rularea următoare (Pasul 0) sau când utilizatorul cere.
