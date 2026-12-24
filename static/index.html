@@ -770,7 +770,7 @@ const T = {
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
-    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.",
+    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
     gradeGood: "Rezolvat!", improveLabel: "Unde mai puteai lua puncte", askHint: "Cere un indiciu",
     hintCost: "scorul pe problemă va fi mai mic", noHint: "Indiciul nu e disponibil acum. Încearcă din nou.",
     baremLocked: (n) => `🔒 Baremul oficial se deschide după ce rezolvi sau după încă ${n} ${n === 1 ? "încercare greșită" : "încercări greșite"}.`,
@@ -860,7 +860,7 @@ const T = {
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
-    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.",
+    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
     gradeGood: "Solved!", improveLabel: "Where you could still gain points", askHint: "Ask for a hint",
     hintCost: "your score on this problem will be lower", noHint: "The hint is not available right now. Try again.",
     baremLocked: (n) => `🔒 The official grading opens once you solve it or after ${n} more wrong ${n === 1 ? "attempt" : "attempts"}.`,
@@ -1384,16 +1384,22 @@ async function runProgram() {
     const r = await post("/api/quiz/run", { quiz_id: currentQuiz.quiz_id, source: ta.value, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noRuns
       : r.error === "busy" ? t.busy : r.error === "too_long" ? t.tooLong : r.error === "judge_unavailable" || r.error === "judge_failed" ? t.judgeOff : t.errGeneric);
+    if (r.stage === "hint") {                // a first miss: only the hint, and one more run
+      box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
+      autoHint(); btn.disabled = false; btn.textContent = t.tryAgain;
+      if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
+      return;
+    }
     let detail = "";
     if (r.first_full) {
-      let delta = r.attempt === 1 ? 10 : r.attempt <= 3 ? 6 : 4;
+      let delta = r.attempt === 1 ? 10 : 6;
       if (hintUsed) delta = Math.min(delta, 4);
       score.streak += 1; detail = `+${delta}`;
       if (score.streak % 3 === 0) { delta += 5; detail += ` · +5 ${t.streakBonus} 🔥`; }
       addPoints(delta);
     }
     if (r.practice) detail = t.practice;
-    const full = r.full !== undefined ? r.full : r.compiled && r.passed === r.total;
+    const full = r.good || (r.full !== undefined ? r.full : r.compiled && r.passed === r.total);
     const show = (x) => x && x.trim() ? esc(x) : `<span class="muted">${t.tEmpty}</span>`;
     const testHtml = (x, i) => `<div class="test ${x.ok ? "ok" : "no"}"><strong>${x.ok ? "✅" : "❌"} ${t.testN(i + 1)}</strong>
       ${x.ok ? `<span class="muted"> · ${esc(x.in.length > 80 ? x.in.slice(0, 80) + " …" : x.in)}</span>` : `${x.status !== "ok" ? ` · ${t.tStatus[x.status] || x.status}` : ""}
@@ -1410,9 +1416,11 @@ async function runProgram() {
           ${full ? "✅ " + t.allPassed : ""} ${detail ? `<span>${detail}</span>` : ""}</div>
         ${rubricHtml}
         <div class="tests">${r.tests.map(testHtml).join("")}</div>`;
-    if (!full && r.attempts_left > 0) box.innerHTML += `<p class="muted" style="margin-top:8px">${t.runsLeft(r.attempts_left)}</p>`;
+    if (r.stage === "compile") box.innerHTML += `<p class="muted" style="margin-top:8px">${t.compileFree}</p>`;
     afterAttempt(r);
-    if (r.attempts_left <= 0) btn.remove(); else { btn.disabled = false; if (!full) btn.textContent = t.tryAgain; }
+    if (r.stage === "compile") { btn.disabled = false; return; }
+    btn.remove();
+    if (!full && $("barem-btn")) showSolution();   // two misses: the official solution opens by itself
   } catch (e) { showError(box, e.message); btn.disabled = false; }
 }
 
@@ -1667,14 +1675,12 @@ function showHint(text) {
   renderMath(z);
 }
 async function autoHint() {                    // the hint that comes after a first miss, without asking
-  try { const r = await post("/api/quiz/hint", { quiz_id: currentQuiz.quiz_id }); if (r.hint) showHint(r.hint); } catch (e) {}
+  const z = $("hint-zone"); if (z) z.innerHTML = `<p class="muted" style="margin:0"><span class="spinner"></span>${T[lang].hintMaking}</p>`;
+  try { const r = await post("/api/quiz/hint", { quiz_id: currentQuiz.quiz_id }); if (r.hint) showHint(r.hint); else if (z) z.innerHTML = ""; }
+  catch (e) { if (z) z.innerHTML = ""; }
 }
 function afterAttempt(r) {
-  const t = T[lang], z = $("hint-zone");
-  if (z && r.hint_unlocked && currentQuiz.kind === "program" && !$("ask-hint") && !$("hint-text")) {
-    z.innerHTML = `<button class="btn ghost" id="ask-hint">💡 ${t.askHint}</button> <span class="muted" style="font-size:13px">· ${t.hintCost}</span>`;
-    $("ask-hint").onclick = askHint;
-  }
+  const t = T[lang];
   const bb = $("barem-btn"), lock = $("barem-lock");
   if (r.solution_unlocked) { bb.classList.remove("hidden"); if (lock) lock.remove(); }
   else if (lock) lock.textContent = t.baremLocked(Math.max(1, 2 - (r.misses || 0)));

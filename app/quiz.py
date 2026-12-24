@@ -181,7 +181,7 @@ _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
 CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
 MAX_ATTEMPTS = 2            # full-solution attempts per problem: after the first miss a hint, after the second the answer
 GOOD_ENOUGH = 0.7           # a solution with the right final result and at least 70% of the points counts as solved
-MAX_RUNS = 20               # program runs per problem
+MAX_RUNS = 2                # program runs per problem (a run that does not compile is not counted)
 HINT_AFTER = 1              # the (AI) hint can be asked for after the first wrong attempt
 SOLUTION_AFTER = 2          # the official barem opens after 2 wrong attempts, or once it is solved
 ANSWER_TRIES = {"grila": 2, "raspuns": 2}   # tries for a multiple-choice / final-answer item
@@ -342,6 +342,11 @@ def run_program(quiz_id: str, source: str) -> dict:
         if "error" in result:
             quiz["attempts"] -= 1         # not the student's fault: the run doesn't count
             return result
+        if not result.get("compiled"):
+            quiz["attempts"] -= 1         # a compile error is shown, but it doesn't use up a try
+            quiz["last"] = str(source)[:3000]
+            result.update(_progress(quiz), stage="compile", full=False, first_full=False)
+            return result
         if item.get("rubric") and not result.get("pseudo"):
             result["rubric"] = program_check.rubric(item, str(source), result)
             if item.get("mode") == "function" and not result["compiled"]:
@@ -350,17 +355,25 @@ def run_program(quiz_id: str, source: str) -> dict:
         # solved = full barem points when the item has a barem (all tests passing is not enough:
         # e.g. the given algorithm copied unchanged, or a solution that breaks a requirement)
         full = bool(result["compiled"]) and (rb["score"] == rb["max"] if rb else result["passed"] == result["total"])
-        result["full"] = full
-        result["first_full"] = full and not quiz.get("solved") and not quiz.get("solution_seen")
+        # good enough: every test gives the right output and (with a barem) at least 70% of its points
+        good = full or (bool(result["compiled"]) and result["passed"] == result["total"]
+                        and (rb is None or rb["score"] >= GOOD_ENOUGH * rb["max"]))
+        result["full"], result["good"] = full, good
+        result["first_full"] = good and not quiz.get("solved") and not quiz.get("solution_seen")
         quiz["best"] = max(quiz["best"], result["passed"])
         quiz["last"] = str(source)[:3000]
         if result.get("rubric"):
             quiz["best_score"] = max(quiz.get("best_score", 0), result["rubric"]["score"])
-        if not full:
+        if not good:
             quiz["misses"] += 1
         else:
             quiz["solved"] = True
         result.update(_progress(quiz))
+        if not good and result["attempts_left"] > 0:     # a first miss: only the hint, no test details
+            return {"stage": "hint", "attempt": result["attempt"], "attempts_left": result["attempts_left"],
+                    "hint_unlocked": True, "solution_unlocked": False, "full": False, "first_full": False,
+                    "practice": result.get("practice", False)}
+        result["stage"] = "final"
     return result
 
 
@@ -453,15 +466,12 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
         else:
             quiz["misses"] += 1
         result.update(_progress(quiz), first_full=first_full, good=good)
-        # after a first miss the student sees only a hint: the grader's "what to do", kept as the item's hint
-        if not good and result["attempts_left"] > 0:
-            quiz["ai_hint"] = _no_answer(result.get("next") or result.get("summary") or "") or quiz.get("hint", "")
     # The barem text of missed steps holds the answer: it is only shown at the end (solved or
     # no attempts left). Before that the student gets only the hint.
     result["revealed"] = good or result["attempts_left"] <= 0
     if not result["revealed"]:
         file, page = result.pop("barem_file"), result.pop("barem_page")
-        return {"stage": "hint", "hint": quiz.get("ai_hint", ""), "attempt": result["attempt"],
+        return {"stage": "hint", "attempt": result["attempt"],
                 "attempts_left": result["attempts_left"], "first_full": False, "good": False,
                 "hint_unlocked": True, "solution_unlocked": False, "practice": result.get("practice", False)}
     result["stage"] = "final"
@@ -789,9 +799,6 @@ def hint(quiz_id: str) -> dict:
             return {"error": "expired"}
         if not _progress(quiz)["hint_unlocked"] or in_simulation(quiz):
             return {"error": "locked"}
-        if quiz.get("ai_hint"):
-            quiz["hint_used"] = True
-            return {"hint": quiz["ai_hint"]}
     lang = quiz["lang"]
     try:
         text = llm.chat([{"role": "user", "content": HINT_PROMPT.format(
@@ -800,7 +807,7 @@ def hint(quiz_id: str) -> dict:
             language="English" if lang == "en" else "Romanian")}], temperature=0.2, max_tokens=300).strip()
     except llm.LLMError:
         text = ""
-    text = text or quiz.get("hint", "")          # the AI did not answer: the hint written by the authors
+    text = text or quiz.get("hint", "") or quiz.get("ai_hint") or ""   # the AI did not answer: the hint written by the authors
     if not text:
         return {"error": "no_hint"}
     with _store_lock:
