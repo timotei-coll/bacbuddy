@@ -349,6 +349,31 @@ def run_program(quiz_id: str, source: str) -> dict:
 
 # ---------------------------------------------------------------- full-solution grading
 
+def _shingles(text: str, n: int = 6) -> set:
+    words = re.findall(r"[a-z0-9]+", strip_diacritics(str(text or "")).lower())
+    return {" ".join(words[i:i + n]) for i in range(len(words) - n + 1)}
+
+
+def _exercise_index() -> dict:
+    """6-word pieces of every exercise statement (RO and EN) -> how many exercises contain them."""
+    count = {}
+    texts = [b["problem"] for b in BANK] + [p["problem"] for p in PROGRAMS.values()]
+    for problem in texts:
+        for sh in set().union(*(_shingles(problem.get(k, "")) for k in ("ro", "en"))):
+            count[sh] = count.get(sh, 0) + 1
+    return count
+
+
+_EXERCISE_SHINGLES = _exercise_index()
+
+
+def looks_like_exercise(question: str) -> bool:
+    """True if the question pastes (part of) an exercise of the bank: 3+ pieces of 6 words that are
+    specific to a few exercises (boilerplate like "se consideră algoritmul de mai jos" is skipped)."""
+    hits = [sh for sh in _shingles(question) if 0 < _EXERCISE_SHINGLES.get(sh, 0) <= 3]
+    return len(hits) >= 3
+
+
 def history_info(quiz_id: str):
     """What the score history needs to know about an open problem: label, subject, kind, attempts."""
     with _store_lock:

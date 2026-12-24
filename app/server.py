@@ -110,6 +110,9 @@ async def ask(request):
     if len(question) < 3:
         return JSONResponse({"error": "Scrie o întrebare. / Please type a question."}, status_code=400)
     subject, year, lang, client, country = _clean(body)
+    if quizzes.looks_like_exercise(question):     # a pasted exam exercise: solved in Quiz, not here
+        db.log_event("ask_blocked", client, country, lang, subject, False)
+        return JSONResponse({"answer": rag.SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True})
     try:
         result = await run_in_threadpool(rag.ask, question, subject, year, lang)
     except LLMError as exc:

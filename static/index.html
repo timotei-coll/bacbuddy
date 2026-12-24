@@ -604,6 +604,12 @@ async function ask(q) {
   btn.disabled = true; loading(out);
   try {
     const r = await post("/api/ask", { question, subject: $("subject").value, year: $("year").value });
+    if (r.blocked) {                  // asked to solve an exercise: that happens in Quiz
+      out.innerHTML = `<div class="card"><div class="body"><p>🚫 ${esc(r.answer)}</p></div>
+        <button class="btn" id="to-quiz" type="button" style="margin-top:10px">${T[lang].tabQuiz}</button></div>`;
+      $("to-quiz").onclick = () => showTab("quiz");
+      btn.disabled = false; return;
+    }
     out.innerHTML = `<div class="card"><div class="body">${render(r.answer, "a")}</div>
       ${sourcesHtml(r.sources, "a")}${feedbackHtml("ask")}</div>`;
     renderMath(out); wireCitations(out); wireFeedback(out);

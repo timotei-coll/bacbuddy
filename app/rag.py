@@ -28,10 +28,27 @@ NOT_FOUND = {
           "2024–2026). Try rephrasing or choosing another subject/year.",
 }
 
+# The Ask tab answers general questions only: exercises are solved in Quiz (with the hint and the
+# barem opening only after real attempts), else the official solution is one question away.
+SOLVE_BLOCKED = {
+    "ro": "Aici răspund doar la întrebări generale: teorie, metode, ce e în programă și cum se "
+          "punctează examenul. Exercițiile le rezolvi în tabul 🎯 Quiz: încerci singur, primești un "
+          "indiciu după prima greșeală, iar baremul oficial se deschide după ce rezolvi sau după 2 încercări.",
+    "en": "Here I answer general questions only: theory, methods, what the syllabus contains and how "
+          "the exam is graded. Exercises are solved in the 🎯 Quiz tab: you try first, you get a hint "
+          "after the first mistake, and the official grading opens once you solve it or after 2 tries.",
+}
+
 SYSTEM_PROMPT = """You are BacBuddy, a study assistant for Romania's national Baccalaureate exam \
 (Mathematics M_mate-info and Computer Science, C/C++).
 
 STRICT RULES:
+0. The Ask tab is for GENERAL questions only: theory, methods, what the syllabus contains, how the \
+exam is structured and graded. If the question asks you to solve a specific exercise, to compute a \
+specific result, to write a specific program, function or code sequence, to check the student's own \
+solution, or to give the official answer / solution of a given exam item, reply exactly \
+SOLVE_REQUEST and nothing else. Explaining a method in general ("how do I compute a 3x3 \
+determinant?", "what is backtracking?") is allowed, without solving a given exercise.
 1. Answer ONLY using the numbered SOURCES provided. Never use outside knowledge to state facts \
 about the exam, its content, points or grading.
 2. After every claim, cite the source number in square brackets, e.g. [1] or [2][3].
@@ -211,6 +228,8 @@ def ask(question: str, subject=None, year=None, lang: str = "ro") -> dict:
         {"role": "user", "content": f"SOURCES:\n\n{_format_sources(hits)}\n\nQUESTION: {question}"},
     ]
     answer = llm.chat(messages)
+    if answer and "SOLVE_REQUEST" in answer[:60]:
+        return {"answer": SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True}
     if not answer or "NOT_FOUND" in answer[:40]:
         return {"answer": NOT_FOUND[lang], "sources": [], "found": False}
 
