@@ -132,7 +132,17 @@ class _Parser:
         self.lines = _lines(text)
         self.n = len(self.lines)
         self.kinds = {"while": 0, "until": 0, "dowhile": 0, "for": 0, "if": 0}
+        self.loops = []          # every loop, in the order written: (kind, how many loops it is inside)
+        self.depth = 0
         self.tmp = 0
+
+    def _body(self, kind, rest, strings, i, ind):
+        """A loop's body, noting the loop (for / while / post = repeat…until or do…while)."""
+        self.loops.append((kind, self.depth))
+        self.depth += 1
+        body, i = self.inline(rest, strings, i, ind)
+        self.depth -= 1
+        return body, i
 
     def parse(self):
         if not self.lines:
@@ -195,17 +205,17 @@ class _Parser:
             if len(bounds) not in (2, 3):
                 raise PseudoError(f"la pentru scrie: pentru i ← început, sfârșit[, pas] execută ({_show(line, strings)})")
             exprs = [_expr(b, strings) for b in bounds] + (["1"] if len(bounds) == 2 else [])
-            body, i = self.inline(m.group(5), strings, i, ind)
+            body, i = self._body("for", m.group(5), strings, i, ind)
             return [("for", "v_" + m.group(2), exprs, body)], i
         m = re.match(r"(cat\s+timp|while)\s+(.+?)\s*\b(executa|do)\b(.*)$", line) or re.match(r"(cat\s+timp|while)\s+(.+)()()$", line)
         if m:
             self.kinds["while"] += 1
             cond = _expr(m.group(2), strings)
-            body, i = self.inline(m.group(4) or "", strings, i, ind)
+            body, i = self._body("while", m.group(4) or "", strings, i, ind)
             return [("while", cond, body)], i
         m = re.match(r"(repeta|repeat|executa|do)\b(.*)$", line)
         if m:
-            body, i = self.inline(m.group(2), strings, i, ind)
+            body, i = self._body("post", m.group(2), strings, i, ind)
             if i >= self.n or self.lines[i][0] != ind:
                 raise PseudoError(f"lipsește „până când …” (sau „cât timp …”) la sfârșitul lui „{m.group(1)}”")
             end, es = self.lines[i][1], self.lines[i][2]
@@ -290,6 +300,7 @@ class Program:
         lines = ["def _main():"]
         _emit(body, 1, lines, parser)
         self.kinds = dict(parser.kinds)
+        self.loops = list(parser.loops)
         try:
             self.code = compile("\n".join(lines), "<pseudocod>", "exec")
         except SyntaxError as exc:            # should not happen: we wrote the code ourselves

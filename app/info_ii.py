@@ -213,9 +213,8 @@ def check_b(session: str, answer: str, lang: str) -> dict:
 
 # ---------------------------------------------------------------- II.1.d (a program item, in pseudocode)
 
-POST = ("until", "dowhile")
 D = {
-    "01_2026_iunie": dict(need=[(("for",), ">=", 1), (POST, "==", 0)], hint="for",
+    "01_2026_iunie": dict(replace=(0, "for"), hint="for",
         q=("Scrieți în pseudocod un algoritm, echivalent cu cel dat, înlocuind structura repetitivă cu o structură de tip "
            "pentru...execută.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the repetitive structure with a "
@@ -230,7 +229,7 @@ pentru p ← 1,n execută
    altfel
       dacă x = y atunci s ← s - y
 scrie s"""),
-    "02_2026_iunie_rezerva": dict(need=[(("for",), "==", 0), (("while",), ">=", 1)], hint="while",
+    "02_2026_iunie_rezerva": dict(replace=(0, "while"), hint="while",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind adecvat structura pentru...execută cu o "
            "structură de tip cât timp...execută.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the for...do structure appropriately "
@@ -249,7 +248,7 @@ cât timp i ≤ n execută
    până când x = 0
    i ← i+1
 scrie nr"""),
-    "03_2026_august": dict(need=[(("while",), "==", 1), (POST, ">=", 1)], hint="post",
+    "03_2026_august": dict(replace=(1, "post"), hint="post",
         q=("Scrieți în pseudocod un algoritm, echivalent cu cel dat, înlocuind a doua structură cât timp...execută cu o "
            "structură repetitivă cu test final.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the second while...do structure with "
@@ -266,7 +265,7 @@ cât timp s < n execută
       s ← s + i
    i ← i + 1
 scrie s"""),
-    "04_2026_speciala": dict(need=[(("while",), "==", 1), (POST, ">=", 1)], hint="post",
+    "04_2026_speciala": dict(replace=(1, "post"), hint="post",
         q=("Scrieți în pseudocod un algoritm, echivalent cu cel dat, înlocuind a doua structură cât timp...execută cu o "
            "structură repetitivă cu test final.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the second while...do structure with "
@@ -284,7 +283,7 @@ cât timp d*d ≤ n execută
 dacă n ≠ 1 atunci
    nr ← nr + 1
 scrie nr"""),
-    "05_2025_iunie": dict(need=[(("while",), "==", 0), (POST, ">=", 2)], hint="post",
+    "05_2025_iunie": dict(replace=(1, "post"), hint="post",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind structura cât timp...execută cu o structură "
            "repetitivă cu test final.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the while...do structure with a "
@@ -302,7 +301,7 @@ repetă
    altfel i ← i + 1
 până când i > n sau nr ≠ 0
 scrie nr"""),
-    "06_2025_iunie_rezerva": dict(need=[(("while",), "==", 1), (POST, ">=", 1)], hint="post",
+    "06_2025_iunie_rezerva": dict(replace=(1, "post"), hint="post",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind a doua structură cât timp...execută cu o "
            "structură repetitivă cu test final.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the second while...do structure with "
@@ -318,7 +317,7 @@ cât timp n > 1 execută
       până când n%d ≠ 0
    d ← d + 1
 scrie x,' ',y"""),
-    "07_2025_august": dict(need=[(("while",), "==", 1), (POST, ">=", 1)], hint="post",
+    "07_2025_august": dict(replace=(0, "post"), hint="post",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind prima structură cât timp...execută cu o "
            "structură repetitivă cu test final.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the first while...do structure with a "
@@ -335,7 +334,7 @@ dacă x ≥ 10 sau y ≥ 10 atunci
    până când x < 10 și y < 10
 dacă x = y atunci scrie "DA ",x
 altfel scrie "NU ",x," ",y"""),
-    "08_2025_speciala": dict(need=[(("for",), "==", 0), (("while",), ">=", 1)], hint="while",
+    "08_2025_speciala": dict(replace=(0, "while"), hint="while",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind structura pentru...execută cu o structură "
            "repetitivă de tip cât timp...execută.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the for...do structure with a "
@@ -352,7 +351,7 @@ cât timp i ≥ m execută
    dacă x = 0 atunci
       scrie i,' '
    i ← i - 1"""),
-    "09_2024_iulie": dict(need=[(("for",), "==", 0), (("while",), ">=", 1)], hint="while",
+    "09_2024_iulie": dict(replace=(0, "while"), hint="while",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind adecvat structura pentru...execută cu o "
            "structură repetitivă de tip cât timp...execută.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the for...do structure appropriately "
@@ -370,7 +369,7 @@ cât timp i ≤ n execută
       p ← p*x
    i ← i + 1
 scrie p"""),
-    "10_2024_august": dict(need=[(("while",), "==", 0), (POST, ">=", 1)], hint="post",
+    "10_2024_august": dict(replace=(0, "post"), hint="post",
         q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind adecvat structura cât timp...execută cu o "
            "structură repetitivă cu test final.",
            "Write in pseudocode an algorithm equivalent to the given one, replacing the while...do structure appropriately "
@@ -408,12 +407,17 @@ D_RUBRIC = [
 ]
 
 
-def _structure_ok(kinds: dict, need) -> bool:
-    for names, op, value in need:
-        have = sum(kinds.get(k, 0) for k in names)
-        if not (have == value if op == "==" else have >= value):
-            return False
-    return True
+def expected_loops(session: str) -> list:
+    """The loops of the official algorithm, in the order written, with the one to replace changed:
+    every other loop must stay as it is, and inside the same loops."""
+    idx, to = D[session]["replace"]
+    loops = [list(x) for x in official(session).loops]
+    loops[idx][0] = to
+    return loops
+
+
+def _structure_ok(loops: list, expected: list) -> bool:
+    return [list(x) for x in loops] == [list(x) for x in expected]
 
 
 def _d_tests(session: str) -> list:
@@ -447,7 +451,7 @@ def run_pseudo(item: dict, source: str) -> dict:
     total = len(out)
     lines = []
     for ro, en, pts, check in item["rubric"]:
-        got = (pts if _structure_ok(prog.kinds, item["need"]) else 0) if check == "structure" else \
+        got = (pts if _structure_ok(prog.loops, item["loops"]) else 0) if check == "structure" else \
             (pts * passed // total if check == "tests" else (pts if passed == total else 0))
         lines.append({"ro": ro, "en": en, "got": got, "max": pts})
     return {"compiled": True, "compile_error": "", "passed": passed, "total": total, "tests": out, "pseudo": True,
@@ -690,7 +694,7 @@ def pseudo_items() -> list:
                       "page": B[session]["page"], "item": "II.1.d", "kind": "program", "mode": "pseudo", "answer": "",
                       "problem": {"ro": _statement(S + session, "ro", spec["q"][0]), "en": _statement(S + session, "en", spec["q"][1])},
                       "hint": {"ro": hint[0], "en": hint[1]}, "tests": _d_tests(session), "rubric": D_RUBRIC,
-                      "need": spec["need"], "solution": spec["model"],
+                      "loops": expected_loops(session), "solution": spec["model"],
                       "starter": {"ro": algorithm(S + session), "en": pseudo_en(algorithm(S + session))}})
     return items
 
