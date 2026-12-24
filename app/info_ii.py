@@ -579,11 +579,11 @@ EXACT = {
 
 EDGES = {(1, 2), (1, 3), (1, 4), (1, 6), (2, 3), (2, 5), (3, 5), (4, 5), (4, 6), (5, 6)}
 CHECK_TEXT = {
-    "ro": {"points": "Punctaj estimat după barem: {p}/6p.", "found": "{v} ✓", "missing": "lipsește sau e greșit: {v} ✗",
+    "ro": {"points": "Punctaj estimat după barem: {p}/6p.", "found": "{v} ✓", "missing": "valoarea {k} lipsește sau e greșită ✗",
            "nodes": "mulțimea nodurilor, fără noduri izolate", "edges": "muchiile există în graf și au capetele printre noduri",
            "euler": "graful e eulerian (conex, toate gradele pare)", "root": "rădăcina {v}: nodul 4 are aceiași frați ✓",
            "noroot": "rădăcina {v}: frații lui 4 se schimbă ✗"},
-    "en": {"points": "Estimated points from the grading scheme: {p}/6p.", "found": "{v} ✓", "missing": "missing or wrong: {v} ✗",
+    "en": {"points": "Estimated points from the grading scheme: {p}/6p.", "found": "{v} ✓", "missing": "value {k} is missing or wrong ✗",
            "nodes": "the set of nodes, with no isolated node", "edges": "the edges exist in the graph and their ends are among the nodes",
            "euler": "the graph is Eulerian (connected, all degrees even)", "root": "root {v}: node 4 has the same siblings ✓",
            "noroot": "root {v}: the siblings of 4 change ✗"},
@@ -641,7 +641,7 @@ def check_exact(key: str, answer: str, lang: str) -> dict:
     if spec.get("numbers"):
         words = [w for w in words if w.isdigit()]
     pos, pts, lines = 0, 0, []
-    for alts in spec["groups"]:
+    for k, alts in enumerate(spec["groups"], 1):
         found = None
         for alt in alts:
             for i in range(pos, len(words) - len(alt) + 1):
@@ -655,7 +655,7 @@ def check_exact(key: str, answer: str, lang: str) -> dict:
             pos, pts = found, pts + spec["each"]
             lines.append(t["found"].format(v=shown))
         else:
-            lines.append(t["missing"].format(v=shown))
+            lines.append(t["missing"].format(k=k))      # never the right value: that would give it away
     expected_numbers = sum(len(a[0]) for a in spec["groups"]) if spec.get("numbers") else None
     if expected_numbers and len(words) > expected_numbers:      # a list of guesses gets no points
         pts = 0
