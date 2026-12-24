@@ -369,6 +369,16 @@ def problem_of(quiz_id: str):
         return quiz["problem"], quiz["lang"]
 
 
+_GIVEAWAY = re.compile(r"\s*,?\s*(în loc de|in loc de|instead of|corect(ul|a)? (este|era|e)|the correct \w+ (is|was)|"
+                       r"(răspunsul|rezultatul|valoarea) corect\w* (este|era|e))\b(?:\([^)\n]*\)|[^.;)\n])*", re.I)
+
+
+def _no_answer(text: str) -> str:
+    """Removes "instead of 1" / "în loc de (5,1)" / "the correct value is ..." from AI feedback."""
+    out = _GIVEAWAY.sub("", str(text or "")).replace(" ,", ",").strip()
+    return "" if not re.search(r"\w", out) else out
+
+
 def grade_solution(quiz_id: str, solution: str) -> dict:
     with _store_lock:
         quiz = _store.get(quiz_id)
@@ -404,6 +414,10 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
         s["n"] = n
         if not result["revealed"] and s["awarded"] < s["points"]:
             s["text"] = ""
+    if not result["revealed"]:          # the AI may still name the right value: cut it out
+        for s in result["steps"]:
+            s["comment"] = _no_answer(s["comment"])
+        result["summary"], result["next"] = _no_answer(result.get("summary", "")), _no_answer(result.get("next", ""))
     file, page = result.pop("barem_file"), result.pop("barem_page")
     if result["revealed"]:
         result["barem_url"] = f"/data/{file}#page={page}"
