@@ -179,6 +179,9 @@ def _hybrid(query: str, qvec, k: int, subject, year, doc_type=None) -> list:
 def retrieve(question: str, subject=None, year=None) -> list:
     """Hybrid retrieval: LLM query expansion + BM25 keywords + semantic embeddings (RRF)."""
     subject = subject or detect_subject(question)
+    if not year:                                 # "... in 2024 August?" -> the 2024 papers
+        years = set(re.findall(r"\b(202[4-6])\b", question))
+        year = int(years.pop()) if len(years) == 1 else None
     query = expand_query(question)
     qvec = None
     if VECTORS is not None:

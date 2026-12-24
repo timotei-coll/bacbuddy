@@ -504,9 +504,11 @@ _GRILA_POINTS = re.compile(r"(\d)\s*[x×]\s*(\d+)\s*p")
 
 SOLUTION_TEXT = {
     "ro": {"official": "Răspuns corect (barem oficial)", "points": "punctaj", "explain": "Explicație BacBuddy",
-           "note": "explicație scrisă de AI, nu face parte din barem"},
+           "note": "explicație scrisă de AI, nu face parte din barem",
+           "traced": "Algoritmul scris în C++ — rulat pe datele din enunț, afișează exact răspunsul de mai sus:"},
     "en": {"official": "Correct answer (official grading scheme)", "points": "points", "explain": "BacBuddy explanation",
-           "note": "written by AI, not part of the official grading scheme"},
+           "note": "written by AI, not part of the official grading scheme",
+           "traced": "The algorithm written in C++ — run on the data of the statement, it prints exactly the answer above:"},
 }
 
 EXPLAIN_GRILA = """A student practises this item (multiple choice or final answer) from the Romanian Baccalaureate:
@@ -514,7 +516,8 @@ EXPLAIN_GRILA = """A student practises this item (multiple choice or final answe
 {problem}
 
 The official answer is {answer}. Explain in {language}, in at most 5 short lines, why {answer} is \
-correct (the key reasoning only). Do not contradict the official answer. Write math in LaTeX \
+correct (the key reasoning only). Do not contradict the official answer. Write only the final \
+explanation: never think aloud, never write "wait" or correct yourself. Write math in LaTeX \
 between single dollar signs."""
 
 
@@ -536,13 +539,21 @@ def _grila_solution(quiz: dict, ref: dict, lang: str) -> dict:
         pts = m.group(1) if m else ""
     shown = f"{letter}. {options[letter]}" if letter in options else letter
     answer = f"**{t['official']}: {shown}**" + (f" ({pts}p)" if pts else "") + (" [1]" if line else "")
+    # II.1.a (what does the algorithm print?): no AI story, the algorithm itself in C++, which was run
+    # on the statement's data and printed exactly the official answer (checked when it was built)
+    bank_ref = next((b["ref"] for b in BANK if b["id"] == quiz.get("problem_id")), "")
+    session = bank_ref.rsplit("/", 1)[0]
+    program = next((b for b in PROGRAMS.values() if b.get("ref") == f"{session}/II.1.c" and b.get("solution")), None)
+    if not options and program:
+        answer += f"\n\n**{t['traced']}**\n\n```cpp\n{program['solution']}\n```"
+        return {"answer": answer, "sources": [_public_source(1, line)] if line else [], "found": True}
     try:
         why = llm.chat([{"role": "user", "content": EXPLAIN_GRILA.format(
             problem=quiz["problem"][:1500], answer=shown, language="English" if lang == "en" else "Romanian")}],
             temperature=0.0, max_tokens=500).strip()
     except llm.LLMError:
         why = ""
-    if why:
+    if why and not re.search(r"\bwait\b|\bstai\b|hmm", why, re.I):     # a model thinking aloud only confuses
         answer += f"\n\n**{t['explain']}** ({t['note']}):\n\n{why}"
     sources = [_public_source(1, line)] if line else []
     return {"answer": answer, "sources": sources, "found": True}
