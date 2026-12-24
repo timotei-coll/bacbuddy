@@ -1,0 +1,797 @@
+{
+ "source": "programe/Programa_BAC_2026_Informatica.pdf",
+ "segments": [
+  {
+   "id": 0,
+   "page": 1,
+   "ro": "NAȚIONAL DE EVALUARE ȘI EXAMINARE",
+   "en": "NATIONAL CENTRE FOR ASSESSMENT AND EXAMINATION"
+  },
+  {
+   "id": 1,
+   "page": 1,
+   "ro": "<b>PROGRAME DE EXAMEN</b>",
+   "en": "<b>EXAM CURRICULA</b>"
+  },
+  {
+   "id": 2,
+   "page": 1,
+   "ro": "<b>PENTRU DISCIPLINA INFORMATICĂ</b>",
+   "en": "<b>FOR COMPUTER SCIENCE</b>"
+  },
+  {
+   "id": 3,
+   "page": 1,
+   "ro": "<b>BACALAUREAT 2011</b>",
+   "en": "<b>BACCALAUREATE 2011</b>"
+  },
+  {
+   "id": 4,
+   "page": 1,
+   "ro": "Pagina 1 din 6",
+   "en": "Page 1 of 6"
+  },
+  {
+   "id": 5,
+   "page": 2,
+   "ro": "<b>Anexa nr. 2 la OMECTS nr. 4800/31.VIII. 2010</b>",
+   "en": "<b>Annex no. 2 to OMECTS no. 4800/31.VIII.2010</b>"
+  },
+  {
+   "id": 6,
+   "page": 2,
+   "ro": "<b>PROGRAMA DE EXAMEN PENTRU DISCIPLINA</b>",
+   "en": "<b>EXAM CURRICULUM FOR THE SUBJECT</b>"
+  },
+  {
+   "id": 7,
+   "page": 2,
+   "ro": "<b>INFORMATICĂ</b>",
+   "en": "<b>INFORMATICS</b>"
+  },
+  {
+   "id": 8,
+   "page": 2,
+   "ro": "<b>Specializările matematică-informatică și</b>",
+   "en": "<b>Specializations mathematics-computer science and</b>"
+  },
+  {
+   "id": 9,
+   "page": 2,
+   "ro": "<b>matematică-informatică, intensiv informatică</b>",
+   "en": "<b>mathematics-computer science, intensive computer science</b>"
+  },
+  {
+   "id": 10,
+   "page": 2,
+   "ro": "<b>STATUTUL DISCIPLINEI</b>",
+   "en": "<b>STATUS OF THE SUBJECT</b>"
+  },
+  {
+   "id": 11,
+   "page": 2,
+   "ro": "În cadrul examenului de bacalaureat 2011 INFORMATICA are statutul de disciplină",
+   "en": "In the 2011 baccalaureate exam, COMPUTER SCIENCE has the status of an optional subject,"
+  },
+  {
+   "id": 12,
+   "page": 2,
+   "ro": "opțională, fiind susținută la proba E. d) în funcție de filieră, profil și specializare.",
+   "en": "taken in test E. d) depending on the track, profile and specialization."
+  },
+  {
+   "id": 13,
+   "page": 2,
+   "ro": "<b>II. COMPETENȚE DE EVALUAT</b>",
+   "en": "<b>II. COMPETENCES ASSESSED</b>"
+  },
+  {
+   "id": 14,
+   "page": 2,
+   "ro": "– construirea algoritmilor corespunzători unor prelucrări elementare și reprezentarea lor",
+   "en": "– building algorithms for elementary processing and representing them"
+  },
+  {
+   "id": 15,
+   "page": 2,
+   "ro": "prin intermediul programelor pseudocod și programelor scrise în limbaj de",
+   "en": "through pseudocode programs and programs written in a programming"
+  },
+  {
+   "id": 16,
+   "page": 2,
+   "ro": "programare (Pascal sau C/C++, la alegere);",
+   "en": "language (Pascal or C/C++, chosen by the student);"
+  },
+  {
+   "id": 17,
+   "page": 2,
+   "ro": "– analiza rezolvării unei probleme prin urmărirea evoluției valorilor variabilelor",
+   "en": "– analysing the solution of a problem by following how the values of the variables"
+  },
+  {
+   "id": 18,
+   "page": 2,
+   "ro": "prelucrate de algoritmul corespunzător;",
+   "en": "processed by the corresponding algorithm change;"
+  },
+  {
+   "id": 19,
+   "page": 2,
+   "ro": "– abstractizarea rezolvării prin construirea unor algoritmi echivalenți;",
+   "en": "– abstracting the solution by building equivalent algorithms;"
+  },
+  {
+   "id": 20,
+   "page": 2,
+   "ro": "– identificarea și utilizarea tipurilor de date predefinite specifice unui limbaj de",
+   "en": "– identifying and using the predefined data types of a programming"
+  },
+  {
+   "id": 21,
+   "page": 2,
+   "ro": "programare;",
+   "en": "language;"
+  },
+  {
+   "id": 22,
+   "page": 2,
+   "ro": "– definirea și utilizarea unor tipuri de date proprii;",
+   "en": "– defining and using user-defined data types;"
+  },
+  {
+   "id": 23,
+   "page": 2,
+   "ro": "– identificarea și utilizarea operatorilor predefiniți elementari;",
+   "en": "– identifying and using elementary predefined operators;"
+  },
+  {
+   "id": 24,
+   "page": 2,
+   "ro": "– identificarea și utilizarea subprogramelor predefinite elementare;",
+   "en": "– identifying and using elementary predefined subprograms;"
+  },
+  {
+   "id": 25,
+   "page": 2,
+   "ro": "– identificarea și utilizarea regulilor sintactice specifice limbajului de programare",
+   "en": "– identifying and using the syntax rules of the programming language"
+  },
+  {
+   "id": 26,
+   "page": 2,
+   "ro": "studiat;",
+   "en": "studied;"
+  },
+  {
+   "id": 27,
+   "page": 2,
+   "ro": "– definirea și apelul unor subprograme proprii cu înțelegerea mecanismelor de transfer",
+   "en": "– defining and calling user subprograms, understanding the mechanisms of passing"
+  },
+  {
+   "id": 28,
+   "page": 2,
+   "ro": "prin intermediul parametrilor;",
+   "en": "through parameters;"
+  },
+  {
+   "id": 29,
+   "page": 2,
+   "ro": "– identificarea proprietăților unor structuri de date necesare în rezolvarea problemelor",
+   "en": "– identifying the properties of the data structures needed to solve problems"
+  },
+  {
+   "id": 30,
+   "page": 2,
+   "ro": "cu ajutorul calculatorului și utilizarea unor modele de memorare a acestora;",
+   "en": "with the computer and using models for storing them;"
+  },
+  {
+   "id": 31,
+   "page": 2,
+   "ro": "– organizarea datelor ce intervin în rezolvarea unei probleme utilizând structuri de date",
+   "en": "– organizing the data of a problem using suitable data"
+  },
+  {
+   "id": 32,
+   "page": 2,
+   "ro": "adecvate;",
+   "en": "structures;"
+  },
+  {
+   "id": 33,
+   "page": 2,
+   "ro": "– organizarea etapelor de prelucrare ce formează un algoritm utilizând structuri de",
+   "en": "– organizing the processing steps of an algorithm using control"
+  },
+  {
+   "id": 34,
+   "page": 2,
+   "ro": "control și module de program;",
+   "en": "structures and program modules;"
+  },
+  {
+   "id": 35,
+   "page": 2,
+   "ro": "– folosirea unor metode sistematice de rezolvare pentru probleme de generare;",
+   "en": "– using systematic solving methods for generation problems;"
+  },
+  {
+   "id": 36,
+   "page": 2,
+   "ro": "– analiza unor algoritmi echivalenți de rezolvare a unei probleme în vederea alegerii",
+   "en": "– analysing equivalent algorithms for a problem in order to choose"
+  },
+  {
+   "id": 37,
+   "page": 2,
+   "ro": "algoritmului optim.",
+   "en": "the optimal algorithm."
+  },
+  {
+   "id": 38,
+   "page": 2,
+   "ro": "Pagina 2 din 6",
+   "en": "Page 2 of 6"
+  },
+  {
+   "id": 39,
+   "page": 2,
+   "ro": "Programe de examen pentru disciplina Informatică Bacalaureat 2011",
+   "en": "Exam curricula for Computer Science, Baccalaureate 2011"
+  },
+  {
+   "id": 40,
+   "page": 3,
+   "ro": "<b>Anexa nr. 2 la OMECTS nr. 4800/31.VIII. 2010</b>",
+   "en": "<b>Annex no. 2 to OMECTS no. 4800/31.VIII.2010</b>"
+  },
+  {
+   "id": 41,
+   "page": 3,
+   "ro": "<b>III. CONȚINUTURI</b>",
+   "en": "<b>III. CONTENTS</b>"
+  },
+  {
+   "id": 42,
+   "page": 3,
+   "ro": "<b>1. Algoritmi</b>",
+   "en": "<b>1. Algorithms</b>"
+  },
+  {
+   "id": 43,
+   "page": 3,
+   "ro": "Noțiunea de algoritm, caracteristici Date, variabile, expresii, operații Structuri de bază (liniară, alternativă și repetitivă) Descrierea algoritmilor (programe pseudocod)",
+   "en": "The notion of algorithm, characteristics Data, variables, expressions, operations Basic structures (linear, alternative and repetitive) Describing algorithms (pseudocode programs)"
+  },
+  {
+   "id": 44,
+   "page": 3,
+   "ro": "<b>2. Elementele de bază ale unui limbaj de programare (Pascal sau C, la alegere)</b>",
+   "en": "<b>2. The basic elements of a programming language (Pascal or C, chosen by the student)</b>"
+  },
+  {
+   "id": 45,
+   "page": 3,
+   "ro": "Vocabularul limbajului Constante. Identificatori Noțiunea de tip de dată. Operatori aritmetici, logici, relaționali Definirea tipurilor de date Variabile. Declararea variabilelor Definirea constantelor Structura programelor. Comentarii Expresii. Instrucțiunea de atribuire Citirea/scrierea datelor Structuri de control (instrucțiunea compusă, structuri alternative și repetitive)",
+   "en": "The vocabulary of the language Constants. Identifiers The notion of data type. Arithmetic, logical, relational operators Defining data types Variables. Declaring variables Defining constants The structure of programs. Comments Expressions. The assignment statement Reading/writing data Control structures (the compound statement, alternative and repetitive structures)"
+  },
+  {
+   "id": 46,
+   "page": 3,
+   "ro": "<b>3. Subprograme predefinite</b>",
+   "en": "<b>3. Predefined subprograms</b>"
+  },
+  {
+   "id": 47,
+   "page": 3,
+   "ro": "Subprograme. Mecanisme de transfer prin intermediul parametrilor Proceduri și funcții predefinite",
+   "en": "Subprograms. Mechanisms of passing through parameters Predefined procedures and functions"
+  },
+  {
+   "id": 48,
+   "page": 3,
+   "ro": "<b>4. Tipuri structurate de date</b>",
+   "en": "<b>4. Structured data types</b>"
+  },
+  {
+   "id": 49,
+   "page": 3,
+   "ro": "Tipul tablou Tipul șir de caractere",
+   "en": "The array type The string type"
+  },
+  {
+   "id": 50,
+   "page": 3,
+   "ro": "– operatori, proceduri și funcții predefinite pentru: citire, afișare, concatenare, căutare, extragere, inserare, eliminare și conversii (șir  valoare numerică) Tipul înregistrare",
+   "en": "– predefined operators, procedures and functions for: reading, printing, concatenation, search, extraction, insertion, deletion and conversions (string  numeric value) The record type"
+  },
+  {
+   "id": 51,
+   "page": 3,
+   "ro": "<b>5. Fișiere text</b>",
+   "en": "<b>5. Text files</b>"
+  },
+  {
+   "id": 52,
+   "page": 3,
+   "ro": "Fișiere text. Tipuri de acces Proceduri și funcții predefinite pentru fișiere text",
+   "en": "Text files. Access types Predefined procedures and functions for text files"
+  },
+  {
+   "id": 53,
+   "page": 3,
+   "ro": "<b>6. Algoritmi elementari</b>",
+   "en": "<b>6. Elementary algorithms</b>"
+  },
+  {
+   "id": 54,
+   "page": 3,
+   "ro": "Probleme care operează asupra cifrelor unui număr",
+   "en": "Problems working on the digits of a number"
+  },
+  {
+   "id": 55,
+   "page": 3,
+   "ro": "Divizibilitate. Numere prime. Algoritmul lui Euclid",
+   "en": "Divisibility. Prime numbers. Euclid's algorithm"
+  },
+  {
+   "id": 56,
+   "page": 3,
+   "ro": "Șirul lui Fibonacci. Calculul unor sume cu termenul general dat Determinare minim/maxim Metode de ordonare (metoda bulelor, inserției, selecției, numărării) Interclasare Metode de căutare (secvențială, binară) Analiza complexității unui algoritm (considerând criteriile de eficiență <i>durata de executare</i> și <i>spațiu de memorie utilizat</i>)",
+   "en": "The Fibonacci sequence. Computing sums with a given general term Finding the minimum/maximum Sorting methods (bubble, insertion, selection, counting) Merging Search methods (sequential, binary) Analysing the complexity of an algorithm (with the efficiency criteria <i>running time</i> and <i>memory used</i>)"
+  },
+  {
+   "id": 57,
+   "page": 3,
+   "ro": "Pagina 3 din 6",
+   "en": "Page 3 of 6"
+  },
+  {
+   "id": 58,
+   "page": 3,
+   "ro": "Programe de examen pentru disciplina Informatică Bacalaureat 2011",
+   "en": "Exam curricula for Computer Science, Baccalaureate 2011"
+  },
+  {
+   "id": 59,
+   "page": 4,
+   "ro": "<b>Anexa nr. 2 la OMECTS nr. 4800/31.VIII. 2010</b>",
+   "en": "<b>Annex no. 2 to OMECTS no. 4800/31.VIII.2010</b>"
+  },
+  {
+   "id": 60,
+   "page": 4,
+   "ro": "<b>7. Subprograme definite de utilizator</b>",
+   "en": "<b>7. User-defined subprograms</b>"
+  },
+  {
+   "id": 61,
+   "page": 4,
+   "ro": "Proceduri și funcții",
+   "en": "Procedures and functions"
+  },
+  {
+   "id": 62,
+   "page": 4,
+   "ro": "– declarare și apel",
+   "en": "– declaration and call"
+  },
+  {
+   "id": 63,
+   "page": 4,
+   "ro": "– parametri formali și parametri efectivi",
+   "en": "– formal parameters and actual parameters"
+  },
+  {
+   "id": 64,
+   "page": 4,
+   "ro": "– parametri transmiși prin valoare, parametri transmiși prin referință",
+   "en": "– parameters passed by value, parameters passed by reference"
+  },
+  {
+   "id": 65,
+   "page": 4,
+   "ro": "– variabile globale și variabile locale, domeniu de vizibilitate Proiectarea modulară a rezolvării unei probleme",
+   "en": "– global variables and local variables, scope Modular design of the solution of a problem"
+  },
+  {
+   "id": 66,
+   "page": 4,
+   "ro": "<b>8. Recursivitate</b>",
+   "en": "<b>8. Recursion</b>"
+  },
+  {
+   "id": 67,
+   "page": 4,
+   "ro": "Prezentare generală Proceduri și funcții recursive",
+   "en": "General presentation Recursive procedures and functions"
+  },
+  {
+   "id": 68,
+   "page": 4,
+   "ro": "<b>9. Metoda backtracking (iterativă sau recursivă)</b>",
+   "en": "<b>9. The backtracking method (iterative or recursive)</b>"
+  },
+  {
+   "id": 69,
+   "page": 4,
+   "ro": "Prezentare generală Probleme de generare. Oportunitatea utilizării metodei backtracking",
+   "en": "General presentation Generation problems. When to use the backtracking method"
+  },
+  {
+   "id": 70,
+   "page": 4,
+   "ro": "<b>10. Generarea elementelor combinatoriale</b>",
+   "en": "<b>10. Generating combinatorial elements</b>"
+  },
+  {
+   "id": 71,
+   "page": 4,
+   "ro": "Permutări, aranjamente, combinări Produs cartezian, submulțimi",
+   "en": "Permutations, arrangements, combinations Cartesian product, subsets"
+  },
+  {
+   "id": 72,
+   "page": 4,
+   "ro": "<b>11. Grafuri</b>",
+   "en": "<b>11. Graphs</b>"
+  },
+  {
+   "id": 73,
+   "page": 4,
+   "ro": "Grafuri neorientate",
+   "en": "Undirected graphs"
+  },
+  {
+   "id": 74,
+   "page": 4,
+   "ro": "– terminologie (nod/vârf, muchie, adiacență, incidență, grad, lanț, lanț elementar, ciclu, ciclu elementar, lungime, subgraf, graf parțial)",
+   "en": "– terminology (node/vertex, edge, adjacency, incidence, degree, chain, elementary chain, cycle, elementary cycle, length, subgraph, partial graph)"
+  },
+  {
+   "id": 75,
+   "page": 4,
+   "ro": "– proprietăți (conex, componentă conexă, graf complet, hamiltonian, eulerian)",
+   "en": "– properties (connected, connected component, complete graph, Hamiltonian, Eulerian)"
+  },
+  {
+   "id": 76,
+   "page": 4,
+   "ro": "– metode de reprezentare (matrice de adiacență, liste de adiacență) Grafuri orientate",
+   "en": "– representation methods (adjacency matrix, adjacency lists) Directed graphs"
+  },
+  {
+   "id": 77,
+   "page": 4,
+   "ro": "– terminologie (nod/vârf, arc, adiacență, incidență, grad intern și extern, drum, drum elementar, circuit, circuit elementar, lungime, subgraf, graf parțial)",
+   "en": "– terminology (node/vertex, arc, adjacency, incidence, in-degree and out-degree, path, elementary path, circuit, elementary circuit, length, subgraph, partial graph)"
+  },
+  {
+   "id": 78,
+   "page": 4,
+   "ro": "– proprietăți (tare conexitate, componentă tare conexă)",
+   "en": "– properties (strong connectivity, strongly connected component)"
+  },
+  {
+   "id": 79,
+   "page": 4,
+   "ro": "– metode de reprezentare (matrice de adiacență, liste de adiacență) Arbori",
+   "en": "– representation methods (adjacency matrix, adjacency lists) Trees"
+  },
+  {
+   "id": 80,
+   "page": 4,
+   "ro": "– terminologie (nod, muchie, rădăcină, descendent, descendent direct/fiu,",
+   "en": "– terminology (node, edge, root, descendant, direct descendant/child,"
+  },
+  {
+   "id": 81,
+   "page": 4,
+   "ro": "ascendent, ascendent direct/părinte, frați, nod terminal, frunză)",
+   "en": "ascendant, direct ascendant/parent, siblings, terminal node, leaf)"
+  },
+  {
+   "id": 82,
+   "page": 4,
+   "ro": "– metode de reprezentare în memorie (matrice de adiacență, liste ”de descendenți”, vector ”de tați”)",
+   "en": "– representations in memory (adjacency matrix, \"child\" lists, \"parent\" array)"
+  },
+  {
+   "id": 83,
+   "page": 4,
+   "ro": "Pagina 4 din 6",
+   "en": "Page 4 of 6"
+  },
+  {
+   "id": 84,
+   "page": 4,
+   "ro": "Programe de examen pentru disciplina Informatică Bacalaureat 2011",
+   "en": "Exam curricula for Computer Science, Baccalaureate 2011"
+  },
+  {
+   "id": 85,
+   "page": 5,
+   "ro": "<b>Anexa nr. 2 la OMECTS nr. 4800/31.VIII. 2010</b>",
+   "en": "<b>Annex no. 2 to OMECTS no. 4800/31.VIII.2010</b>"
+  },
+  {
+   "id": 86,
+   "page": 5,
+   "ro": "<b>PROGRAMA DE EXAMEN PENTRU DISCIPLINA</b>",
+   "en": "<b>EXAM CURRICULUM FOR THE SUBJECT</b>"
+  },
+  {
+   "id": 87,
+   "page": 5,
+   "ro": "<b>INFORMATICĂ</b>",
+   "en": "<b>INFORMATICS</b>"
+  },
+  {
+   "id": 88,
+   "page": 5,
+   "ro": "<b>Specializarea științe ale naturii</b>",
+   "en": "<b>Specialization natural sciences</b>"
+  },
+  {
+   "id": 89,
+   "page": 5,
+   "ro": "<b>I. STATUTUL DISCIPLINEI</b>",
+   "en": "<b>I. STATUS OF THE SUBJECT</b>"
+  },
+  {
+   "id": 90,
+   "page": 5,
+   "ro": "În cadrul examenului de bacalaureat 2011 INFORMATICA are statutul de disciplină",
+   "en": "In the 2011 baccalaureate exam, COMPUTER SCIENCE has the status of an optional subject,"
+  },
+  {
+   "id": 91,
+   "page": 5,
+   "ro": "opțională, fiind susținută la proba E. d) în funcție de filieră, profil și specializare.",
+   "en": "taken in test E. d) depending on the track, profile and specialization."
+  },
+  {
+   "id": 92,
+   "page": 5,
+   "ro": "<b>II. COMPETENȚE DE EVALUAT</b>",
+   "en": "<b>II. COMPETENCES ASSESSED</b>"
+  },
+  {
+   "id": 93,
+   "page": 5,
+   "ro": "– construirea algoritmilor corespunzători unor prelucrări elementare și reprezentarea lor",
+   "en": "– building algorithms for elementary processing and representing them"
+  },
+  {
+   "id": 94,
+   "page": 5,
+   "ro": "prin intermediul programelor pseudocod și programelor scrise în limbaj de programare (Pascal sau C/C++, la alegere);",
+   "en": "through pseudocode programs and programs written in a programming language (Pascal or C/C++, chosen by the student);"
+  },
+  {
+   "id": 95,
+   "page": 5,
+   "ro": "– analiza rezolvării unei probleme prin urmărirea evoluției valorilor variabilelor prelucrate",
+   "en": "– analysing the solution of a problem by following how the values of the variables processed"
+  },
+  {
+   "id": 96,
+   "page": 5,
+   "ro": "de algoritmul corespunzător;",
+   "en": "by the corresponding algorithm change;"
+  },
+  {
+   "id": 97,
+   "page": 5,
+   "ro": "– abstractizarea rezolvării prin construirea unor algoritmi echivalenți;",
+   "en": "– abstracting the solution by building equivalent algorithms;"
+  },
+  {
+   "id": 98,
+   "page": 5,
+   "ro": "– identificarea și utilizarea tipurilor de date predefinite specifice unui limbaj de",
+   "en": "– identifying and using the predefined data types of a programming"
+  },
+  {
+   "id": 99,
+   "page": 5,
+   "ro": "programare;",
+   "en": "language;"
+  },
+  {
+   "id": 100,
+   "page": 5,
+   "ro": "– definirea și utilizarea unor tipuri de date proprii;",
+   "en": "– defining and using user-defined data types;"
+  },
+  {
+   "id": 101,
+   "page": 5,
+   "ro": "– identificarea și utilizarea operatorilor predefiniți elementari;",
+   "en": "– identifying and using elementary predefined operators;"
+  },
+  {
+   "id": 102,
+   "page": 5,
+   "ro": "– identificarea și utilizarea subprogramelor predefinite elementare;",
+   "en": "– identifying and using elementary predefined subprograms;"
+  },
+  {
+   "id": 103,
+   "page": 5,
+   "ro": "– identificarea și utilizarea regulilor sintactice specifice limbajului de programare studiat;",
+   "en": "– identifying and using the syntax rules of the programming language studied;"
+  },
+  {
+   "id": 104,
+   "page": 5,
+   "ro": "– identificarea proprietăților unor structuri de date necesare în rezolvarea problemelor cu",
+   "en": "– identifying the properties of the data structures needed to solve problems with"
+  },
+  {
+   "id": 105,
+   "page": 5,
+   "ro": "ajutorul calculatorului și utilizarea unor modele de memorare a acestora;",
+   "en": "the computer and using models for storing them;"
+  },
+  {
+   "id": 106,
+   "page": 5,
+   "ro": "– organizarea datelor ce intervin în rezolvarea unei probleme utilizând structuri de date",
+   "en": "– organizing the data of a problem using suitable data"
+  },
+  {
+   "id": 107,
+   "page": 5,
+   "ro": "adecvate;",
+   "en": "structures;"
+  },
+  {
+   "id": 108,
+   "page": 5,
+   "ro": "– organizarea etapelor de prelucrare ce formează un algoritm utilizând structuri de control;",
+   "en": "– organizing the processing steps of an algorithm using control structures;"
+  },
+  {
+   "id": 109,
+   "page": 5,
+   "ro": "– analiza unor algoritmi echivalenți de rezolvare a unei probleme în vederea alegerii",
+   "en": "– analysing equivalent algorithms for a problem in order to choose"
+  },
+  {
+   "id": 110,
+   "page": 5,
+   "ro": "algoritmului optim.",
+   "en": "the optimal algorithm."
+  },
+  {
+   "id": 111,
+   "page": 5,
+   "ro": "<b>III. CONȚINUTURI</b>",
+   "en": "<b>III. CONTENTS</b>"
+  },
+  {
+   "id": 112,
+   "page": 5,
+   "ro": "<b>1. Algoritmi</b>",
+   "en": "<b>1. Algorithms</b>"
+  },
+  {
+   "id": 113,
+   "page": 5,
+   "ro": "Noțiunea de algoritm, caracteristici Date, variabile, expresii, operații Structuri de bază (liniară, alternativă și repetitivă) Descrierea algoritmilor (programe pseudocod)",
+   "en": "The notion of algorithm, characteristics Data, variables, expressions, operations Basic structures (linear, alternative and repetitive) Describing algorithms (pseudocode programs)"
+  },
+  {
+   "id": 114,
+   "page": 5,
+   "ro": "Pagina 5 din 6",
+   "en": "Page 5 of 6"
+  },
+  {
+   "id": 115,
+   "page": 5,
+   "ro": "Programe de examen pentru disciplina Informatică Bacalaureat 2011",
+   "en": "Exam curricula for Computer Science, Baccalaureate 2011"
+  },
+  {
+   "id": 116,
+   "page": 6,
+   "ro": "<b>Anexa nr. 2 la OMECTS nr. 4800/31.VIII. 2010</b>",
+   "en": "<b>Annex no. 2 to OMECTS no. 4800/31.VIII.2010</b>"
+  },
+  {
+   "id": 117,
+   "page": 6,
+   "ro": "<b>2. Elementele de bază ale unui limbaj de programare (Pascal sau C, la alegere)</b>",
+   "en": "<b>2. The basic elements of a programming language (Pascal or C, chosen by the student)</b>"
+  },
+  {
+   "id": 118,
+   "page": 6,
+   "ro": "Vocabularul limbajului Constante. Identificatori Noțiunea de tip de dată. Operatori aritmetici, logici, relaționali Definirea tipurilor de date Variabile. Declararea variabilelor Definirea constantelor Structura programelor. Comentarii Expresii. Instrucțiunea de atribuire Citirea/scrierea datelor Structuri de control (instrucțiunea compusă, structuri alternative și repetitive)",
+   "en": "The vocabulary of the language Constants. Identifiers The notion of data type. Arithmetic, logical, relational operators Defining data types Variables. Declaring variables Defining constants The structure of programs. Comments Expressions. The assignment statement Reading/writing data Control structures (the compound statement, alternative and repetitive structures)"
+  },
+  {
+   "id": 119,
+   "page": 6,
+   "ro": "<b>3. Subprograme predefinite</b>",
+   "en": "<b>3. Predefined subprograms</b>"
+  },
+  {
+   "id": 120,
+   "page": 6,
+   "ro": "Subprograme. Mecanisme de transfer prin intermediul parametrilor Proceduri și funcții predefinite",
+   "en": "Subprograms. Mechanisms of passing through parameters Predefined procedures and functions"
+  },
+  {
+   "id": 121,
+   "page": 6,
+   "ro": "<b>4. Tipuri structurate de date</b>",
+   "en": "<b>4. Structured data types</b>"
+  },
+  {
+   "id": 122,
+   "page": 6,
+   "ro": "Tipul tablou – tablouri unidimensionale",
+   "en": "The array type – one-dimensional arrays"
+  },
+  {
+   "id": 123,
+   "page": 6,
+   "ro": "<b>5. Fișiere text</b>",
+   "en": "<b>5. Text files</b>"
+  },
+  {
+   "id": 124,
+   "page": 6,
+   "ro": "Fișiere text. Tipuri de acces Proceduri și funcții predefinite pentru fișiere text",
+   "en": "Text files. Access types Predefined procedures and functions for text files"
+  },
+  {
+   "id": 125,
+   "page": 6,
+   "ro": "<b>6. Algoritmi elementari</b>",
+   "en": "<b>6. Elementary algorithms</b>"
+  },
+  {
+   "id": 126,
+   "page": 6,
+   "ro": "Probleme care operează asupra cifrelor unui număr",
+   "en": "Problems working on the digits of a number"
+  },
+  {
+   "id": 127,
+   "page": 6,
+   "ro": "Divizibilitate. Numere prime. Algoritmul lui Euclid",
+   "en": "Divisibility. Prime numbers. Euclid's algorithm"
+  },
+  {
+   "id": 128,
+   "page": 6,
+   "ro": "Șirul lui Fibonacci. Calculul unor sume cu termenul general dat Determinare minim/ maxim Metode de ordonare (metoda bulelor, inserției, selecției, numărării) Interclasare Metode de căutare (secvențială, binară) Analiza complexității unui algoritm (considerând criteriile de eficiență <i>durata de executare</i> și <i>spațiu de memorie utilizat</i>)",
+   "en": "The Fibonacci sequence. Computing sums with a given general term Finding the minimum/maximum Sorting methods (bubble, insertion, selection, counting) Merging Search methods (sequential, binary) Analysing the complexity of an algorithm (with the efficiency criteria <i>running time</i> and <i>memory used</i>)"
+  },
+  {
+   "id": 129,
+   "page": 6,
+   "ro": "<b>NOTĂ: Programele de examen sunt realizate în conformitate cu prevederile programelor școlare în vigoare. Subiectele pentru examenul de bacalaureat 2011 se elaborează în baza prevederilor prezentelor programe și nu vizează conținutul unui manual anume.</b>",
+   "en": "<b>NOTE: The exam curricula follow the school curricula in force. The subjects of the 2011 baccalaureate exam are written on the basis of these curricula and do not follow any particular textbook.</b>"
+  },
+  {
+   "id": 130,
+   "page": 6,
+   "ro": "Pagina 6 din 6",
+   "en": "Page 6 of 6"
+  },
+  {
+   "id": 131,
+   "page": 6,
+   "ro": "Programe de examen pentru disciplina Informatică Bacalaureat 2011",
+   "en": "Exam curricula for Computer Science, Baccalaureate 2011"
+  }
+ ]
+}
