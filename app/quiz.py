@@ -91,7 +91,7 @@ GRADING SCHEME EXCERPTS:
 
 _store = {}                 # quiz_id -> data (expected answer never leaves the server)
 _store_lock = threading.Lock()
-STORE_TTL = 3 * 3600
+STORE_TTL = 6 * 3600          # an exam simulation lasts up to 3 h + the photos
 STORE_MAX = 5000
 
 
@@ -186,6 +186,11 @@ SOLUTION_AFTER = 2          # the official barem opens after 2 wrong attempts, o
 ANSWER_TRIES = {"grila": 2, "raspuns": 3}   # tries for a multiple-choice / final-answer item
 
 
+def in_simulation(quiz: dict) -> bool:
+    """True for an exercise of an exam simulation that is still running: it is graded only at the end."""
+    return bool(quiz.get("sim")) and not quiz.get("sim_done")
+
+
 def _progress(quiz: dict) -> dict:
     """What the student may open now, the same for every kind of item: the hint after the first
     miss, the official barem after two misses (or no tries left) or once it is solved."""
@@ -194,7 +199,8 @@ def _progress(quiz: dict) -> dict:
     return {"attempt": quiz["attempts"], "attempts_left": max(0, left), "misses": quiz["misses"],
             "solved": solved, "hint_unlocked": quiz["misses"] >= HINT_AFTER and not quiz.get("solution_seen"),
             "hint_used": bool(quiz.get("hint_used")),
-            "solution_unlocked": solved or quiz["misses"] >= SOLUTION_AFTER or left <= 0,
+            "solution_unlocked": (solved or quiz["misses"] >= SOLUTION_AFTER or left <= 0 or bool(quiz.get("sim_done")))
+                                 and not in_simulation(quiz),
             # after the official solution was opened, answers are still checked but give no points
             "practice": bool(quiz.get("solution_seen"))}
 
@@ -224,14 +230,15 @@ def _page_for(item: dict) -> dict:
             "label": f"Subiect {name}, {year}, {session.replace('_', ' ')}"}
 
 
-def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
+def new_quiz(subject=None, lang: str = "ro", seen=None, item_id: str = "") -> dict:
+    """Opens one exercise: a random one not seen yet, or item_id (used by the exam simulation)."""
     lang = "en" if lang == "en" else "ro"
     pool = [b for b in BANK if not subject or b["subject"] == subject]
     if not pool:
         return {"error": "no_subjects"}
     seen = set(seen or [])
     fresh = [b for b in pool if b["id"] not in seen]
-    item = random.choice(fresh or pool)   # everything seen -> start a new round
+    item = next((b for b in BANK if b["id"] == item_id), None) or random.choice(fresh or pool)
     page = _page_for(item)
     if item.get("kind") == "program":
         return _new_program(item, page, lang, fresh)
@@ -308,6 +315,8 @@ def run_program(quiz_id: str, source: str) -> dict:
             return {"error": "expired"}
         if not quiz.get("program"):
             return {"error": "not_program"}
+        if in_simulation(quiz):
+            return {"error": "in_simulation"}
         if quiz["attempts"] >= MAX_RUNS:
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1
@@ -411,6 +420,8 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
             return {"error": "expired"}
         if not quiz.get("graded"):
             return {"error": "not_gradable"}
+        if in_simulation(quiz):
+            return {"error": "in_simulation"}
         if quiz["attempts"] >= MAX_ATTEMPTS:
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1             # counted up front so parallel clicks can't exceed the cap
@@ -510,6 +521,8 @@ def check_answer(quiz_id: str, student: str) -> dict:
             return {"error": "expired"}
         if not quiz["expected"]:
             return {"error": "not_checkable"}
+        if in_simulation(quiz):
+            return {"error": "in_simulation"}
         if quiz.get("solved") or quiz["attempts"] >= quiz.get("limit", 3):
             return {"error": "already_answered"}
         quiz["attempts"] += 1
@@ -748,7 +761,7 @@ def hint(quiz_id: str) -> dict:
         quiz = _store.get(quiz_id)
         if quiz is None:
             return {"error": "expired"}
-        if not _progress(quiz)["hint_unlocked"]:
+        if not _progress(quiz)["hint_unlocked"] or in_simulation(quiz):
             return {"error": "locked"}
         if quiz.get("ai_hint"):
             return {"hint": quiz["ai_hint"]}

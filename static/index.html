@@ -99,6 +99,15 @@
   .fb button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 16px; }
   .fb button.on { border-color: var(--good); }
   .muted { color: var(--muted); font-size: 13.5px; }
+  .sim-item { margin-top: 12px; }
+  .sim-bar { position: sticky; top: 8px; z-index: 5; box-shadow: 0 6px 20px #0008; }
+  .sim-clock { font-size: 26px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .sim-clock.low { color: #ff6b6b; }
+  .sim-choice .btn.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .sim-choice .btn { min-width: 52px; }
+  .sim-nota { font-size: 56px; font-weight: 900; margin: 8px 0 2px; }
+  .sim-nota.ok, .sim-pts.ok { color: #4ade80; } .sim-nota.low, .sim-pts.low { color: #ff6b6b; } .sim-pts.mid { color: var(--accent); }
+  .sim-pts { font-weight: 800; }
   .err { color: var(--bad); margin-top: 12px; }
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent);
              border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
@@ -224,6 +233,7 @@
   <div class="tabs">
     <button class="tab on" id="tab-ask" data-i18n="tabAsk"></button>
     <button class="tab" id="tab-quiz" data-i18n="tabQuiz"></button>
+    <button class="tab" id="tab-sim"></button>
   </div>
 
   <!-- ASK -->
@@ -277,6 +287,8 @@
     <div id="quiz-out" class="answer"></div>
     <p class="muted" data-i18n="season" style="text-align:center;margin-top:12px"></p>
   </section>
+  <!-- EXAM SIMULATION (static/sim.js) -->
+  <section id="view-sim" class="hidden"><div id="sim-out" class="answer"></div></section>
   <canvas id="confetti" class="hidden"></canvas>
 
   <footer>
@@ -297,6 +309,7 @@
   </footer>
 </div>
 
+<script src="/static/sim.js?v=3"></script>
 <script>
 const T = {
   ro: {
@@ -1205,9 +1218,21 @@ async function openProgress() {
         <div class="pstat"><b>${r.solved}</b><span>${t.pSolved}</span></div></div>
       ${r.weakest ? `<p class="pnote">⚠️ ${t.pWeakest}: <strong style="color:var(--text)">${esc(r.weakest)}</strong>
         ${r.strongest && r.strongest !== r.weakest ? `<br>💪 ${t.pStrongest}: <strong style="color:var(--text)">${esc(r.strongest)}</strong>` : ""}</p>` : ""}
+      ${simListHtml(r.sims, t)}
       ${subs.map(s => `<h3 class="psub">${t.pSubjects[s]}</h3>${r.subjects[s].map(chapter).join("")}`).join("")}
       <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>`;
   } catch (e) { showError(box, e.message); }
+}
+
+// the mock exams handed in: grade (or points for one subject), newest first
+function simListHtml(sims, t) {
+  if (!sims || !sims.length) return "";
+  const st = ST[lang];
+  return `<h3 class="psub">🎓 ${st.mySims}</h3>${sims.map(x => {
+    const ok = x.max && x.points / x.max >= 0.6, d = new Date(x.ts * 1000).toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB");
+    return `<div class="pch ${ok ? "" : "weak"}"><div class="top"><span>${t.pSubjects[x.subject] || x.subject} · ${st.partName[x.part] || x.part}</span>
+      <b>${x.nota != null ? x.nota.toFixed(2) : x.points + "/" + x.max}</b></div><div class="meta">${d} · ${x.points}/${x.max} ${st.points}</div></div>`;
+  }).join("")}`;
 }
 
 // ---------- score history + delete my data ----------
@@ -1252,16 +1277,23 @@ function applyLang() {
   $("lang-ro").classList.toggle("on", lang === "ro"); $("lang-en").classList.toggle("on", lang === "en");
   $("examples").innerHTML = t.examples.map(x => `<button class="chip">${esc(x)}</button>`).join("");
   $("examples").querySelectorAll(".chip").forEach(c => c.onclick = () => ask(c.textContent));
+  $("tab-sim").textContent = ST[lang].tab;
+  if (!simRunning() && sim === null && $("sim-out").innerHTML.trim()) simShowStart();   // the start card in the new language
   renderScore();
 }
 $("lang-ro").onclick = () => { lang = "ro"; store("bb_lang", lang); applyLang(); };
 $("lang-en").onclick = () => { lang = "en"; store("bb_lang", lang); applyLang(); };
 function showTab(name) {
-  $("tab-ask").classList.toggle("on", name === "ask"); $("tab-quiz").classList.toggle("on", name === "quiz");
-  $("view-ask").classList.toggle("hidden", name !== "ask"); $("view-quiz").classList.toggle("hidden", name !== "quiz");
+  // during an exam simulation the other tabs wait (no help, like the exam)
+  if (name !== "sim" && typeof simRunning === "function" && simRunning()) { toast(ST[lang].locked); name = "sim"; }
+  for (const n of ["ask", "quiz", "sim"]) {
+    $("tab-" + n).classList.toggle("on", name === n); $("view-" + n).classList.toggle("hidden", name !== n);
+  }
+  if (name === "sim" && !sim && !$("sim-out").innerHTML.trim()) simShowStart();
 }
 $("tab-ask").onclick = () => showTab("ask");
 $("tab-quiz").onclick = () => showTab("quiz");
+$("tab-sim").onclick = () => showTab("sim");
 $("ask-btn").onclick = () => ask();
 $("question").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
 $("quiz-btn").onclick = newQuiz;
@@ -1291,6 +1323,7 @@ $("progress-back").onclick = (e) => { if (e.target.id === "progress-back") close
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProgress(); });
 $("delete-data").onclick = deleteMyData;
 applyLang();
+simResume();
 </script>
 <script>
 (() => {                                   // "Filtre": shows the subject / year lists only on request

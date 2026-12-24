@@ -16,7 +16,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Redire
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, db, photos, quiz as quizzes, rag, review
+from app import chapters, db, photos, quiz as quizzes, rag, review, simulare
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +111,8 @@ async def ask(request):
     if len(question) < 3:
         return JSONResponse({"error": "Scrie o întrebare. / Please type a question."}, status_code=400)
     subject, year, lang, client, country = _clean(body)
+    if simulare.active_for_client(client):         # no help during an exam simulation
+        return JSONResponse({"answer": rag.SIM_BLOCKED[lang], "sources": [], "found": False, "blocked": True})
     if quizzes.looks_like_exercise(question):     # a pasted exam exercise: solved in Quiz, not here
         db.log_event("ask_blocked", client, country, lang, subject, False)
         return JSONResponse({"answer": rag.SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True})
@@ -226,6 +228,48 @@ async def history(request):
     return JSONResponse({"items": db.history(db.owner_of(body.get("token")))})
 
 
+async def sim_start(request):
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    _, _, lang, client, country = _clean(body)
+    seen = [str(x)[:16] for x in body.get("seen", [])][:400] if isinstance(body.get("seen"), list) else []
+    result = await run_in_threadpool(simulare.start, str(body.get("subject", "")), str(body.get("part", "all")),
+                                     lang, seen, db.owner_of(body.get("token")), client)
+    if "error" not in result:
+        db.log_event("sim_start", client, country, lang, result["subject"], True)
+    return JSONResponse(result)
+
+
+async def sim_action(request):
+    """save / submit / photo / finish / result / status of a running simulation."""
+    body = await _json_body(request)
+    action = request.path_params["action"]
+    # autosave and polling are frequent: they do not use the per-minute budget of AI requests
+    if action not in ("save", "result", "status") and _rate_limited(request, body):
+        return _too_many()
+    sim_id = str(body.get("sim_id", ""))[:64]
+    if action == "save":
+        return JSONResponse(simulare.save(sim_id, body.get("answers")))
+    if action == "submit":
+        return JSONResponse(simulare.submit(sim_id, body.get("answers")))
+    if action == "photo":
+        return JSONResponse(simulare.photo_text(sim_id, str(body.get("slot", ""))[:10], body.get("text", "")))
+    if action == "finish":
+        return JSONResponse(simulare.finish(sim_id))
+    if action == "status":
+        return JSONResponse(simulare.status(sim_id))
+    if action == "result":
+        r = simulare.result(sim_id)
+        s = simulare.summary(sim_id) if r.get("status") == "done" else None
+        if s and s["owner"]:               # saved once: the paper and each exercise (for the chapters)
+            db.save_sim(s["owner"], sim_id, s["subject"], s["part"], s["points"], s["max"], s["nota"])
+            for qid, label, subject, kind, score, mx, chapter in simulare.history_rows(sim_id):
+                db.save_score(s["owner"], qid, label, subject, kind, score, mx, [], 1, chapter, False)
+        return JSONResponse(r)
+    return JSONResponse({"error": "action"}, status_code=404)
+
+
 WEAK_BELOW, WEAK_MIN = 0.6, 2       # a chapter is weak under 60% of the points, from 2+ exercises
 
 
@@ -239,7 +283,8 @@ async def progress(request):
     n = sum(r["n"] for r in rows)
     out = {"total": n, "avg": round(sum(r["avg"] * r["n"] for r in rows) / n, 3) if n else 0,
            "solved": sum(r["solved"] for r in rows), "hint": sum(r["hint"] for r in rows),
-           "weak_below": WEAK_BELOW, "weak_min": WEAK_MIN, "subjects": {}}
+           "weak_below": WEAK_BELOW, "weak_min": WEAK_MIN, "subjects": {},
+           "sims": db.sims(db.owner_of(body.get("token")))}
     for r in rows:
         if not r["chapter"]:
             continue                    # tried before chapters were recorded: in the totals only
@@ -444,6 +489,8 @@ app = Starlette(routes=[
     Route("/api/quiz/run", quiz_run, methods=["POST"]),
     Route("/api/quiz/hint", quiz_hint, methods=["POST"]),
     Route("/api/progress", progress, methods=["POST"]),
+    Route("/api/sim/start", sim_start, methods=["POST"]),
+    Route("/api/sim/{action}", sim_action, methods=["POST"]),
     Route("/api/photo/read", photo_read, methods=["POST"]),
     Route("/api/photo/session", photo_session, methods=["POST"]),
     Route("/api/photo/upload/{code}", photo_upload, methods=["POST"]),

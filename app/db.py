@@ -27,6 +27,10 @@ def _connect():
         kind TEXT, score INTEGER, max INTEGER, steps TEXT, attempts INTEGER,
         PRIMARY KEY (owner, quiz_id))""")
     conn.execute("CREATE INDEX IF NOT EXISTS history_last ON history (owner, ts_last)")
+    # exam simulations: one row per paper handed in (the exercises go to history as usual)
+    conn.execute("""CREATE TABLE IF NOT EXISTS sims (
+        owner TEXT, sim_id TEXT, ts REAL, subject TEXT, part TEXT, points INTEGER, max INTEGER, nota REAL,
+        PRIMARY KEY (owner, sim_id))""")
     cols = {r[1] for r in conn.execute("PRAGMA table_info(history)")}
     if "chapter" not in cols:          # added for the progress panel (older rows have none)
         conn.execute("ALTER TABLE history ADD COLUMN chapter TEXT DEFAULT ''")
@@ -75,6 +79,24 @@ def history(owner) -> list:
              "steps": json.loads(r[6] or "[]"), "attempts": r[7]} for r in rows]
 
 
+def save_sim(owner, sim_id, subject, part, points, max_points, nota):
+    if not owner:
+        return
+    with _lock:
+        _conn.execute("INSERT OR IGNORE INTO sims VALUES (?,?,?,?,?,?,?,?)",
+                      (owner, sim_id[:64], time.time(), subject[:20], part[:4], int(points), int(max_points), nota))
+        _conn.commit()
+
+
+def sims(owner) -> list:
+    if not owner:
+        return []
+    with _lock:
+        rows = _conn.execute("SELECT ts, subject, part, points, max, nota FROM sims WHERE owner=? ORDER BY ts DESC LIMIT 20",
+                             (owner,)).fetchall()
+    return [{"ts": r[0], "subject": r[1], "part": r[2], "points": r[3], "max": r[4], "nota": r[5]} for r in rows]
+
+
 def progress(owner) -> list:
     """Per (subject, chapter): exercises tried, average share of the points (best try of each),
     solved fully, with the hint. Rows saved before chapters existed come with chapter ''."""
@@ -93,6 +115,8 @@ def delete_data(owner, client) -> dict:
     client = str(client or "")[:64]
     with _lock:
         h = _conn.execute("DELETE FROM history WHERE owner=?", (owner,)).rowcount if owner else 0
+        if owner:
+            h += _conn.execute("DELETE FROM sims WHERE owner=?", (owner,)).rowcount
         e = f = 0
         if len(client) >= 8:            # never a blank/"anon" code that many browsers share
             e = _conn.execute("DELETE FROM events WHERE client=?", (client,)).rowcount
@@ -107,6 +131,7 @@ def cleanup_history() -> int:
     with _lock:
         n = _conn.execute("DELETE FROM history WHERE owner IN (SELECT owner FROM history "
                           "GROUP BY owner HAVING MAX(ts_last) < ?)", (cutoff,)).rowcount
+        _conn.execute("DELETE FROM sims WHERE ts < ? AND owner NOT IN (SELECT owner FROM history)", (cutoff,))
         _conn.commit()
     return n
 

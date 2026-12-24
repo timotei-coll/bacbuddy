@@ -28,6 +28,11 @@ NOT_FOUND = {
           "2024–2026). Try rephrasing or choosing another subject/year.",
 }
 
+SIM_BLOCKED = {
+    "ro": "Ai o simulare de examen în desfășurare: până o predai, aici nu răspund (ca la examen, fără ajutor). Mult succes!",
+    "en": "You have an exam simulation running: until you hand it in, I don't answer here (like the real exam, no help). Good luck!",
+}
+
 # The Ask tab answers general questions only: exercises are solved in Quiz (with the hint and the
 # barem opening only after real attempts), else the official solution is one question away.
 SOLVE_BLOCKED = {
