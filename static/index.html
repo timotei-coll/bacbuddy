@@ -157,6 +157,9 @@
                   background: none; border: 0; padding: 0; border-radius: 0; font-size: inherit; }
   code { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px;
          font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .92em; }
+.linkbtn { background: none; border: 0; color: var(--muted, #9aa4c0); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 2px; }
+.linkbtn:hover { color: inherit; text-decoration: underline; }
+#filters.hidden { display: none !important; }
 </style>
 </head>
 <body>
@@ -190,6 +193,9 @@
     <div class="card">
       <textarea id="question" maxlength="500" data-i18n-ph="placeholder"></textarea>
       <div class="row">
+        <!-- the subject and the year are guessed from the question; the filters are only for who wants them -->
+        <button type="button" class="linkbtn" id="filters-btn" aria-expanded="false"><span data-i18n="filters"></span> ▾</button>
+        <span id="filters" class="hidden" style="display:contents">
         <select id="subject">
           <option value="" data-i18n="allSubjects"></option>
           <option value="matematica" data-i18n="math"></option>
@@ -199,6 +205,7 @@
           <option value="" data-i18n="allYears"></option>
           <option>2026</option><option>2025</option><option>2024</option>
         </select>
+        </span>
         <span class="grow"></span>
         <button class="btn" id="ask-btn" data-i18n="ask"></button>
       </div>
@@ -259,7 +266,7 @@ const T = {
     b1: "🇷🇴 Bac România · Mate M_mate-info & Info C/C++ · 2024–2026", b2: "🔗 Fiecare răspuns are sursă", b3: "🚫 Nu inventează",
     tabAsk: "💬 Întreabă", tabQuiz: "🎯 Quiz me",
     placeholder: "Ex.: Cum se punctează studiul monotoniei unei funcții la Bac?",
-    allSubjects: "Toate materiile", math: "Matematică M_mate-info", cs: "Informatică (C/C++)", allYears: "Toți anii",
+    filters: "Filtre", allSubjects: "Toate materiile", math: "Matematică M_mate-info", cs: "Informatică (C/C++)", allYears: "Toți anii",
     ask: "Întreabă", thinking: "Caut în materialele oficiale…", sources: "Surse oficiale",
     docTypes: { barem: "barem", subiect: "subiect", programa: "programă" }, openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
     quizIntro: "Primești o problemă dintr-un subiect oficial de Bac. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
@@ -334,7 +341,7 @@ const T = {
     b1: "🇷🇴 Romanian Bac · Math M_mate-info & CS C/C++ · 2024–2026", b2: "🔗 Every answer is cited", b3: "🚫 Never makes things up",
     tabAsk: "💬 Ask", tabQuiz: "🎯 Quiz me",
     placeholder: "E.g.: What do I need to know about derivatives for the Bac?",
-    allSubjects: "All subjects", math: "Math M_mate-info", cs: "Computer Science (C/C++)", allYears: "All years",
+    filters: "Filters", allSubjects: "All subjects", math: "Math M_mate-info", cs: "Computer Science (C/C++)", allYears: "All years",
     ask: "Ask", thinking: "Searching the official materials…", sources: "Official sources",
     docTypes: { barem: "grading scheme", subiect: "exam paper", programa: "curriculum" }, openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
     quizIntro: "Get a problem from a real Bac exam paper. Try it, then reveal the official grading scheme from the same session.",
@@ -1168,6 +1175,16 @@ $("country").onchange = () => store("bb_country", $("country").value);
 $("history-btn").onclick = toggleHistory;
 $("delete-data").onclick = deleteMyData;
 applyLang();
+</script>
+<script>
+(() => {                                   // "Filtre": shows the subject / year lists only on request
+  const btn = document.getElementById("filters-btn"), box = document.getElementById("filters");
+  btn.onclick = () => {
+    const open = box.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(open));
+    if (!open) { document.getElementById("subject").value = ""; document.getElementById("year").value = ""; }
+  };
+})();
 </script>
 </body>
 </html>
