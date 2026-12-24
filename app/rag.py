@@ -1,6 +1,9 @@
 """Retrieval-augmented answers and quiz generation, grounded in official Bac documents."""
 import json
 import re
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
 
@@ -204,13 +207,18 @@ def retrieve(question: str, subject=None, year=None) -> list:
     if not year:                                 # "... in 2024 August?" -> the 2024 papers
         years = set(re.findall(r"\b(202[4-6])\b", question))
         year = int(years.pop()) if len(years) == 1 else None
-    query = expand_query(question)
-    qvec = None
-    if VECTORS is not None:
+    # the AI rewriting of the question and the local embedding don't depend on each other: run them together
+    def _embed():
+        if VECTORS is None:
+            return None
         try:
-            qvec = embeddings.embed_query(question)
+            return embeddings.embed_query(question)
         except llm.LLMError as exc:
             print("[embeddings unavailable, keyword search only]", exc)
+            return None
+    vec_job = _POOL.submit(_embed)
+    query = expand_query(question)
+    qvec = vec_job.result()
     hits = _hybrid(query, qvec, TOP_K, subject, year)
     # Grading questions must see the actual grading schemes (bareme), not only the curriculum.
     if any(w in question.lower() for w in GRADING_WORDS):
@@ -221,8 +229,27 @@ def retrieve(question: str, subject=None, year=None) -> list:
     return hits
 
 
+_POOL = ThreadPoolExecutor(max_workers=4)
+_CACHE, _CACHE_LOCK, CACHE_TTL = {}, threading.Lock(), 6 * 3600     # same question → same answer, instantly
+
+
 def ask(question: str, subject=None, year=None, lang: str = "ro") -> dict:
     lang = "en" if lang == "en" else "ro"
+    key = (" ".join(strip_diacritics(question.lower()).split()), subject, year, lang)
+    with _CACHE_LOCK:
+        hit = _CACHE.get(key)
+        if hit and time.time() - hit[0] < CACHE_TTL:
+            return dict(hit[1])
+    out = _ask(question, subject, year, lang)
+    if out.get("found"):
+        with _CACHE_LOCK:
+            if len(_CACHE) > 400:
+                _CACHE.pop(next(iter(_CACHE)))
+            _CACHE[key] = (time.time(), dict(out))
+    return out
+
+
+def _ask(question: str, subject, year, lang: str) -> dict:
     hits = retrieve(question, subject=subject, year=year)
     if not hits:
         return {"answer": NOT_FOUND[lang], "sources": [], "found": False}

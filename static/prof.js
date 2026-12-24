@@ -294,6 +294,7 @@ function profAfterRender(box, count, busy) {
   }
   profSeen = count;
   profProps();
+  if (simRunning()) profGuide([{ type: "sim" }]);          // during a mock exam it points the way back to it
 }
 function profGuide(actions) {                 // the functions it recommends glow on the edge
   prof.call.clear();

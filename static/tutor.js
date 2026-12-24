@@ -13,7 +13,7 @@ const PT = {
     explainMiss: "❓ Explică-mi unde am greșit", explainMissMsg: "Am greșit la exercițiul deschis acum. Unde am greșit și cum ar trebui să gândesc? (fără să-mi dai răspunsul final dacă e încă blocat)",
     analyzeSim: "📊 Analizează simularea", analyzeSimMsg: "Tocmai am terminat o simulare. Analizeaz-o: unde am pierdut puncte, ce să repar întâi?",
     level: "📍 Spune-mi nivelul meu", levelMsg: "Am terminat testul scurt. Unde mă aflu acum și ce să lucrez?",
-    simLock: "🔒 În timpul simulării profesorul tace (dar notează tot).", reset: "Conversație nouă",
+    simLock: "🔒 Ai o simulare pornită, așa că acum nu pot vorbi cu tine (ar fi copiat 😉). Vorbim imediat ce o predai. Notez tot ce lucrezi.", simPh: "🔒 Vorbim după ce predai simularea", toSim: "Mergi la simulare", reset: "Conversație nouă",
     errAi: "Profesorul nu răspunde acum. Mai încearcă puțin mai târziu.",
     hello: "Bună! Te ajut să înveți pentru BAC: îți spun unde ești, ce să lucrezi și îți dau exerciții. Scrie-mi ce vrei.",
   },
@@ -28,7 +28,7 @@ const PT = {
     explainMiss: "❓ Explain my mistake", explainMissMsg: "I got the open exercise wrong. Where is my mistake and how should I think? (don't give me the final answer if it's still locked)",
     analyzeSim: "📊 Analyse the mock exam", analyzeSimMsg: "I just finished a mock exam. Analyse it: where did I lose points, what should I fix first?",
     level: "📍 Tell me my level", levelMsg: "I finished the short test. Where do I stand now and what should I work on?",
-    simLock: "🔒 During a mock exam the tutor is silent (but notes everything).", reset: "New conversation",
+    simLock: "🔒 You have a mock exam running, so I can't talk to you now (that would be cheating 😉). We talk as soon as you hand it in. I'm noting everything you do.", simPh: "🔒 We talk after you hand in the mock exam", toSim: "Go to the mock exam", reset: "New conversation",
     errAi: "The tutor isn't answering right now. Try again a bit later.",
     hello: "Hi! I help you prepare for the Bac: I tell you where you stand, what to work on, and give you exercises. Write to me.",
   },
@@ -61,7 +61,7 @@ function tutorRender() {
   const t = pt();
   box.innerHTML = (tutorMsgs.length ? "" : `<div class="tp-msg bot">${esc(t.hello)}</div>`)
     + tutorMsgs.map(tutorMsgHtml).join("")
-    + (simRunning() ? `<div class="tp-note">${t.simLock}</div>` : tutorChips.map((c, k) => `<button class="tp-chip" data-k="${k}">${esc(c.label)}</button>`).join(""))
+    + (simRunning() ? `<div class="tp-note">${t.simLock}<br><button class="tp-chip" id="tp-tosim" type="button">${t.toSim} →</button></div>` : tutorChips.map((c, k) => `<button class="tp-chip" data-k="${k}">${esc(c.label)}</button>`).join(""))
     + (tutorBusy ? `<div class="tp-msg bot muted"><span class="spinner"></span>${tutorBusy === true ? t.thinking : tutorBusy}</div>` : "");
   renderMath(box); wireCitations(box);
   box.querySelectorAll(".tp-act").forEach(b => b.onclick = () => tutorAction(tutorMsgs[+b.dataset.m].actions[+b.dataset.a]));
@@ -69,6 +69,8 @@ function tutorRender() {
   box.scrollTop = box.scrollHeight;
   if (typeof profAfterRender === "function") profAfterRender(box, tutorMsgs.length, !!tutorBusy);
   const locked = simRunning();
+  $("tp-text").placeholder = locked ? t.simPh : t.ph;
+  const go = $("tp-tosim"); if (go) go.onclick = () => { if (typeof profMini === "function") profMini(true); showTab("sim"); setTimeout(() => $("view-sim")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80); };
   $("tp-text").disabled = locked || !!tutorBusy; $("tp-send").disabled = locked || !!tutorBusy;
 }
 function tutorChip(label, msg) {         // a suggestion that costs nothing until it is clicked

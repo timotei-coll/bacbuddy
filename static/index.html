@@ -19,7 +19,7 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; font-family: var(--font, Inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--text); line-height: 1.55; min-height: 100vh;
   }
   a { color: var(--blue); }
@@ -433,14 +433,67 @@
   .hint { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel-2); border-radius: 8px; }
   footer { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; align-items: center; }
   .hidden { display: none !important; }
-  /* score + belts */
+  /* score + the tree that grows with the points; each stage gives the site its own font */
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/nunito-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Nunito"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/nunito-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Outfit"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/outfit-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Outfit"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/outfit-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/static/fonts/lora-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/static/fonts/lora-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/fraunces-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/fraunces-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/literata-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/literata-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/playfairdisplay-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/static/fonts/playfairdisplay-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   body { background: var(--bg); }
   .score { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
-  .belt-chip { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-  .belt-dot { width: 26px; height: 12px; border-radius: 4px; background: var(--belt); box-shadow: 0 0 0 1px rgba(31, 58, 46, .45) inset; }
+  .belt-chip { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .tree-c { width: 96px; height: 96px; display: block; flex: none; margin: -22px 0 -10px -10px; }
+  .belt-chip small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+  body.font-swap .wrap { animation: fontswap 1.2s ease both; }
+  @keyframes fontswap { 30% { opacity: .15; filter: blur(3px); } }
   .pts { font-size: 26px; font-weight: 800; color: var(--accent); }
   .bar { flex: 1; min-width: 140px; height: 8px; background: var(--panel-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
   .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .6s; }
+  /* the problem on exam paper, the answer on squared paper, the hint on a sticky note, the correction in red pen */
+  .zone { position: relative; margin-top: 22px; border-radius: 6px; }
+  .zone::before { content: attr(data-tag); position: absolute; top: -11px; left: 14px; padding: 2px 10px; border-radius: 99px; font-size: 11px;
+                  font-weight: 800; letter-spacing: .16em; text-transform: uppercase; background: var(--text); color: #fffdf8; z-index: 1; }
+  .zone:empty, #solution:empty { display: none; }
+  .zq { padding: 22px 18px 14px 34px; background: #fffef9; border: 1px solid #e6dcc6; box-shadow: 0 6px 18px rgba(31, 58, 46, .08);
+        background-image: linear-gradient(90deg, transparent 22px, rgba(200, 100, 44, .35) 22px, rgba(200, 100, 44, .35) 23px, transparent 23px); }
+  .za { padding: 20px 14px 14px; border: 1px solid #cfdccf; background-color: #fbfdf9;
+        background-image: linear-gradient(rgba(47, 122, 85, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 122, 85, .09) 1px, transparent 1px);
+        background-size: 18px 18px; }
+  .za::before { background: #2f7a55; }
+  .za .answer-row { margin-top: 2px; } .za .sol { margin-top: 2px; background: rgba(255, 255, 255, .7); }
+  .zh { padding: 18px 14px 12px; background: #fff4b8; border: 0; border-radius: 2px; transform: rotate(-.6deg); max-width: 92%;
+        box-shadow: 0 10px 18px -8px rgba(80, 60, 0, .35); }
+  .zh::before { background: #b8860b; }
+  .zh::after { content: ""; position: absolute; top: -8px; right: 26px; width: 64px; height: 18px; background: rgba(255, 255, 255, .55);
+               transform: rotate(4deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+  .zh .hint { margin: 0; padding: 0; border: 0; background: none; }
+  .zc { padding-top: 6px; }
+  .zc::before { background: #b3261e; }
+  .zc .verdict { margin-top: 8px; border-left: 4px solid #b3261e; border-radius: 4px 10px 10px 4px; }
+  .zc .verdict.ok { border-left-color: var(--good); }
+  .zc .verdict .big { display: inline-grid; place-items: center; min-width: 58px; height: 42px; padding: 0 8px; border: 2.5px solid #b3261e; color: #b3261e;
+                      border-radius: 50%; transform: rotate(-6deg); font-size: 18px; margin-right: 6px; }
+  .zc .verdict.ok .big { border-color: var(--good); color: var(--good); }
+  .zb { padding: 18px 14px 8px; border: 1px dashed var(--line); background: var(--panel-2); }
+  .zb::before { background: var(--muted); }
+  .ptile { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 16px 10px 12px; border-radius: 14px; cursor: pointer; font: inherit;
+           color: var(--text); background: #fffdf8; border: 1.5px dashed rgba(31, 58, 46, .35);
+           transition: transform .22s cubic-bezier(.2, .8, .2, 1), border-color .22s, box-shadow .22s; }
+  .ptile svg { width: 40px; height: 32px; flex: none; fill: none; stroke: #2f7a55; stroke-width: 2; stroke-linejoin: round; }
+  .ptile svg .f { fill: #2f7a55; stroke: none; }
+  .ptile b { display: block; font-size: 14px; } .ptile small { display: block; font-size: 12px; color: var(--muted); }
+  .ptile:hover, .ptile:focus-visible { transform: translateY(-3px) rotate(-.8deg); border-style: solid; border-color: #2f7a55; box-shadow: 0 12px 22px -10px rgba(31, 58, 46, .45); outline: none; }
+  .ptile:hover svg circle:not(.f) { animation: snap .5s; }
+  @keyframes snap { 40% { r: 5; } }
+  .ptile:disabled { opacity: .55; cursor: default; transform: none; }
+  @media (max-width: 560px) { .ptile { flex: 1 1 100%; } .zq { padding-left: 28px; } }
   .answer-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .answer-row input { flex: 1; min-width: 180px; background: #fff; color: var(--text); border: 1px solid var(--line);
                       border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15.5px; }
@@ -586,7 +639,7 @@
   <section id="view-quiz" class="hidden">
     <div class="card">
       <div class="score">
-        <div class="belt-chip"><span class="belt-dot"></span><span id="belt-name"></span></div>
+        <div class="belt-chip"><canvas class="tree-c" id="tree-c" width="192" height="192" aria-hidden="true"></canvas><div><span id="belt-name"></span><small id="belt-font"></small></div></div>
         <div class="pts"><span id="pts">0</span> <span class="muted" data-i18n="pts"></span></div>
         <div class="bar" title=""><div id="bar-fill"></div></div>
         <div class="muted"><span id="streak">0</span>🔥</div>
@@ -599,10 +652,8 @@
           <option value="informatica" data-i18n="cs"></option>
         </select>
         <span class="grow"></span>
-        <button class="btn ghost" id="history-btn" data-i18n="myHistory"></button>
         <button class="btn" id="quiz-btn" data-i18n="newProblem"></button>
       </div>
-      <div id="history-out" class="hidden"></div>
     </div>
     <div id="quiz-out" class="answer"></div>
     <p class="muted" data-i18n="season" style="text-align:center;margin-top:12px"></p>
@@ -638,8 +689,8 @@
 </div>
 
 <script src="/static/sim.js?v=7"></script>
-<script src="/static/tutor.js?v=5"></script>
-<script src="/static/prof.js?v=11"></script>
+<script src="/static/tutor.js?v=6"></script>
+<script src="/static/prof.js?v=12"></script>
 <script src="/static/hero.js?v=2"></script>
 <script src="/static/ring.js?v=4"></script>
 <script>
@@ -658,14 +709,16 @@ const T = {
     pts: "puncte", yourAnswer: "Răspunsul tău final (ex.: 3, x=2, {1,4}, b)", check: "Verifică",
     correct: "Corect!", wrong: "Nu chiar.", officialAnswer: "Răspuns din baremul oficial",
     notCheckable: "Exercițiul ăsta nu are un rezultat de verificat automat. Vezi baremul oficial.",
-    streakBonus: "bonus serie", hintUsed: "cu indiciu", season: "🗓️ Scorul e pe sezon: se resetează în fiecare luni. Prinde centura neagră până atunci!",
-    nextBelt: (n, b) => `Încă ${n} puncte până la ${b}.`, maxBelt: "Ai centura supremă. Respect! 🥷",
+    streakBonus: "bonus serie", hintUsed: "cu indiciu", season: "🗓️ Scorul e pe sezon: se resetează în fiecare luni. Crește-ți copacul de aur până atunci!",
+    nextBelt: (n, b) => `Încă ${n} puncte până la ${b}.`, maxBelt: "Copacul tău e de aur. Respect! 🌳", fontNow: (f) => `fontul site-ului: ${f}`,
     levelUp: "Nivel nou!", download: "Descarcă cardul", share: "Distribuie", cont: "Continuă",
     cardLine: (p) => `${p} puncte la exerciții oficiale de Bac săptămâna asta`, cardCta: "Încearcă și tu:",
     expired: "Problema a expirat. Cere una nouă.",
     errGeneric: "A apărut o eroare. Încearcă din nou.",
     solPh: "Scrie rezolvarea completă, pas cu pas, ca pe foaia de examen.\nFormulele le poți scrie simplu: x^2, sqrt(x), integrala de la 0 la 1 din f(x) dx, lim x->0 …",
     sendSol: "Trimite rezolvarea", photo: "📷 Încarcă o poză", fromPhone: "📱 Trimite de pe telefon",
+    photoT: "Fă poză la foaie", photoS: "o încarci de pe acest dispozitiv", phoneT: "Trimite de pe telefon", phoneS: "scanezi un cod și faci poza",
+    zProblem: "Problema", zAnswer: "Răspunsul tău", zHint: "Indiciu", zCorr: "Corectarea", zBarem: "Baremul oficial",
     readingPhoto: "Citesc rezolvarea din poză…", photoRead: "Am citit poza. Verifică textul (mai ales cifrele și formulele), corectează ce e greșit, apoi trimite.",
     preview: "Cum arată formulele", scanTitle: "Scanează cu telefonul",
     scanText: "Deschide camera telefonului și îndreaptă-o spre cod. Fă poza pe telefon, iar rezolvarea apare aici.",
@@ -700,7 +753,7 @@ const T = {
     boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
     linePh: "Scrie aici un rând din rezolvare…",
     boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
-    progressBtn: "📊 Progres", progressTitle: "📊 Progresul meu",
+    progressBtn: "📊 Progres și istoric", progressTitle: "📊 Progresul meu",
     pTotal: "exerciții încercate", pAvg: "media punctajelor", pSolved: "rezolvate complet",
     pWeakest: "Cel mai slab capitol", pStrongest: "Cel mai bun capitol", pWeak: "slab",
     pMeta: (n, s, h) => `${n} ${n === 1 ? "exercițiu" : "exerciții"} · ${s} ${s === 1 ? "rezolvat" : "rezolvate"} complet${h ? ` · ${h} cu indiciu` : ""}`,
@@ -713,7 +766,7 @@ const T = {
     historySummary: (n, p) => `${n} probleme · ${p}% din punctaje`, attemptsN: (n) => n === 1 ? "1 încercare" : `${n} încercări`,
     kindShort: { grila: "grilă", raspuns: "răspuns", redactare: "redactare", program: "program" },
     deleteData: "🗑️ Șterge datele mele",
-    deleteConfirm: "Ștergi definitiv istoricul punctajelor și statisticile acestui browser? Scorul, centura și problemele văzute se șterg și ele. Nu se poate anula.",
+    deleteConfirm: "Ștergi definitiv istoricul punctajelor și statisticile acestui browser? Scorul, copacul și problemele văzute se șterg și ele. Nu se poate anula.",
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
@@ -745,14 +798,16 @@ const T = {
     pts: "points", yourAnswer: "Your final answer (e.g. 3, x=2, {1,4}, b)", check: "Check",
     correct: "Correct!", wrong: "Not quite.", officialAnswer: "Answer from the official grading scheme",
     notCheckable: "This exercise has no final result to check automatically. See the official grading.",
-    streakBonus: "streak bonus", hintUsed: "with hint", season: "🗓️ Scores are weekly: they reset every Monday. Get your black belt before then!",
-    nextBelt: (n, b) => `${n} more points to ${b}.`, maxBelt: "You hold the highest belt. Respect! 🥷",
+    streakBonus: "streak bonus", hintUsed: "with hint", season: "🗓️ Scores are weekly: they reset every Monday. Grow your golden tree before then!",
+    nextBelt: (n, b) => `${n} more points to ${b}.`, maxBelt: "Your tree is golden. Respect! 🌳", fontNow: (f) => `site font: ${f}`,
     levelUp: "Level up!", download: "Download card", share: "Share", cont: "Continue",
     cardLine: (p) => `${p} points on official Bac exam problems this week`, cardCta: "Try it too:",
     expired: "This problem expired. Get a new one.",
     errGeneric: "Something went wrong. Please try again.",
     solPh: "Write your full solution, step by step, as on the exam sheet.\nYou can type formulas plainly: x^2, sqrt(x), integral from 0 to 1 of f(x) dx, lim x->0 …",
     sendSol: "Submit solution", photo: "📷 Upload a photo", fromPhone: "📱 Send from phone",
+    photoT: "Photo of your sheet", photoS: "upload it from this device", phoneT: "Send from phone", phoneS: "scan a code and take the photo",
+    zProblem: "The problem", zAnswer: "Your answer", zHint: "Hint", zCorr: "The correction", zBarem: "Official grading scheme",
     readingPhoto: "Reading the solution from your photo…", photoRead: "Photo read. Check the text (especially numbers and formulas), fix anything wrong, then submit.",
     preview: "How the formulas look", scanTitle: "Scan with your phone",
     scanText: "Open your phone camera and point it at the code. Take the photo on your phone and your solution appears here.",
@@ -787,7 +842,7 @@ const T = {
     boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
     linePh: "Write one line of your solution here…",
     boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
-    progressBtn: "📊 Progress", progressTitle: "📊 My progress",
+    progressBtn: "📊 Progress & history", progressTitle: "📊 My progress",
     pTotal: "exercises tried", pAvg: "average score", pSolved: "fully solved",
     pWeakest: "Weakest chapter", pStrongest: "Strongest chapter", pWeak: "weak",
     pMeta: (n, s, h) => `${n} ${n === 1 ? "exercise" : "exercises"} · ${s} fully solved${h ? ` · ${h} with a hint` : ""}`,
@@ -800,7 +855,7 @@ const T = {
     historySummary: (n, p) => `${n} problems · ${p}% of points`, attemptsN: (n) => n === 1 ? "1 attempt" : `${n} attempts`,
     kindShort: { grila: "multiple choice", raspuns: "answer", redactare: "full solution", program: "program" },
     deleteData: "🗑️ Delete my data",
-    deleteConfirm: "Permanently delete the score history and statistics of this browser? Your score, belt and seen problems are deleted too. This cannot be undone.",
+    deleteConfirm: "Permanently delete the score history and statistics of this browser? Your score, tree and seen problems are deleted too. This cannot be undone.",
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
@@ -967,32 +1022,104 @@ async function ask(q) {
   btn.disabled = false;
 }
 
-// ---------- SCORE + BELTS ----------
+// ---------- SCORE + THE TREE (the stages kept the old name BELTS in the code) ----------
+// Each stage is a step of a tree growing from a seed, and gives the whole site its own font.
 const BELTS = [
-  { min: 0,   ro: "Centura albă",       en: "White belt",  accent: "#f1f3fa", ink: "#14182a", glow: "#2a3354" },
-  { min: 50,  ro: "Centura galbenă",    en: "Yellow belt", accent: "#ffcc33", ink: "#2a2100", glow: "#4a3d10" },
-  { min: 100, ro: "Centura portocalie", en: "Orange belt", accent: "#ff8a3d", ink: "#2a1200", glow: "#5a2a10" },
-  { min: 200, ro: "Centura verde",      en: "Green belt",  accent: "#3ccf8e", ink: "#062a1a", glow: "#10442e" },
-  { min: 300, ro: "Centura albastră",   en: "Blue belt",   accent: "#4f9dff", ink: "#04142e", glow: "#16336a" },
-  { min: 450, ro: "Centura maro",       en: "Brown belt",  accent: "#c8915f", ink: "#24140a", glow: "#4a2e18" },
-  { min: 650, ro: "Centura neagră",     en: "Black belt",  accent: "#d4af37", ink: "#1a1400", glow: "#000000" },
+  { min: 0,   ro: "Sămânța",            en: "The seed",            font: "Inter",            accent: "#c8642c", ink: "#fff", glow: "#10281f" },
+  { min: 50,  ro: "Mugurul",            en: "The sprout",          font: "Nunito",           accent: "#7fbf6a", ink: "#0b2219", glow: "#123a26" },
+  { min: 100, ro: "Puiețul",            en: "The sapling",         font: "Outfit",           accent: "#4f9d6e", ink: "#0b2219", glow: "#123a26" },
+  { min: 200, ro: "Copăcelul",          en: "The young tree",      font: "Lora",             accent: "#2f7a55", ink: "#fff",    glow: "#0f3322" },
+  { min: 300, ro: "Copacul cu coroană", en: "The crowned tree",    font: "Fraunces",         accent: "#3c8f62", ink: "#fff",    glow: "#0f3322" },
+  { min: 450, ro: "Copacul înflorit",   en: "The blossoming tree", font: "Literata",         accent: "#f0b8a8", ink: "#2a1410", glow: "#3a1f24" },
+  { min: 650, ro: "Copacul de aur",     en: "The golden tree",     font: "Playfair Display", accent: "#e7c873", ink: "#1a1400", glow: "#2a2208" },
 ];
 const MOTIVATION = {
-  ro: ["Primul pas e făcut. Bacul se câștigă exercițiu cu exercițiu!",
-       "Ai prins ritmul! Încă puțin și ești peste media clasei.",
-       "100 de puncte! Așa arată cineva care chiar învață pentru Bac. 🔥",
-       "Centura verde: baremul începe să fie prietenul tău.",
-       "Centura albastră: rezolvi ca la examen. Ține-o tot așa!",
-       "Centura maro: ești la un pas de vârf. Nu te opri acum!",
-       "CENTURA NEAGRĂ! Ești pregătit de Bac. Respect total! 🥷"],
-  en: ["First step done. The Bac is won one exercise at a time!",
-       "You found your rhythm! Keep going.",
-       "100 points! That's what real Bac preparation looks like. 🔥",
-       "Green belt: the grading scheme is becoming your friend.",
-       "Blue belt: you solve like it's exam day. Keep it up!",
-       "Brown belt: one step from the top. Don't stop now!",
-       "BLACK BELT! You're ready for the Bac. Total respect! 🥷"],
+  ro: ["Ai pus sămânța. Bacul se câștigă exercițiu cu exercițiu!",
+       "A ieșit mugurul! Fiecare problemă îl udă puțin.",
+       "100 de puncte: ai un puiet adevărat. Așa arată cineva care chiar învață. 🔥",
+       "Copăcelul prinde ramuri: baremul începe să fie prietenul tău.",
+       "Coroana e plină: rezolvi ca la examen. Ține-o tot așa!",
+       "Copacul tău a înflorit. Ești la un pas de vârf!",
+       "COPACUL DE AUR! Ești pregătit de Bac. Respect total! 🌳"],
+  en: ["You planted the seed. The Bac is won one exercise at a time!",
+       "The sprout is out! Every problem waters it a little.",
+       "100 points: a real sapling. That's what real Bac preparation looks like. 🔥",
+       "Your young tree is branching out: the grading scheme is becoming your friend.",
+       "A full crown: you solve like it's exam day. Keep it up!",
+       "Your tree is in bloom. One step from the top!",
+       "THE GOLDEN TREE! You're ready for the Bac. Total respect! 🌳"],
 };
+
+// growth 0..1 over the whole season: each stage is one sixth of the way
+function treeGrowth(points) {
+  const i = beltIndex(points), b = BELTS[i], n = BELTS[i + 1];
+  return n ? (i + (points - b.min) / (n.min - b.min)) / (BELTS.length - 1) : 1;
+}
+const rnd = (id) => { const x = Math.sin(id * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+// a tree drawn from its growth: the same seed every time, so it only grows, it never changes shape
+function drawTree(g, x, y, H, grow, t = 0, dark = false) {
+  const stage = Math.min(6, Math.floor(grow * 6 + 1e-6));
+  g.save(); g.lineCap = "round";
+  g.fillStyle = dark ? "rgba(236, 206, 128, .16)" : "rgba(107, 74, 46, .22)";       // the soil
+  g.beginPath(); g.ellipse(x, y, H * 0.3, H * 0.055, 0, 0, Math.PI * 2); g.fill();
+  if (grow < 1 / 6) {                                   // a seed with a sprout coming out of it
+    const f = grow * 6;
+    g.fillStyle = "#8a5a34"; g.beginPath(); g.ellipse(x, y - H * 0.02, H * 0.06, H * 0.04, -0.4, 0, Math.PI * 2); g.fill();
+    if (f > 0.05) {
+      const h = H * 0.3 * f, sw = Math.sin(t * 1.5) * H * 0.012;
+      g.strokeStyle = "#5c9a52"; g.lineWidth = Math.max(1.2, H * 0.018);
+      g.beginPath(); g.moveTo(x, y - H * 0.04); g.quadraticCurveTo(x + H * 0.04, y - h * 0.5, x + sw, y - h); g.stroke();
+      if (f > 0.35) {
+        g.fillStyle = "#7fbf6a"; const k = Math.min(1, (f - 0.35) / 0.5) * H * 0.07;
+        g.beginPath(); g.ellipse(x + sw - k * 0.6, y - h, k, k * 0.45, -0.5, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(x + sw + k * 0.6, y - h - k * 0.2, k, k * 0.45, 0.5, 0, Math.PI * 2); g.fill();
+      }
+    }
+    g.restore(); return;
+  }
+  const maxD = 1.5 + grow * 5.3, tips = [];
+  const L0 = H * (0.3 + 0.5 * grow) * (1 - 0.76) / (1 - Math.pow(0.76, maxD));   // the whole tree stays inside its box
+  const bark = dark ? "#c9a46a" : "#6b4a2e";
+  (function br(x0, y0, len, ang, d, id) {
+    const part = Math.max(0, Math.min(1, maxD - d)); if (part <= 0) return;
+    const l = len * part, a = ang + Math.sin(t * 1.2 + d * 0.7 + id) * 0.025 * d;
+    const x1 = x0 + Math.sin(a) * l, y1 = y0 - Math.cos(a) * l;
+    g.strokeStyle = bark; g.lineWidth = Math.max(0.7, (maxD - d) * H * 0.0065);
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    if (d + 1 >= maxD) { tips.push([x1, y1, part, id]); if (part < 1) return; }
+    const n = rnd(id) > 0.7 ? 3 : 2;
+    for (let k = 0; k < n; k++) {
+      const spread = 0.32 + rnd(id * 7 + k) * 0.3, side = n === 2 ? (k ? 1 : -1) : k - 1;
+      br(x1, y1, len * (0.7 + rnd(id * 3 + k) * 0.12), a + side * spread * (d < 1 ? 0.8 : 1), d + 1, id * 4 + k + 1);
+    }
+  })(x, y - H * 0.02, L0, 0, 0, 1);
+  if (stage >= 1) tips.forEach(([tx, ty, p, id]) => {       // leaves, then blossoms, then golden fruit
+    const r = H * (0.028 + 0.022 * grow) * (0.4 + 0.6 * p);
+    g.fillStyle = rnd(id) > 0.5 ? "rgba(79, 157, 110, .8)" : "rgba(47, 122, 85, .8)";
+    g.beginPath(); g.arc(tx, ty, r, 0, Math.PI * 2); g.fill();
+    if (stage >= 5 && rnd(id * 11) > 0.45) { g.fillStyle = "#f6d3c6"; g.beginPath(); g.arc(tx + r * 0.4, ty - r * 0.3, r * 0.38, 0, Math.PI * 2); g.fill(); }
+    if (stage >= 6 && rnd(id * 13) > 0.72) {
+      g.shadowColor = "#ffe08c"; g.shadowBlur = H * 0.03; g.fillStyle = "#e7c873";
+      g.beginPath(); g.arc(tx - r * 0.3, ty + r * 0.5, r * 0.42, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+    }
+  });
+  g.restore();
+}
+// the small tree next to the score: grows smoothly to the new points and sways a little in the wind
+const tree = { shown: -1, target: 0, raf: 0, t: 0 };
+function treeFrame() {
+  tree.raf = 0;
+  const c = $("tree-c"); if (!c) return;
+  const visible = c.offsetParent !== null && !document.hidden;
+  tree.shown = tree.shown < 0 ? tree.target : tree.shown + (tree.target - tree.shown) * 0.06;
+  if (Math.abs(tree.target - tree.shown) < 0.0005) tree.shown = tree.target;
+  tree.t += 0.016;
+  const g = c.getContext("2d"); g.clearRect(0, 0, 192, 192);
+  drawTree(g, 96, 184, 160, tree.shown, STILL ? 0 : tree.t, document.body.classList.contains("prof"));
+  if (visible && !STILL) tree.raf = requestAnimationFrame(treeFrame);
+}
+function treeKick() { if (!tree.raf) tree.raf = requestAnimationFrame(treeFrame); }
+document.addEventListener("visibilitychange", treeKick);
 
 function isoWeek(d = new Date()) {
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -1013,12 +1140,15 @@ function beltIndex(points) { let i = 0; BELTS.forEach((b, k) => { if (points >= 
 function applyTheme(i) {
   const b = BELTS[i], r = document.documentElement.style;
   r.setProperty("--belt", b.accent);
+  r.setProperty("--font", `"${b.font}"`);                // every stage of the tree has its own font
 }
 function renderScore() {
   const i = beltIndex(score.points), b = BELTS[i], next = BELTS[i + 1], t = T[lang];
   applyTheme(i);
   $("pts").textContent = score.points; $("streak").textContent = score.streak;
   $("belt-name").textContent = b[lang];
+  $("belt-font").textContent = t.fontNow(b.font);
+  tree.target = treeGrowth(score.points); treeKick();
   const pct = next ? 100 * (score.points - b.min) / (next.min - b.min) : 100;
   $("bar-fill").style.width = Math.max(3, Math.min(100, pct)) + "%";
   $("next-belt").textContent = next ? t.nextBelt(next.min - score.points, next[lang]) : t.maxBelt;
@@ -1060,7 +1190,7 @@ function targetHit(delta) {
 function confetti() {
   const c = $("confetti"), ctx = c.getContext("2d");
   c.classList.remove("hidden"); c.width = innerWidth; c.height = innerHeight;
-  const colors = [BELTS[beltIndex(score.points)].accent, "#ffffff", "#4f7cff", "#3ccf8e", "#ff6b6b"];
+  const colors = [BELTS[beltIndex(score.points)].accent, "#ffffff", "#e7c873", "#4f9d6e", "#c8642c"];
   const parts = Array.from({ length: 160 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height / 2,
     vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, s: 4 + Math.random() * 6, r: Math.random() * 6,
     col: colors[Math.floor(Math.random() * colors.length)] }));
@@ -1077,17 +1207,14 @@ function drawCard(i) {
   const b = BELTS[i], t = T[lang], c = document.createElement("canvas");
   c.width = 1080; c.height = 1350; const g = c.getContext("2d");
   const grad = g.createLinearGradient(0, 0, 1080, 1350);
-  grad.addColorStop(0, "#0b1020"); grad.addColorStop(1, b.glow === "#000000" ? "#1a1400" : b.glow);
+  grad.addColorStop(0, "#0b2219"); grad.addColorStop(1, b.glow === "#000000" ? "#1a1400" : b.glow);
   g.fillStyle = grad; g.fillRect(0, 0, 1080, 1350);
   const font = (w, sz) => `${w} ${sz}px Inter, "Segoe UI", Roboto, Arial, sans-serif`;
   g.fillStyle = b.accent; g.beginPath(); g.roundRect(90, 90, 110, 110, 28); g.fill();
   g.fillStyle = b.ink; g.font = font(800, 64); g.textAlign = "center"; g.fillText("B", 145, 168);
   g.textAlign = "left"; g.fillStyle = "#e8ecf8"; g.font = font(800, 64); g.fillText("BacBuddy", 230, 168);
-  // belt
-  g.fillStyle = b.accent; g.beginPath(); g.roundRect(140, 380, 800, 120, 24); g.fill();
-  g.fillStyle = "#0006"; g.fillRect(500, 380, 80, 120);
-  g.fillStyle = b.accent; g.beginPath(); g.moveTo(500, 500); g.lineTo(450, 640); g.lineTo(520, 640); g.lineTo(540, 500); g.fill();
-  g.beginPath(); g.moveTo(580, 500); g.lineTo(630, 640); g.lineTo(560, 640); g.lineTo(540, 500); g.fill();
+  // the tree
+  drawTree(g, 540, 690, 470, treeGrowth(score.points), 0, true);
   g.textAlign = "center"; g.fillStyle = "#ffffff"; g.font = font(800, 84); g.fillText(b[lang], 540, 790);
   g.fillStyle = b.accent; g.font = font(800, 150); g.fillText(String(score.points), 540, 960);
   g.fillStyle = "#c9d2ea"; g.font = font(500, 40); wrap(g, t.cardLine(score.points), 540, 1030, 860, 52);
@@ -1104,11 +1231,13 @@ function wrap(g, text, x, y, maxW, lh) {
 
 function levelUp(i) {
   confetti();
+  document.body.classList.remove("font-swap"); void document.body.offsetWidth; document.body.classList.add("font-swap");
+  setTimeout(() => document.body.classList.remove("font-swap"), 1300);
   try { post("/api/event", { kind: "level_up" }); } catch (e) {}
   const b = BELTS[i], t = T[lang], canvas = drawCard(i), url = canvas.toDataURL("image/png");
   const m = document.createElement("div"); m.className = "modal";
   m.innerHTML = `<div class="modal-box">
-      <div class="muted">${t.levelUp}</div><h2 style="color:var(--text)">🥋 ${esc(b[lang])}</h2>
+      <div class="muted">${t.levelUp}</div><h2 style="color:var(--text)">🌳 ${esc(b[lang])}</h2>
       <p>${esc(MOTIVATION[lang][i] || "")}</p><img alt="card" src="${url}">
       <div class="row" style="justify-content:center"><button class="btn" id="m-share">${t.share}</button>
       <a class="btn ghost" id="m-dl" download="bacbuddy-${b.en.replace(/ /g, "-").toLowerCase()}.png" href="${url}" style="text-decoration:none">${t.download}</a>
@@ -1151,15 +1280,16 @@ async function newQuiz(opts = {}) {
       ${r.source ? `<div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(srcLabel(r.source.label))}, ${t.page} ${r.source.page} ↗</a></div>`
         : `<div class="muted">✨ ${lang === "ro" ? "Creat de Profesor" : "Made by the Tutor"}${r.chapter ? " · " + esc(r.chapter) : ""}</div>`}
       ${r.kind ? `<div class="kind kind-${r.kind}"><strong>${t.kinds[r.kind][0]}</strong> · ${t.kinds[r.kind][1]}</div>` : ""}
-      <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
-      ${r.checkable || r.graded || r.kind === "program" ? `<div id="hint-zone" style="margin-top:8px"><p class="muted" style="margin:0">${t.hintFirst}</p></div>` : ""}
+      <div class="zone zq" data-tag="${t.zProblem}"><div class="body">${render(r.problem, "q", false)}</div></div>
+      <div class="zone za" data-tag="${t.zAnswer}">
       ${r.graded ? gradedHtml(r, t) : r.kind === "program" ? programHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(r.kind === "grila" ? t.yourLetter : t.yourAnswer)}">
         <button class="btn" id="check-btn">${t.check}</button></div>`
-        : `<p class="muted">${t.notCheckable}</p>`}
-      <div id="verdict"></div>
+        : `<p class="muted">${t.notCheckable}</p>`}</div>
+      ${r.checkable || r.graded || r.kind === "program" ? `<div id="hint-zone" class="zone zh" data-tag="${t.zHint}"><p class="muted" style="margin:0">${t.hintFirst}</p></div>` : ""}
+      <div id="verdict" class="zone zc" data-tag="${t.zCorr}"></div>
       <div class="row"><button class="btn ghost${r.checkable || r.graded || r.kind === "program" ? " hidden" : ""}" id="barem-btn">${t.showBarem}</button>
         ${r.checkable || r.graded || r.kind === "program" ? `<span class="muted" id="barem-lock" style="font-size:14px">${t.baremLocked(2)}</span>` : ""}</div>
-      <div id="solution"></div></div></div>`;
+      <div id="solution" class="zone zb" data-tag="${t.zBarem}"></div></div></div>`;
     const flip = out.querySelector(".qflip");    // once it has turned, drop the 3D so the editors behave normally
     flip.addEventListener("animationend", () => flip.classList.remove("deal-in"), { once: true });
     renderMath(out);
@@ -1297,8 +1427,10 @@ function gradedHtml(r, t) {
     <div id="photo-note"></div>
     <details class="orig hidden" id="sol-preview-box"><summary>${t.preview}</summary><div class="body" id="sol-preview"></div></details>
     <div class="row" style="margin-top:8px">
-      <button class="btn ghost" id="photo-btn" type="button">${t.photo}</button>
-      <button class="btn ghost" id="phone-btn" type="button">${t.fromPhone}</button>
+      <button class="ptile" id="photo-btn" type="button"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="2" y="7" width="36" height="23" rx="5"/><path d="M13 7l3-5h8l3 5"/><circle cx="20" cy="18.5" r="7"/><circle cx="20" cy="18.5" r="3" class="f"/><circle cx="32" cy="12" r="1.4" class="f"/></svg>
+        <span><b>${t.photoT}</b><small>${t.photoS}</small></span></button>
+      <button class="ptile" id="phone-btn" type="button"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="11" y="1" width="18" height="30" rx="4"/><path class="f" d="M15 7h4v4h-4zM21 7h4v4h-4zM15 13h4v4h-4zM22 14h2v2h-2zM21 18h4v4h-4zM16 19h2v2h-2z"/><path d="M17 27h6"/></svg>
+        <span><b>${t.phoneT}</b><small>${t.phoneS}</small></span></button>
       <input type="file" id="photo-file" accept="image/*" class="hidden">
       <span class="grow"></span>
       <button class="btn" id="grade-btn">${t.sendSol}</button>
@@ -1536,7 +1668,7 @@ async function askHint() {
     const r = await post("/api/quiz/hint", { quiz_id: currentQuiz.quiz_id });
     if (r.error || !r.hint) throw new Error(r.error === "expired" ? t.expired : t.noHint);
     hintUsed = true;
-    z.innerHTML = `<div class="hint" id="hint-text"><strong>${t.hint}:</strong> ${render(r.hint, "q", false)}</div>`;
+    z.innerHTML = `<div class="hint" id="hint-text">${render(r.hint, "q", false)}</div>`;
     renderMath(z);
   } catch (e) { toast(e.message); b.disabled = false; }
 }
@@ -1568,7 +1700,7 @@ async function openProgress() {
   try {
     const r = await post("/api/progress", { token, lang });
     if (r.error) throw new Error(t.errGeneric);
-    if (!r.total) { box.innerHTML = `<p class="pnote" style="margin-top:14px">${t.pEmpty}</p>`; return; }
+    if (!r.total) { box.innerHTML = `<p class="pnote" style="margin-top:14px">${t.pEmpty}</p><div id="history-out"></div>`; loadHistory(); return; }
     const pct = (x) => Math.round(x * 100) + "%";
     const chapter = (c) => {
       const cls = c.weak ? "weak" : c.avg < 0.8 ? "mid" : "";
@@ -1586,7 +1718,9 @@ async function openProgress() {
         ${r.strongest && r.strongest !== r.weakest ? `<br>💪 ${t.pStrongest}: <strong style="color:var(--text)">${esc(r.strongest)}</strong>` : ""}</p>` : ""}
       ${simListHtml(r.sims, t)}
       ${subs.map(s => `<h3 class="psub">${t.pSubjects[s]}</h3>${r.subjects[s].map(chapter).join("")}`).join("")}
-      <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>`;
+      <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>
+      <div id="history-out"></div>`;
+    loadHistory();
   } catch (e) { showError(box, e.message); }
 }
 
@@ -1602,10 +1736,10 @@ function simListHtml(sims, t) {
 }
 
 // ---------- score history + delete my data ----------
-async function toggleHistory() {
-  const box = $("history-out"), t = T[lang];
-  if (!box.classList.contains("hidden")) { box.classList.add("hidden"); return; }
-  box.classList.remove("hidden"); box.innerHTML = `<p class="muted"><span class="spinner"></span></p>`;
+// the score history now lives at the bottom of the Progress panel
+async function loadHistory() {
+  const box = $("history-out"), t = T[lang]; if (!box) return;
+  box.innerHTML = `<p class="muted"><span class="spinner"></span></p>`;
   try {
     const r = await post("/api/history", { token });
     const items = r.items || [];
@@ -1683,7 +1817,6 @@ function guessCountry() {
 }
 $("country").value = store("bb_country") || guessCountry();
 $("country").onchange = () => store("bb_country", $("country").value);
-$("history-btn").onclick = toggleHistory;
 $("progress-btn").onclick = openProgress;
 $("progress-close").onclick = closeProgress;
 $("progress-back").onclick = (e) => { if (e.target.id === "progress-back") closeProgress(); };
