@@ -518,7 +518,11 @@ EXERCISE: {problem}
 OFFICIAL ANSWER: {expected}
 STUDENT ANSWER: {student}
 
-Reply with JSON only: {{"correct": true or false, "explanation": "<one short sentence in {language}>"}}"""
+Reply with JSON only: {{"correct": true or false, "explanation": "<one short sentence in {language}>"}}
+The explanation speaks to the student directly ("you" / "tu", never "the student"). It must NEVER \
+state, quote or hint at the official answer, an option letter or an option text: say only what is \
+wrong or missing in the student's answer (e.g. a value is missing, the order is wrong, the bracket \
+type is wrong)."""
 
 
 def check_answer(quiz_id: str, student: str) -> dict:
@@ -546,9 +550,12 @@ def check_answer(quiz_id: str, student: str) -> dict:
         else:
             quiz["misses"] += 1
         result.update(_progress(quiz))
-        # the official answer is shown only at the end (solved or no tries left), else it is given away
+        # the official answer is shown only at the end (solved or no tries left), else it is given away;
+        # the AI's sentence may name it too, so it waits for the end as well
         if not (result["solved"] or result["attempts_left"] <= 0):
             result["expected"] = ""
+            if result.get("method") == "ai":
+                result["explanation"] = ""
     return result
 
 

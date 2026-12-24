@@ -3,7 +3,7 @@
 // toast, store, token, showTab, newQuiz, currentQuiz) and of sim.js (simRunning, simStartWith).
 const PT = {
   ro: {
-    btn: "🧑‍🏫 Profesor", title: "Profesorul tău", close: "Închide modul profesor", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
+    btn: "🧑‍🏫 Profesor", title: "BacBuddy", close: "Închide modul profesor", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
     ph: "Scrie-i profesorului… (ex.: „ce să lucrez azi?”, „explică-mi Viète”)", send: "Trimite",
     left: (n) => `${n} mesaje rămase azi`, thinking: "Profesorul se gândește…",
     act: { quiz: "📘 Exercițiu oficial", similar: "✨ Exercițiu creat de mine", sim: "🎓 Simulare", diag: "🧪 Test scurt", plan: "🗺️ Planul de bătaie" },
@@ -18,7 +18,7 @@ const PT = {
     hello: "Bună! Te ajut să înveți pentru BAC: îți spun unde ești, ce să lucrezi și îți dau exerciții. Scrie-mi ce vrei.",
   },
   en: {
-    btn: "🧑‍🏫 Tutor", title: "Your tutor", close: "Close tutor mode", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
+    btn: "🧑‍🏫 Tutor", title: "BacBuddy", close: "Close tutor mode", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
     ph: "Write to your tutor… (e.g. \"what should I do today?\", \"explain Vieta\")", send: "Send",
     left: (n) => `${n} messages left today`, thinking: "Your tutor is thinking…",
     act: { quiz: "📘 Official exercise", similar: "✨ Exercise made by me", sim: "🎓 Mock exam", diag: "🧪 Short test", plan: "🗺️ Study plan" },
@@ -40,7 +40,7 @@ function tutorStore() { store("bb_tutor", JSON.stringify(tutorMsgs.slice(-40)));
 
 function tutorPanelHtml() {
   const t = pt();
-  return `<div class="tp-head"><strong>${t.title}</strong><span class="grow"></span>
+  return `<canvas id="tp-canvas" class="tp-ring" aria-hidden="true"></canvas><div class="tp-head"><strong>${t.title}</strong><span class="grow"></span>
       <button class="linkbtn" id="tp-reset" title="${t.reset}">↺</button>
       <button class="linkbtn tp-mobile" id="tp-site">${t.toSite}</button>
       <button class="pclose" id="tp-close" aria-label="${t.close}">✕</button></div>
@@ -67,6 +67,7 @@ function tutorRender() {
   box.querySelectorAll(".tp-act").forEach(b => b.onclick = () => tutorAction(tutorMsgs[+b.dataset.m].actions[+b.dataset.a]));
   box.querySelectorAll(".tp-chip").forEach(b => b.onclick = () => { const c = tutorChips.splice(+b.dataset.k, 1)[0]; tutorSend(c.msg); });
   box.scrollTop = box.scrollHeight;
+  if (typeof profAfterRender === "function") profAfterRender(box, tutorMsgs.length, !!tutorBusy);
   const locked = simRunning();
   $("tp-text").disabled = locked || !!tutorBusy; $("tp-send").disabled = locked || !!tutorBusy;
 }
@@ -136,6 +137,7 @@ async function tutorAction(a) {
 function tutorMobile(chat) { document.body.classList.toggle("tp-chat", !!chat); }
 function openTutor() {
   tutorOpen = true; document.body.classList.add("prof"); tutorMobile(true);
+  if (typeof profTurn === "function") profTurn(true);
   $("tutor-panel").innerHTML = tutorPanelHtml(); $("tutor-dot").classList.add("hidden");
   store("bb_tutor_on", "1");
   tutorLoad(); openTutorWire();
@@ -144,7 +146,10 @@ function openTutor() {
   if (!simRunning() && (Date.now() - last > 30 * 60 * 1000 || tutorNudged)) tutorGreet();
   tutorNudged = false; store("bb_tutor_seen", String(Date.now() / 1000));
 }
-function closeTutor() { tutorOpen = false; document.body.classList.remove("prof", "tp-chat"); store("bb_tutor_on", ""); }
+function closeTutor() {
+  tutorOpen = false; document.body.classList.remove("prof", "tp-chat"); store("bb_tutor_on", "");
+  if (typeof profTurn === "function") profTurn(false);
+}
 
 let tutorNudged = false;
 async function tutorNudge() {
@@ -170,6 +175,7 @@ function tutorAfterSim(part) {
 }
 
 function tutorInit() {
+  if (typeof profInit === "function") profInit();
   $("tutor-btn").onclick = () => tutorOpen ? closeTutor() : openTutor();
   $("tutor-mini").onclick = () => tutorMobile(true);
   if (store("bb_tutor_on") === "1") openTutor(); else tutorNudge();
@@ -177,12 +183,15 @@ function tutorInit() {
 }
 function tutorLang() {
   $("tutor-btn-label").textContent = pt().btn; $("tutor-mini").textContent = pt().toChat;
+  if (typeof profLang === "function") profLang();
   if (tutorOpen) { $("tutor-panel").innerHTML = tutorPanelHtml(); openTutorWire(); }
 }
 function openTutorWire() {
   $("tp-close").onclick = closeTutor; $("tp-site").onclick = () => tutorMobile(false);
   $("tp-reset").onclick = () => { tutorMsgs = []; tutorChips = []; tutorStore(); tutorGreet(); };
   $("tp-send").onclick = () => tutorSend();
+  $("tp-text").addEventListener("focus", () => profRing.calm(true));     // while you write, the ring goes quiet
+  $("tp-text").addEventListener("blur", () => profRing.calm(false));
   $("tp-text").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); tutorSend(); } });
   tutorRender();
 }

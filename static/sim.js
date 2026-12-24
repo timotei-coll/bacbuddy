@@ -6,7 +6,7 @@ const ST = {
     tab: "🎓 Simulare",
     intro: "Ca în ziua examenului: o lucrare întreagă din subiecte oficiale, cu ceas. Fără indiciu, barem sau „Întreabă” până predai. La final primești nota și corectarea pe barem.",
     full: "Toată lucrarea · 3 ore", partI: "Doar subiectul I · 1 oră", partII: "Doar subiectul II · 1 oră", partIII: "Doar subiectul III · 1 oră",
-    start: "Începe simularea", starting: "Pregătesc lucrarea…",
+    start: "Începe simularea", starting: "Pregătesc lucrarea…", hold: "Ține apăsat pe sigiliu ca să începi", skip: "Sari peste",
     rules: (subj) => subj === "matematica"
       ? "La subiectul I scrii rezultatul în căsuță. Restul îl rezolvi pe hârtie, ca la examen; după ce predai ai 15 minute să fotografiezi foile."
       : "Grilele le alegi, răspunsurile scurte le scrii, codul îl scrii aici. Programele NU se pot rula: se testează abia la corectare, ca la examen.",
@@ -32,7 +32,7 @@ const ST = {
     tab: "🎓 Mock exam",
     intro: "Like exam day: a whole paper from official exams, against the clock. No hints, grading scheme or \"Ask\" until you hand it in. At the end you get the grade and the barem grading.",
     full: "Whole paper · 3 hours", partI: "Only subject I · 1 hour", partII: "Only subject II · 1 hour", partIII: "Only subject III · 1 hour",
-    start: "Start the mock exam", starting: "Preparing the paper…",
+    start: "Start the mock exam", starting: "Preparing the paper…", hold: "Press and hold the seal to begin", skip: "Skip",
     rules: (subj) => subj === "matematica"
       ? "In subject I you type the result in the box. The rest you solve on paper, like the exam; after handing in you have 15 minutes to photograph the pages."
       : "Pick the multiple-choice answers, type the short ones, write the code here. Programs can NOT be run: they are tested only at grading, like the exam.",
@@ -69,8 +69,11 @@ function simStartHtml() {
       <select id="sim-subject"><option value="matematica">${T[lang].math}</option><option value="informatica">${T[lang].cs}</option></select>
       <select id="sim-part"><option value="all">${t.full}</option><option value="I">${t.partI}</option>
         <option value="II">${t.partII}</option><option value="III">${t.partIII}</option></select>
-      <span class="grow"></span><button class="btn" id="sim-start">${t.start}</button></div>
-    <p class="muted" id="sim-rules" style="margin-bottom:0"></p></div>`;
+      </div>
+    <p class="muted" id="sim-rules"></p>
+    <div class="seal-wrap"><button class="seal" id="sim-start" type="button" aria-label="${esc(t.start)}">
+        <svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/></svg><span class="seal-b">B</span></button>
+      <div class="seal-t" id="sim-start-t">${t.hold}</div></div></div>`;
 }
 function simShowStart() {
   sim = null; store("bb_sim", "");
@@ -78,7 +81,74 @@ function simShowStart() {
   const rules = () => $("sim-rules").textContent = simT().rules($("sim-subject").value);
   $("sim-subject").value = $("quiz-subject").value; rules();
   $("sim-subject").onchange = rules;
-  $("sim-start").onclick = simStart;
+  holdToStart($("sim-start"), () => simStart(true));
+}
+
+// the start button is a jade seal: hold it for a second (a 3-hour exam is never started by a stray click)
+function holdToStart(btn, go) {
+  const HOLD = 1000; let t0 = 0, raf = 0, done = false;
+  const ring = btn.querySelector(".seal-ring circle");
+  const set = (k) => { ring.style.strokeDashoffset = String(352 * (1 - k)); btn.style.setProperty("--k", k); };
+  const stop = () => { if (done) return; cancelAnimationFrame(raf); t0 = 0; btn.classList.remove("holding"); set(0); };
+  const step = () => {
+    const k = Math.min(1, (performance.now() - t0) / HOLD); set(k);
+    if (k < 1) { raf = requestAnimationFrame(step); return; }
+    done = true; btn.classList.remove("holding"); btn.classList.add("broken"); btn.disabled = true;
+    if (navigator.vibrate) navigator.vibrate(30);
+    setTimeout(go, STILL ? 0 : 420);
+  };
+  const begin = (e) => {
+    if (done || t0 || btn.disabled) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault(); simFxPreload(); t0 = performance.now(); btn.classList.add("holding"); raf = requestAnimationFrame(step);
+  };
+  btn.addEventListener("pointerdown", begin);
+  btn.addEventListener("keydown", (e) => { if (!e.repeat) begin(e); });
+  ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(n => btn.addEventListener(n, stop));
+  btn.addEventListener("keyup", stop);
+  btn.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+
+// the way in: a short Kling film from the jade mountain into a sunny study room, then the envelope opens
+const SIM_SM = innerWidth < 760;
+function simFxPreload() {
+  if ($("simfx") || STILL || (navigator.connection && navigator.connection.saveData)) return;
+  const d = document.createElement("div"); d.id = "simfx"; d.className = "simfx hidden"; d.setAttribute("aria-hidden", "true");
+  d.innerHTML = `<video muted playsinline preload="auto" poster="/static/hero/sim-room${SIM_SM ? "-sm" : ""}.jpg"></video>
+    <div class="env"><div class="env-paper"></div><div class="env-body"></div><div class="env-flap"></div><div class="env-seal">B</div></div>
+    <button class="simfx-skip" type="button">${esc(simT().skip)} »</button>`;
+  document.body.appendChild(d);
+  d.querySelector("video").src = `/static/hero/sim-in${SIM_SM ? "-sm" : ""}.mp4`;
+}
+function simFilm() {      // resolves when the film ends (or is skipped); the paper loads meanwhile
+  const d = $("simfx");
+  if (!d) return Promise.resolve();
+  const v = d.querySelector("video");
+  d.classList.remove("hidden", "out", "env-on", "env-open"); document.documentElement.classList.add("intro-on");
+  return new Promise(res => {
+    let over = false;
+    const end = () => { if (over) return; over = true; v.pause(); res(); };
+    d.querySelector(".simfx-skip").onclick = end;
+    const key = (e) => { if (e.key === "Escape") { document.removeEventListener("keydown", key); end(); } };
+    document.addEventListener("keydown", key);
+    v.onended = end; v.onerror = end;
+    v.currentTime = 0; v.play().catch(end);
+    setTimeout(() => { if (v.readyState < 2) end(); }, 4000);      // a slow network: no waiting for the film
+  });
+}
+function simEnvelope() {  // the sealed envelope on the desk opens and the paper slides out
+  const d = $("simfx");
+  if (!d) return Promise.resolve();
+  d.classList.add("env-on");
+  return new Promise(res => {
+    setTimeout(() => d.classList.add("env-open"), 450);
+    setTimeout(() => d.classList.add("out"), 1900);
+    setTimeout(() => { d.classList.add("hidden"); document.documentElement.classList.remove("intro-on"); res(); }, 2500);
+  });
+}
+function simFxCancel() {
+  const d = $("simfx"); if (d) { d.classList.add("hidden"); d.querySelector("video").pause(); }
+  document.documentElement.classList.remove("intro-on");
 }
 
 // started by the tutor: a chosen subject / part (also the 15-minute diagnostic test, "diag")
@@ -92,18 +162,28 @@ function simStartWith(subject, part, go) {
   if (go) simStart();
 }
 
-async function simStart() {
-  const btn = $("sim-start"); btn.disabled = true; btn.textContent = simT().starting;
+async function simStart(cinema) {
+  const btn = $("sim-start"), label = $("sim-start-t"); btn.disabled = true; label.textContent = simT().starting;
   try {
     let seen = []; try { seen = JSON.parse(store("bb_seen") || "[]"); } catch (e) {}
-    const r = await post("/api/sim/start", { subject: $("sim-subject").value, part: $("sim-part").value, seen: seen.slice(-250), token });
+    if (cinema) simFxPreload();
+    const film = cinema ? simFilm() : Promise.resolve();
+    const [r] = await Promise.all([post("/api/sim/start", { subject: $("sim-subject").value, part: $("sim-part").value, seen: seen.slice(-250), token }), film]);
     if (r.error) throw new Error(T[lang].errGeneric);
     sim = { id: r.sim_id, subject: r.subject, part: r.part, items: r.items, answers: {}, status: "writing",
             deadline: Date.now() + r.seconds_left * 1000 };
     store("bb_sim", sim.id);
     seen = seen.filter(k => !r.keys.includes(k)).concat(r.keys); store("bb_seen", JSON.stringify(seen.slice(-250)));
     simRenderPaper();
-  } catch (e) { toast(e.message); btn.disabled = false; btn.textContent = simT().start; }
+    if (cinema && $("simfx") && !$("simfx").classList.contains("hidden")) {
+      $("sim-out").classList.add("paper-in"); $("sim-out").scrollIntoView({ block: "start" });
+      await simEnvelope();
+      setTimeout(() => $("sim-out").classList.remove("paper-in"), 900);
+    }
+  } catch (e) {
+    simFxCancel(); toast(e.message);
+    if ($("sim-start")) { simShowStart(); }
+  }
 }
 
 function simItemHtml(e) {
@@ -133,8 +213,8 @@ function simItemHtml(e) {
 function simRenderPaper() {
   const t = simT();
   const nav = sim.items.map(e => `<a href="#sim-${e.slot.replace(/\./g, "-")}" class="chip">${e.slot}</a>`).join("");
-  $("sim-out").innerHTML = `<div class="card sim-bar">
-      <div class="row" style="margin:0"><span class="sim-clock" id="sim-clock">--:--</span><span class="muted">${t.left}</span>
+  $("sim-out").innerHTML = `<div class="card sim-bar" id="sim-bar">
+      <div class="row" style="margin:0"><span class="hg" aria-hidden="true"><video muted loop playsinline preload="none" poster="/static/hero/hourglass.jpg"></video></span><span class="sim-clock" id="sim-clock">--:--</span><span class="muted">${t.left}</span>
         <span class="muted" id="sim-save" style="font-size:12px"></span><span class="grow"></span>
         <button class="btn" id="sim-hand">${t.hand}</button></div>
       <div class="chips" style="margin-top:8px">${nav}</div></div>
@@ -154,6 +234,8 @@ function simRenderPaper() {
     (sim.answers[row.dataset.slot] ||= {}).text = b.dataset.k; simDirty = true; simLocal();
   }));
   $("sim-hand").onclick = () => { if (confirm(t.handConfirm)) simSubmit(false); };
+  const hg = out.querySelector(".hg video");      // the hourglass: sand runs while the clock does
+  if (!STILL && !(navigator.connection && navigator.connection.saveData)) { hg.src = "/static/hero/hourglass.mp4"; hg.play().catch(() => {}); }
   clearInterval(simTimer); simTimer = setInterval(simTick, 1000); simTick();
   if (typeof tutorRender === "function" && tutorOpen) tutorRender();      // the tutor goes quiet
   clearInterval(simSaveTimer); simSaveTimer = setInterval(simSave, 15000);
@@ -163,6 +245,7 @@ function simTick() {
   if (!sim || sim.status !== "writing") return;
   const left = (sim.deadline - Date.now()) / 1000, c = $("sim-clock");
   if (c) { c.textContent = fmtTime(left); c.classList.toggle("low", left < 600); }
+  const bar = $("sim-bar"); if (bar) bar.classList.toggle("low", left < 600);
   if (left <= 0) simSubmit(true);
 }
 async function simSave() {
