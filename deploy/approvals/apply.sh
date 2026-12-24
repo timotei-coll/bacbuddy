@@ -39,7 +39,7 @@ for dir in */; do
     sudo -u bacbuddy "$APP/.venv/bin/python" - "$pid" "$result" <<'EOF' >> "$log" 2>&1 || true
 import os, sys
 os.chdir("/opt/bacbuddy"); sys.path.insert(0, "/opt/bacbuddy")
-from dotenv import load_dotenv; load_dotenv()
+from dotenv import load_dotenv; load_dotenv("/opt/bacbuddy/.env")
 from app import mailer
 pid, result = sys.argv[1], sys.argv[2]
 to = os.environ.get("REVIEW_EMAIL", "")

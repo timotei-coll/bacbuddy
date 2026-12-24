@@ -23,7 +23,8 @@ Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$tmp/index", "$tmp/attachments" | Out-Null
 git archive --format=tar -o "$tmp/bacbuddy-deploy.tar" HEAD
 Copy-Item index/chunks.json, index/exam_pages.json, index/vectors.npy, index/vectors_meta.json "$tmp/index/"
-if (Test-Path index/crops) { tar -cf "$tmp/crops.tar" -C index crops }
+# the archive name is relative: GNU tar (Git Bash) would read "C:" as a remote host
+if (Test-Path index/crops) { Push-Location $tmp; tar -cf crops.tar -C (Join-Path $PSScriptRoot "..\index") crops; Pop-Location }
 foreach ($p in $Pdfs) { Copy-Item $p "$tmp/attachments/" }
 Copy-Item $Report "$tmp/report.md"
 $meta = @{ id = $Id; summary = $Summary; commit = (git rev-parse --short HEAD); branch = (git branch --show-current) } | ConvertTo-Json
