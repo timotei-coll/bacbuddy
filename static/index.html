@@ -261,7 +261,7 @@ const T = {
     placeholder: "Ex.: Cum se punctează studiul monotoniei unei funcții la Bac?",
     allSubjects: "Toate materiile", math: "Matematică M_mate-info", cs: "Informatică (C/C++)", allYears: "Toți anii",
     ask: "Întreabă", thinking: "Caut în materialele oficiale…", sources: "Surse oficiale",
-    openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
+    docTypes: { barem: "barem", subiect: "subiect", programa: "programă" }, openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
     quizIntro: "Primești o problemă dintr-un subiect oficial de Bac. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
     newProblem: "Problemă nouă", hint: "Indiciu", showHint: "Arată indiciul", showBarem: "Arată baremul oficial",
     fromExam: "Din", whereFrom: "Din ce țară ești? ", liveStats: "📊 Statistici live", privacyLink: "🔒 Confidențialitate",
@@ -332,7 +332,7 @@ const T = {
     placeholder: "E.g.: What do I need to know about derivatives for the Bac?",
     allSubjects: "All subjects", math: "Math M_mate-info", cs: "Computer Science (C/C++)", allYears: "All years",
     ask: "Ask", thinking: "Searching the official materials…", sources: "Official sources",
-    openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
+    docTypes: { barem: "grading scheme", subiect: "exam paper", programa: "curriculum" }, openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
     quizIntro: "Get a problem from a real Bac exam paper. Try it, then reveal the official grading scheme from the same session.",
     newProblem: "New problem", hint: "Hint", showHint: "Show hint", showBarem: "Show official grading",
     fromExam: "From", whereFrom: "Where are you from? ", liveStats: "📊 Live stats", privacyLink: "🔒 Privacy",
@@ -463,17 +463,24 @@ function renderMath(el) {
   }
 }
 
+// the labels come from the Romanian file names: in English they are translated word by word
+const LABEL_EN = [["Barem", "Grading scheme"], ["Subiect", "Exam paper"], ["Programa de examen", "Exam curriculum"], ["Matematică", "Math"],
+  ["Informatică", "Computer Science"], ["sesiunea specială", "special session"], ["specială", "special session"], ["rezervă", "reserve"],
+  ["rezerva", "reserve"], ["iunie", "June"], ["iulie", "July"], ["august", "August"], ["model", "sample paper"]];
+function srcLabel(label) {
+  if (lang !== "en") return label;
+  return LABEL_EN.reduce((x, [ro, en]) => x.replace(new RegExp(`(^|[^\\p{L}])${ro}(?![\\p{L}])`, "gu"), `$1${en}`), label);
+}
 function sourcesHtml(sources, prefix) {
   if (!sources || !sources.length) return "";
   const t = T[lang];
   return `<h3 style="margin:18px 0 8px;font-size:15px">${t.sources}</h3><div class="sources">` + sources.map(s => `
     <div class="src" id="${prefix}-${s.n}">
       <div class="src-top">
-        <div class="src-title"><span class="n">[${s.n}]</span>${esc(s.label)}, ${t.page} ${s.page}
-          <span class="tag">${esc(s.doc_type)}</span></div>
+        <div class="src-title"><span class="n">[${s.n}]</span>${esc(srcLabel(s.label))}, ${t.page} ${s.page}
+          <span class="tag">${esc(t.docTypes[s.doc_type] || s.doc_type)}</span></div>
         <a href="${esc(docUrl(s.url))}" target="_blank" rel="noopener">${t.openPdf}</a>
       </div>
-      <div class="src-snip">${esc(s.snippet)}</div>
     </div>`).join("") + "</div>";
 }
 
@@ -683,7 +690,7 @@ async function newQuiz() {
     }
     const t = T[lang];
     out.innerHTML = `<div class="card">
-      <div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(r.source.label)}, ${t.page} ${r.source.page} ↗</a></div>
+      <div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(srcLabel(r.source.label))}, ${t.page} ${r.source.page} ↗</a></div>
       ${r.kind ? `<div class="kind kind-${r.kind}"><strong>${t.kinds[r.kind][0]}</strong> · ${t.kinds[r.kind][1]}</div>` : ""}
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
       ${r.hint ? `<button class="btn ghost" id="hint-btn" style="margin-top:6px">${t.showHint}</button>
@@ -1088,7 +1095,7 @@ async function toggleHistory() {
       <div class="hist">${items.map(x => {
         const cls = x.score === x.max ? "full" : x.score > 0 ? "mid" : "zero";
         return `<div class="hrow"><span class="hdate">${esc(date(x.ts))}</span>
-          <span class="hlabel">${esc(x.label)} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" || x.kind === "program" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
+          <span class="hlabel">${esc(srcLabel(x.label))} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" || x.kind === "program" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
           <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : x.kind === "program" ? `${x.score}/${x.max}p` : (x.score ? "✅" : "❌")}</span></div>`;
       }).join("")}</div>`;
   } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }

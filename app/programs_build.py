@@ -16,7 +16,8 @@ from pathlib import Path
 
 from app import judge, program_check
 from app.program_gen import generate
-from app.programs_iii import ITEMS as III
+from app.cpp_format import pretty
+from app.programs_iii import ITEMS as III, OFFICIAL_IDEA, model_source
 
 ROOT = Path(__file__).resolve().parent
 BANK = ROOT / "quiz_bank.json"
@@ -159,6 +160,7 @@ def build():
             "item": "II.1.c", "kind": "program", "mode": "program",
             "problem": {"ro": _statement(a["problem"]["ro"], "ro"), "en": _statement(a["problem"]["en"], "en")},
             "hint": HINT, "tests": tests, "time": 1.0, "rubric": _rubric_ii(session), "need": _need(a["problem"]["ro"]),
+            "solution": pretty(source),
         })
         print(f"{session}: ok, {len(tests)} tests (official input {official!r} -> {first['got'].strip()!r})")
     items += build_iii()
@@ -231,6 +233,14 @@ def build_iii() -> list:
             if len(runs) != len(specs) or any(r["status"] != "ok" for r in runs):
                 raise SystemExit(f"{session}/{key}: reference failed a test: {[r.get('status') for r in runs]} {reply}")
             item["tests"] = [dict(t, out=_norm(r["out"])) for t, r in zip(specs, runs)]
+            # the model solution shown after "show the official barem" must pass every test too
+            model = model_source(session, key, cfg["ref"])
+            check = judge.run_tests(program_check.source_for(item, model), item["tests"], 1.0, *io, compare)
+            if check.get("passed") != len(item["tests"]):
+                raise SystemExit(f"{session}/{key}: the model solution fails: {check.get('compile_error') or check.get('tests')}")
+            item["solution"] = pretty(model)
+            if key == "III.3" and session in OFFICIAL_IDEA:
+                item["idea"] = dict(zip(("ro", "en"), OFFICIAL_IDEA[session]))
             items.append(item)
             print(f"{session}/{key}: ok, {len(specs)} tests ({len(cfg.get('gen', []))} big), page {page}")
     return items

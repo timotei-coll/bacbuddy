@@ -949,3 +949,202 @@ ITEMS = {
                         "into the file and stop when you reach 0, 0 — no array."}),
     },
 }
+
+
+# ---------------------------------------------------------------------------------------------
+# What the student sees after "Show the official barem": a model solution in the usual BAC style
+# (iostream/fstream/cstring, char arrays, strtok), checked on all the tests like the reference.
+# Items not listed here show their reference solution (it is already in that style).
+MODELS = {
+    ("informatica/01_2026_iunie", "III.2"): """#include <iostream>
+#include <cstring>
+using namespace std;
+int vocala(char c){ return strchr("aeiou",c)!=NULL; }
+int main(){ char s[101]; int ok=1; cin>>s;
+ for(int i=1;s[i]!='\\0';i++) if(vocala(s[i])==vocala(s[i-1])) ok=0;
+ if(ok) cout<<"alterneaza"; else cout<<"nu alterneaza"; return 0; }""",
+    ("informatica/03_2026_august", "III.2"): """#include <iostream>
+#include <cstring>
+using namespace std;
+int main(){ char s[201],*p,nume[21],best[21]=""; int v,bv=10; cin.getline(s,201); p=strtok(s," ");
+ while(p!=NULL){ strcpy(nume,p); p=strtok(NULL," "); v=p[0]-'0';
+   if(v<bv||(v==bv&&strcmp(nume,best)<0)){ strcpy(best,nume); bv=v; } p=strtok(NULL," "); }
+ cout<<best; return 0; }""",
+    ("informatica/04_2026_speciala", "III.2"): """#include <iostream>
+using namespace std;
+int main(){ int m,n,a[51][51],k,t,aux; cin>>m>>n;
+ for(int i=0;i<m;i++) for(int j=0;j<n;j++) cin>>a[i][j];
+ for(int j=0;j<n;j++){ k=0; for(int i=1;i<m;i++) if(a[i][j]<a[k][j]) k=i;
+   if(a[k][j]%2==0) t=0; else t=m-1; aux=a[k][j]; a[k][j]=a[t][j]; a[t][j]=aux; }
+ for(int i=0;i<m;i++){ for(int j=0;j<n;j++) cout<<a[i][j]<<' '; cout<<'\\n'; } return 0; }""",
+    ("informatica/05_2025_iunie", "III.2"): """#include <iostream>
+#include <cstring>
+using namespace std;
+int main(){ char s[201],r[202]="",*p,aux; int n,gasit=0; cin.getline(s,201); p=strtok(s," ");
+ while(p!=NULL){ n=strlen(p);
+   if(n%2==0){ gasit=1; for(int i=0;i<n/2;i++){ aux=p[i]; p[i]=p[i+n/2]; p[i+n/2]=aux; } }
+   if(r[0]!='\\0') strcat(r," "); strcat(r,p); p=strtok(NULL," "); }
+ if(gasit) cout<<r; else cout<<"nu exista"; return 0; }""",
+    ("informatica/05_2025_iunie", "III.3"): """#include <iostream>
+#include <fstream>
+using namespace std;
+int main(){ ifstream f("bac.in"); int h1,h2,c1,c2,v1,v2,nrCrt=0,nr=0,ultim=0; f>>h1>>h2;
+ while(f>>c1>>c2){ nrCrt++; if(c1>h1) v1=c1; else v1=h1; if(c2<h2) v2=c2; else v2=h2;
+   if(v2-v1>=1){ nr++; ultim=nrCrt; } }
+ cout<<nr<<' '<<ultim; return 0; }""",
+    ("informatica/06_2025_iunie_rezerva", "III.2"): """#include <iostream>
+using namespace std;
+int main(){ int nr,np,a[51][51],t=0; cin>>nr>>np;
+ for(int i=0;i<nr;i++) for(int j=0;j<np;j++) cin>>a[i][j];
+ for(int j=0;j+2<np;j++){ if(a[0][j]==0&&a[0][j+1]==0&&a[0][j+2]==0) t++;
+   if(a[nr-1][j]==0&&a[nr-1][j+1]==0&&a[nr-1][j+2]==0) t++; }
+ cout<<t; return 0; }""",
+    ("informatica/06_2025_iunie_rezerva", "III.3"): """#include <iostream>
+#include <fstream>
+using namespace std;
+int v[10000];
+int main(){ ifstream f("bac.in"); int x,y,min1=0,min2=0,mx=0;
+ while(f>>x){ y=0; while(x!=0){ y=y*10+x%10; x=x/10; } v[y]=1; }
+ for(int i=1000;i<=9999;i++) if(v[i]){ if(min1==0) min1=i; else if(min2==0) min2=i; mx=i; }
+ if(min2==0||mx==min2) cout<<"nu exista"; else cout<<min1<<' '<<mx<<' '<<min2; return 0; }""",
+    ("informatica/07_2025_august", "III.2"): """#include <iostream>
+using namespace std;
+int a[101][101];
+int main(){ int m,n,mi=0,mj=0,v; cin>>m>>n;
+ for(int i=0;i<m;i++) for(int j=0;j<n;j++){ cin>>a[i][j]; if(a[i][j]<a[mi][mj]){ mi=i; mj=j; } }
+ v=a[m-1][n-1]; for(int i=0;i<m;i++) a[i][mj]=v;
+ for(int i=0;i<m;i++){ for(int j=0;j<n;j++) cout<<a[i][j]<<' '; cout<<'\\n'; } return 0; }""",
+    ("informatica/07_2025_august", "III.3"): """#include <iostream>
+#include <fstream>
+using namespace std;
+int main(){ ifstream f("bac.in"); int minZ,minP,x,zi=0,prima=0,ultima=0,stoc=0,gasit=0; f>>minZ>>minP;
+ while(f>>x){ zi++;
+   if(x>=minZ){ if(stoc==0) prima=zi; ultima=zi; stoc=stoc+x; }
+   else { if(stoc>=minP&&ultima-prima>=1){ cout<<prima<<' '<<ultima<<' '<<stoc<<'\\n'; gasit=1; } stoc=0; } }
+ if(stoc>=minP&&ultima-prima>=1){ cout<<prima<<' '<<ultima<<' '<<stoc<<'\\n'; gasit=1; }
+ if(!gasit) cout<<"nu exista"; return 0; }""",
+    ("informatica/08_2025_speciala", "III.2"): """#include <iostream>
+#include <cstring>
+using namespace std;
+int main(){ char s[101],r[301]="",*p; cin.getline(s,101); p=strtok(s," ");
+ while(p!=NULL){ if(r[0]!='\\0') strcat(r," - "); strcat(r,p); p=strtok(NULL," "); }
+ strcpy(s,r); cout<<s; return 0; }""",
+    ("informatica/08_2025_speciala", "III.3"): """#include <iostream>
+#include <fstream>
+using namespace std;
+int v[101];
+int main(){ ifstream f("bac.txt"); int a,b,c,aux,mx=0;
+ while(f>>a>>b>>c){ if(a>c){ aux=a; a=c; c=aux; } if(b>c){ aux=b; b=c; c=aux; }
+   if(a*a+b*b==c*c){ v[c]++; if(v[c]>mx) mx=v[c]; } }
+ cout<<mx; return 0; }""",
+    ("informatica/09_2024_iulie", "III.2"): """#include <iostream>
+#include <cstring>
+using namespace std;
+int main(){ char s[101],*p; int n=-1,ok=1; cin.getline(s,101); p=strtok(s," ");
+ while(p!=NULL){ if(n==-1) n=strlen(p); else if((int)strlen(p)!=n) ok=0; p=strtok(NULL," "); }
+ if(ok) cout<<"DA "<<n; else cout<<"NU"; return 0; }""",
+    ("informatica/10_2024_august", "III.2"): """#include <iostream>
+using namespace std;
+int main(){ int m,n,a[101][101],mn; cin>>m>>n;
+ for(int i=0;i<m;i++) for(int j=0;j<n;j++) cin>>a[i][j];
+ for(int i=1;i<m;i+=2){ mn=a[i][0]; for(int j=1;j<n;j++) if(a[i][j]<mn) mn=a[i][j];
+   for(int j=0;j<n;j++) if(a[i-1][j]>mn-1) a[i-1][j]=mn-1; }
+ for(int i=0;i<m;i++){ for(int j=0;j<n;j++) cout<<a[i][j]<<' '; cout<<'\\n'; } return 0; }""",
+}
+
+
+def model_source(session: str, key: str, ref: str) -> str:
+    """The model solution: ours in BAC style, or the reference with plain includes instead of bits/stdc++."""
+    if (session, key) in MODELS:
+        return MODELS[(session, key)]
+    if not ref.startswith(INC):
+        return ref
+    body = ref[len(INC):]
+    inc = "#include <iostream>\n"
+    if "fstream" in body:
+        inc += "#include <fstream>\n"
+    if any(w in body for w in ("strlen", "strchr", "strcpy", "strtok")):
+        inc += "#include <cstring>\n"
+    return inc + "using namespace std;\n" + body
+
+
+# The idea of the solution of III.3 as the official barem gives it ("O soluție posibilă ..."), and in English.
+OFFICIAL_IDEA = {
+    "informatica/01_2026_iunie": (
+        "O soluţie posibilă determină, pe măsura citirii datelor, cele două numere cerute (ns și ng), și memorează poziția în "
+        "clasamentul ultimului concurs de șah (ups, inițializată cu -1), respectiv de go (upg, inițializată cu -1); la fiecare pas se "
+        "citesc câte două valori, p și c, și după caz, se incrementează ns (dacă c=1 și p<ups) și ng (dacă c=2 și p<upg) și se "
+        "actualizează ups (dacă c=1) și upg (dacă c=2).",
+        "A possible solution finds the two numbers (ns and ng) while reading the data, and remembers the ranking position of the last "
+        "chess competition (ups, starting at -1) and of the last go competition (upg, starting at -1); at each step it reads two values, "
+        "p and c, increments ns (if c=1 and p<ups) or ng (if c=2 and p<upg), and updates ups (if c=1) or upg (if c=2)."),
+    "informatica/02_2026_iunie_rezerva": (
+        "O soluție posibilă scrie valoarea x și o actualizează la [x/2]·3-1, doar dacă aceasta este pară, apoi, la fiecare pas scrie "
+        "câte o pereche de termeni, x și [(x+1)/3], și actualizează valoarea lui x la [(x-1)/2]. Generarea se repetă cât timp x≥2.",
+        "A possible solution writes the value x and changes it to [x/2]·3-1, only if x is even; then at each step it writes a pair of "
+        "terms, x and [(x+1)/3], and changes x to [(x-1)/2]. This repeats while x≥2."),
+    "informatica/03_2026_august": (
+        "O soluție posibilă determină, pe măsura citirii din fișier, poziția curentă (pcrt), pozițiile ultimilor trei termeni nuli "
+        "(p1, p2, p3, inițializate cu 0), precum și pozițiile termenilor nuli care permit identificarea secvenței de lungime maximă "
+        "(p1m, p2m, p3m). La fiecare apariție a unei valori nule se actualizează p1, p2 și p3 și, după caz, p1m, p2m și p3m (dacă "
+        "p3-p1>p3m-p1m). La final se afișează p2m-p1m-1 valori 1, urmate de un 0, apoi de alte p3m-p2m-1 valori 1.",
+        "A possible solution keeps, while reading the file, the current position (pcrt), the positions of the last three zeros (p1, p2, "
+        "p3, starting at 0), and the positions of the zeros that mark the longest message (p1m, p2m, p3m). At every zero it updates p1, "
+        "p2, p3 and, if p3-p1>p3m-p1m, also p1m, p2m, p3m. At the end it prints p2m-p1m-1 ones, then a 0, then p3m-p2m-1 ones."),
+    "informatica/04_2026_speciala": (
+        "O soluţie posibilă utilizează trei valori corespunzătoare ultimelor trei numere din șir (x, y, z), care se actualizează la "
+        "fiecare pas; inițial se afișează, în ordinea cerută, valorile date, apoi la fiecare pas se determină valoarea curentă (x) pe "
+        "baza valorilor ultimelor două numere afișate (x=[(3·y-z)/2]), procedeu care se încheie după ce s-a afișat valoarea 0.",
+        "A possible solution uses three values for the last three numbers of the sequence (x, y, z), updated at each step; first it "
+        "writes the given values in the required order, then at each step it computes the current value (x) from the last two values "
+        "written (x=[(3·y-z)/2]), and stops after writing 0."),
+    "informatica/05_2025_iunie": (
+        "O soluţie posibilă citește prima pereche din fișier (h1, h2), apoi, pe măsura citirii celorlalte perechi, se incrementează "
+        "numărul de ordine al muzeului (nrCrt) și se calculează intersecția [v1,v2] dintre intervalul [h1,h2] și intervalul curent "
+        "[crt1,crt2], unde v1=max(h1,crt1) și v2=min(h2,crt2); dacă intersecția permite cel puțin o oră de vizită (v1<v2) se "
+        "incrementează contorul cerut (nrVizitate) și se actualizează numărul de ordine al muzeului cerut (ultim=nrCrt).",
+        "A possible solution reads the first pair (h1, h2), then, while reading the other pairs, increments the museum number (nrCrt) "
+        "and computes the intersection [v1,v2] of [h1,h2] with the current interval [crt1,crt2], where v1=max(h1,crt1) and "
+        "v2=min(h2,crt2); if it allows at least one hour (v1<v2), it increments the counter (nrVizitate) and sets ultim=nrCrt."),
+    "informatica/06_2025_iunie_rezerva": (
+        "O soluţie posibilă determină, pe măsura citirii datelor din fișier, cele mai mici două valori, respectiv cea mai mare valoare "
+        "dintre cele distincte, obținute după inversarea cifrelor (min1, min2 și max, min1<min2<max). Pentru fiecare valoare x citită "
+        "se determină valoarea obținută prin inversarea ordinii cifrelor (y); dacă y<min1, se actualizează atât min2, cât și min1, "
+        "altfel, dacă y>min1 și y<min2, se actualizează min2, iar altfel dacă y>max și y>min2 se actualizează max.",
+        "A possible solution finds, while reading the file, the two smallest and the largest distinct values obtained by reversing the "
+        "digits (min1, min2 and max, min1<min2<max). For each value x it computes its reverse y; if y<min1 it updates min2 and min1, "
+        "else if min1<y<min2 it updates min2, else if y>max and y>min2 it updates max."),
+    "informatica/07_2025_august": (
+        "O soluţie posibilă citește primele două valori din fișier (minZ și minP), apoi, pe măsura citirii stocurilor zilnice, se "
+        "incrementează numărul zilei curente (ziCrt), iar dacă stocul curent (x) corespunde unei zile validate (x≥minZ), se "
+        "actualizează prima zi (prima=ziCrt, doar dacă stocCrt=0), ultima zi (ultima=ziCrt) și stocul total (stocCrt=stocCrt+x). Dacă "
+        "ziua nu este validată sau s-a încheiat citirea, se afișează tripletul (prima, ultima, stocCrt), dacă stocCrt≥minP și "
+        "ultima-prima≥1, apoi se reinițializează aceste trei valori cu 0.",
+        "A possible solution reads minZ and minP, then, while reading the daily values, increments the current day (ziCrt); if the "
+        "value x is a validated day (x≥minZ), it updates the first day (prima=ziCrt, only if stocCrt=0), the last day (ultima=ziCrt) "
+        "and the total (stocCrt=stocCrt+x). When a day is not validated or the file ends, it prints (prima, ultima, stocCrt) if "
+        "stocCrt≥minP and ultima-prima≥1, then resets the three values to 0."),
+    "informatica/08_2025_speciala": (
+        "O soluţie posibilă utilizează un vector de apariții v, în care vi este numărul de triunghiuri dreptunghice din fișier care au "
+        "lungimea ipotenuzei egală cu i. Pentru fiecare triplet se identifică cea mai mare latură (i) și, dacă tripletul respectă "
+        "proprietatea de triunghi dreptunghic, se incrementează vi. Numărul cerut este cea mai mare valoare din vectorul v.",
+        "A possible solution uses a frequency array v, where v[i] is the number of right triangles in the file with hypotenuse i. For "
+        "each triplet it finds the largest side (i) and, if the triplet is a right triangle, increments v[i]. The answer is the largest "
+        "value in v."),
+    "informatica/09_2024_iulie": (
+        "O soluţie posibilă parcurge o dată fişierul, memorând pentru scara curentă și pentru cea căutată lungimea (lgCrt, respectiv "
+        "lgMax, inițial 0) și ultimul termen (ultCrt, inițializat cu 0, respectiv ultMax); dacă x=ultCrt+1 se actualizează lgCrt, "
+        "altfel lgCrt=1. La fiecare pas ultCrt=x și, după caz, lgMax și ultMax. Se afișează lgMax numere consecutive, primul fiind "
+        "ultMax-lgMax+1. Mesajul se afișează dacă lgMax<2.",
+        "A possible solution reads the file once, keeping for the current ladder and for the best one the length (lgCrt, lgMax, "
+        "starting at 0) and the last term (ultCrt, starting at 0, and ultMax); if x=ultCrt+1, lgCrt grows, otherwise lgCrt=1. At each "
+        "step ultCrt=x and, if needed, lgMax and ultMax are updated. It prints lgMax consecutive numbers starting with "
+        "ultMax-lgMax+1, or the message if lgMax<2."),
+    "informatica/10_2024_august": (
+        "O soluție posibilă memorează ultimii trei termeni afișați, în ordine descrescătoare, z, y și x (z>y≥x) și determină termenul "
+        "curent cu formula crt=[(4·y-3·x-z)/2]; inițial se afișează cei trei termeni citiți, apoi la fiecare pas se determină și se "
+        "afișează termenul curent și se actualizează z, y și x; algoritmul se încheie după afișarea a două valori 0.",
+        "A possible solution keeps the last three terms written, in decreasing order, z, y and x (z>y≥x), and computes the current term "
+        "with crt=[(4·y-3·x-z)/2]; first it writes the three terms read, then at each step it computes and writes the current term and "
+        "updates z, y and x; it stops after writing two zeros."),
+}

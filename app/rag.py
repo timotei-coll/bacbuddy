@@ -95,6 +95,31 @@ def _public_source(i: int, c: dict) -> dict:
     }
 
 
+def cite_pages(answer: str, hits: list, fallback_all: bool = False):
+    """One source per PDF page, only the ones the answer cites, numbered 1, 2, 3 in the order they
+    are first cited; the [n] marks in the answer are renumbered to match ([1][3] on the same page -> [1])."""
+    pages, new_of = [], {}
+    for m in re.finditer(r"\[(\d+)\]", answer):
+        n = int(m.group(1))
+        if 1 <= n <= len(hits) and n not in new_of:
+            c = hits[n - 1]
+            key = (c.get("file"), c.get("page"))
+            idx = next((i for i, (k, _) in enumerate(pages) if k == key), None)
+            if idx is None:
+                pages.append((key, c))
+                idx = len(pages) - 1
+            new_of[n] = idx + 1
+    if not pages and fallback_all:
+        for c in hits:
+            if all(k != (c.get("file"), c.get("page")) for k, _ in pages):
+                pages.append(((c.get("file"), c.get("page")), c))
+    out = re.sub(r"\[(\d+)\]", lambda m: f"[{new_of[int(m.group(1))]}]" if int(m.group(1)) in new_of else "", answer)
+    for _ in range(3):                                  # "[1][1]", "[1], [1]" -> "[1]"
+        out = re.sub(r"\[(\d+)\](?:\s*,?\s*\[\1\])+", r"[\1]", out)
+    out = re.sub(r"[ \t]*,[ \t]*(?=[.;:)\n]|$)", "", out)   # a dropped mark leaves no stray comma
+    return out, [_public_source(i + 1, c) for i, (_, c) in enumerate(pages)]
+
+
 EXPAND_PROMPT = """A student asks about the Romanian Baccalaureate exam (Math M_mate-info or \
 Computer Science C/C++). Write 8-15 Romanian search keywords that would appear in the official \
 curriculum (programa), exam papers (subiecte) or grading schemes (bareme) relevant to the question. \
@@ -186,8 +211,5 @@ def ask(question: str, subject=None, year=None, lang: str = "ro") -> dict:
     if not answer or "NOT_FOUND" in answer[:40]:
         return {"answer": NOT_FOUND[lang], "sources": [], "found": False}
 
-    # Return only the sources the model actually cited (fallback: all).
-    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(hits)})
-    numbers = cited or list(range(1, len(hits) + 1))
-    sources = [_public_source(n, hits[n - 1]) for n in numbers]
+    answer, sources = cite_pages(answer, hits)
     return {"answer": answer, "sources": sources, "found": True}

@@ -21,7 +21,7 @@ from pathlib import Path
 
 from app import grader, judge, llm, program_check
 from app.pseudo_en import problem_text as _en_pseudocode
-from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source
+from app.rag import EXAM_PAGES, INDEX, NOT_FOUND, SYSTEM_PROMPT, _format_sources, _public_source, cite_pages
 from app.text_utils import strip_diacritics
 
 # ---------------------------------------------------------------- exercise selection
@@ -258,7 +258,7 @@ def _shown(item: dict, lang: str) -> str:
 
 def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
     ref = {"subject": page["subject"], "year": page["year"], "session": page["session"],
-           "problem": item["problem"]["ro"][:600]}
+           "problem": item["problem"]["ro"][:600], "item": item.get("item", "")}
     # the tests stay in PROGRAMS (a big generated one is ~0.5 MB): the open problem keeps only the id
     quiz_id = _remember({"expected": "", "options": {}, "problem": _shown(item, lang), "problem_ro": item["problem"]["ro"],
                          "hint": item["hint"][lang], "problem_id": item["id"], "graded": False, "program": True,
@@ -509,7 +509,7 @@ SOLUTION_TEXT = {
            "note": "written by AI, not part of the official grading scheme"},
 }
 
-EXPLAIN_GRILA = """A student practises this multiple-choice item from the Romanian Baccalaureate:
+EXPLAIN_GRILA = """A student practises this item (multiple choice or final answer) from the Romanian Baccalaureate:
 
 {problem}
 
@@ -523,9 +523,17 @@ def _grila_solution(quiz: dict, ref: dict, lang: str) -> dict:
     t = SOLUTION_TEXT[lang]
     letter, options = quiz["expected"], quiz.get("options") or {}
     chunks = _session_barem(ref)
-    # the barem line with all the letters ("1a 2d 3c 4d 5b 5x4p") and its points per item
-    line = next((c for c in chunks if _GRILA_POINTS.search(c["text"])), None)
-    pts = _GRILA_POINTS.search(line["text"]).group(2) if line else ""
+    if options:
+        # the barem line with all the letters ("1a 2d 3c 4d 5b 5x4p") and its points per item
+        line = next((c for c in chunks if _GRILA_POINTS.search(c["text"])), None)
+        pts = _GRILA_POINTS.search(line["text"]).group(2) if line else ""
+    else:
+        # a final answer, e.g. II.1.a: "1. a. Răspuns corect: 5  6p."
+        part = str(ref.get("item", "")).split(".")[-1]
+        pattern = re.compile(rf"\b{re.escape(part)}\.\s*Răspuns corect:?[^\n]*\n?\s*(\d+)\s*p")
+        line = next((c for c in chunks if part and pattern.search(c["text"])), None) or _barem_page(ref)
+        m = pattern.search(line["text"]) if line and part else None
+        pts = m.group(1) if m else ""
     shown = f"{letter}. {options[letter]}" if letter in options else letter
     answer = f"**{t['official']}: {shown}**" + (f" ({pts}p)" if pts else "") + (" [1]" if line else "")
     try:
@@ -538,6 +546,53 @@ def _grila_solution(quiz: dict, ref: dict, lang: str) -> dict:
         answer += f"\n\n**{t['explain']}** ({t['note']}):\n\n{why}"
     sources = [_public_source(1, line)] if line else []
     return {"answer": answer, "sources": sources, "found": True}
+
+
+PROGRAM_TEXT = {
+    "ro": {"barem": "Baremul oficial", "partA": "a) descrierea coerentă a algoritmului (1p) și justificarea eficienței (1p)",
+           "idea": "Soluția posibilă din barem", "model": "O rezolvare completă (trece toate testele)",
+           "note": "Liniile sunt cele din baremul oficial; rezolvarea e scrisă de BacBuddy și verificată pe teste — orice program "
+                   "corect primește punctajul."},
+    "en": {"barem": "Official grading scheme", "partA": "a) coherent description of the algorithm (1p) and justified efficiency (1p)",
+           "idea": "The possible solution in the grading scheme", "model": "A complete solution (passes all the tests)",
+           "note": "The lines are those of the official grading scheme; the solution is written by BacBuddy and checked on the "
+                   "tests — any correct program gets the points."},
+}
+_TESTS_TAG = re.compile(r" \((teste|tests|toate testele|all tests|testul mare, memorie|big test, memory)\)")
+
+
+def _barem_page(ref: dict):
+    """The barem page of the item: subject III is on the last page of every informatics barem
+    (2 pages, II on the first), the rest on the first page."""
+    chunks = _session_barem(ref)
+    if not chunks:
+        return None
+    page = max(c["page"] for c in chunks) if str(ref.get("item", "")).startswith("III") else min(c["page"] for c in chunks)
+    return next(c for c in chunks if c["page"] == page)
+
+
+def _program_solution(quiz: dict, ref: dict, lang: str) -> dict:
+    """A 'write the program' item: the official barem lines, the official idea (III.3) and a model
+    solution checked on all the tests — straight from our data, no AI, so it is instant and exact."""
+    item = PROGRAMS[quiz["problem_id"]]
+    t = PROGRAM_TEXT[lang]
+    page = _barem_page(ref)
+    cite = " [1]" if page else ""
+    rubric = item.get("rubric", [])
+    lines = [f"- {_TESTS_TAG.sub('', l[1] if lang == 'en' else l[0])} — **{l[2]}p**" for l in rubric]
+    total = sum(l[2] for l in rubric)
+    if item.get("item") == "III.3":
+        lines.insert(0, f"- {t['partA']} — **2p**")
+        head = f"**{t['barem']} — III.3 (a: 2p, b: {total}p)**{cite}"
+    else:
+        head = f"**{t['barem']} — {item.get('item', '')} ({total}p)**{cite}"
+    answer = head + "\n\n" + "\n".join(lines)
+    if item.get("idea"):
+        answer += f"\n\n**{t['idea']}**\n\n{item['idea'][lang]}"
+    if item.get("solution"):
+        answer += f"\n\n**{t['model']}**\n\n```cpp\n{item['solution']}\n```"
+    answer += f"\n\n_{t['note']}_"
+    return {"answer": answer, "sources": [_public_source(1, page)] if page else [], "found": True}
 
 
 _ROMAN = {"I": "SUBIECTUL I", "II": "SUBIECTUL al II-lea", "III": "SUBIECTUL al III-lea"}
@@ -563,7 +618,9 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
         quiz = _store.get(quiz_id) if quiz_id else None
     if quiz:                      # trust the server's copy over what the page sent
         ref = quiz["ref"]
-        if quiz.get("options") and quiz.get("expected"):
+        if quiz.get("program") and quiz.get("problem_id") in PROGRAMS:
+            return _program_solution(quiz, ref, lang)
+        if quiz.get("expected") and (quiz.get("options") or ref.get("subject") == "informatica"):
             return _grila_solution(quiz, ref, lang)
     chunks = _session_barem(ref)
     if not chunks:
@@ -594,6 +651,6 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
     answer = llm.chat(messages, max_tokens=1500)
     if not answer or "NOT_FOUND" in answer[:40]:
         return {"answer": NOT_FOUND[lang], "sources": [], "found": False}
-    # show only the sources the model cited (fallback: none rather than unrelated ones)
-    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(chunks)})
-    return {"answer": answer, "sources": [_public_source(n, chunks[n - 1]) for n in cited], "found": True}
+    # only the pages the model cited, each once (fallback: none rather than unrelated ones)
+    answer, sources = cite_pages(answer, chunks)
+    return {"answer": answer, "sources": sources, "found": True}
