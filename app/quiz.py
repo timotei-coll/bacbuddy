@@ -370,7 +370,10 @@ def run_program(quiz_id: str, source: str) -> dict:
             quiz["solved"] = True
         result.update(_progress(quiz))
         if not good and result["attempts_left"] > 0:     # a first miss: only the hint, no test details
+            rb = result.get("rubric")
             return {"stage": "hint", "attempt": result["attempt"], "attempts_left": result["attempts_left"],
+                    "_log": {"score": rb["score"] if rb else result["passed"], "max": rb["max"] if rb else result["total"],
+                             "ok": result["passed"] == result["total"], "steps": []},
                     "hint_unlocked": True, "solution_unlocked": False, "full": False, "first_full": False,
                     "practice": result.get("practice", False)}
         result["stage"] = "final"
@@ -472,6 +475,9 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
     if not result["revealed"]:
         file, page = result.pop("barem_file"), result.pop("barem_page")
         return {"stage": "hint", "attempt": result["attempt"],
+                # for the server's statistics and history only (removed before it reaches the page)
+                "_log": {"score": result["score"], "max": result["max"], "ok": False,
+                         "steps": [[s["awarded"], s["points"]] for s in result["steps"]]},
                 "attempts_left": result["attempts_left"], "first_full": False, "good": False,
                 "hint_unlocked": True, "solution_unlocked": False, "practice": result.get("practice", False)}
     result["stage"] = "final"

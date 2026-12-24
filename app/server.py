@@ -191,10 +191,11 @@ async def quiz_grade(request):
         result = await run_in_threadpool(quizzes.grade_solution, quiz_id, str(body.get("solution", "")))
     except LLMError as exc:
         return _ai_error(exc)
-    if "error" not in result and not result.get("practice"):
-        db.log_event("quiz_grade", client, country, lang, "matematica", result["score"] == result["max"])
-        _save_history(body, quiz_id, result["score"], result["max"],
-                      [[s["awarded"], s["points"]] for s in result["steps"]])
+    log = result.pop("_log", None) or ({"score": result["score"], "max": result["max"], "ok": result["score"] == result["max"],
+                                         "steps": [[s["awarded"], s["points"]] for s in result["steps"]]} if "error" not in result else None)
+    if log and not result.get("practice"):
+        db.log_event("quiz_grade", client, country, lang, "matematica", log["ok"])
+        _save_history(body, quiz_id, log["score"], log["max"], log["steps"])
     return JSONResponse(result)
 
 
@@ -206,10 +207,14 @@ async def quiz_run(request):
     _, _, lang, client, country = _clean(body)
     quiz_id = str(body.get("quiz_id", ""))[:64]
     result = await run_in_threadpool(quizzes.run_program, quiz_id, str(body.get("source", "")))
-    if "error" not in result and not result.get("practice"):
-        db.log_event("quiz_run", client, country, lang, "informatica", result["passed"] == result["total"])
+    log = result.pop("_log", None)
+    if log is None and "error" not in result and result.get("stage") != "compile":
         r = result.get("rubric")         # the estimated barem points, else the tests passed
-        _save_history(body, quiz_id, r["score"] if r else result["passed"], r["max"] if r else result["total"], [])
+        log = {"score": r["score"] if r else result["passed"], "max": r["max"] if r else result["total"],
+               "ok": result["passed"] == result["total"], "steps": []}
+    if log and not result.get("practice"):
+        db.log_event("quiz_run", client, country, lang, "informatica", log["ok"])
+        _save_history(body, quiz_id, log["score"], log["max"], log["steps"])
     return JSONResponse(result)
 
 
