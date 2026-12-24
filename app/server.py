@@ -145,6 +145,14 @@ async def quiz_solution(request):
         return _ai_error(exc)
 
 
+async def quiz_hint(request):
+    """An AI hint for an open problem (after the first wrong attempt; it lowers the points)."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    return JSONResponse(await run_in_threadpool(quizzes.hint, str(body.get("quiz_id", ""))[:64]))
+
+
 async def quiz_check(request):
     body = await _json_body(request)
     if _rate_limited(request, body):
@@ -155,7 +163,7 @@ async def quiz_check(request):
         result = await run_in_threadpool(quizzes.check_answer, quiz_id, body.get("answer", ""))
     except LLMError as exc:
         return _ai_error(exc)
-    if "error" not in result:
+    if "error" not in result and not result.get("practice"):
         db.log_event("quiz_answer", client, country, lang, None, result["correct"])
         _save_history(body, quiz_id, 1 if result["correct"] else 0, 1, [])
     return JSONResponse(result)
@@ -172,7 +180,7 @@ async def quiz_grade(request):
         result = await run_in_threadpool(quizzes.grade_solution, quiz_id, str(body.get("solution", "")))
     except LLMError as exc:
         return _ai_error(exc)
-    if "error" not in result:
+    if "error" not in result and not result.get("practice"):
         db.log_event("quiz_grade", client, country, lang, "matematica", result["score"] == result["max"])
         _save_history(body, quiz_id, result["score"], result["max"],
                       [[s["awarded"], s["points"]] for s in result["steps"]])
@@ -187,7 +195,7 @@ async def quiz_run(request):
     _, _, lang, client, country = _clean(body)
     quiz_id = str(body.get("quiz_id", ""))[:64]
     result = await run_in_threadpool(quizzes.run_program, quiz_id, str(body.get("source", "")))
-    if "error" not in result:
+    if "error" not in result and not result.get("practice"):
         db.log_event("quiz_run", client, country, lang, "informatica", result["passed"] == result["total"])
         r = result.get("rubric")         # the estimated barem points, else the tests passed
         _save_history(body, quiz_id, r["score"] if r else result["passed"], r["max"] if r else result["total"], [])
@@ -382,6 +390,7 @@ app = Starlette(routes=[
     Route("/api/quiz/check", quiz_check, methods=["POST"]),
     Route("/api/quiz/grade", quiz_grade, methods=["POST"]),
     Route("/api/quiz/run", quiz_run, methods=["POST"]),
+    Route("/api/quiz/hint", quiz_hint, methods=["POST"]),
     Route("/api/photo/read", photo_read, methods=["POST"]),
     Route("/api/photo/session", photo_session, methods=["POST"]),
     Route("/api/photo/upload/{code}", photo_upload, methods=["POST"]),

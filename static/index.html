@@ -266,7 +266,7 @@ const T = {
     b1: "🇷🇴 Bac România · Mate M_mate-info & Info C/C++ · 2024–2026", b2: "🔗 Fiecare răspuns are sursă", b3: "🚫 Nu inventează",
     tabAsk: "💬 Întreabă", tabQuiz: "🎯 Quiz me",
     placeholder: "Ex.: Cum se punctează studiul monotoniei unei funcții la Bac?",
-    filters: "Filtre", allSubjects: "Toate materiile", math: "Matematică M_mate-info", cs: "Informatică (C/C++)", allYears: "Toți anii",
+    filters: "Filtre", allSubjects: "Toate materiile", math: "Mate", cs: "Info", allYears: "Toți anii",
     ask: "Întreabă", thinking: "Caut în materialele oficiale…", sources: "Surse oficiale",
     docTypes: { barem: "barem", subiect: "subiect", programa: "programă" }, openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
     quizIntro: "Primești o problemă dintr-un subiect oficial de Bac. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
@@ -326,6 +326,10 @@ const T = {
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
+    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", askHint: "Cere un indiciu",
+    hintCost: "scorul pe problemă va fi mai mic", noHint: "Indiciul nu e disponibil acum. Încearcă din nou.",
+    baremLocked: (n) => `🔒 Baremul oficial se deschide după ce rezolvi sau după încă ${n} ${n === 1 ? "încercare greșită" : "încercări greșite"}.`,
+    practice: "fără puncte: ai văzut deja baremul", triesLeft: (n) => `Mai ai ${n} ${n === 1 ? "încercare" : "încercări"}.`,
     hintLeft: (n) => `🔒 Indiciul se deschide după încă ${n} ${n === 1 ? "încercare" : "încercări"} sub maxim.`,
     seeOriginal: "Vezi enunțul original (imagine din PDF)", seeBaremImg: "Vezi baremul oficial (imagine din PDF)",
     estimate: "Estimare după barem", estimateNote: "Corectare automată după baremul oficial. Nota reală o dă examinatorul.",
@@ -341,7 +345,7 @@ const T = {
     b1: "🇷🇴 Romanian Bac · Math M_mate-info & CS C/C++ · 2024–2026", b2: "🔗 Every answer is cited", b3: "🚫 Never makes things up",
     tabAsk: "💬 Ask", tabQuiz: "🎯 Quiz me",
     placeholder: "E.g.: What do I need to know about derivatives for the Bac?",
-    filters: "Filters", allSubjects: "All subjects", math: "Math M_mate-info", cs: "Computer Science (C/C++)", allYears: "All years",
+    filters: "Filters", allSubjects: "All subjects", math: "Math", cs: "CS", allYears: "All years",
     ask: "Ask", thinking: "Searching the official materials…", sources: "Official sources",
     docTypes: { barem: "grading scheme", subiect: "exam paper", programa: "curriculum" }, openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
     quizIntro: "Get a problem from a real Bac exam paper. Try it, then reveal the official grading scheme from the same session.",
@@ -401,6 +405,10 @@ const T = {
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
+    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", askHint: "Ask for a hint",
+    hintCost: "your score on this problem will be lower", noHint: "The hint is not available right now. Try again.",
+    baremLocked: (n) => `🔒 The official grading opens once you solve it or after ${n} more wrong ${n === 1 ? "attempt" : "attempts"}.`,
+    practice: "no points: you have already seen the grading", triesLeft: (n) => `${n} ${n === 1 ? "try" : "tries"} left.`,
     hintLeft: (n) => `🔒 The hint opens after ${n} more ${n === 1 ? "attempt" : "attempts"} below full marks.`,
     seeOriginal: "See the original statement (image from the PDF)", seeBaremImg: "See the official grading scheme (image from the PDF)",
     estimate: "Estimate based on the official grading scheme", estimateNote: "Automatic grading against the official barem. The real mark is the examiner's.",
@@ -708,17 +716,15 @@ async function newQuiz() {
       <div class="muted">${t.fromExam}: <a href="${esc(docUrl(r.source.url))}" target="_blank" rel="noopener">${esc(srcLabel(r.source.label))}, ${t.page} ${r.source.page} ↗</a></div>
       ${r.kind ? `<div class="kind kind-${r.kind}"><strong>${t.kinds[r.kind][0]}</strong> · ${t.kinds[r.kind][1]}</div>` : ""}
       <div class="body" style="margin-top:10px">${render(r.problem, "q", false)}</div>
-      ${r.hint ? `<button class="btn ghost" id="hint-btn" style="margin-top:6px">${t.showHint}</button>
-        <div class="hint hidden" id="hint-box"><strong>${t.hint}:</strong> ${render(r.hint, "q", false)}</div>` : ""}
+      ${r.checkable || r.graded || r.kind === "program" ? `<div id="hint-zone" style="margin-top:8px"><p class="muted" style="margin:0">${t.hintFirst}</p></div>` : ""}
       ${r.graded ? gradedHtml(r, t) : r.kind === "program" ? programHtml(r, t) : r.checkable ? `<div class="answer-row"><input id="quiz-answer" maxlength="200" placeholder="${esc(r.kind === "grila" ? t.yourLetter : t.yourAnswer)}">
         <button class="btn" id="check-btn">${t.check}</button></div>`
         : `<p class="muted">${t.notCheckable}</p>`}
       <div id="verdict"></div>
-      <div class="row"><button class="btn ghost" id="barem-btn">${t.showBarem}</button></div>
+      <div class="row"><button class="btn ghost${r.checkable || r.graded || r.kind === "program" ? " hidden" : ""}" id="barem-btn">${t.showBarem}</button>
+        ${r.checkable || r.graded || r.kind === "program" ? `<span class="muted" id="barem-lock" style="font-size:14px">${t.baremLocked(2)}</span>` : ""}</div>
       <div id="solution"></div></div>`;
     renderMath(out);
-    const hb = $("hint-btn");
-    if (hb) hb.onclick = () => { $("hint-box").classList.remove("hidden"); hb.remove(); hintUsed = true; };
     $("barem-btn").onclick = showSolution;
     if (r.graded) {
       $("grade-btn").onclick = gradeSolution;
@@ -746,23 +752,28 @@ async function checkAnswer() {
   try {
     const r = await post("/api/quiz/check", { quiz_id: currentQuiz.quiz_id, answer: input.value, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : t.errGeneric);
-    let delta, detail;
-    if (r.correct) {
+    let delta = 0, detail = "";
+    const done = r.solved || r.attempts_left <= 0;
+    if (r.practice) detail = t.practice;
+    else if (r.correct) {
       score.streak += 1;
-      delta = hintUsed ? 5 : 10;
+      delta = r.attempt === 1 ? 10 : 6;
+      if (hintUsed) delta = Math.min(delta, 4);
       detail = `+${delta}${hintUsed ? " (" + t.hintUsed + ")" : ""}`;
       if (score.streak % 3 === 0) { delta += 5; detail += ` · +5 ${t.streakBonus} 🔥`; }
-    } else {
+    } else if (done) {
       score.streak = 0; delta = -3; detail = "−3";
-    }
+    } else detail = t.triesLeft(r.attempts_left);
     box.innerHTML = `<div class="verdict ${r.correct ? "ok" : "no"}">${r.correct ? "✅ " + t.correct : "❌ " + t.wrong} <span>${detail}</span>
-      <div class="muted" style="font-weight:400;margin-top:6px">${t.officialAnswer}: <span class="ans">${esc(r.expected)}</span>
+      <div class="muted" style="font-weight:400;margin-top:6px">${r.expected ? `${t.officialAnswer}: <span class="ans">${esc(r.expected)}</span>` : ""}
       ${r.explanation ? "<br>" + esc(r.explanation) : ""}
       ${r.lines ? `<ul style="margin:6px 0 0;padding-left:18px">${r.lines.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div style="margin-top:6px"><strong>${esc(r.points_label)}: ${r.points}/${r.max}p</strong></div>` : ""}</div></div>`;
     renderMath(box);
-    addPoints(delta);
-    btn.remove();
+    if (delta) addPoints(delta);
+    afterAttempt(r);
+    if (done) btn.remove();
+    else { btn.disabled = false; input.disabled = false; input.select(); btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
 }
 
@@ -778,8 +789,6 @@ function programHtml(r, t) {
   const note = r.mode === "pseudo" ? t.pseudoNote : r.mode === "snippet" ? t.snippetNote : r.mode === "global" ? t.globalNote
     : r.mode === "function" ? t.funcNote(esc(r.func)) : r.infile || r.outfile ? t.fileNote(esc(r.infile), esc(r.outfile)) : "";
   return `${note ? `<p class="muted" style="margin:10px 0 0;font-size:14px">ℹ️ ${note}</p>` : ""}
-    <p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
-    <div class="hint hidden" id="hint-box"></div>
     <textarea id="code-text" class="code" maxlength="20000" spellcheck="false" autocapitalize="off" autocomplete="off"
       placeholder="${esc(t.codePh)}">${esc(codeStart(r, t))}</textarea>
     <div class="row" style="margin-top:8px"><span class="muted" style="font-size:13px">${t.programNote}</span>
@@ -811,6 +820,7 @@ async function runProgram() {
       if (score.streak % 3 === 0) { delta += 5; detail += ` · +5 ${t.streakBonus} 🔥`; }
       addPoints(delta);
     }
+    if (r.practice) detail = t.practice;
     const full = r.compiled && r.passed === r.total;
     const show = (x) => x && x.trim() ? esc(x) : `<span class="muted">${t.tEmpty}</span>`;
     const testHtml = (x, i) => `<div class="test ${x.ok ? "ok" : "no"}"><strong>${x.ok ? "✅" : "❌"} ${t.testN(i + 1)}</strong>
@@ -829,13 +839,7 @@ async function runProgram() {
         ${rubricHtml}
         <div class="tests">${r.tests.map(testHtml).join("")}</div>`;
     if (!full && r.attempts_left > 0) box.innerHTML += `<p class="muted" style="margin-top:8px">${t.runsLeft(r.attempts_left)}</p>`;
-    if (r.hint_unlocked && r.hint) {
-      const hb = $("hint-box");
-      if (hb.classList.contains("hidden")) { hb.innerHTML = `<strong>${t.hint}:</strong> ${render(r.hint, "q", false)}`; renderMath(hb); hb.classList.remove("hidden"); hintUsed = true; }
-      const lock = $("hint-lock"); if (lock) lock.remove();
-    } else if (!full) {
-      const lock = $("hint-lock"); if (lock) lock.textContent = t.hintLeft(Math.max(1, currentQuiz.hint_after - r.misses));
-    }
+    afterAttempt(r);
     if (r.attempts_left <= 0) btn.remove(); else { btn.disabled = false; if (!full) btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; }
 }
@@ -846,8 +850,6 @@ function origImg(src) { return src ? `<img src="${esc(src)}" alt="" loading="laz
 function gradedHtml(r, t) {
   const o = r.originals || {};
   return `${o.subiect ? `<details class="orig"><summary>${t.seeOriginal}</summary>${origImg(o.enunt)}${origImg(o.subiect)}</details>` : ""}
-    <p class="muted" id="hint-lock" style="margin:10px 0 0">${t.hintLocked(r.hint_after)}</p>
-    <div class="hint hidden" id="hint-box"></div>
     <textarea id="solution-text" class="sol" maxlength="4000" placeholder="${esc(t.solPh)}"></textarea>
     <div class="board hidden" id="sol-board" aria-label="${esc(t.boardLabel)}"></div>
     <div class="board-tools hidden" id="board-tools">
@@ -881,6 +883,7 @@ async function gradeSolution() {
       if (score.streak % 3 === 0) { delta += 5; detail += ` · +5 ${t.streakBonus} 🔥`; }
       addPoints(delta);
     }
+    if (r.practice) detail = t.practice;
     const lost = r.steps.filter(s => s.awarded < s.points);
     const stepHtml = (s) => `<div class="step ${s.awarded < s.points ? "lost" : "full"}">
         <div class="p">${s.awarded}/${s.points}p</div>
@@ -897,13 +900,7 @@ async function gradeSolution() {
       <p class="muted" style="margin-top:10px">${r.barem_url ? `<a href="${esc(docUrl(r.barem_url))}" target="_blank" rel="noopener">${t.openBaremPdf}</a>` : ""}
         ${!full && r.attempts_left > 0 ? `${r.barem_url ? " · " : ""}${t.attemptsLeft(r.attempts_left)}` : ""}</p>`;
     renderMath(box);
-    if (r.hint_unlocked && r.hint) {
-      const hb = $("hint-box");
-      if (hb.classList.contains("hidden")) { hb.innerHTML = `<strong>${t.hint}:</strong> ${render(r.hint, "q", false)}`; renderMath(hb); hb.classList.remove("hidden"); hintUsed = true; }
-      const lock = $("hint-lock"); if (lock) lock.remove();
-    } else if (!full) {
-      const lock = $("hint-lock"); if (lock) lock.textContent = t.hintLeft(Math.max(1, currentQuiz.hint_after - r.misses));
-    }
+    afterAttempt(r);
     if (full || r.attempts_left <= 0) { btn.remove(); setSolutionEnabled(false); }
     else { btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; setSolutionEnabled(true); }
@@ -1081,11 +1078,36 @@ async function phoneHandoff() {
   }, 2000);
 }
 
+// after every attempt: the hint button (after the first miss) and the official grading (after two
+// misses, or once solved). The server decides; the page only shows what it allows.
+function afterAttempt(r) {
+  const t = T[lang], z = $("hint-zone");
+  if (z && r.hint_unlocked && !$("ask-hint") && !$("hint-text")) {
+    z.innerHTML = `<button class="btn ghost" id="ask-hint">💡 ${t.askHint}</button> <span class="muted" style="font-size:13px">· ${t.hintCost}</span>`;
+    $("ask-hint").onclick = askHint;
+  }
+  const bb = $("barem-btn"), lock = $("barem-lock");
+  if (r.solution_unlocked) { bb.classList.remove("hidden"); if (lock) lock.remove(); }
+  else if (lock) lock.textContent = t.baremLocked(Math.max(1, 2 - (r.misses || 0)));
+}
+async function askHint() {
+  const t = T[lang], z = $("hint-zone"), b = $("ask-hint");
+  b.disabled = true;
+  try {
+    const r = await post("/api/quiz/hint", { quiz_id: currentQuiz.quiz_id });
+    if (r.error || !r.hint) throw new Error(r.error === "expired" ? t.expired : t.noHint);
+    hintUsed = true;
+    z.innerHTML = `<div class="hint" id="hint-text"><strong>${t.hint}:</strong> ${render(r.hint, "q", false)}</div>`;
+    renderMath(z);
+  } catch (e) { toast(e.message); b.disabled = false; }
+}
+
 async function showSolution() {
   const box = $("solution"), btn = $("barem-btn");
   btn.disabled = true; loading(box);
   try {
     const r = await post("/api/quiz/solution", { quiz_ref: currentQuiz.quiz_ref, quiz_id: currentQuiz.quiz_id });
+    if (r.error) throw new Error(r.error === "expired" ? T[lang].expired : T[lang].baremLocked(1));
     box.innerHTML = `<div style="margin-top:14px" class="body">${render(r.answer, "s")}</div>
       ${sourcesHtml(r.sources, "s")}${feedbackHtml("quiz")}`;
     renderMath(box); wireCitations(box); wireFeedback(box); btn.remove();

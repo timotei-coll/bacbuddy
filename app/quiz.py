@@ -181,7 +181,22 @@ _PAGES = {(p["file"], p["page"]): p for p in EXAM_PAGES}
 CROPS_DIR = Path(__file__).resolve().parent.parent / "index" / "crops"
 MAX_ATTEMPTS = 6            # full-solution attempts per problem
 MAX_RUNS = 20               # program runs per problem
-HINT_AFTER = 2              # the hint opens after this many attempts below the maximum
+HINT_AFTER = 1              # the (AI) hint can be asked for after the first wrong attempt
+SOLUTION_AFTER = 2          # the official barem opens after 2 wrong attempts, or once it is solved
+ANSWER_TRIES = {"grila": 2, "raspuns": 3}   # tries for a multiple-choice / final-answer item
+
+
+def _progress(quiz: dict) -> dict:
+    """What the student may open now, the same for every kind of item: the hint after the first
+    miss, the official barem after two misses (or no tries left) or once it is solved."""
+    left = quiz.get("limit", MAX_ATTEMPTS) - quiz["attempts"]
+    solved = bool(quiz.get("solved"))
+    return {"attempt": quiz["attempts"], "attempts_left": max(0, left), "misses": quiz["misses"],
+            "solved": solved, "hint_unlocked": quiz["misses"] >= HINT_AFTER and not quiz.get("solution_seen"),
+            "hint_used": bool(quiz.get("hint_used")),
+            "solution_unlocked": solved or quiz["misses"] >= SOLUTION_AFTER or left <= 0,
+            # after the official solution was opened, answers are still checked but give no points
+            "practice": bool(quiz.get("solution_seen"))}
 
 
 def _originals(problem_id: str) -> dict:
@@ -233,19 +248,19 @@ def new_quiz(subject=None, lang: str = "ro", seen=None) -> dict:
                          "best": 0, "ref": ref, "lang": lang,
                          # for the student's score history (shown as e.g. "Matematică, 2024, august · II.2.c")
                          "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
-                         "subject": item["subject"],
+                         "subject": item["subject"], "limit": MAX_ATTEMPTS if graded else ANSWER_TRIES["grila" if item.get("options") else "raspuns"],
                          "kind": "grila" if item.get("options") else ("redactare" if graded else "raspuns")})
     return {
         "quiz_id": quiz_id,
         "exercise_key": item["id"],
         "remaining": max(0, len(fresh) - 1),
         "problem": _shown(item, lang),
-        "hint": "" if graded else item["hint"][lang],
+        "hint": "",                       # asked for after the first wrong attempt (POST /api/quiz/hint)
         "checkable": bool(item["answer"]) and not graded,
         "graded": graded,
         # grila = pick an option; raspuns = final answer only; redactare = full solution, graded on steps
         "kind": "grila" if item.get("options") else ("redactare" if graded else "raspuns"),
-        "hint_after": HINT_AFTER if graded else 0,
+        "hint_after": HINT_AFTER,
         "max_points": grader.PROBLEMS[item["id"]]["points"] if graded else None,
         "originals": _originals(item["id"]) if graded else {},
         "source": _public_source(1, page),
@@ -265,7 +280,7 @@ def _new_program(item: dict, page: dict, lang: str, fresh: list) -> dict:
     # the tests stay in PROGRAMS (a big generated one is ~0.5 MB): the open problem keeps only the id
     quiz_id = _remember({"expected": "", "options": {}, "problem": _shown(item, lang), "problem_ro": item["problem"]["ro"],
                          "hint": item["hint"][lang], "problem_id": item["id"], "graded": False, "program": True,
-                         "attempts": 0, "misses": 0, "best": 0, "best_score": 0, "ref": ref, "lang": lang,
+                         "attempts": 0, "misses": 0, "best": 0, "best_score": 0, "ref": ref, "lang": lang, "limit": MAX_RUNS,
                          "label": f"{page['label'].replace('Subiect ', '')} · {item.get('item', '')}".strip(" ·"),
                          "subject": item["subject"], "kind": "program"})
     return {
@@ -313,16 +328,16 @@ def run_program(quiz_id: str, source: str) -> dict:
             if item.get("mode") == "function" and not result["compiled"]:
                 result["missing_func"] = "" if re.search(r"\b" + re.escape(item["func"]) + r"\s*\(", str(source)) else item["func"]
         full = result["passed"] == result["total"]
-        result["first_full"] = full and quiz["best"] < result["total"]
+        result["first_full"] = full and quiz["best"] < result["total"] and not quiz.get("solution_seen")
         quiz["best"] = max(quiz["best"], result["passed"])
+        quiz["last"] = str(source)[:3000]
         if result.get("rubric"):
             quiz["best_score"] = max(quiz.get("best_score", 0), result["rubric"]["score"])
         if not full:
             quiz["misses"] += 1
-        result.update(attempt=quiz["attempts"], attempts_left=MAX_RUNS - quiz["attempts"], misses=quiz["misses"],
-                      hint_unlocked=quiz["misses"] >= HINT_AFTER)
-        if result["hint_unlocked"]:
-            result["hint"] = quiz["hint"]
+        else:
+            quiz["solved"] = True
+        result.update(_progress(quiz))
     return result
 
 
@@ -367,15 +382,14 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
         if "error" in result:
             quiz["attempts"] -= 1
             return result
-        first_full = result["score"] == result["max"] and quiz["best"] < result["max"]
+        first_full = result["score"] == result["max"] and quiz["best"] < result["max"] and not quiz.get("solution_seen")
         quiz["best"] = max(quiz["best"], result["score"])
+        quiz["last"] = str(solution)[:3000]
         if result["score"] < result["max"]:
             quiz["misses"] += 1
-        result.update(attempt=quiz["attempts"], attempts_left=MAX_ATTEMPTS - quiz["attempts"],
-                      first_full=first_full, hint_unlocked=quiz["misses"] >= HINT_AFTER,
-                      misses=quiz["misses"])
-        if result["hint_unlocked"]:
-            result["hint"] = quiz["hint"]
+        else:
+            quiz["solved"] = True
+        result.update(_progress(quiz), first_full=first_full)
     # The barem text of missed steps holds the answer: it is only shown at the end (full marks or
     # no attempts left). Before that the student gets the step number, the comment and what to do.
     result["revealed"] = result["score"] == result["max"] or result["attempts_left"] <= 0
@@ -448,11 +462,31 @@ def check_answer(quiz_id: str, student: str) -> dict:
         quiz = _store.get(quiz_id)
         if quiz is None:
             return {"error": "expired"}
-        if quiz["answered"]:
-            return {"error": "already_answered"}
         if not quiz["expected"]:
             return {"error": "not_checkable"}
-        quiz["answered"] = True
+        if quiz.get("solved") or quiz["attempts"] >= quiz.get("limit", 3):
+            return {"error": "already_answered"}
+        quiz["attempts"] += 1
+        quiz["last"] = str(student or "")[:1000]
+    try:
+        result = _check_answer(quiz, student)
+    except llm.LLMError:
+        with _store_lock:
+            quiz["attempts"] -= 1       # the AI failed, not the student: the try doesn't count
+        raise
+    with _store_lock:
+        if result["correct"]:
+            quiz["solved"] = True
+        else:
+            quiz["misses"] += 1
+        result.update(_progress(quiz))
+        # the official answer is shown only at the end (solved or no tries left), else it is given away
+        if not (result["solved"] or result["attempts_left"] <= 0):
+            result["expected"] = ""
+    return result
+
+
+def _check_answer(quiz: dict, student: str) -> dict:
     expected, lang = quiz["expected"], quiz["lang"]
     if quiz.get("check"):           # checked exactly: the algorithm is run on the values / compared value by value
         res = info_ii.check(quiz["check"], str(student or "")[:300], lang)
@@ -495,8 +529,6 @@ def check_answer(quiz_id: str, student: str) -> dict:
         correct = data.get("correct") is True
         explanation = str(data.get("explanation", ""))[:300]
     except (llm.LLMError, ValueError):
-        with _store_lock:
-            quiz["answered"] = False      # let the student try again
         raise llm.LLMError("check failed")
     return {"correct": correct, "expected": shown, "method": "ai", "explanation": explanation}
 
@@ -623,6 +655,74 @@ def _program_solution(quiz: dict, ref: dict, lang: str) -> dict:
     return {"answer": answer, "sources": [_public_source(1, page)] if page else [], "found": True}
 
 
+HINT_PROMPT = """A student is practising this item from the Romanian Baccalaureate exam and got it wrong.
+
+ITEM ({item}):
+{problem}
+
+WHAT THE OFFICIAL GRADING SCHEME (BAREM) EXPECTS — for you only, never copy it to the student:
+{barem}
+
+THE STUDENT'S LAST ATTEMPT:
+{attempt}
+
+Write ONE hint in {language}, at most 3 short sentences: point at the first thing that is wrong or missing in the attempt, or at the idea that unlocks the item, so the student can fix it alone. Never give the final answer, the values asked, the official steps or any finished code / pseudocode. No greeting, no thinking aloud. Write math in LaTeX between $...$."""
+
+
+def _hint_context(quiz: dict) -> str:
+    """What the barem says about the item, for the hint: the official steps, the rubric lines and
+    the solution idea, or the official answer with its barem page; else only the item itself."""
+    pid = quiz.get("problem_id", "")
+    steps = grader.PROBLEMS.get(pid, {}).get("steps")
+    if steps:
+        return "\n".join(f"- {st['ro']} ({st['points']}p)" for st in steps)
+    item = PROGRAMS.get(pid)
+    if item:
+        lines = [f"- {r[1]} ({r[2]}p)" for r in item.get("rubric", [])]
+        if item.get("idea"):
+            lines.append("Official idea: " + item["idea"]["en"])
+        if item.get("solution"):
+            lines.append("A correct solution (do not show it):\n" + item["solution"][:2500])
+        return "\n".join(lines) or "(no barem lines)"
+    parts = []
+    if quiz.get("expected"):
+        parts.append(f"Official answer: {quiz['expected']}")
+    page = _barem_page(quiz.get("ref", {}))
+    if page:
+        parts.append("Barem page text:\n" + page["text"][:2500])
+    if quiz.get("hint"):
+        parts.append("A hint written by the authors: " + quiz["hint"])
+    return "\n\n".join(parts) or "(this item has no barem: use your own knowledge)"
+
+
+def hint(quiz_id: str) -> dict:
+    """An AI hint on the student's last attempt, from the barem when the item has one. It opens
+    after the first wrong attempt and lowers the points of the item (hint_used)."""
+    with _store_lock:
+        quiz = _store.get(quiz_id)
+        if quiz is None:
+            return {"error": "expired"}
+        if not _progress(quiz)["hint_unlocked"]:
+            return {"error": "locked"}
+        if quiz.get("ai_hint"):
+            return {"hint": quiz["ai_hint"]}
+    lang = quiz["lang"]
+    try:
+        text = llm.chat([{"role": "user", "content": HINT_PROMPT.format(
+            item=quiz.get("ref", {}).get("item", ""), problem=quiz.get("problem_ro", quiz["problem"])[:2500],
+            barem=_hint_context(quiz)[:5000], attempt=(quiz.get("last") or "(empty)")[:3000],
+            language="English" if lang == "en" else "Romanian")}], temperature=0.2, max_tokens=300).strip()
+    except llm.LLMError:
+        text = ""
+    text = text or quiz.get("hint", "")          # the AI did not answer: the hint written by the authors
+    if not text:
+        return {"error": "no_hint"}
+    with _store_lock:
+        quiz["ai_hint"] = text
+        quiz["hint_used"] = True
+    return {"hint": text}
+
+
 def _checked_solution(quiz: dict, ref: dict, lang: str) -> dict:
     """II.1.b / II.2 / II.3 with a final answer: the official answer and how to get there, from our data (instant)."""
     t = SOLUTION_TEXT[lang]
@@ -656,7 +756,13 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
     lang = "en" if lang == "en" else "ro"
     with _store_lock:
         quiz = _store.get(quiz_id) if quiz_id else None
+    if not quiz:                  # only an open problem has an official solution to show
+        return {"error": "expired"}
     if quiz:                      # trust the server's copy over what the page sent
+        if not _progress(quiz)["solution_unlocked"]:
+            return {"error": "locked"}
+        with _store_lock:
+            quiz["solution_seen"] = True
         ref = quiz["ref"]
         if quiz.get("program") and quiz.get("problem_id") in PROGRAMS:
             return _program_solution(quiz, ref, lang)
