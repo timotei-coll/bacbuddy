@@ -53,9 +53,12 @@ async function syncNow() {
     const ids = new Set((s.inbox || []).map(x => x.id)), local = ibLoad(), fresh = local.filter(x => !ids.has(x.id));
     const readHere = new Set(local.filter(x => x.read).map(x => x.id));
     (s.inbox || []).forEach(x => { if (readHere.has(x.id)) x.read = true; });
-    store("bb_inbox", JSON.stringify(fresh.concat(s.inbox || []).sort((a, b) => b.ts - a.ts).slice(0, IB_MAX)));
+    store("bb_inbox", JSON.stringify(ibDedupe(fresh.concat(s.inbox || [])).slice(0, IB_MAX)));
     let now = {}; try { now = JSON.parse(store("bb_inbox_meta") || "{}"); } catch (e) {}
-    store("bb_inbox_meta", JSON.stringify({ ...now, ...(s.meta || {}) }));
+    const m = { ...now, ...(s.meta || {}) };
+    for (const k of ["records", "days", "bacSent", "sessions"])          // lists: what was added here meanwhile stays
+      if (Array.isArray(now[k])) m[k] = [...new Set([...(s.meta?.[k] || []), ...now[k]].map(String))];
+    store("bb_inbox_meta", JSON.stringify(m));
     if (fresh.length) syncSoon();
     if (s.bac && s.bac_ts > +(store("bb_bac_ts") || 0)) { store("bb_bac_date", s.bac); store("bb_bac_ts", String(s.bac_ts)); }
     if (beltIndex(score.points) !== before || d) renderScore();

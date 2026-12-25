@@ -72,7 +72,17 @@ def merge(token: str, body: dict) -> dict:
             mine[x["id"]]["read"] = bool(mine[x["id"]].get("read") or x.get("read"))
         elif not (x.get("key") and any(y.get("key") == x["key"] for y in mine.values())):
             mine[x["id"]] = x
-    s["inbox"] = sorted(mine.values(), key=lambda x: -float(x.get("ts") or 0))[:INBOX_MAX]
+    # the same letter twice (same key, or the same title and text): the oldest stays, read if any copy was
+    one = {}
+    for x in sorted(mine.values(), key=lambda x: float(x.get("ts") or 0)):
+        ks = [k for k in (x.get("key"), f'{x.get("kind")}|{x.get("title")}|{x.get("body")}') if k]
+        k = next((k for k in ks if k in one), None)
+        if k:
+            one[k]["read"] = bool(one[k].get("read") or x.get("read"))
+        else:
+            for k in ks:
+                one[k] = x
+    s["inbox"] = sorted({id(x): x for x in one.values()}.values(), key=lambda x: -float(x.get("ts") or 0))[:INBOX_MAX]
     # the inbox's own memory: lists are joined, the repetition stages take the furthest, times the latest
     m, n = s["meta"], body.get("meta") if isinstance(body.get("meta"), dict) else {}
     for k in ("records", "days", "bacSent", "sessions"):

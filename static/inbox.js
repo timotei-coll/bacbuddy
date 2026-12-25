@@ -78,7 +78,17 @@ const IB = {
 const ibT = () => IB[lang] || IB.ro;
 const IB_MAX = 40, BAC_MARKS = [365, 200, 100, 60, 30, 14, 7, 3, 1];
 
-function ibLoad() { try { return JSON.parse(store("bb_inbox") || "[]"); } catch (e) { return []; } }
+// the same letter twice (same key, or the same title and text): one stays, read if any copy was read
+function ibDedupe(list) {
+  const seen = new Map(), out = [];
+  for (const x of [...list].sort((a, b) => a.ts - b.ts)) {
+    const ks = [x.key, `${x.kind}|${x.title}|${x.body}`].filter(Boolean), k = ks.find(k => seen.has(k));
+    if (k) { if (x.read) seen.get(k).read = true; continue; }
+    ks.forEach(k => seen.set(k, x)); out.push(x);
+  }
+  return out.sort((a, b) => b.ts - a.ts);
+}
+function ibLoad() { try { return ibDedupe(JSON.parse(store("bb_inbox") || "[]")); } catch (e) { return []; } }
 function ibSave(list) { store("bb_inbox", JSON.stringify(list.slice(0, IB_MAX))); if (typeof syncSoon === "function") syncSoon(); }
 function ibMeta(patch) {
   let m = {}; try { m = JSON.parse(store("bb_inbox_meta") || "{}"); } catch (e) {}
@@ -249,11 +259,11 @@ function ibBacAsk(force) {
 function ibCountdown() {
   const v = store("bb_bac_date"); if (!v) return;
   const days = Math.ceil((new Date(v + "T08:00") - new Date()) / 86400000); if (days < 1) return;
-  const sent = ibMeta().bacSent || [], mark = BAC_MARKS.filter(m => days <= m).pop();
-  if (mark === undefined || sent.includes(mark)) return;
-  ibMeta({ bacSent: sent.concat(mark) });
+  const sent = (ibMeta().bacSent || []).map(String), mark = BAC_MARKS.filter(m => days <= m).pop();
+  if (mark === undefined || sent.includes(String(mark))) return;     // the server keeps them as text
+  ibMeta({ bacSent: sent.concat(String(mark)) });
   const t = ibT();
-  inboxAdd({ kind: "bac", title: t.bacT(days), body: t.bacB(days), act: { type: "quiz" } });
+  inboxAdd({ kind: "bac", key: `bac-${v}-${mark}`, title: t.bacT(days), body: t.bacB(days), act: { type: "quiz" } });
 }
 function ibDaysInRow() {
   const m = ibMeta(), days = new Set(m.days || []), today = ibDay();
