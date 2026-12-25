@@ -227,6 +227,7 @@ function profMini(on) {
 
 // ---------- coming in: the site sinks away, the crown falls from the sky, the rings slam together, boom ----------
 function profTurn(on) {
+  setTimeout(simTabSync, 0);               // the mock exam tab exists only in this mode
   if (!on) { profLeave(); return; }
   prof.mini = false; document.body.classList.remove("pmini-on");
   requestAnimationFrame(() => { profLayout(); profStart(); profProps(); });

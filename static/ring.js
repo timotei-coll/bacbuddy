@@ -1,4 +1,5 @@
-// The 3D ring of mode cards under the video (Întreabă / Quiz / Simulare / Profesor).
+// The 3D ring of mode cards under the video (Întreabă / Quiz / Profesor). The mock exam
+// (Simulare) lives only in the Profesor mode now, the future paid "pro" part of the site.
 // One click on any card turns it to the front and opens that mode. Arrows, the mouse wheel
 // or a swipe only turn the ring; Enter opens the card in front. The old tab buttons stay
 // (hidden) and do the real work, so the simulation lock and everything else keep working.
@@ -9,7 +10,6 @@
   const MODES = [
     { key: "ask",  img: "intreaba", label: () => document.getElementById("tab-ask").textContent },
     { key: "quiz", img: "quiz",     label: () => document.getElementById("tab-quiz").textContent },
-    { key: "sim",  img: "simulare", label: () => document.getElementById("tab-sim").textContent },
     { key: "prof", img: "profesor", label: () => document.getElementById("tutor-btn-label").textContent },
   ];
   const N = MODES.length;

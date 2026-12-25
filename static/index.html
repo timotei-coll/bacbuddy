@@ -759,10 +759,11 @@
 
 <script src="/static/sim.js?v=7"></script>
 <script src="/static/tutor.js?v=7"></script>
-<script src="/static/prof.js?v=13"></script>
+<script src="/static/prof.js?v=14"></script>
 <script src="/static/history.js?v=1"></script>
 <script src="/static/hero.js?v=3"></script>
-<script src="/static/ring.js?v=4"></script>
+<script src="/static/ring.js?v=5"></script>
+<script src="/static/sheet.js?v=1"></script>
 <script>
 const T = {
   ro: {
@@ -1860,13 +1861,23 @@ function applyLang() {
 }
 $("lang-ro").onclick = () => { lang = "ro"; store("bb_lang", lang); applyLang(); };
 $("lang-en").onclick = () => { lang = "en"; store("bb_lang", lang); applyLang(); };
+// The mock exam belongs to the Profesor mode (later the paid "pro" mode). Outside it the tab is
+// gone, except while a mock exam started there is still running (it can be finished).
+function simAllowed() { return document.body.classList.contains("prof") || (typeof simRunning === "function" && simRunning()); }
+function simTabSync() {
+  const ok = simAllowed();
+  $("tab-sim").classList.toggle("hidden", !ok);
+  if (!ok && !$("view-sim").classList.contains("hidden")) showTab("quiz");
+}
 function showTab(name) {
   // during an exam simulation the other tabs wait (no help, like the exam)
   if (name !== "sim" && typeof simRunning === "function" && simRunning()) { toast(ST[lang].locked); name = "sim"; }
+  if (name === "sim" && !simAllowed()) name = "quiz";
   for (const n of ["ask", "quiz", "sim"]) {
     $("tab-" + n).classList.toggle("on", name === n); $("view-" + n).classList.toggle("hidden", name !== n);
   }
   if (name === "sim" && !sim && !$("sim-out").innerHTML.trim()) simShowStart();
+  $("tab-sim").classList.toggle("hidden", !simAllowed());
 }
 $("tab-ask").onclick = () => showTab("ask");
 $("tab-quiz").onclick = () => showTab("quiz");
@@ -1899,6 +1910,7 @@ $("progress-back").onclick = (e) => { if (e.target.id === "progress-back") close
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProgress(); });
 $("delete-data").onclick = deleteMyData;
 applyLang();
+simTabSync();
 simResume();
 tutorInit();
 </script>
