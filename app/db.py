@@ -38,6 +38,8 @@ def _connect():
     if "chapter" not in cols:          # added for the progress panel (older rows have none)
         conn.execute("ALTER TABLE history ADD COLUMN chapter TEXT DEFAULT ''")
         conn.execute("ALTER TABLE history ADD COLUMN hint INTEGER DEFAULT 0")
+    if "item" not in cols:             # the official item, so the history can open it again
+        conn.execute("ALTER TABLE history ADD COLUMN item TEXT DEFAULT ''")
     return conn
 
 
@@ -54,20 +56,20 @@ def owner_of(token) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def save_score(owner, quiz_id, label, subject, kind, score, max_points, steps, attempts, chapter="", hint=False):
+def save_score(owner, quiz_id, label, subject, kind, score, max_points, steps, attempts, chapter="", hint=False, item=""):
     if not owner:
         return
     now = time.time()
     with _lock:
         _conn.execute(
-            """INSERT INTO history (owner, quiz_id, ts_first, ts_last, label, subject, kind, score, max, steps, attempts, chapter, hint)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """INSERT INTO history (owner, quiz_id, ts_first, ts_last, label, subject, kind, score, max, steps, attempts, chapter, hint, item)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(owner, quiz_id) DO UPDATE SET ts_last=excluded.ts_last,
                    score=MAX(history.score, excluded.score),
                    steps=CASE WHEN excluded.score >= history.score THEN excluded.steps ELSE history.steps END,
                    attempts=excluded.attempts, hint=MAX(history.hint, excluded.hint)""",
             (owner, quiz_id[:64], now, now, label[:120], subject[:20], kind[:12], int(score),
-             int(max_points), json.dumps(steps)[:400], int(attempts), str(chapter)[:24], int(bool(hint))))
+             int(max_points), json.dumps(steps)[:400], int(attempts), str(chapter)[:24], int(bool(hint)), str(item)[:24]))
         _conn.commit()
 
 
@@ -76,10 +78,10 @@ def history(owner) -> list:
         return []
     with _lock:
         rows = _conn.execute(
-            "SELECT ts_last, label, subject, kind, score, max, steps, attempts FROM history "
+            "SELECT ts_last, label, subject, kind, score, max, steps, attempts, chapter, item FROM history "
             "WHERE owner=? ORDER BY ts_last DESC LIMIT ?", (owner, HISTORY_SHOWN)).fetchall()
     return [{"ts": r[0], "label": r[1], "subject": r[2], "kind": r[3], "score": r[4], "max": r[5],
-             "steps": json.loads(r[6] or "[]"), "attempts": r[7]} for r in rows]
+             "steps": json.loads(r[6] or "[]"), "attempts": r[7], "chapter": r[8] or "", "item": r[9] or ""} for r in rows]
 
 
 def save_sim(owner, sim_id, subject, part, points, max_points, nota):

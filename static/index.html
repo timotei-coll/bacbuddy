@@ -568,6 +568,73 @@
 .linkbtn { background: none; border: 0; color: var(--muted, #9aa4c0); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 2px; }
 .linkbtn:hover { color: inherit; text-decoration: underline; }
 #filters.hidden { display: none !important; }
+  /* ---------- the history: a tunnel in time (history.js) ---------- */
+  #htun { position: fixed; inset: 0; z-index: 70; color: #f3ebdf; overflow: hidden;
+          background: radial-gradient(ellipse at 50% 55%, #123528 0%, #0b2219 38%, #030a07 100%); animation: ht-in .5s ease both; }
+  #htun.hidden { display: none; }
+  @keyframes ht-in { from { opacity: 0; } to { opacity: 1; } }
+  #htun-c { position: absolute; inset: 0; pointer-events: none; }
+  .ht-head { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start;
+             padding: 22px 28px; z-index: 5; pointer-events: none; }
+  .ht-head h2 { margin: 0; font-size: 26px; letter-spacing: .02em; color: #ecce80; }
+  .ht-sum { margin: 4px 0 0; font-size: 13px; color: rgba(243,235,223,.65); max-width: 560px; }
+  .ht-x { pointer-events: auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(236,206,128,.45);
+          background: rgba(11,34,25,.6); color: #ecce80; font-size: 17px; cursor: pointer; }
+  .ht-x:hover { background: rgba(236,206,128,.16); }
+  .ht-stage { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 52%; touch-action: none; cursor: grab; }
+  .ht-stage:active { cursor: grabbing; }
+  .ht-world { position: absolute; left: 50%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; }
+  .ht-wait, .ht-empty { position: absolute; transform: translate(-50%,-50%); text-align: center; width: min(420px, 84vw); }
+  .ht-empty p { font-size: 17px; line-height: 1.5; color: rgba(243,235,223,.85); }
+  .hcard { position: absolute; left: 0; top: 0; width: min(330px, 76vw); height: 400px; will-change: transform, opacity;
+           transform-style: preserve-3d; cursor: pointer; }
+  .hc-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .hcard.flip .hc-in { transform: rotateY(180deg); }
+  .hc-f, .hc-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px;
+                 padding: 22px 22px 20px 34px; color: #1f3a2e; display: flex; flex-direction: column;
+                 background: linear-gradient(90deg, transparent 22px, rgba(192,57,43,.45) 22px, rgba(192,57,43,.45) 23.5px, transparent 23.5px),
+                             repeating-linear-gradient(0deg, transparent 0 27px, rgba(31,58,46,.07) 27px 28px), #f6efe2;
+                 box-shadow: 0 0 0 2px var(--hc), 0 22px 60px rgba(0,0,0,.55); }
+  .hc-b { transform: rotateY(180deg); }
+  .hcard.full { --hc: #e7c873; } .hcard.mid { --hc: #e09a3e; } .hcard.zero { --hc: #c0392b; }
+  .hcard.front .hc-f, .hcard.front .hc-b { box-shadow: 0 0 0 2px var(--hc), 0 0 46px color-mix(in srgb, var(--hc) 45%, transparent), 0 26px 70px rgba(0,0,0,.6); }
+  .hc-top { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #6a776d; text-transform: uppercase; letter-spacing: .05em; }
+  .hc-top span:last-child { font-weight: 800; color: #1f3a2e; }
+  .hcard h3 { margin: 26px 0 6px; font-size: 30px; line-height: 1.1; }
+  .hc-kind { font-size: 13px; color: #6a776d; }
+  .hc-score { flex: 1; display: grid; place-items: center; }
+  .hc-score span { display: inline-block; padding: 14px 22px; border: 3px solid #c0392b; border-radius: 50%; color: #c0392b;
+                   font: italic 800 38px/1 var(--font, Inter), Georgia, serif; transform: rotate(-7deg); }
+  .hcard.full .hc-score span { color: #2e8b57; border-color: #2e8b57; }
+  .hc-date { font-size: 13px; color: #6a776d; text-align: right; }
+  .hc-b h4 { margin: 4px 0 12px; font-size: 16px; }
+  .hc-steps { display: grid; gap: 8px; overflow-y: auto; }
+  .hc-step { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
+  .hc-dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .hc-dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #c0392b; }
+  .hc-dots i.on { background: #2e8b57; border-color: #2e8b57; }
+  .hc-big { font: 800 54px/1 var(--font, Inter), Georgia, serif; margin: 18px 0 10px; }
+  .hc-big small { font-size: 16px; font-weight: 600; color: #6a776d; }
+  .hc-big.ok { color: #2e8b57; } .hc-big.no { color: #c0392b; }
+  .hc-bar { height: 8px; border-radius: 99px; background: rgba(31,58,46,.12); overflow: hidden; }
+  .hc-bar i { display: block; height: 100%; background: var(--hc); }
+  .hc-acts { margin-top: auto; display: grid; gap: 8px; padding-top: 14px; }
+  .ht-time { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); display: grid; gap: 4px; z-index: 5; pointer-events: none; }
+  .ht-day { font: 800 64px/1 var(--font, Inter), Georgia, serif; color: #ecce80; }
+  .ht-mon { font-size: 14px; text-transform: capitalize; color: rgba(243,235,223,.75); }
+  .ht-rail { width: 3px; height: 150px; margin: 14px 0 8px; border-radius: 3px; background: rgba(243,235,223,.15); overflow: hidden; }
+  .ht-rail i { display: block; width: 100%; background: #ecce80; }
+  .ht-n { font-size: 12px; color: rgba(243,235,223,.55); }
+  .ht-help { position: absolute; bottom: 18px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px;
+             color: rgba(243,235,223,.5); pointer-events: none; z-index: 5; }
+  @media (max-width: 760px) {
+    .ht-head { padding: 16px; } .ht-head h2 { font-size: 21px; } .ht-sum { font-size: 12px; max-width: 74vw; }
+    .hcard { height: 360px; } .hcard h3 { font-size: 25px; }
+    .ht-time { left: 16px; right: 16px; top: auto; bottom: 46px; transform: none; display: flex; align-items: baseline; gap: 8px; }
+    .ht-day { font-size: 30px; } .ht-rail { display: none; } .ht-n { margin-left: auto; }
+    .ht-help { font-size: 11px; padding: 0 12px; bottom: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #htun { animation: none; } .hc-in { transition: none; } }
 </style>
 </head>
 <body>
@@ -584,7 +651,9 @@
     </div>
     <div class="top-right">
       <button class="pbtn tbtn" id="tutor-btn" type="button"><span id="tutor-btn-label"></span><i id="tutor-dot" class="tdot hidden"></i></button>
-      <button class="pbtn" id="progress-btn" type="button" data-i18n="progressBtn"></button>
+      <button class="pbtn hist-btn" id="hist-btn" type="button"></button>
+      <!-- Progress opens only from the Profesor mode (its "Progres" node) -->
+      <button class="pbtn hidden" id="progress-btn" type="button" data-i18n="progressBtn"></button>
       <div class="lang" role="group" aria-label="Language">
         <button id="lang-ro">RO</button><button id="lang-en">EN</button>
       </div>
@@ -690,7 +759,8 @@
 
 <script src="/static/sim.js?v=7"></script>
 <script src="/static/tutor.js?v=7"></script>
-<script src="/static/prof.js?v=12"></script>
+<script src="/static/prof.js?v=13"></script>
+<script src="/static/history.js?v=1"></script>
 <script src="/static/hero.js?v=3"></script>
 <script src="/static/ring.js?v=4"></script>
 <script>
@@ -753,7 +823,7 @@ const T = {
     boardLabel: "Tabla cu rezolvarea", addLine: "+ Rând nou", textMode: "Scrie cuvinte pe rândul ăsta", delLine: "Șterge rândul",
     linePh: "Scrie aici un rând din rezolvare…",
     boardTip: "Sfat: / face fracție · sqrt → √ · pi → π · ^ putere · _ indice · <=> → ⇔ · Enter = rând nou · Aa = cuvinte",
-    progressBtn: "📊 Progres și istoric", progressTitle: "📊 Progresul meu",
+    progressBtn: "📊 Progres", progressTitle: "📊 Progresul meu",
     pTotal: "exerciții încercate", pAvg: "media punctajelor", pSolved: "rezolvate complet",
     pWeakest: "Cel mai slab capitol", pStrongest: "Cel mai bun capitol", pWeak: "slab",
     pMeta: (n, s, h) => `${n} ${n === 1 ? "exercițiu" : "exerciții"} · ${s} ${s === 1 ? "rezolvat" : "rezolvate"} complet${h ? ` · ${h} cu indiciu` : ""}`,
@@ -843,7 +913,7 @@ const T = {
     boardLabel: "Solution board", addLine: "+ New line", textMode: "Write words on this line", delLine: "Delete line",
     linePh: "Write one line of your solution here…",
     boardTip: "Tip: / makes a fraction · sqrt → √ · pi → π · ^ power · _ index · <=> → ⇔ · Enter = new line · Aa = words",
-    progressBtn: "📊 Progress & history", progressTitle: "📊 My progress",
+    progressBtn: "📊 Progress", progressTitle: "📊 My progress",
     pTotal: "exercises tried", pAvg: "average score", pSolved: "fully solved",
     pWeakest: "Weakest chapter", pStrongest: "Strongest chapter", pWeak: "weak",
     pMeta: (n, s, h) => `${n} ${n === 1 ? "exercise" : "exercises"} · ${s} fully solved${h ? ` · ${h} with a hint` : ""}`,
@@ -1270,7 +1340,7 @@ async function newQuiz(opts = {}) {
   try {
     let seen = []; try { seen = JSON.parse(store("bb_seen") || "[]"); } catch (e) {}
     // opts.given: an exercise made by the tutor; opts.chapter: an official one from that chapter
-    const r = opts.given || await post("/api/quiz", { subject: $("quiz-subject").value, seen: seen.slice(-250), chapter: opts.chapter || "" });
+    const r = opts.given || await post("/api/quiz", { subject: $("quiz-subject").value, seen: seen.slice(-250), chapter: opts.chapter || "", item_id: opts.item || "" });
     if (r.error) throw new Error(T[lang].errGeneric);
     currentQuiz = r;
     if (r.exercise_key) {   // remember it; when every exercise was seen, start a new round
@@ -1725,7 +1795,7 @@ async function openProgress() {
   try {
     const r = await post("/api/progress", { token, lang });
     if (r.error) throw new Error(t.errGeneric);
-    if (!r.total) { box.innerHTML = `<p class="pnote" style="margin-top:14px">${t.pEmpty}</p><div id="history-out"></div>`; loadHistory(); return; }
+    if (!r.total) { box.innerHTML = `<p class="pnote" style="margin-top:14px">${t.pEmpty}</p>`; return; }
     const pct = (x) => Math.round(x * 100) + "%";
     const chapter = (c) => {
       const cls = c.weak ? "weak" : c.avg < 0.8 ? "mid" : "";
@@ -1743,9 +1813,7 @@ async function openProgress() {
         ${r.strongest && r.strongest !== r.weakest ? `<br>💪 ${t.pStrongest}: <strong style="color:var(--text)">${esc(r.strongest)}</strong>` : ""}</p>` : ""}
       ${simListHtml(r.sims, t)}
       ${subs.map(s => `<h3 class="psub">${t.pSubjects[s]}</h3>${r.subjects[s].map(chapter).join("")}`).join("")}
-      <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>
-      <div id="history-out"></div>`;
-    loadHistory();
+      <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>`;
   } catch (e) { showError(box, e.message); }
 }
 
@@ -1760,28 +1828,7 @@ function simListHtml(sims, t) {
   }).join("")}`;
 }
 
-// ---------- score history + delete my data ----------
-// the score history now lives at the bottom of the Progress panel
-async function loadHistory() {
-  const box = $("history-out"), t = T[lang]; if (!box) return;
-  box.innerHTML = `<p class="muted"><span class="spinner"></span></p>`;
-  try {
-    const r = await post("/api/history", { token });
-    const items = r.items || [];
-    if (!items.length) { box.innerHTML = `<p class="muted" style="margin-top:12px">${t.historyEmpty}</p>`; return; }
-    const got = items.reduce((a, x) => a + x.score, 0), max = items.reduce((a, x) => a + x.max, 0);
-    const date = (ts) => new Date(ts * 1000).toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "short" });
-    box.innerHTML = `<h3 style="margin:16px 0 2px;font-size:15px">${t.historyTitle}</h3>
-      <p class="muted" style="margin:0 0 8px">${t.historySummary(items.length, max ? Math.round(100 * got / max) : 0)} · ${t.historyNote}</p>
-      <div class="hist">${items.map(x => {
-        const cls = x.score === x.max ? "full" : x.score > 0 ? "mid" : "zero";
-        return `<div class="hrow"><span class="hdate">${esc(date(x.ts))}</span>
-          <span class="hlabel">${esc(srcLabel(x.label))} <span class="muted">· ${esc((t.kindShort || {})[x.kind] || x.kind)}${x.kind === "redactare" || x.kind === "program" ? " · " + t.attemptsN(x.attempts) : ""}</span></span>
-          <span class="hscore ${cls}">${x.kind === "redactare" ? `${x.score}/${x.max}p` : x.kind === "program" ? `${x.score}/${x.max}p` : (x.score ? "✅" : "❌")}</span></div>`;
-      }).join("")}</div>`;
-  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
-}
-
+// ---------- delete my data (the score history itself is the time tunnel in history.js) ----------
 async function deleteMyData(e) {
   if (e) e.preventDefault();
   const t = T[lang];
@@ -1800,6 +1847,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t[el.dataset.i18nPh]);
   $("lang-ro").classList.toggle("on", lang === "ro"); $("lang-en").classList.toggle("on", lang === "en");
+  if (typeof histInit === "function") histInit();
   $("examples").innerHTML = t.examples.map(x => `<button class="chip">${esc(x)}</button>`).join("");
   $("examples").querySelectorAll(".chip").forEach(c => c.onclick = () => ask(c.textContent));
   $("tab-sim").textContent = ST[lang].tab;

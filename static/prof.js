@@ -191,7 +191,7 @@ function profNode(k) {
   if (k === "plan") { tutorAction({ type: "plan" }); return; }
   if (k === "diag") { tutorAction({ type: "diag", subject }); return; }
   profMini(true);
-  if (k === "prog") { $("progress-btn").click(); return; }
+  if (k === "prog") { openProgress(); return; }
   showTab(k);
   setTimeout(() => $("view-" + k)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
 }

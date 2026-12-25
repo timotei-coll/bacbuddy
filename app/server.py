@@ -133,7 +133,8 @@ async def quiz(request):
         seen = [str(x)[:16] for x in body.get("seen", [])][:300] if isinstance(body.get("seen"), list) else []
         chapter = str(body.get("chapter", ""))[:20]
         chapter = chapter if chapter in chapters.NAMES else ""
-        result = await run_in_threadpool(quizzes.new_quiz, subject, lang, seen, "", chapter)
+        item_id = str(body.get("item_id", ""))[:24]   # "Reia" in the history: an official item (unknown ids are ignored)
+        result = await run_in_threadpool(quizzes.new_quiz, subject, lang, seen, item_id, chapter)
     except LLMError as exc:
         return _ai_error(exc)
     db.log_event("quiz", client, country, lang, subject, "error" not in result)
@@ -224,7 +225,7 @@ def _save_history(body, quiz_id, score, max_points, steps):
     info = quizzes.history_info(quiz_id) if owner else None
     if info:
         db.save_score(owner, quiz_id, info["label"], info["subject"], info["kind"],
-                      score, max_points, steps, info["attempts"], info["chapter"], info["hint"])
+                      score, max_points, steps, info["attempts"], info["chapter"], info["hint"], info["item"])
 
 
 async def history(request):

@@ -415,7 +415,9 @@ def history_info(quiz_id: str):
             return None
         return {"label": quiz.get("label", ""), "subject": quiz.get("subject", ""),
                 "kind": quiz.get("kind", ""), "attempts": quiz.get("attempts", 0) or 1,
-                "chapter": quiz.get("chapter", ""), "hint": bool(quiz.get("hint_used"))}
+                "chapter": quiz.get("chapter", ""), "hint": bool(quiz.get("hint_used")),
+                # an official item can be opened again from the history (a tutor-made one cannot)
+                "item": quiz.get("problem_id", "") if not quiz.get("generated") else ""}
 
 
 def problem_of(quiz_id: str):
