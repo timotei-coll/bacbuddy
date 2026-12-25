@@ -239,6 +239,17 @@ def _page_for(item: dict) -> dict:
             "label": f"Subiect {name}, {year}, {session.replace('_', ' ')}"}
 
 
+_SESSIONS = None
+
+
+def session_labels() -> list:
+    """Every exam session with problems on the site, as its label ("Subiect Matematică, 2024, august")."""
+    global _SESSIONS
+    if _SESSIONS is None:
+        _SESSIONS = sorted({_page_for(b)["label"] for b in BANK})
+    return _SESSIONS
+
+
 def chapter_of(item: dict) -> str:
     return chapters.of(item["subject"], item.get("item", ""), item["problem"]["ro"])
 

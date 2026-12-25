@@ -10,6 +10,7 @@ Semantic-search embeddings live in app/embeddings.py and run locally by default.
 """
 import os
 import re
+import threading
 import sys
 
 import requests
@@ -53,6 +54,14 @@ def list_models() -> list:
     return [m.get("id") for m in data if m.get("id")]
 
 
+_usage = threading.local()          # the token usage of this thread's last call (see last_usage)
+
+
+def last_usage() -> dict:
+    """{"prompt_tokens", "completion_tokens", "cost"?} of the last chat() in this thread."""
+    return getattr(_usage, "value", None) or {}
+
+
 def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "", think: str = "") -> str:
     """messages may hold images too (OpenAI format: content = [{"type": "image_url", ...}]).
     think = "low" / "medium": let a reasoning model think first (some models require it)."""
@@ -80,7 +89,9 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
     if r.status_code != 200:
         raise LLMError(f"Eroare AI {r.status_code}: {r.text[:300]}")
     try:
-        content = r.json()["choices"][0]["message"]["content"] or ""
+        data = r.json()
+        _usage.value = data.get("usage") or {}
+        content = data["choices"][0]["message"]["content"] or ""
     except (KeyError, IndexError, ValueError) as exc:
         raise LLMError(f"Răspuns neașteptat de la AI: {r.text[:300]}") from exc
     # Some reasoning models include their hidden thinking; remove it.

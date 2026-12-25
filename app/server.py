@@ -16,7 +16,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Redire
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, db, photos, quiz as quizzes, rag, review, simulare, tutor
+from app import chapters, db, letters, photos, quiz as quizzes, rag, review, simulare, tutor
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -237,6 +237,25 @@ async def history(request):
     if _rate_limited(request, body):
         return _too_many()
     return JSONResponse({"items": db.history(db.owner_of(body.get("token")))})
+
+
+async def letter(request):
+    """An AI letter from the Profesor for the inbox (1 a day per student, 5 $ a month in all)."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    _, _, lang, client, _ = _clean(body)
+    try:
+        return JSONResponse(await run_in_threadpool(letters.write, db.owner_of(body.get("token")), client,
+                                                    lang, str(body.get("reason", ""))[:12]))
+    except LLMError as exc:
+        print("[letter]", exc)
+        return JSONResponse({"error": "ai"})
+
+
+async def sessions(request):
+    """The exam sessions the site has problems from (the inbox writes when a new one appears)."""
+    return JSONResponse({"sessions": quizzes.session_labels()})
 
 
 async def sim_start(request):
@@ -545,6 +564,8 @@ app = Starlette(routes=[
     Route("/api/photo/phone/{code}", photo_phone_info),
     Route("/p/{code}", photo_phone_page),
     Route("/api/history", history, methods=["POST"]),
+    Route("/api/letter", letter, methods=["POST"]),
+    Route("/api/sessions", sessions),
     Route("/api/delete", delete_my_data, methods=["POST"]),
     Route("/api/event", event, methods=["POST"]),
     Route("/api/feedback", feedback, methods=["POST"]),

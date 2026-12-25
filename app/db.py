@@ -34,6 +34,8 @@ def _connect():
     # the AI tutor: messages per day (limit) and the student's study plan
     conn.execute("CREATE TABLE IF NOT EXISTS tutor_use (key TEXT, day TEXT, n INTEGER, PRIMARY KEY (key, day))")
     conn.execute("CREATE TABLE IF NOT EXISTS tutor_plan (owner TEXT PRIMARY KEY, ts REAL, plan TEXT)")
+    # the AI letters of the inbox: dollars spent per month (budget in app/letters.py)
+    conn.execute("CREATE TABLE IF NOT EXISTS letter_spend (month TEXT PRIMARY KEY, usd REAL)")
     cols = {r[1] for r in conn.execute("PRAGMA table_info(history)")}
     if "chapter" not in cols:          # added for the progress panel (older rows have none)
         conn.execute("ALTER TABLE history ADD COLUMN chapter TEXT DEFAULT ''")
@@ -224,3 +226,14 @@ def stats() -> dict:
         "cards_shared": shares,
         "level_ups": level_ups,
     }
+
+
+def letter_spend(month: str, add: float = 0.0) -> float:
+    """Dollars spent on AI letters this month (add > 0 counts a new letter)."""
+    with _lock:
+        if add:
+            _conn.execute("INSERT INTO letter_spend VALUES (?,?) ON CONFLICT(month) DO UPDATE SET usd = usd + ?",
+                          (month, add, add))
+            _conn.commit()
+        row = _conn.execute("SELECT usd FROM letter_spend WHERE month=?", (month,)).fetchone()
+    return row[0] if row else 0.0
