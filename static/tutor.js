@@ -142,7 +142,7 @@ async function tutorGreet() {
 
 async function tutorAction(a) {
   if (!a) return;
-  if (simRunning()) { toast(pt().simLock); return; }
+  if (typeof simGuard === "function" && simGuard()) return;
   tutorMobile(false);
   if (a.type === "quiz") {
     showTab("quiz"); if (a.subject) $("quiz-subject").value = a.subject;

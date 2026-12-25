@@ -401,6 +401,11 @@
   .pro-tag svg { width: 9px; height: 11px; fill: none; stroke: #2a1d05; stroke-width: 1.6; }
   .pro-tag svg rect { fill: #2a1d05; stroke: none; }
   .pro-tag.open { padding: 2px 6px; }
+  #sim-guard { position: fixed; inset: 0; z-index: 121; display: grid; place-items: center; padding: 18px; background: rgba(8,22,16,.62); backdrop-filter: blur(6px); animation: pwin .3s ease; }
+  .sg-ico { font-size: 40px; } .sg-left { margin: 2px 0 8px; color: #ecce80; } .sg-left b { font-size: 22px; }
+  .sg-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+  .sg-btns .btn:first-child { background: linear-gradient(135deg, #f3dc9a, #d4a93a); color: #2a1d05; border: 0; font-weight: 800; }
+  .sg-btns .btn.ghost { color: #f6ecd2; border-color: rgba(236,206,128,.4); }
   #pro-win { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px; background: rgba(8,22,16,.62);
              backdrop-filter: blur(6px); animation: pwin .3s ease; }
   #pro-win.out { opacity: 0; transition: opacity .25s; }
@@ -977,16 +982,16 @@
   </footer>
 </div>
 
-<script src="/static/sim.js?v=9"></script>
-<script src="/static/tutor.js?v=9"></script>
+<script src="/static/sim.js?v=10"></script>
+<script src="/static/tutor.js?v=10"></script>
 <script src="/static/pro.js?v=1"></script>
 <script src="/static/prof.js?v=15"></script>
-<script src="/static/history.js?v=1"></script>
+<script src="/static/history.js?v=2"></script>
 <script src="/static/hero.js?v=5"></script>
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
 <script src="/static/inbox.js?v=7"></script>
-<script src="/static/daily.js?v=4"></script>
+<script src="/static/daily.js?v=5"></script>
 <script src="/static/sound.js?v=1"></script>
 <script src="/static/sync.js?v=2"></script>
 <script>
@@ -2232,7 +2237,7 @@ function simTabSync() {
 }
 function showTab(name) {
   // during an exam simulation the other tabs wait (no help, like the exam)
-  if (name !== "sim" && typeof simRunning === "function" && simRunning()) { toast(ST[lang].locked); name = "sim"; }
+  if (name !== "sim" && typeof simGuard === "function" && simGuard()) return;     // a test is running: the choice window
   if (name === "sim" && !simAllowed()) name = "quiz";
   for (const n of ["ask", "quiz", "sim"]) {
     $("tab-" + n).classList.toggle("on", name === n); $("view-" + n).classList.toggle("hidden", name !== n);

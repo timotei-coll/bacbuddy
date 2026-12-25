@@ -49,6 +49,7 @@ function dyLeft() {
 }
 
 function dailyOpen() {
+  if (typeof simGuard === "function" && simGuard()) return;     // not during a test
   dyRestore();                               // the Quiz's answer box, if it was in the solving screen
   let d = document.getElementById("daily");
   if (!d) {

@@ -174,7 +174,7 @@ function htBack(x, h) {
 }
 
 function htRedo(opts) {
-  if (typeof simRunning === "function" && simRunning()) { toast(HT[lang].locked); return; }
+  if (typeof simGuard === "function" && simGuard()) return;
   closeHist();
   if (typeof profOn === "function" && profOn() && typeof profMini === "function") profMini(true);
   showTab("quiz");

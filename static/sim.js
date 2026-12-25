@@ -26,6 +26,9 @@ const ST = {
     judgeFailed: "compilatorul n-a mers la corectare", tests: (p, t) => `${p}/${t} teste`, notCompiled: "nu se compilează",
     again: "Simulare nouă", locked: "Ai o simulare în desfășurare. Termin-o întâi (sau predă lucrarea).",
     resume: "Am găsit simularea începută: continui de unde ai rămas.", gone: "Simularea a expirat pe server.",
+    gT: "Ești în mijlocul testului", gWrite: "Până predai, restul site-ului (Întreabă, Profesorul, indiciile) așteaptă, ca la examen. Ce faci?",
+    gPhotos: "Ai predat. Mai ai de fotografiat rezolvările de pe hârtie.", gGrading: "Corectez lucrarea. Durează puțin, apoi totul se deblochează.",
+    gStay: "Continui testul", gHand: "Predau acum", gStayPh: "Continui cu pozele", gNoPh: "Corectează fără poze", gWait: "Bine, aștept",
     mySims: "Simulările mele", partName: { all: "lucrare completă", I: "subiectul I", II: "subiectul II", III: "subiectul III", diag: "test scurt (diagnostic)" },
   },
   en: {
@@ -52,6 +55,9 @@ const ST = {
     judgeFailed: "the compiler failed during grading", tests: (p, t) => `${p}/${t} tests`, notCompiled: "does not compile",
     again: "New mock exam", locked: "You have a mock exam running. Finish it first (or hand it in).",
     resume: "Found the mock exam you started: continuing where you left off.", gone: "The mock exam expired on the server.",
+    gT: "You're in the middle of the test", gWrite: "Until you hand it in, the rest of the site (Ask, the Profesor, hints) waits, like at the exam. What now?",
+    gPhotos: "Handed in. You still have to photograph your written solutions.", gGrading: "Grading your paper. It takes a little, then everything unlocks.",
+    gStay: "Keep going", gHand: "Hand in now", gStayPh: "Back to the photos", gNoPh: "Grade without photos", gWait: "OK, I'll wait",
     mySims: "My mock exams", partName: { all: "whole paper", I: "subject I", II: "subject II", III: "subject III", diag: "short test (diagnostic)" },
   },
 };
@@ -403,6 +409,31 @@ function simShowResult(r) {
   window.scrollTo({ top: $("view-sim").offsetTop - 10, behavior: "smooth" });
 }
 
+// ---------- leaving a running test: not silently, a clear choice ----------
+// simGuard() → true when a test is running (and the choice window is shown): the caller stops there
+function simGuard() {
+  if (!simRunning()) return false;
+  const t = simT(), back = () => { w.remove(); showTab("sim"); setTimeout(() => $("view-sim")?.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" }), 60); };
+  document.getElementById("sim-guard")?.remove();
+  const w = document.createElement("div"); w.id = "sim-guard"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true");
+  const m = Math.max(0, Math.round((sim.deadline - Date.now()) / 60000));
+  const btns = sim.status === "writing" ? `<button class="btn" data-a="stay">${t.gStay}</button><button class="btn ghost" data-a="hand">${t.gHand}</button>`
+    : sim.status === "photos" ? `<button class="btn" data-a="stay">${t.gStayPh}</button><button class="btn ghost" data-a="nophoto">${t.gNoPh}</button>`
+    : `<button class="btn" data-a="stay">${t.gWait}</button>`;
+  w.innerHTML = `<div class="pw-card sg-card"><div class="sg-ico">⏳</div><h2>${t.gT}</h2>
+    ${sim.status === "writing" ? `<p class="sg-left"><b>${m}</b> min ${t.left}</p>` : ""}
+    <p class="pw-sub">${sim.status === "writing" ? t.gWrite : sim.status === "photos" ? t.gPhotos : t.gGrading}</p>
+    <div class="sg-btns">${btns}</div></div>`;
+  document.body.appendChild(w);
+  w.addEventListener("click", (e) => { if (e.target === w) back(); });
+  w.addEventListener("keydown", (e) => { if (e.key === "Escape") back(); });
+  w.querySelector('[data-a="stay"]').onclick = back;
+  const h = w.querySelector('[data-a="hand"]'); if (h) h.onclick = () => { back(); simSubmit(false); };
+  const n = w.querySelector('[data-a="nophoto"]'); if (n) n.onclick = () => { back(); simFinish(); };
+  setTimeout(() => w.querySelector('[data-a="stay"]').focus(), 50);
+  return true;
+}
+
 // ---------- a reloaded page continues the running simulation ----------
 async function simResume() {
   const id = store("bb_sim"); if (!id) return false;
@@ -417,4 +448,6 @@ async function simResume() {
   else { $("sim-out").innerHTML = `<div class="card muted"><span class="spinner"></span>${simT().grading}</div>`; simWaitResult(); }
   return true;
 }
-window.addEventListener("beforeunload", (e) => { if (sim && sim.status === "writing") { simSave(); e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", (e) => {   // closing / reloading the page during a test: the browser asks first
+  if (sim && (sim.status === "writing" || sim.status === "photos")) { if (sim.status === "writing") simSave(); e.preventDefault(); e.returnValue = ""; }
+});
