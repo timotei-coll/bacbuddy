@@ -852,7 +852,7 @@ def hint(quiz_id: str) -> dict:
         text = llm.chat([{"role": "user", "content": HINT_PROMPT.format(
             item=quiz.get("ref", {}).get("item", ""), problem=quiz.get("problem_ro", quiz["problem"])[:2500],
             barem=_hint_context(quiz)[:5000], attempt=(quiz.get("last") or "(empty)")[:3000],
-            language="English" if lang == "en" else "Romanian")}], temperature=0.2, max_tokens=300).strip()
+            language="English" if lang == "en" else "Romanian")}], temperature=0.2, max_tokens=300, fast=True).strip()
     except llm.LLMError:
         text = ""
     if text and leaks(text, str(quiz.get("expected") or "")):   # the hint must never hold the answer

@@ -160,7 +160,7 @@ def expand_query(question: str) -> str:
     """Ask the model for extra search terms (query rewriting). Falls back silently."""
     try:
         extra = llm.chat([{"role": "user", "content": EXPAND_PROMPT.format(question=question)}],
-                         temperature=0.0, max_tokens=300)
+                         temperature=0.0, max_tokens=90, fast=True)       # a few keywords: short and fast
         extra = re.sub(r"[^\w\s\-]", " ", extra)[:300]
         return f"{question} {extra}"
     except llm.LLMError:
@@ -248,6 +248,47 @@ def ask(question: str, subject=None, year=None, lang: str = "ro") -> dict:
                 _CACHE.pop(next(iter(_CACHE)))
             _CACHE[key] = (time.time(), dict(out))
     return out
+
+
+def ask_stream(question: str, subject=None, year=None, lang: str = "ro"):
+    """ask(), sent as it is written: lines of JSON, {"d": piece}..., then {"done": true, answer, sources, found}.
+    The first words wait a little, so a NOT_FOUND / SOLVE_REQUEST reply is never shown as text."""
+    lang = "en" if lang == "en" else "ro"
+    key = (" ".join(strip_diacritics(question.lower()).split()), subject, year, lang)
+    with _CACHE_LOCK:
+        hit = _CACHE.get(key)
+    if hit and time.time() - hit[0] < CACHE_TTL:
+        yield json.dumps({"done": True, **hit[1]}) + "\n"
+        return
+    hits = retrieve(question, subject=subject, year=year)
+    if not hits:
+        yield json.dumps({"done": True, "answer": NOT_FOUND[lang], "sources": [], "found": False}) + "\n"
+        return
+    language = "English" if lang == "en" else "Romanian"
+    messages = [{"role": "system", "content": SYSTEM_PROMPT.format(language=language)},
+                {"role": "user", "content": f"SOURCES:\n\n{_format_sources(hits)}\n\nQUESTION: {question}"}]
+    yield json.dumps({"stage": "writing"}) + "\n"
+    full, sent = "", 0
+    for piece in llm.chat_stream(messages, max_tokens=1500):
+        full += piece
+        if len(full) < 60 and not sent:       # long enough to know it is a real answer
+            continue
+        if not sent and ("SOLVE_REQUEST" in full[:60] or "NOT_FOUND" in full[:40]):
+            break
+        yield json.dumps({"d": full[sent:]}) + "\n"
+        sent = len(full)
+    if "SOLVE_REQUEST" in full[:60]:
+        out = {"answer": SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True}
+    elif not full or "NOT_FOUND" in full[:40]:
+        out = {"answer": NOT_FOUND[lang], "sources": [], "found": False}
+    else:
+        answer, sources = cite_pages(full, hits)
+        out = {"answer": answer, "sources": sources, "found": True}
+        with _CACHE_LOCK:
+            if len(_CACHE) > 400:
+                _CACHE.pop(next(iter(_CACHE)))
+            _CACHE[key] = (time.time(), dict(out))
+    yield json.dumps({"done": True, **out}) + "\n"
 
 
 def _ask(question: str, subject, year, lang: str) -> dict:

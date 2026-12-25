@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import io
+import json
 
 import segno
 from starlette.applications import Starlette
@@ -119,6 +120,15 @@ async def ask(request):
     if quizzes.looks_like_exercise(question):     # a pasted exam exercise: solved in Quiz, not here
         db.log_event("ask_blocked", client, country, lang, subject, False)
         return JSONResponse({"answer": rag.SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True})
+    if body.get("stream"):                   # the answer piece by piece, as it is written
+        db.log_event("ask", client, country, lang, subject, True)
+        def gen():
+            try:
+                yield from rag.ask_stream(question, subject, year, lang)
+            except LLMError as exc:
+                print("[ask stream]", exc)
+                yield json.dumps({"done": True, "error": "ai"}) + "\n"
+        return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
     try:
         result = await run_in_threadpool(rag.ask, question, subject, year, lang)
     except LLMError as exc:

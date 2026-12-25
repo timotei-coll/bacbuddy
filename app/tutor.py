@@ -401,7 +401,7 @@ def tips(quiz_id: str, lang: str) -> dict:
         subject="Mathematics" if q.get("subject") == "matematica" else "Computer Science C/C++",
         language="English" if lang == "en" else "Romanian", problem=str(q.get("problem", ""))[:2000],
         expected=str(q.get("expected") or "")[:300] or "(see the barem)", last=str(q.get("last") or "")[:1500] or "(none)",
-        result=result)}], temperature=0.4, max_tokens=300)
+        result=result)}], temperature=0.4, max_tokens=300, fast=True)
     out = [str(x).strip()[:200] for x in (_json(raw).get("tips") or []) if str(x).strip()][:3]
     with Q._store_lock:
         if quiz_id in Q._store:

@@ -1304,21 +1304,44 @@ async function ask(q) {
   $("question").value = question;
   const out = $("ask-out"), btn = $("ask-btn");
   btn.disabled = true; loading(out);
-  // the two real steps: find the sources, then write; the text switches when the search is surely done
-  const step = setTimeout(() => { const w = out.querySelector(".wait-t"); if (w) w.textContent = T[lang].writing; }, 2500);
+  const blocked = (r) => {                // asked to solve an exercise: that happens in Quiz
+    out.innerHTML = `<div class="card"><div class="body"><p>🚫 ${esc(r.answer)}</p></div>
+      <button class="btn" id="to-quiz" type="button" style="margin-top:10px">${T[lang].tabQuiz}</button></div>`;
+    $("to-quiz").onclick = () => showTab("quiz");
+  };
   try {
-    const r = await post("/api/ask", { question, subject: $("subject").value, year: $("year").value });
-    clearTimeout(step);
-    if (r.blocked) {                  // asked to solve an exercise: that happens in Quiz
-      out.innerHTML = `<div class="card"><div class="body"><p>🚫 ${esc(r.answer)}</p></div>
-        <button class="btn" id="to-quiz" type="button" style="margin-top:10px">${T[lang].tabQuiz}</button></div>`;
-      $("to-quiz").onclick = () => showTab("quiz");
-      btn.disabled = false; return;
+    // the answer comes as it is written (lines of JSON): first "writing", then pieces, then the whole with sources
+    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, subject: $("subject").value, year: $("year").value, stream: true, lang, client, country: $("country").value }) });
+    if (!res.ok || !res.body) { const j = await res.json().catch(() => ({})); throw new Error(j.error || T[lang].errGeneric); }
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "", text = "", done = null, card = null, last = 0;
+    const paint = () => {
+      if (!card) { out.innerHTML = `<div class="card"><div class="body streaming"></div></div>`; card = out.querySelector(".body"); }
+      card.innerHTML = render(text, "a"); renderMath(card);
+    };
+    for (;;) {
+      const { value, done: end } = await reader.read();
+      if (value) buf += dec.decode(value, { stream: true });
+      let k;
+      while ((k = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if (!line) continue;
+        let m; try { m = JSON.parse(line); } catch (e) { continue; }
+        if (m.stage === "writing") { const w = out.querySelector(".wait-t"); if (w) w.textContent = T[lang].writing; }
+        if (m.d) { text += m.d; if (Date.now() - last > 80) { last = Date.now(); paint(); } }
+        if (m.done) done = m;
+      }
+      if (end) break;
     }
-    out.innerHTML = `<div class="card"><div class="body">${render(r.answer, "a")}</div>
-      ${sourcesHtml(r.sources, "a")}${feedbackHtml("ask")}</div>`;
-    renderMath(out); wireCitations(out); wireFeedback(out); reveal(out);
-  } catch (e) { clearTimeout(step); showError(out, e.message); }
+    if (!done && buf.trim()) { try { done = JSON.parse(buf.trim()); } catch (e) {} }   // an answer without a stream (blocked)
+    if (!done || done.error) throw new Error(T[lang].errGeneric);
+    if (done.blocked) { blocked(done); btn.disabled = false; return; }
+    out.innerHTML = `<div class="card"><div class="body">${render(done.answer, "a")}</div>
+      ${sourcesHtml(done.sources, "a")}${feedbackHtml("ask")}</div>`;
+    renderMath(out); wireCitations(out); wireFeedback(out);
+    if (!card) reveal(out);                // straight from the memory: the usual soft entrance
+  } catch (e) { showError(out, e.message); }
   btn.disabled = false;
 }
 

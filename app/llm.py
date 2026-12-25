@@ -68,7 +68,11 @@ def spent() -> float:
     return getattr(_usage, "spent", 0.0)
 
 
-def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "", think: str = "") -> str:
+FAST = {"sort": "throughput"}    # OpenRouter: the fastest provider of the same model (a bit pricier, still <0.1 cent)
+
+
+def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "", think: str = "",
+         fast: bool = False) -> str:
     """messages may hold images too (OpenAI format: content = [{"type": "image_url", ...}]).
     think = "low" / "medium": let a reasoning model think first (some models require it)."""
     model = model or MODEL
@@ -80,6 +84,8 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
+    if fast and IS_OPENROUTER:                # a student is waiting for this one
+        payload["provider"] = FAST
     if think and IS_OPENROUTER:
         payload["reasoning"] = {"effort": think}
     elif DISABLE_THINKING:
@@ -108,11 +114,13 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
 
 
 def chat_stream(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = ""):
-    """Like chat(), but yields the answer piece by piece as the model writes it."""
+    """Like chat(), but yields the answer piece by piece as the model writes it (always on the fastest provider)."""
     model = model or MODEL
     if not model:
         raise LLMError("Lipsește AI_MODEL în fișierul .env")
     payload = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens, "stream": True}
+    if IS_OPENROUTER:
+        payload["provider"] = FAST
     if DISABLE_THINKING:
         if IS_OPENROUTER:
             payload["reasoning"] = {"enabled": False}
