@@ -19,7 +19,7 @@ DAILY = 30
 MIN_DATA = 8                     # fewer exercises than this: a short test first
 GEN_MODEL = os.getenv("TUTOR_GEN_MODEL", "google/gemini-3.8-flash")
 MAX_TURNS = 12
-ACTIONS = re.compile(r"\[\[(quiz|similar|sim|diag|plan)(?::([^\]]*))?\]\]")
+ACTIONS = re.compile(r"\[\[(quiz|similar|sim|diag|plan|progress|history|daily|ask|lang|sound)(?::([^\]]*))?\]\]")
 
 BLOCKED = {"ro": "Ai o simulare în desfășurare: vorbim după ce o predai. Notez tot ce lucrezi. Succes! 🍀",
            "en": "You have a mock exam running: we talk after you hand it in. I'm noting everything you do. Good luck! 🍀"}
@@ -173,6 +173,14 @@ ACTIONS: you can act on the site by putting tags on their own line at the end of
 [[sim:<subject>|<all, I, II or III>]]  proposes a mock exam
 [[diag:<subject>]]  a short test (about 15 minutes) to find out their level
 [[plan]]  writes / updates their study plan until the exam
+[[progress]]  opens their progress screen (chapters, scores)
+[[history]]  opens the history of everything they solved
+[[daily]]  opens the problem of the day
+[[ask:<a short question>]]  opens Ask (answers cited from the official documents) with that question filled in
+[[lang:ro]] / [[lang:en]]  switches the site language (only when they ask)
+[[sound:on]] / [[sound:off]]  turns the site sounds on or off (only when they ask)
+When the student asks you to open or change one of these, answer in one short sentence and ALWAYS add \
+the tag: without the tag nothing happens on the site, so never say it is done without it.
 subject = matematica or informatica; chapter keys are the [key ...] values above (e.g. m_polinoame).
 
 RULES:
@@ -204,7 +212,13 @@ def _actions(text: str) -> tuple:
         a = {"type": kind}
         if kind in ("quiz", "similar", "sim", "diag") and parts and parts[0] in ("matematica", "informatica"):
             a["subject"] = parts[0]
-        elif kind != "plan":
+        elif kind == "ask" and parts and parts[0]:
+            a["q"] = (arg or "").strip()[:300]
+        elif kind == "lang" and parts and parts[0] in ("ro", "en"):
+            a["to"] = parts[0]
+        elif kind == "sound" and parts and parts[0] in ("on", "off"):
+            a["to"] = parts[0]
+        elif kind not in ("plan", "progress", "history", "daily"):
             continue
         if kind in ("quiz", "similar") and len(parts) > 1 and parts[1] in chapters.NAMES:
             a["chapter"] = parts[1]

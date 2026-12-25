@@ -164,7 +164,7 @@ function profInit() {
   document.addEventListener("visibilitychange", profStart);
   // every action of the tutor that opens a part of the site takes the student there, the crown follows small
   const base = tutorAction;
-  tutorAction = (a) => { if (a && a.type !== "plan") profMini(true); return base(a); };
+  tutorAction = (a) => { if (a && !["plan", "lang", "sound"].includes(a.type)) profMini(true); return base(a); };
 }
 function profWire() {
   document.querySelectorAll(".pnode").forEach(b => b.onclick = () => profNode(b.dataset.k));

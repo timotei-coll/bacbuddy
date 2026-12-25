@@ -6,7 +6,9 @@ const PT = {
     btn: "🧑‍🏫 Profesor", title: "BacBuddy", close: "Închide modul profesor", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
     ph: "Scrie-i profesorului… (ex.: „ce să lucrez azi?”, „explică-mi Viète”)", send: "Trimite",
     left: (n) => `${n} mesaje rămase azi`, thinking: "Profesorul se gândește…",
-    act: { quiz: "📘 Exercițiu oficial", similar: "✨ Exercițiu creat de mine", sim: "🎓 Simulare", diag: "🧪 Test scurt", plan: "🗺️ Planul de bătaie" },
+    act: { quiz: "📘 Exercițiu oficial", similar: "✨ Exercițiu creat de mine", sim: "🎓 Simulare", diag: "🧪 Test scurt", plan: "🗺️ Planul de bătaie",
+           progress: "📊 Progresul meu", history: "⟲ Istoric", daily: "☀️ Problema zilei", ask: "❓ Întreabă",
+           lang: { ro: "🌐 Română", en: "🌐 English" }, sound: { on: "🔊 Pornește sunetele", off: "🔇 Oprește sunetele" } },
     subj: { matematica: "mate", informatica: "info" },
     making: "Creez un exercițiu nou și îl verific cu un al doilea AI…", notVerified: "N-am reușit să creez un exercițiu verificat de data asta. Mai încearcă o dată.",
     planMaking: "Scriu planul de bătaie…", myPlan: "🗺️ Planul tău", newPlan: "Actualizează planul",
@@ -21,7 +23,9 @@ const PT = {
     btn: "🧑‍🏫 Tutor", title: "BacBuddy", close: "Close tutor mode", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
     ph: "Write to your tutor… (e.g. \"what should I do today?\", \"explain Vieta\")", send: "Send",
     left: (n) => `${n} messages left today`, thinking: "Your tutor is thinking…",
-    act: { quiz: "📘 Official exercise", similar: "✨ Exercise made by me", sim: "🎓 Mock exam", diag: "🧪 Short test", plan: "🗺️ Study plan" },
+    act: { quiz: "📘 Official exercise", similar: "✨ Exercise made by me", sim: "🎓 Mock exam", diag: "🧪 Short test", plan: "🗺️ Study plan",
+           progress: "📊 My progress", history: "⟲ History", daily: "☀️ Problem of the day", ask: "❓ Ask",
+           lang: { ro: "🌐 Română", en: "🌐 English" }, sound: { on: "🔊 Sounds on", off: "🔇 Sounds off" } },
     subj: { matematica: "math", informatica: "CS" },
     making: "Making a new exercise and checking it with a second AI…", notVerified: "I couldn't make a checked exercise this time. Try again.",
     planMaking: "Writing your study plan…", myPlan: "🗺️ Your plan", newPlan: "Update the plan",
@@ -57,7 +61,7 @@ function tutorPanelHtml() {
 
 function tutorMsgHtml(m, i) {
   if (m.role === "user") return `<div class="tp-msg me">${esc(m.content)}</div>`;
-  const acts = (m.actions || []).map((a, k) => `<button class="tp-act" data-m="${i}" data-a="${k}">${pt().act[a.type]}${a.subject ? " · " + pt().subj[a.subject] : ""}</button>`).join("");
+  const acts = (m.actions || []).map((a, k) => `<button class="tp-act" data-m="${i}" data-a="${k}">${tutorActLabel(a)}</button>`).join("");
   return `<div class="tp-msg bot"><div class="body">${render(m.content, "t" + i, !!(m.sources && m.sources.length))}</div>
     ${m.sources && m.sources.length ? sourcesHtml(m.sources, "t" + i) : ""}${acts ? `<div class="tp-acts">${acts}</div>` : ""}</div>`;
 }
@@ -123,7 +127,7 @@ async function tutorSend(text) {
   const quiz_id = !$("view-quiz").classList.contains("hidden") && currentQuiz ? currentQuiz.quiz_id : "";
   let msg = null, last = 0;
   try {
-    const r = await tutorStream({ messages: tutorMsgs.slice(-12).map(m => ({ role: m.role, content: m.content })), quiz_id }, (soFar) => {
+    const r = await tutorStream({ messages: tutorMsgs.slice(-12).map(m => ({ role: m.role, content: m.content + tutorTags(m) })), quiz_id }, (soFar) => {
       if (!msg) { msg = { role: "assistant", content: "", ts: Date.now() }; tutorMsgs.push(msg); tutorBusy = false; }
       msg.content = soFar;
       if (Date.now() - last > 90) { last = Date.now(); tutorRender(); }
@@ -131,6 +135,9 @@ async function tutorSend(text) {
     if (!msg) { msg = { role: "assistant", content: "", ts: Date.now() }; tutorMsgs.push(msg); }
     Object.assign(msg, { content: r.reply, actions: r.actions || [], sources: r.sources || [] });
     if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
+    // the language and the sounds change at once, as the reply says (the button stays to redo it)
+    const sw = msg.actions.filter(a => a.type === "lang" || a.type === "sound");
+    if (sw.length) setTimeout(() => sw.forEach(tutorAction), 400);
   } catch (e) {
     if (msg) { msg.content = e.message; msg.err = true; } else tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now(), err: true });
   }
@@ -145,8 +152,28 @@ async function tutorGreet() {
   tutorBusy = false; tutorStore(); tutorRender();
 }
 
+// the action tags the reply had (the page shows them as buttons), given back so the AI keeps writing them
+function tutorTags(m) {
+  if (m.role !== "assistant" || !m.actions || !m.actions.length) return "";
+  return "\n" + m.actions.map(a => {
+    const arg = a.type === "ask" ? a.q : a.to ? a.to : [a.subject, a.chapter || (a.type === "sim" ? a.part : "")].filter(Boolean).join("|");
+    return `[[${a.type}${arg ? ":" + arg : ""}]]`;
+  }).join("\n");
+}
+function tutorActLabel(a) {
+  const l = pt().act[a.type]; if (!l) return "";
+  if (typeof l === "object") return l[a.to] || "";
+  return l + (a.subject ? " · " + pt().subj[a.subject] : "");
+}
 async function tutorAction(a) {
   if (!a) return;
+  // the switches act in place: the Profesor stays open
+  if (a.type === "lang") { if (a.to === "ro" || a.to === "en") $("lang-" + a.to).click(); return; }
+  if (a.type === "sound") {
+    const on = localStorage.getItem("bb_sound") !== "off";
+    if ((a.to === "off") === on) document.getElementById("sound-btn")?.click();
+    return;
+  }
   if (typeof simGuard === "function" && simGuard()) return;
   tutorMobile(false);
   if (a.type === "quiz") {
@@ -161,6 +188,12 @@ async function tutorAction(a) {
       showTab("quiz"); $("quiz-subject").value = a.subject; newQuiz({ given: r });
     } catch (e) { toast(e.message); }
     tutorBusy = false; tutorRender();
+  } else if (a.type === "progress") { openProgress();
+  } else if (a.type === "history") { if (typeof openHist === "function") openHist();
+  } else if (a.type === "daily") { if (typeof dailyOpen === "function") dailyOpen();
+  } else if (a.type === "ask") {
+    showTab("ask"); const q = $("question"); if (q && a.q) { q.value = a.q; q.dispatchEvent(new Event("input")); }
+    setTimeout(() => { $("view-ask")?.scrollIntoView({ behavior: "smooth", block: "start" }); q?.focus(); }, 80);
   } else if (a.type === "sim" || a.type === "diag") {
     showTab("sim"); simStartWith(a.subject || "matematica", a.type === "diag" ? "diag" : (a.part || "all"), a.type === "diag");
   } else if (a.type === "plan") {
