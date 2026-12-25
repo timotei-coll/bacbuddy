@@ -96,6 +96,11 @@ def rubric(item: dict, student: str, result: dict) -> dict:
     f = _facts(student, item)
     passed, total = result.get("passed", 0), max(1, result.get("total", 1))
     ratio = passed / total
+    # no test passed (wrong output, a loop that never stops...): the structures written still get
+    # their points, like a teacher would, if it is a real attempt (it reads and prints the data, or
+    # has the asked subprogram). The ifs and loops then lose 1p each: the mistake is in the logic.
+    attempt = passed > 0 or (f["header"] if item.get("mode") == "function" else f["read"] and f["write"])
+    missed = not passed
     for ro, en, pts, check in item["rubric"]:
         if check == "compiled":
             got = pts
@@ -112,8 +117,10 @@ def rubric(item: dict, student: str, result: dict) -> dict:
             got = pts if passed == total else 0
         elif check in ("ifs", "loops"):
             need = item.get("need", {}).get(check, 1)
-            have = f[check] if passed else 0
+            have = f[check] if attempt else 0
             got = pts if have >= need else (pts - 1 if have >= 1 and need > 1 else 0)
+            if missed:
+                got = max(0, got - 1)
         elif check == "header":
             got = int(f["header"]) + int(f["header"] and f["params_ok"]) + (
                 int(f["header"] and f["out_ok"]) if item.get("out_param") else 0)
@@ -121,7 +128,7 @@ def rubric(item: dict, student: str, result: dict) -> dict:
         elif check == "efficient":
             got = pts if passed == total and not (f["arrays"] if item.get("no_array") else f["big_array"]) else 0
         elif check in ("read", "write", "assign", "return", "files", "array2d", "string"):
-            got = pts if f[check] and (passed or check in ("files", "array2d", "string")) else 0
+            got = pts if f[check] and (attempt or check in ("files", "array2d", "string")) else 0
         else:
             got = 0
         lines.append({"ro": ro, "en": en, "got": got, "max": pts})
