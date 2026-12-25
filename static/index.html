@@ -644,6 +644,11 @@
   #inbox-btn { position: fixed; left: 18px; bottom: 18px; z-index: 46; width: 58px; height: 46px; border-radius: 14px; cursor: pointer;
                border: 1px solid var(--line); background: var(--panel); box-shadow: 0 8px 22px rgba(31,58,46,.16); display: grid; place-items: center;
                transition: transform .2s, box-shadow .2s; }
+  #sound-btn { position: fixed; left: 84px; bottom: 22px; z-index: 46; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+               border: 1px solid var(--line); background: var(--panel); font-size: 16px; line-height: 1; opacity: .7; transition: opacity .2s, transform .2s; }
+  #sound-btn:hover { opacity: 1; transform: translateY(-2px); }
+  body.prof:not(.pmini-on) #sound-btn { background: #10281f; border-color: rgba(236,206,128,.35); }
+  @media (max-width: 760px) { #sound-btn { left: 72px; bottom: 14px; width: 36px; height: 36px; font-size: 15px; } }
   #inbox-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(31,58,46,.22); }
   #inbox-btn svg { width: 30px; height: 23px; fill: #fbf6ec; stroke: var(--lv-ink); stroke-width: 2.2; stroke-linejoin: round; }
   #inbox-btn .ib-n { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; font: 800 12px/22px Inter, sans-serif;
@@ -922,19 +927,20 @@
         <option>Kenya</option><option>Turkey</option><option>Other</option>
       </select>
     </div>
-    <div><a href="/stats" data-i18n="liveStats"></a> · <a href="/privacy" data-i18n="privacyLink"></a> · <a href="#" id="delete-data" data-i18n="deleteData"></a> · HackGlobal 2026 · Powered by Vultr</div>
+    <div><a href="/privacy" data-i18n="privacyLink"></a> · <a href="#" id="delete-data" data-i18n="deleteData"></a></div>
   </footer>
 </div>
 
 <script src="/static/sim.js?v=9"></script>
 <script src="/static/tutor.js?v=8"></script>
-<script src="/static/prof.js?v=14"></script>
+<script src="/static/prof.js?v=15"></script>
 <script src="/static/history.js?v=1"></script>
 <script src="/static/hero.js?v=3"></script>
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
-<script src="/static/inbox.js?v=4"></script>
+<script src="/static/inbox.js?v=5"></script>
 <script src="/static/daily.js?v=3"></script>
+<script src="/static/sound.js?v=1"></script>
 <script src="/static/sync.js?v=1"></script>
 <script>
 const T = {
@@ -948,7 +954,7 @@ const T = {
     docTypes: { barem: "barem", subiect: "subiect", programa: "programă" }, openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
     quizIntro: "Primești o problemă dintr-un subiect oficial de Bac. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
     newProblem: "Problemă nouă", hint: "Indiciu", showHint: "Arată indiciul", showBarem: "Arată baremul oficial",
-    fromExam: "Din", whereFrom: "Din ce țară ești? ", liveStats: "📊 Statistici live", privacyLink: "🔒 Confidențialitate",
+    fromExam: "Din", whereFrom: "Din ce țară ești? ", privacyLink: "🔒 Confidențialitate",
     pts: "puncte", yourAnswer: "Răspunsul tău final (ex.: 3, x=2, {1,4}, b)", check: "Verifică",
     correct: "Corect!", wrong: "Nu chiar.", officialAnswer: "Răspuns din baremul oficial",
     notCheckable: "Exercițiul ăsta nu are un rezultat de verificat automat. Vezi baremul oficial.",
@@ -1038,7 +1044,7 @@ const T = {
     docTypes: { barem: "grading scheme", subiect: "exam paper", programa: "curriculum" }, openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
     quizIntro: "Get a problem from a real Bac exam paper. Try it, then reveal the official grading scheme from the same session.",
     newProblem: "New problem", hint: "Hint", showHint: "Show hint", showBarem: "Show official grading",
-    fromExam: "From", whereFrom: "Where are you from? ", liveStats: "📊 Live stats", privacyLink: "🔒 Privacy",
+    fromExam: "From", whereFrom: "Where are you from? ", privacyLink: "🔒 Privacy",
     pts: "points", yourAnswer: "Your final answer (e.g. 3, x=2, {1,4}, b)", check: "Check",
     correct: "Correct!", wrong: "Not quite.", officialAnswer: "Answer from the official grading scheme",
     notCheckable: "This exercise has no final result to check automatically. See the official grading.",
@@ -1550,7 +1556,7 @@ function levelUp(i) {
   const swapFont = () => { document.body.classList.remove("font-swap"); void document.body.offsetWidth; document.body.classList.add("font-swap");
     setTimeout(() => document.body.classList.remove("font-swap"), 1300); };
   if (STILL || lvBusy) { swapFont(); letter(); toast(`🌳 ${BELTS[i][lang]}`); return; }
-  lvBusy = true;
+  lvBusy = true; sfx("level");
   const prev = Math.max(0, i - 1);
   applyTheme(prev);                                   // the old colours until the new one spreads
   const S = Math.round(Math.min(innerWidth * 0.9, innerHeight * 0.62, 560)), dpr = Math.min(2, devicePixelRatio || 1);
@@ -1587,7 +1593,7 @@ function levelUp(i) {
     grow = g0 + (g1 - g0) * ease(k);
     if (k < 1) requestAnimationFrame(growStep);
   })(performance.now());
-  setTimeout(() => { fx.classList.add("named"); swapFont(); confetti(); }, 2300);
+  setTimeout(() => { fx.classList.add("named"); swapFont(); confetti(); sfx("named"); }, 2300);
   setTimeout(() => {                                   // back to its place
     fx.classList.remove("named");
     c.animate([{ transform: big }, { transform: small }], { duration: 850, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
@@ -1688,7 +1694,7 @@ async function checkAnswer() {
       ${r.explanation ? "<br>" + esc(r.explanation) : ""}
       ${r.lines ? `<ul style="margin:6px 0 0;padding-left:18px">${r.lines.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div style="margin-top:6px"><strong>${esc(r.points_label)}: ${r.points}/${r.max}p</strong></div>` : ""}</div></div>`;
-    renderMath(box);
+    renderMath(box); sfx(r.correct ? "ok" : "no");
     if (delta) addPoints(delta);
     afterAttempt(r);
     if (done) btn.remove();
@@ -1734,7 +1740,7 @@ async function runProgram() {
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noRuns
       : r.error === "busy" ? t.busy : r.error === "too_long" ? t.tooLong : r.error === "judge_unavailable" || r.error === "judge_failed" ? t.judgeOff : t.errGeneric);
     if (r.stage === "hint") {                // a first miss: only the hint, and one more run
-      box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
+      sfx("no"); box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
       autoHint(); btn.disabled = false; btn.textContent = t.tryAgain;
       if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
       return;
@@ -1749,6 +1755,7 @@ async function runProgram() {
     }
     if (r.practice) detail = t.practice;
     const full = r.good || (r.full !== undefined ? r.full : r.compiled && r.passed === r.total);
+    if (r.stage !== "compile") sfx(full ? "ok" : "no");
     if (r.first_full && r.compiled && r.passed === r.total && r.attempt === 1 && typeof inboxHook === "function") inboxHook("solved", { full: true, kind: "program" });
     const show = (x) => x && x.trim() ? esc(x) : `<span class="muted">${t.tEmpty}</span>`;
     const testHtml = (x, i) => `<div class="test ${x.ok ? "ok" : "no"}"><strong>${x.ok ? "✅" : "❌"} ${t.testN(i + 1)}</strong>
@@ -1807,13 +1814,14 @@ async function gradeSolution() {
     const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: text, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
     if (r.stage === "hint") {                // not yet: only a hint, and one more try
-      showHint(r.hint);
+      sfx("no"); showHint(r.hint);
       box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
       btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain;
       if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
       return;
     }
     const full = r.score === r.max, good = r.good || full;
+    sfx(good ? "ok" : "no");
     if (full && r.first_full && r.max >= 5 && typeof inboxHook === "function") inboxHook("solved", { full: true, kind: "redactare" });
     let detail = "";
     if (r.first_full) {               // points only once per problem, fewer after retries or the hint
@@ -2194,6 +2202,7 @@ $("delete-data").onclick = deleteMyData;
 applyLang();
 simTabSync();
 if (typeof inboxInit === "function") inboxInit();
+if (typeof Sound !== "undefined") Sound.button();
 if (typeof syncInit === "function") syncInit();
 if (typeof dailyAuto === "function") dailyAuto();
 simResume();

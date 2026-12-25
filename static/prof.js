@@ -235,7 +235,7 @@ function profTurn(on) {
   const fx = document.createElement("div"); fx.className = "pfx";
   fx.innerHTML = `<div class="pfx-sky"></div><canvas></canvas><div class="pfx-wave"></div><div class="pfx-wave w2"></div><div class="pfx-flash"></div>`;
   document.body.appendChild(fx);
-  document.body.classList.add("prof-arriving");
+  document.body.classList.add("prof-arriving"); setTimeout(() => sfx("drop"), 450);
   const c = fx.querySelector("canvas"), d = Math.min(devicePixelRatio || 1, 1.5), W = innerWidth, H = innerHeight;
   c.width = W * d; c.height = H * d; const g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0);
   requestAnimationFrame(() => {
@@ -265,7 +265,7 @@ function profTurn(on) {
   });
   function boom(x, y) {
     fx.style.setProperty("--x", x + "px"); fx.style.setProperty("--y", y + "px");
-    fx.classList.add("boom");
+    fx.classList.add("boom"); sfx("boom");
     document.body.classList.add("prof-shake");
     if (navigator.vibrate) try { navigator.vibrate([40, 30, 70]); } catch (e) {}
     profRing.pulse(1.6);
@@ -277,6 +277,7 @@ function profTurn(on) {
 function profLeave() {
   prof.call.clear(); prof.mini = false; document.body.classList.remove("pmini-on");
   if (STILL) return;
+  sfx("leave");
   const w = document.querySelector(".wrap");
   w.classList.remove("pturn-out"); void w.offsetWidth; w.classList.add("pturn-out");
   setTimeout(() => w.classList.remove("pturn-out"), 950);

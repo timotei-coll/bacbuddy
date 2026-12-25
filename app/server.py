@@ -558,20 +558,12 @@ async def feedback(request):
     return JSONResponse({"ok": True})
 
 
-async def stats(request):
-    return JSONResponse(db.stats())
-
-
 async def health(request):
     return JSONResponse({"status": "ok", "chunks": len(rag.INDEX.chunks)})
 
 
 async def homepage(request):
     return FileResponse(STATIC_DIR / "index.html")
-
-
-async def stats_page(request):
-    return FileResponse(STATIC_DIR / "stats.html")
 
 
 EN_DIR = DATA_DIR / "en"
@@ -592,7 +584,6 @@ async def privacy_page(request):
 
 app = Starlette(routes=[
     Route("/", homepage),
-    Route("/stats", stats_page),
     Route("/privacy", privacy_page),
     Route("/review/{pid}", review_page, methods=["GET", "POST"]),
     Route("/doc/en/{path:path}", doc_en),
@@ -622,7 +613,6 @@ app = Starlette(routes=[
     Route("/api/delete", delete_my_data, methods=["POST"]),
     Route("/api/event", event, methods=["POST"]),
     Route("/api/feedback", feedback, methods=["POST"]),
-    Route("/api/stats", stats),
     Route("/health", health),
     Mount("/data", app=StaticFiles(directory=DATA_DIR), name="data"),
     # images of each exam item cut from the official PDFs (python -m app.pdf_crops)

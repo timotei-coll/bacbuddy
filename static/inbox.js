@@ -114,7 +114,7 @@ function inboxAdd(letter, fly) {
   const land = () => { ibBadge(); if (!STILL) { b.classList.remove("ib-bump"); void b.offsetWidth; b.classList.add("ib-bump"); } };
   if (!fly || STILL) { land(); return l; }
   const env = document.createElement("div"); env.className = "ib-fly"; env.innerHTML = ibEnvelope(l, true);
-  document.body.appendChild(env);
+  document.body.appendChild(env); sfx("fly");
   const r = b.getBoundingClientRect(), x1 = r.left + r.width / 2, y1 = r.top + r.height / 2;
   env.animate([
     { transform: `translate(${fly.x}px, ${fly.y}px) translate(-50%,-50%) scale(1.4) rotate(-8deg)`, opacity: 0 },
@@ -167,7 +167,7 @@ function ibList() {
 function ibRead(id) {
   const d = document.getElementById("inbox"), t = ibT(), list = ibLoad(), l = list.find(x => x.id === id);
   if (!l) { ibList(); return; }
-  l.read = true; ibSave(list); ibBadge();
+  l.read = true; ibSave(list); ibBadge(); if (!STILL) sfx("open");
   const when = new Date(l.ts).toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   const sign = t.sign[l.from] || "BacBuddy";
   d.innerHTML = `<div class="ib-stage${STILL ? " still" : ""}">
