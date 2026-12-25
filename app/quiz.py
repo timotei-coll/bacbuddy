@@ -471,7 +471,11 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1             # counted up front so parallel clicks can't exceed the cap
     try:
-        result = grader.grade(quiz["problem_id"], quiz["problem_ro"], solution, quiz["lang"])
+        if quiz.get("barem_steps"):       # a problem of the day with its own (AI-written) barem
+            result = grader.grade_steps(quiz["barem_steps"], quiz["max_points"], quiz["problem_ro"], solution,
+                                        quiz["lang"], quiz.get("subject", "matematica"))
+        else:
+            result = grader.grade(quiz["problem_id"], quiz["problem_ro"], solution, quiz["lang"])
     except llm.LLMError:
         with _store_lock:
             quiz["attempts"] -= 1         # the AI failed, not the student: the try doesn't count
@@ -494,7 +498,7 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
     # no attempts left). Before that the student gets only the hint.
     result["revealed"] = good or result["attempts_left"] <= 0
     if not result["revealed"]:
-        file, page = result.pop("barem_file"), result.pop("barem_page")
+        result.pop("barem_file", None), result.pop("barem_page", None)
         return {"stage": "hint", "attempt": result["attempt"],
                 # for the server's statistics and history only (removed before it reaches the page)
                 "_log": {"score": result["score"], "max": result["max"], "ok": False,
@@ -510,8 +514,8 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
         for s in result["steps"]:
             s["comment"] = _no_answer(s["comment"])
         result["summary"], result["next"] = _no_answer(result.get("summary", "")), _no_answer(result.get("next", ""))
-    file, page = result.pop("barem_file"), result.pop("barem_page")
-    if result["revealed"]:
+    file, page = result.pop("barem_file", None), result.pop("barem_page", None)
+    if result["revealed"] and file:
         result["barem_url"] = f"/data/{file}#page={page}"
     return result
 
@@ -795,7 +799,7 @@ def _hint_context(quiz: dict) -> str:
     """What the barem says about the item, for the hint: the official steps, the rubric lines and
     the solution idea, or the official answer with its barem page; else only the item itself."""
     pid = quiz.get("problem_id", "")
-    steps = grader.PROBLEMS.get(pid, {}).get("steps")
+    steps = quiz.get("barem_steps") or grader.PROBLEMS.get(pid, {}).get("steps")
     if steps:
         return "\n".join(f"- {st['ro']} ({st['points']}p)" for st in steps)
     item = PROGRAMS.get(pid)

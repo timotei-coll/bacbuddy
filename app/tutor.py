@@ -116,6 +116,12 @@ def _screen_text(quiz_id: str) -> str:
                f"Tries: {quiz.get('attempts', 0)}, wrong: {quiz.get('misses', 0)}, solved: {bool(quiz.get('solved'))}.")
         if quiz.get("last"):
             txt += f"\nTheir last attempt: {str(quiz['last'])[:800]}"
+        if quiz.get("barem_steps"):           # a problem of the day with its own barem (app/daily.py)
+            pts = " + ".join(f"{st['points']}p" for st in quiz["barem_steps"])
+            txt += (f"\nIt is graded like at the Bac on a barem of {quiz.get('max_points')} points ({pts}): explain how "
+                    "points are given (each step earns its points; any correct method counts; no fractions).")
+            if prog["solution_unlocked"]:
+                txt += "\nThe barem: " + "; ".join(f"{st['ro']} ({st['points']}p)" for st in quiz["barem_steps"])
         if prog["solution_unlocked"]:
             txt += "\nThe official solution is unlocked: you may explain the full solution."
         else:

@@ -41,7 +41,7 @@ def has_steps(problem_id: str) -> bool:
     return problem_id in PROBLEMS
 
 
-GRADE_PROMPT = """You are an examiner for the Romanian Baccalaureate (mathematics, M_mate-info). \
+GRADE_PROMPT = """You are an examiner for the Romanian Baccalaureate ({subject_name}). \
 Grade the STUDENT SOLUTION of one exercise against the OFFICIAL GRADING SCHEME (barem).
 
 Official rules of this barem:
@@ -102,15 +102,26 @@ def _parse(raw: str, n_steps: int):
 
 def grade(problem_id: str, problem_text: str, solution: str, lang: str = "ro") -> dict:
     """Returns {"score", "max", "steps": [{"points", "awarded", "text", "comment"}], "summary", "method"}."""
-    lang = "en" if lang == "en" else "ro"
     p = PROBLEMS[problem_id]
+    out = grade_steps(p["steps"], p["points"], problem_text, solution, lang)
+    if "error" not in out:
+        out["barem_page"], out["barem_file"] = p["barem"]["page"], p["barem"]["file"]
+    return out
+
+
+def grade_steps(steps: list, points: int, problem_text: str, solution: str, lang: str = "ro",
+                subject: str = "matematica") -> dict:
+    """The same grading on any barem: [{"points", "ro", "en"}] (the official one, or one written by
+    the AI with a problem of the day, app/daily.py)."""
+    lang = "en" if lang == "en" else "ro"
     solution = str(solution or "").strip()[:MAX_SOLUTION_CHARS]
     if len(solution) < MIN_SOLUTION_CHARS:
         return {"error": "empty"}
-    steps = p["steps"]
+    p = {"points": points}
     listed = "\n".join(f"{i}. [{s['points']}p] {s['ro']}" for i, s in enumerate(steps, 1))
     prompt = GRADE_PROMPT.format(problem=problem_text[:2500], steps=listed, solution=solution,
-                                 language="English" if lang == "en" else "Romanian")
+                                 language="English" if lang == "en" else "Romanian",
+                                 subject_name="computer science, C/C++" if subject == "informatica" else "mathematics, M_mate-info")
     data = None
     for _ in range(2):                      # one retry if the reply is not valid JSON
         try:
@@ -138,5 +149,4 @@ def grade(problem_id: str, problem_text: str, solution: str, lang: str = "ro") -
             # the final result is right: the AI says so, or (if it didn't answer) the last step got full points
             "final_ok": bool(data["final_ok"]) if isinstance(data.get("final_ok"), bool)
                         else out_steps[-1]["awarded"] == out_steps[-1]["points"],
-            "next": "" if total == p["points"] else str(data.get("next", ""))[:600],
-            "barem_page": p["barem"]["page"], "barem_file": p["barem"]["file"]}
+            "next": "" if total == p["points"] else str(data.get("next", ""))[:600]}

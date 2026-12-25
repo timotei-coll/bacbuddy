@@ -780,6 +780,29 @@
   .dy-foot .btn.ghost { color: #fdf6e6; border-color: rgba(253,246,230,.35); background: transparent; }
   .daily-tag { display: inline-block; margin-bottom: 6px; padding: 4px 10px; border-radius: 99px; background: #0b2219; color: #ecce80; font: 700 12px Inter, sans-serif; letter-spacing: .05em; }
   #daily.still, #daily.still .dy-card, #daily.still .dy-sun { animation: none; }
+  .dy-pts { margin: 0; font: 700 13px Inter, sans-serif; color: var(--lv-ink); }
+  /* solving it in the same screen: the problem, and a small chat with the Profesor beside it */
+  .dy-solve { width: min(1180px, 100%); display: grid; gap: 16px; align-self: stretch; margin: 0 auto; }
+  .dy-shead { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .dy-shead .btn.ghost { color: #fdf6e6; border-color: rgba(253,246,230,.35); background: transparent; }
+  .dy-shead .dy-tag { background: #ecce80; color: #0b2219; } .dy-topic { color: #cfc8b4; font-size: 13px; }
+  .dy-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+  .dy-q { color: var(--text); } .dy-q #quiz-out { margin: 0; } .dy-q .daily-tag { display: none; } .dy-q .card { box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .dy-chat { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; max-height: calc(100vh - 120px);
+             background: rgba(253,249,240,.06); border: 1px solid rgba(236,206,128,.28); backdrop-filter: blur(6px); }
+  .dy-chat h4 { margin: 0; font-size: 16px; color: #ecce80; }
+  .dy-msgs { flex: 1; min-height: 160px; overflow-y: auto; display: grid; align-content: start; gap: 8px; padding-right: 2px; }
+  .dy-m { padding: 9px 12px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; max-width: 92%; }
+  .dy-m p { margin: 0 0 6px; } .dy-m p:last-child { margin: 0; }
+  .dy-m.ai { background: #fdf9f0; color: #1f3a2e; border-bottom-left-radius: 4px; }
+  .dy-m.me { justify-self: end; background: #ecce80; color: #0b2219; border-bottom-right-radius: 4px; }
+  .dy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dy-chips button { border: 1px solid rgba(236,206,128,.4); background: transparent; color: #fdf6e6; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .dy-chips button:hover { background: rgba(236,206,128,.15); }
+  .dy-form { display: flex; gap: 6px; } .dy-form input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(236,206,128,.35); background: #fdf9f0; font: inherit; font-size: 14px; }
+  .dy-form .btn { background: #ecce80; color: #0b2219; }
+  .dy-left { color: #a9b3a8; font-size: 12px; }
+  @media (max-width: 900px) { .dy-grid { grid-template-columns: 1fr; } .dy-chat { position: static; max-height: none; } }
   @media (max-width: 760px) { .dy-card, .dy-face { min-height: 210px; } .dy-in { gap: 20px; padding: 28px 14px; } .dy-cards { gap: 16px; } }
 </style>
 </head>
@@ -911,7 +934,7 @@
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
 <script src="/static/inbox.js?v=4"></script>
-<script src="/static/daily.js?v=1"></script>
+<script src="/static/daily.js?v=2"></script>
 <script src="/static/sync.js?v=1"></script>
 <script>
 const T = {
@@ -1126,7 +1149,8 @@ function render(md, prefix, withCitations = true) {
   let html = "", list = null;
   const inline = (t) => t.split(/(`[^`]+`)/g).map(part => {
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) return `<code>${part.slice(1, -1)}</code>`;
-    let out = part.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    let out = part.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|\s)_([^_$\n]{3,}?)_(?=\s|$|[.,;:!?)])/g, "$1<em>$2</em>");   // _a note_ (never inside $...$: no $)
     if (withCitations) out = out.replace(/(^|[^\w\]\[])((?:\[\d{1,2}\])+)/g, (m, pre, group) =>
       pre + group.replace(/\[(\d{1,2})\]/g,
         (x, n) => `<a class="cite" href="#${prefix}-${n}" data-ref="${prefix}-${n}">${n}</a>`));

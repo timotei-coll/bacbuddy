@@ -6,17 +6,27 @@
 
 const DY = {
   ro: { title: "Problema zilei", all: "Pentru toți", mine: "Doar pentru tine",
-        allNote: "Aceeași problemă pentru toți elevii de azi.", mineNote: "Făcută din capitolul unde pierzi cele mai multe puncte.",
+        allNote: "Aceeași problemă pentru toți elevii de azi, scrisă de AI din programa de Bac.", mineNote: "Din capitolul unde pierzi cele mai multe puncte. O rezolvi complet, iar Profesorul o notează pe barem, ca la Bac.",
         solve: "Rezolv-o", later: "Mai târziu", done: "✓ Rezolvată azi", writing: "Profesorul o scrie acum…",
         official: "Azi e o problemă din subiectele oficiale.", next: "Următoarea în",
-        lockT: "Problema ta", lockB: "Făcută după ce greșești tu, în fiecare zi.", toProf: "Intră în modul Profesor",
+        lockT: "Problema ta", lockB: "Făcută după greșelile tale, în fiecare zi, și notată pe barem ca la Bac.", toProf: "Intră în modul Profesor",
+        back: "← Problemele zilei", chatT: "💬 Întreabă Profesorul", chatPh: "Scrie o întrebare…", send: "Trimite",
+        chatHi: "Sunt aici dacă te blochezi. Îți explic teoria sau îți dau un pont, dar rezultatul nu ți-l spun până nu încerci tu. 🙂",
+        chips: ["De unde încep?", "Explică-mi teoria", "Ce formulă folosesc?"], chipsFull: ["Cum se punctează la Bac?", "Ce pași cere baremul?"],
+        chatErr: "Nu pot răspunde acum. Încearcă din nou.", full: (p) => `${p} puncte · rezolvare completă, notată ca la Bac`,
+        budget: "Problemele personale de luna asta s-au terminat. Lucrează azi la cea pentru toți!", retry: "Profesorul n-a reușit încă o problemă bună. Revino în câteva minute.",
         noData: "Mai rezolvă câteva probleme la {s}, ca să văd unde pierzi puncte. Apoi ți-o fac.", err: "N-am putut pregăti problema. Încearcă din nou.",
         math: "Matematică", cs: "Informatică", btn: "☀️ Problema zilei" },
   en: { title: "Problem of the day", all: "For everyone", mine: "Just for you",
-        allNote: "The same problem for every student today.", mineNote: "Made from the chapter where you lose the most points.",
+        allNote: "The same problem for every student today, written by the AI from the Bac syllabus.", mineNote: "From the chapter where you lose the most points. You solve it in full and the Profesor grades it on a barem, like at the Bac.",
         solve: "Solve it", later: "Later", done: "✓ Solved today", writing: "The Profesor is writing it…",
         official: "Today it's a problem from the official papers.", next: "Next one in",
-        lockT: "Your problem", lockB: "Made from your own mistakes, every day.", toProf: "Enter Profesor mode",
+        lockT: "Your problem", lockB: "Made from your own mistakes, every day, and graded on a barem like at the Bac.", toProf: "Enter Profesor mode",
+        back: "← Problems of the day", chatT: "💬 Ask the Profesor", chatPh: "Type a question…", send: "Send",
+        chatHi: "I'm here if you get stuck. I'll explain the theory or give you a tip, but I won't tell you the result before you try. 🙂",
+        chips: ["Where do I start?", "Explain the theory", "Which formula do I use?"], chipsFull: ["How is it graded at the Bac?", "Which steps does the barem want?"],
+        chatErr: "I can't answer right now. Try again.", full: (p) => `${p} points · full solution, graded like at the Bac`,
+        budget: "This month's personal problems are used up. Work on the one for everyone today!", retry: "The Profesor hasn't made a good problem yet. Come back in a few minutes.",
         noData: "Solve a few more {s} problems so I can see where you lose points. Then I'll make yours.", err: "Couldn't prepare the problem. Try again.",
         math: "Math", cs: "Computer Science", btn: "☀️ Problem of the day" },
 };
@@ -39,6 +49,7 @@ function dyLeft() {
 }
 
 function dailyOpen() {
+  dyRestore();                               // the Quiz's answer box, if it was in the solving screen
   let d = document.getElementById("daily");
   if (!d) {
     d = document.createElement("div"); d.id = "daily"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
@@ -83,7 +94,7 @@ function dailyOpen() {
 }
 function dailyClose() {
   const d = document.getElementById("daily"); if (!d) return;
-  clearInterval(dyPoll); d.classList.add("hidden"); document.body.classList.remove("dy-on");
+  clearInterval(dyPoll); dyRestore(); d.classList.add("hidden"); document.body.classList.remove("dy-on");
 }
 
 async function dyFill(card, personal, tries = 0) {
@@ -94,8 +105,9 @@ async function dyFill(card, personal, tries = 0) {
   if (r.error === "no_data") {
     ch.textContent = t.mine; act.innerHTML = `<p class="dy-note">${esc(t.noData.replace("{s}", subject === "matematica" ? t.math : t.cs))}</p>`; return;
   }
-  if (r.error) { act.innerHTML = `<p class="dy-note">${t.err}</p>`; return; }
+  if (r.error) { act.innerHTML = `<p class="dy-note">${r.error === "budget" ? t.budget : t.err}</p>`; return; }
   ch.textContent = r.chapter || "…";
+  if (r.later) { act.innerHTML = `<p class="dy-note">${t.retry}</p>`; return; }
   const kind = personal ? "personal" : "all";
   if (!r.ready) {
     act.innerHTML = `<p class="dy-wait"><span class="spinner"></span>${t.writing}</p>`;
@@ -104,18 +116,66 @@ async function dyFill(card, personal, tries = 0) {
     return;
   }
   const done = dyIsDone(kind, subject);
-  act.innerHTML = `${r.made ? "" : `<p class="dy-note">${t.official}</p>`}<button class="btn${done ? " ghost" : ""}" type="button">${done ? t.done : t.solve}</button>`;
+  act.innerHTML = `${r.points ? `<p class="dy-pts">${t.full(r.points)}</p>` : ""}<button class="btn${done ? " ghost" : ""}" type="button">${done ? t.done : t.solve}</button>`;
   act.querySelector("button").onclick = async (e) => {
     const b = e.currentTarget; b.disabled = true;
     let q; try { q = await post("/api/daily", { subject, token, personal, open: true }); } catch (err) { q = { error: "net" }; }
     if (q.error) { b.disabled = false; toast(t.err); return; }
     q.daily = kind; q.daily_subject = subject;
-    if (q.daily_label) q.label = q.daily_label;
-    dailyClose(); showTab("quiz");
-    if ($("quiz-subject").value !== subject) $("quiz-subject").value = subject;
-    newQuiz({ given: q });
-    setTimeout(() => $("view-quiz")?.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" }), 80);
+    dySolve(q, card);
   };
+}
+
+// ---------- solving it here: the problem on the left, a small chat with the Profesor beside it ----------
+// The Quiz's own answer box moves into this screen (the same checking, hints, photos and barem)
+// and goes back to its place when the screen closes.
+let dyHome = null, dyMsgs = [];
+async function dySolve(q, card) {
+  const d = document.getElementById("daily"), t = dyT(), qo = $("quiz-out");
+  if (!dyHome) dyHome = { parent: qo.parentNode, next: qo.nextSibling };
+  if ($("quiz-subject").value !== q.daily_subject) $("quiz-subject").value = q.daily_subject;
+  const full = q.kind === "redactare";
+  d.querySelector(".dy-in").innerHTML = `<div class="dy-solve">
+    <div class="dy-shead"><button class="btn ghost" type="button" id="dy-back">${t.back}</button>
+      <span class="dy-tag">${esc(q.label || t.title)}</span>${q.topic ? `<small class="dy-topic">${esc(q.topic)}</small>` : ""}</div>
+    <div class="dy-grid"><div class="dy-q"></div>
+      <aside class="dy-chat" aria-label="${t.chatT}"><h4>${t.chatT}</h4><div class="dy-msgs" aria-live="polite"></div>
+        <div class="dy-chips">${(full ? t.chipsFull : []).concat(t.chips).map(c => `<button type="button">${esc(c)}</button>`).join("")}</div>
+        <form class="dy-form"><input maxlength="600" placeholder="${t.chatPh}" aria-label="${t.chatPh}"><button class="btn" type="submit">${t.send}</button></form>
+        <small class="dy-left"></small></aside></div></div>`;
+  d.scrollTop = 0;
+  d.querySelector(".dy-q").appendChild(qo);
+  d.querySelector("#dy-back").onclick = () => { dyRestore(); dailyOpen(); };
+  dyMsgs = [];
+  dyBubble("assistant", t.chatHi);
+  const form = d.querySelector(".dy-form"), input = form.querySelector("input");
+  form.onsubmit = (e) => { e.preventDefault(); dyAsk(input.value); input.value = ""; };
+  d.querySelectorAll(".dy-chips button").forEach(b => b.onclick = () => dyAsk(b.textContent));
+  await newQuiz({ given: q });
+}
+function dyBubble(role, text) {
+  const box = document.querySelector(".dy-msgs"); if (!box) return null;
+  const m = document.createElement("div"); m.className = "dy-m " + (role === "user" ? "me" : "ai");
+  m.innerHTML = role === "user" ? esc(text) : render(text, "dy" + box.children.length, false);
+  box.appendChild(m); renderMath(m); box.scrollTop = box.scrollHeight;
+  return m;
+}
+async function dyAsk(text) {
+  text = String(text || "").trim(); if (!text || !currentQuiz) return;
+  const t = dyT();
+  dyBubble("user", text); dyMsgs.push({ role: "user", content: text });
+  const wait = dyBubble("assistant", "…"); wait.classList.add("wait"); wait.innerHTML = `<span class="spinner"></span>`;
+  let r; try { r = await post("/api/tutor/chat", { token, messages: dyMsgs.slice(-10), quiz_id: currentQuiz.quiz_id }); } catch (e) { r = { error: "net" }; }
+  wait.remove();
+  const reply = r.reply || t.chatErr;
+  dyBubble("assistant", reply);
+  if (r.reply && !r.limit) dyMsgs.push({ role: "assistant", content: reply });
+  const left = document.querySelector(".dy-left");
+  if (left && r.left !== undefined && typeof pt === "function") left.textContent = pt().left(r.left);
+}
+function dyRestore() {
+  const qo = $("quiz-out");
+  if (dyHome && qo.parentNode !== dyHome.parent) dyHome.parent.insertBefore(qo, dyHome.next);
 }
 
 // the button in the Quiz, and the first visit of the day (after the intro from space)
