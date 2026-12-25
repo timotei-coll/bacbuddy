@@ -36,6 +36,11 @@ def _connect():
     conn.execute("CREATE TABLE IF NOT EXISTS tutor_plan (owner TEXT PRIMARY KEY, ts REAL, plan TEXT)")
     # the AI letters of the inbox: dollars spent per month (budget in app/letters.py)
     conn.execute("CREATE TABLE IF NOT EXISTS letter_spend (month TEXT PRIMARY KEY, usd REAL)")
+    # the problem of the day: one for everyone (owner "") and the personal ones (Profesor mode)
+    conn.execute("CREATE TABLE IF NOT EXISTS daily (day TEXT, subject TEXT, lang TEXT, owner TEXT, data TEXT, "
+                 "PRIMARY KEY (day, subject, lang, owner))")
+    # the student's points and letters, shared by their linked devices (static/sync.js)
+    conn.execute("CREATE TABLE IF NOT EXISTS state (owner TEXT PRIMARY KEY, ts REAL, data TEXT)")
     cols = {r[1] for r in conn.execute("PRAGMA table_info(history)")}
     if "chapter" not in cols:          # added for the progress panel (older rows have none)
         conn.execute("ALTER TABLE history ADD COLUMN chapter TEXT DEFAULT ''")
@@ -165,6 +170,8 @@ def delete_data(owner, client) -> dict:
         if owner:
             h += _conn.execute("DELETE FROM sims WHERE owner=?", (owner,)).rowcount
             h += _conn.execute("DELETE FROM tutor_plan WHERE owner=?", (owner,)).rowcount
+            h += _conn.execute("DELETE FROM state WHERE owner=?", (owner,)).rowcount
+            h += _conn.execute("DELETE FROM daily WHERE owner=?", (owner,)).rowcount
         e = f = 0
         if len(client) >= 8:            # never a blank/"anon" code that many browsers share
             e = _conn.execute("DELETE FROM events WHERE client=?", (client,)).rowcount
@@ -180,6 +187,7 @@ def cleanup_history() -> int:
         n = _conn.execute("DELETE FROM history WHERE owner IN (SELECT owner FROM history "
                           "GROUP BY owner HAVING MAX(ts_last) < ?)", (cutoff,)).rowcount
         _conn.execute("DELETE FROM sims WHERE ts < ? AND owner NOT IN (SELECT owner FROM history)", (cutoff,))
+        _conn.execute("DELETE FROM state WHERE ts < ?", (cutoff,))
         _conn.commit()
     return n
 
@@ -237,3 +245,29 @@ def letter_spend(month: str, add: float = 0.0) -> float:
             _conn.commit()
         row = _conn.execute("SELECT usd FROM letter_spend WHERE month=?", (month,)).fetchone()
     return row[0] if row else 0.0
+
+
+def daily_get(day: str, subject: str, lang: str, owner: str = ""):
+    with _lock:
+        row = _conn.execute("SELECT data FROM daily WHERE day=? AND subject=? AND lang=? AND owner=?",
+                            (day, subject, lang, owner)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def daily_put(day: str, subject: str, lang: str, owner: str, data: dict):
+    with _lock:
+        _conn.execute("INSERT OR REPLACE INTO daily VALUES (?,?,?,?,?)", (day, subject, lang, owner, json.dumps(data)))
+        _conn.execute("DELETE FROM daily WHERE day < date(?, '-3 days')", (day,))
+        _conn.commit()
+
+
+def state_get(owner: str):
+    with _lock:
+        row = _conn.execute("SELECT data FROM state WHERE owner=?", (owner,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def state_put(owner: str, data: dict):
+    with _lock:
+        _conn.execute("INSERT OR REPLACE INTO state VALUES (?,?,?)", (owner, time.time(), json.dumps(data)))
+        _conn.commit()

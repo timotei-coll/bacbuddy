@@ -62,6 +62,11 @@ def last_usage() -> dict:
     return getattr(_usage, "value", None) or {}
 
 
+def spent() -> float:
+    """Dollars spent so far by this thread's calls (read it before and after a job)."""
+    return getattr(_usage, "spent", 0.0)
+
+
 def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "", think: str = "") -> str:
     """messages may hold images too (OpenAI format: content = [{"type": "image_url", ...}]).
     think = "low" / "medium": let a reasoning model think first (some models require it)."""
@@ -91,6 +96,8 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
     try:
         data = r.json()
         _usage.value = data.get("usage") or {}
+        if isinstance(_usage.value.get("cost"), (int, float)):     # dollars, as OpenRouter reports them
+            _usage.spent = getattr(_usage, "spent", 0.0) + float(_usage.value["cost"])
         content = data["choices"][0]["message"]["content"] or ""
     except (KeyError, IndexError, ValueError) as exc:
         raise LLMError(f"Răspuns neașteptat de la AI: {r.text[:300]}") from exc

@@ -10,13 +10,16 @@ from collections import defaultdict, deque
 from pathlib import Path
 from urllib.parse import quote
 
+import io
+
+import segno
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, db, letters, photos, quiz as quizzes, rag, review, simulare, tutor
+from app import chapters, daily, db, letters, photos, sync, quiz as quizzes, rag, review, simulare, tutor
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -251,6 +254,48 @@ async def letter(request):
     except LLMError as exc:
         print("[letter]", exc)
         return JSONResponse({"error": "ai"})
+
+
+async def daily_api(request):
+    """The problem of the day: {open: false} = what the card shows (and start making it), true = the quiz."""
+    body = await _json_body(request)
+    if _rate_limited(request, body):
+        return _too_many()
+    subject, _, lang, _, _ = _clean(body)
+    owner = db.owner_of(body.get("token"))
+    personal = bool(body.get("personal"))
+    try:
+        if body.get("open"):
+            return JSONResponse(await run_in_threadpool(daily.open_quiz, subject, lang, owner, personal))
+        return JSONResponse(await run_in_threadpool(daily.peek, subject, lang, owner, personal))
+    except LLMError as exc:
+        return _ai_error(exc)
+
+
+async def sync_api(request):
+    """Linked devices: code (make a pairing code), claim (use one), state (merge points and letters)."""
+    body = await _json_body(request)
+    action = request.path_params["action"]
+    if action != "state" and _rate_limited(request, body):
+        return _too_many()
+    if action == "code":
+        return JSONResponse(sync.make_code(str(body.get("token") or "")))
+    if action == "claim":
+        return JSONResponse(sync.claim(str(body.get("code") or "")))
+    if action == "state":                    # cheap and frequent (the page throttles it); size-capped
+        if int(request.headers.get("content-length") or 0) > 120_000:
+            return JSONResponse({"error": "too_big"}, status_code=413)
+        return JSONResponse(await run_in_threadpool(sync.merge, str(body.get("token") or ""), body))
+    return JSONResponse({"error": "action"}, status_code=404)
+
+
+async def sync_qr(request):
+    """The pairing code as a QR (an SVG of the link that opens the site with the code)."""
+    code = "".join(ch for ch in request.query_params.get("c", "").upper() if ch in sync.ALPHABET)[:6]
+    url = f"https://{request.url.hostname}/#sync={code}"
+    buf = io.BytesIO()                 # a whole SVG file (with its xmlns), so it works as an <img>
+    segno.make(url, error="m").save(buf, kind="svg", scale=8, border=2, dark="#0b2219", light="#fdf9f0", xmldecl=False)
+    return Response(buf.getvalue(), media_type="image/svg+xml", headers={"Cache-Control": "no-store"})
 
 
 async def sessions(request):
@@ -565,6 +610,9 @@ app = Starlette(routes=[
     Route("/p/{code}", photo_phone_page),
     Route("/api/history", history, methods=["POST"]),
     Route("/api/letter", letter, methods=["POST"]),
+    Route("/api/daily", daily_api, methods=["POST"]),
+    Route("/api/sync/qr", sync_qr),
+    Route("/api/sync/{action}", sync_api, methods=["POST"]),
     Route("/api/sessions", sessions),
     Route("/api/delete", delete_my_data, methods=["POST"]),
     Route("/api/event", event, methods=["POST"]),

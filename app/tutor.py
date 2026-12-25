@@ -327,6 +327,17 @@ def similar(owner: str, client: str, lang: str, subject: str, chapter: str = "")
         return {"error": "no_base"}
     if not _spend(owner, client):
         return {"error": "limit", "reply": LIMIT[lang].format(n=DAILY)}
+    ex = make_exercise(subject, pool, lang)
+    if not ex:
+        return {"error": "not_verified"}
+    out = open_exercise(ex, lang)
+    out["left"] = left_today(owner, client)
+    return out
+
+
+def make_exercise(subject: str, pool: list, lang: str):
+    """A new exercise like one of `pool`, written by GEN_MODEL and solved again by the site's model;
+    None when the two answers do not agree (two tries). The result can be stored and opened later."""
     language = "English" if lang == "en" else "Romanian"
     for _ in range(2):                 # two tries: the exercise is given only when both models agree
         base = Q.random.choice(pool)
@@ -343,7 +354,6 @@ def similar(owner: str, client: str, lang: str, subject: str, chapter: str = "")
         options = {str(k).strip(" .)").lower()[:1]: str(v) for k, v in options.items() if str(k).strip()} if has_opts else {}
         if not problem or not answer or (has_opts and len(options) < 3):
             continue
-        shown = problem + ("\n\n" + "\n".join(f"{k}. {v}" for k, v in options.items()) if options else "")
         solved = llm.chat([{"role": "user", "content": SOLVE_PROMPT.format(
             problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
             letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=2500)
@@ -352,24 +362,31 @@ def similar(owner: str, client: str, lang: str, subject: str, chapter: str = "")
         their = found[-1].replace("\\\\", "\\") if found else ""
         if not their or not _same(problem, answer, their, options, lang):
             continue
-        ch = Q.chapter_of(base)
-        label = ("Profesor" if lang == "ro" else "Tutor") + " · " + chapters.name(ch, lang)
-        note = ("\n\n_Exercițiu creat de Profesor (AI) și verificat de un al doilea AI; nu e din subiectele oficiale._"
-                if lang == "ro" else "\n\n_Exercise made by the Tutor (AI) and checked by a second AI; not from the official papers._")
-        kind = "grila" if options else "raspuns"
-        quiz_id = Q._remember({
-            "expected": Q._choice_letter(answer) if options else answer, "check": "", "options": options,
-            "ordered": False, "problem": shown, "problem_ro": shown, "hint": str(ex.get("hint", "")),
-            "ai_hint": str(ex.get("hint", "")) or None, "problem_id": "gen:" + base["id"], "graded": False,
-            "attempts": 0, "misses": 0, "best": 0, "ref": {"subject": subject, "item": base.get("item", "")},
-            "lang": lang, "label": label, "chapter": ch, "subject": subject, "generated": True,
-            "gen_solution": f"**{'Răspuns' if lang == 'ro' else 'Answer'}: {answer}**\n\n" + str(ex.get("solution", "")) + note,
-            "limit": Q.ANSWER_TRIES[kind], "kind": kind})
-        return {"quiz_id": quiz_id, "exercise_key": "", "problem": shown + note, "hint": "", "checkable": True,
-                "graded": False, "kind": kind, "hint_after": Q.HINT_AFTER, "max_points": None, "originals": {},
-                "source": None, "quiz_ref": {}, "generated": True, "chapter": chapters.name(ch, lang),
-                "left": left_today(owner, client)}
-    return {"error": "not_verified"}
+        return {"subject": subject, "base": base["id"], "base_item": base.get("item", ""), "chapter": Q.chapter_of(base),
+                "problem": problem, "answer": answer, "options": options, "hint": str(ex.get("hint", "")),
+                "solution": str(ex.get("solution", ""))}
+    return None
+
+
+def open_exercise(ex: dict, lang: str, label: str = "") -> dict:
+    """Put a made exercise in the Quiz (a fresh quiz each time) and return what the page shows."""
+    options, answer, ch, subject = ex["options"], ex["answer"], ex["chapter"], ex["subject"]
+    shown = ex["problem"] + ("\n\n" + "\n".join(f"{k}. {v}" for k, v in options.items()) if options else "")
+    label = label or ("Profesor" if lang == "ro" else "Tutor") + " · " + chapters.name(ch, lang)
+    note = ("\n\n_Exercițiu creat de Profesor (AI) și verificat de un al doilea AI; nu e din subiectele oficiale._"
+            if lang == "ro" else "\n\n_Exercise made by the Tutor (AI) and checked by a second AI; not from the official papers._")
+    kind = "grila" if options else "raspuns"
+    quiz_id = Q._remember({
+        "expected": Q._choice_letter(answer) if options else answer, "check": "", "options": options,
+        "ordered": False, "problem": shown, "problem_ro": shown, "hint": ex.get("hint", ""),
+        "ai_hint": ex.get("hint", "") or None, "problem_id": "gen:" + ex["base"], "graded": False,
+        "attempts": 0, "misses": 0, "best": 0, "ref": {"subject": subject, "item": ex.get("base_item", "")},
+        "lang": lang, "label": label, "chapter": ch, "subject": subject, "generated": True,
+        "gen_solution": f"**{'Răspuns' if lang == 'ro' else 'Answer'}: {answer}**\n\n" + ex.get("solution", "") + note,
+        "limit": Q.ANSWER_TRIES[kind], "kind": kind})
+    return {"quiz_id": quiz_id, "exercise_key": "", "problem": shown + note, "hint": "", "checkable": True,
+            "graded": False, "kind": kind, "hint_after": Q.HINT_AFTER, "max_points": None, "originals": {},
+            "source": None, "quiz_ref": {}, "generated": True, "chapter": chapters.name(ch, lang), "label": label}
 
 
 def nudge(owner: str, since: float) -> dict:

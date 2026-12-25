@@ -34,6 +34,9 @@ const IB = {
     newT: "Au apărut subiecte noi!", newB: (l) => `Am adăugat pe site:\n\n${l.map(x => "- " + x).join("\n")}\n\nLe găsești în Quiz și în simulări.`,
     tryNew: "Încearcă o problemă", toProf: "Vorbește cu Profesorul",
     profT: "Un gând de la Profesor", simT: "Despre simularea ta",
+    revT: "Azi reluăm câteva probleme", redo: "↻ Reia",
+    revB: (n, again) => again ? `Le-ai greșit acum mai bine de o săptămână. Acum e momentul ideal să le reiei: dacă îți ies, rămân ale tale pentru Bac.`
+      : `Acum câteva zile ${n === 1 ? "o problemă nu ți-a ieșit" : "câteva probleme nu ți-au ieșit"}. Creierul ține minte cel mai bine când revii după câteva zile, nu imediat. Reia-le acum, fără grabă:`,
     profB: (c) => c ? `M-am uitat peste ce ai lucrat. La **${c}** încă pierzi puncte, așa că săptămâna asta hai să facem acolo câteva probleme în fiecare zi. Ia-le pe rând și citește baremul după fiecare: acolo se văd punctele pe care le lași pe masă.`
       : "Mă bucur că lucrezi. Ca să-ți pot da sfaturi pe măsură, mai fă câteva probleme din capitole diferite, apoi îți scriu exact unde merită să insistăm.",
     simB: (n) => `Am văzut simularea${n ? ` (${n})` : ""}. Cel mai important lucru acum: uită-te la itemii unde ai pierdut puncte și refă-i în Quiz, din același capitol. Nota de la o simulare nu e o sentință, e o hartă.`,
@@ -64,6 +67,9 @@ const IB = {
     newT: "New exam papers are in!", newB: (l) => `New on the site:\n\n${l.map(x => "- " + x).join("\n")}\n\nYou'll find them in Quiz and in the mock exams.`,
     tryNew: "Try a problem", toProf: "Talk to the Profesor",
     profT: "A thought from the Profesor", simT: "About your mock exam",
+    revT: "Today we revisit a few problems", redo: "↻ Redo",
+    revB: (n, again) => again ? `You got these wrong more than a week ago. Now is the ideal moment to redo them: once they work, they stay yours for the Bac.`
+      : `A few days ago ${n === 1 ? "one problem didn't work out" : "a few problems didn't work out"}. Memory holds best when you come back after a few days, not right away. Redo them now, calmly:`,
     profB: (c) => c ? `I looked at what you've done. You still lose points on **${c}**, so this week let's do a few problems there every day. One at a time, and read the barem after each: that's where the points you leave on the table show.`
       : "I'm glad you're practising. To give you advice that fits, do a few more problems from different chapters, then I'll write exactly where it's worth insisting.",
     simB: (n) => `I saw your mock exam${n ? ` (${n})` : ""}. Most important now: look at the items where you lost points and redo them in Quiz, from the same chapter. A mock exam grade is not a sentence, it's a map.`,
@@ -73,10 +79,10 @@ const ibT = () => IB[lang] || IB.ro;
 const IB_MAX = 40, BAC_MARKS = [365, 200, 100, 60, 30, 14, 7, 3, 1];
 
 function ibLoad() { try { return JSON.parse(store("bb_inbox") || "[]"); } catch (e) { return []; } }
-function ibSave(list) { store("bb_inbox", JSON.stringify(list.slice(0, IB_MAX))); }
+function ibSave(list) { store("bb_inbox", JSON.stringify(list.slice(0, IB_MAX))); if (typeof syncSoon === "function") syncSoon(); }
 function ibMeta(patch) {
   let m = {}; try { m = JSON.parse(store("bb_inbox_meta") || "{}"); } catch (e) {}
-  if (patch) { m = { ...m, ...patch }; store("bb_inbox_meta", JSON.stringify(m)); }
+  if (patch) { m = { ...m, ...patch }; store("bb_inbox_meta", JSON.stringify(m)); if (typeof syncSoon === "function") syncSoon(); }
   return m;
 }
 const ibDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -148,9 +154,11 @@ function ibList() {
     ${list.length ? `<div class="ib-list">${list.map(l => `<button class="ib-item${l.read ? "" : " new"}" type="button" data-id="${l.id}">
       ${ibEnvelope(l)}<span class="ib-meta"><b>${esc(l.title)}</b><small>${esc(t.from[l.from] || l.from)} · ${esc(date(l.ts))}</small></span></button>`).join("")}</div>`
       : `<p class="ib-empty">${t.empty}</p>`}
-    ${store("bb_bac_date") ? `<button class="ib-link" type="button" id="ib-bac">${t.bacChange}</button>` : ""}</div>`;
+    <div class="ib-foot">${typeof syncPanel === "function" ? `<button class="ib-link" type="button" id="ib-sync">${syT().open}</button>` : ""}
+    ${store("bb_bac_date") ? `<button class="ib-link" type="button" id="ib-bac">${t.bacChange}</button>` : ""}</div></div>`;
   d.querySelector(".ib-x").onclick = ibClose;
   d.querySelectorAll(".ib-item").forEach(b => b.onclick = () => ibRead(b.dataset.id));
+  const sy = d.querySelector("#ib-sync"); if (sy) sy.onclick = () => syncPanel("show");
   const bac = d.querySelector("#ib-bac"); if (bac) bac.onclick = () => { const l = ibBacAsk(true); ibRead(l.id); };
   (d.querySelector(".ib-item") || d.querySelector(".ib-x")).focus();
 }
@@ -204,10 +212,20 @@ function ibActions(l, box) {
     box.innerHTML = `<div class="row"><input type="date" id="ib-date" value="${esc(cur)}" min="${ibDay()}"><button class="btn" type="button" id="ib-save">${t.bacSave}</button></div><p class="muted" id="ib-ok"></p>`;
     box.querySelector("#ib-save").onclick = () => {
       const v = box.querySelector("#ib-date").value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { box.querySelector("#ib-date").focus(); return; }
-      store("bb_bac_date", v); ibMeta({ bacSent: [] });
+      store("bb_bac_date", v); store("bb_bac_ts", String(Date.now())); ibMeta({ bacSent: [] });
       box.querySelector("#ib-ok").textContent = t.bacSaved(new Date(v + "T12:00").toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "long", year: "numeric" }));
       setTimeout(ibCountdown, 400);
     };
+  } else if (a.type === "redo") {
+    box.innerHTML = (a.items || []).map((x, k) => `<div class="ib-redo"><span>${esc(x.label)}</span><button class="btn ghost" type="button" data-k="${k}">${t.redo}</button></div>`).join("");
+    box.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const x = a.items[+b.dataset.k]; ibClose(); showTab("quiz");
+      if (x.subject && $("quiz-subject").value !== x.subject) $("quiz-subject").value = x.subject;
+      newQuiz({ item: x.id }); setTimeout(() => $("view-quiz")?.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" }), 80);
+    });
+  } else if (a.type === "sync" && typeof syncPanel === "function") {
+    box.innerHTML = `<button class="btn" type="button">${syT().open}</button>`;
+    box.querySelector("button").onclick = () => syncPanel("show");
   } else if (a.type === "quiz") {
     box.innerHTML = `<button class="btn" type="button">${t.tryNew}</button>`;
     box.querySelector("button").onclick = () => { ibClose(); showTab("quiz"); newQuiz(a.chapter ? { chapter: a.chapter } : {}); setTimeout(() => $("view-quiz")?.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" }), 80); };
@@ -309,6 +327,30 @@ async function ibProf(reason, extra) {
   inboxAdd({ kind: "prof", from: "prof", title, body, act: { type: reason === "sim" ? "quiz" : "prof" } });
   ibMeta({ profAt: Date.now() });
 }
+// spaced repetition: an official problem you got wrong comes back after 3 days, and once more a week
+// after that, unless you solved it fully in between (from the score history; one letter a day)
+async function ibReview() {
+  const m = ibMeta(), today = ibDay();
+  if (m.revDay === today) return;
+  let items = [];
+  try { items = (await post("/api/history", { token })).items || []; } catch (e) { return; }
+  const last = {};
+  items.forEach(x => { if (x.item && (!last[x.item] || x.ts > last[x.item].ts)) last[x.item] = x; });
+  const rev = m.rev || {}, now = Date.now() / 1000, DAY = 86400, due = [];
+  Object.values(last).forEach(x => {
+    if (!x.max || x.score >= x.max) return;                     // solved fully: nothing to review
+    const r = rev[x.item] || { stage: 0, at: 0 };
+    const since = (now - Math.max(x.ts, r.at)) / DAY;
+    if ((r.stage === 0 && since >= 3) || (r.stage === 1 && since >= 7)) due.push([x, r.stage]);
+  });
+  if (!due.length) return;
+  due.sort((a, b) => a[0].ts - b[0].ts);
+  const pick = due.slice(0, 3), again = pick.every(([, st]) => st === 1), t = ibT();
+  pick.forEach(([x, st]) => { rev[x.item] = { stage: st + 1, at: now }; });
+  ibMeta({ rev, revDay: today });
+  inboxAdd({ kind: "prof", from: "prof", key: "rev-" + today, title: t.revT, body: t.revB(pick.length, again),
+    act: { type: "redo", items: pick.map(([x]) => ({ id: x.item, label: (typeof srcLabel === "function" ? srcLabel(x.label) : x.label), subject: x.subject })) } });
+}
 // the page tells the inbox what happened (index.html, sim.js)
 function inboxHook(what, data) {
   try {
@@ -323,7 +365,7 @@ function inboxInit() {
   if (!store("bb_bac_date")) ibBacAsk();
   ibDaysInRow(); ibCountdown();
   setTimeout(() => {
-    ibWeek(); ibSessions();
+    ibWeek(); ibSessions(); ibReview();
     // advice from the Profesor every 4 days, once there is something to talk about
     const m = ibMeta();
     if (Date.now() - (m.profAt || 0) > 4 * 86400000 && (m.days || []).length >= 2) ibProf("advice");
