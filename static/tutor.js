@@ -85,15 +85,48 @@ async function tutorCall(body) {
   if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
   return r;
 }
+// the answer comes piece by piece (POST /api/tutor/stream: lines of JSON); onPiece(textSoFar)
+async function tutorStream(body, onPiece) {
+  const res = await fetch("/api/tutor/stream", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, lang, client, country: $("country").value, ...body }) });
+  if (!res.ok || !res.body) throw new Error(pt().errAi);
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "", text = "", done = null;
+  for (;;) {
+    const { value, done: end } = await reader.read();
+    if (value) buf += dec.decode(value, { stream: true });
+    let k;
+    while ((k = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+      if (!line) continue;
+      let m; try { m = JSON.parse(line); } catch (e) { continue; }
+      if (m.d) { text += m.d; onPiece && onPiece(text); }
+      if (m.done) done = m;
+    }
+    if (end) break;
+  }
+  if (!done || done.error) throw new Error(pt().errAi);
+  return done;
+}
 async function tutorSend(text) {
   text = String(text || $("tp-text").value || "").trim();
   if (!text || tutorBusy || simRunning()) return;
   $("tp-text").value = "";
   tutorMsgs.push({ role: "user", content: text, ts: Date.now() }); tutorBusy = true; tutorRender();
+  const quiz_id = !$("view-quiz").classList.contains("hidden") && currentQuiz ? currentQuiz.quiz_id : "";
+  let msg = null, last = 0;
   try {
-    const r = await tutorCall({ messages: tutorMsgs.slice(-12).map(m => ({ role: m.role, content: m.content })) });
-    tutorMsgs.push({ role: "assistant", content: r.reply, actions: r.actions || [], sources: r.sources || [], ts: Date.now() });
-  } catch (e) { tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now() }); }
+    const r = await tutorStream({ messages: tutorMsgs.slice(-12).map(m => ({ role: m.role, content: m.content })), quiz_id }, (soFar) => {
+      if (!msg) { msg = { role: "assistant", content: "", ts: Date.now() }; tutorMsgs.push(msg); tutorBusy = false; }
+      msg.content = soFar;
+      if (Date.now() - last > 90) { last = Date.now(); tutorRender(); }
+    });
+    if (!msg) { msg = { role: "assistant", content: "", ts: Date.now() }; tutorMsgs.push(msg); }
+    Object.assign(msg, { content: r.reply, actions: r.actions || [], sources: r.sources || [] });
+    if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
+  } catch (e) {
+    if (msg) msg.content = e.message; else tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now() });
+  }
   tutorBusy = false; tutorStore(); tutorRender();
 }
 async function tutorGreet() {

@@ -200,7 +200,8 @@ def _progress(quiz: dict) -> dict:
     return {"attempt": quiz["attempts"], "attempts_left": max(0, left), "misses": quiz["misses"],
             "solved": solved, "hint_unlocked": quiz["misses"] >= HINT_AFTER and not quiz.get("solution_seen"),
             "hint_used": bool(quiz.get("hint_used")),
-            "solution_unlocked": (solved or quiz["misses"] >= SOLUTION_AFTER or left <= 0 or bool(quiz.get("sim_done")))
+            "solution_unlocked": (solved or quiz["misses"] >= quiz.get("unlock_after", SOLUTION_AFTER) or left <= 0
+                                  or bool(quiz.get("sim_done")))
                                  and not in_simulation(quiz),
             # after the official solution was opened, answers are still checked but give no points
             "practice": bool(quiz.get("solution_seen"))}
@@ -467,7 +468,7 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
             return {"error": "not_gradable"}
         if in_simulation(quiz):
             return {"error": "in_simulation"}
-        if quiz["attempts"] >= MAX_ATTEMPTS:
+        if quiz["attempts"] >= quiz.get("limit", MAX_ATTEMPTS):
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1             # counted up front so parallel clicks can't exceed the cap
     try:
@@ -795,6 +796,22 @@ THE STUDENT'S LAST ATTEMPT:
 Write ONE hint in {language}, at most 3 short sentences: point at the first thing that is wrong or missing in the attempt, or at the idea that unlocks the item, so the student can fix it alone. Never give the final answer, the values asked, the official steps or any finished code / pseudocode. No greeting, no thinking aloud. Write math in LaTeX between $...$."""
 
 
+def leaks(text: str, expected: str) -> bool:
+    """Does the reply give away the locked answer? (long answers: anywhere; short ones and option
+    letters: only when stated as the result)"""
+    if not expected:
+        return False
+    norm = normalize_answer(expected)
+    plain = strip_diacritics(text.lower()).replace("$", "").replace("\\", "")
+    if re.fullmatch(r"[a-d]", norm):
+        return bool(re.search(r"(varianta|raspuns\w*|optiunea|option|answer|litera)\s*(corect\w*\s*)?(este|e|is)?\s*[(\s]*"
+                              + norm + r"\b", plain))
+    if len(norm) >= 4 and norm in re.sub(r"\s+", "", plain):
+        return True
+    return bool(re.search(r"(=|este|e egal\w* cu|egal\w* cu|is|(?:rezultat\w*|raspuns\w*|answer)(?:\s+corect\w*)?(?:\s+(?:este|e|is))?)\s*:?\s*"
+                          + re.escape(norm) + r"(?![\w.,]*\d)", re.sub(r"\s+", " ", plain)))
+
+
 def _hint_context(quiz: dict) -> str:
     """What the barem says about the item, for the hint: the official steps, the rubric lines and
     the solution idea, or the official answer with its barem page; else only the item itself."""
@@ -837,6 +854,8 @@ def hint(quiz_id: str) -> dict:
             barem=_hint_context(quiz)[:5000], attempt=(quiz.get("last") or "(empty)")[:3000],
             language="English" if lang == "en" else "Romanian")}], temperature=0.2, max_tokens=300).strip()
     except llm.LLMError:
+        text = ""
+    if text and leaks(text, str(quiz.get("expected") or "")):   # the hint must never hold the answer
         text = ""
     text = text or quiz.get("hint", "") or quiz.get("ai_hint") or ""   # the AI did not answer: the hint written by the authors
     if not text:

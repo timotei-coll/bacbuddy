@@ -927,14 +927,14 @@
 </div>
 
 <script src="/static/sim.js?v=9"></script>
-<script src="/static/tutor.js?v=7"></script>
+<script src="/static/tutor.js?v=8"></script>
 <script src="/static/prof.js?v=14"></script>
 <script src="/static/history.js?v=1"></script>
 <script src="/static/hero.js?v=3"></script>
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
 <script src="/static/inbox.js?v=4"></script>
-<script src="/static/daily.js?v=2"></script>
+<script src="/static/daily.js?v=3"></script>
 <script src="/static/sync.js?v=1"></script>
 <script>
 const T = {
@@ -1692,7 +1692,7 @@ async function checkAnswer() {
     if (delta) addPoints(delta);
     afterAttempt(r);
     if (done) btn.remove();
-    if (!done) { box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`; autoHint(); }
+    if (!done) { box.innerHTML = `<p class="muted" style="margin:0">${t.notYet} · ${t.triesLeft(r.attempts_left)}</p>`; autoHint(); }
     else if (!r.correct && $("barem-btn")) showSolution();
     else { btn.disabled = false; input.disabled = false; input.select(); btn.textContent = t.tryAgain; }
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }

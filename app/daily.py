@@ -25,6 +25,7 @@ from app import quiz as Q
 
 PERSONAL_BUDGET_USD = float(os.getenv("DAILY_PERSONAL_BUDGET_USD", "5"))
 SUBJECTS = ("matematica", "informatica")
+TRIES = 5                          # tries on a problem of the day; the answer opens only after 5 misses
 RETRY_AFTER = 600                  # a day whose problem could not be made is tried again after 10 min
 
 # the syllabus: chapters of the Bac (M_mate-info; Informatică C/C++) and the topics in each
@@ -68,9 +69,10 @@ ANSWER_RULE = ("It must have ONE short, exact final answer (a number, an express
                "printed). Leave \"options\" empty.")
 CHOICE_RULE = ("Make it multiple choice: 4 options a, b, c, d in \"options\", exactly one right, and the "
                "letter as the answer.")
-FULL_RULE = ("It is solved IN FULL, with a written solution (like Subiectul al II-lea / al III-lea), and still "
+FULL_RULE = ("ONE question only (no a), b), c) sub-points). "
+             "It is solved IN FULL, with a written solution (like Subiectul al III-lea), and still "
              "ends with ONE short, exact final result for \"answer\". Leave \"options\" empty. Also write its "
-             "barem as at the Bac: 2 to 4 steps whose points add up to {points}, each step the milestone a "
+             "barem as at the Bac: 3 to 5 steps whose points add up to {points}, each step the milestone a "
              "student must reach (the formula or result of that step).")
 BAREM_FIELD = ', "barem": [{{"points": <whole number>, "ro": "<the step, in Romanian>", "en": "<the same step, in English>"}}]'
 
@@ -116,12 +118,14 @@ def generate(subject: str, chapter: str, lang: str, full: bool, seed: str):
     language = "English" if lang == "en" else "Romanian"
     for _ in range(3):
         topic = rnd.choice(topics)
-        choice = not full and subject == "informatica" and rnd.random() < 0.5
-        points = rnd.choice([5, 10, 15]) if full else 0
+        choice = False                       # the general one: always a short written answer, no options
+        points = rnd.choice([10, 15]) if full else 0
         raw = llm.chat([{"role": "user", "content": GEN_PROMPT.format(
             subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
             chapter=chapters.name(chapter, "ro"), topic=topic, language=language,
-            level="Subiectul al II-lea or al III-lea, a full solution" if full else "Subiectul I, a short item",
+            level=("Subiectul al III-lea, a harder problem that needs at least 3 linked steps of reasoning "
+                   "(not a one-formula exercise)") if full else
+                  "Subiectul I, a short item solved in 2-3 minutes, with a short answer",
             kind_rule=FULL_RULE.format(points=points) if full else (CHOICE_RULE if choice else ANSWER_RULE),
             barem_field=BAREM_FIELD if full else "")}],
             temperature=0.8, max_tokens=6000, model=tutor.GEN_MODEL, think="low")
@@ -241,7 +245,7 @@ def open_quiz(subject: str, lang: str, owner: str = "", personal: bool = False) 
     if personal and data.get("barem"):
         out = _open_full(data, lang, label)
     else:
-        out = tutor.open_exercise({**data, "base": "daily", "base_item": ""}, lang, label)
+        out = tutor.open_exercise({**data, "base": "daily", "base_item": ""}, lang, label, TRIES)
     out["daily"] = "personal" if personal else "all"
     out["topic"] = data.get("topic", "")
     return out
@@ -262,7 +266,8 @@ def _open_full(data: dict, lang: str, label: str) -> dict:
         "problem_id": "daily:" + data["chapter"], "graded": True, "barem_steps": data["barem"],
         "max_points": data["points"], "attempts": 0, "misses": 0, "best": 0,
         "ref": {"subject": data["subject"], "item": ""}, "lang": lang, "label": label, "chapter": data["chapter"],
-        "subject": data["subject"], "generated": True, "gen_solution": sol, "limit": Q.MAX_ATTEMPTS, "kind": "redactare"})
+        "subject": data["subject"], "generated": True, "gen_solution": sol, "limit": TRIES, "unlock_after": TRIES,
+        "kind": "redactare"})
     return {"quiz_id": quiz_id, "exercise_key": "", "problem": data["problem"] + note, "hint": "", "checkable": False,
             "graded": True, "kind": "redactare", "hint_after": Q.HINT_AFTER, "max_points": data["points"], "originals": {},
             "source": None, "quiz_ref": {}, "generated": True, "chapter": chapters.name(data["chapter"], lang), "label": label}

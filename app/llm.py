@@ -8,6 +8,7 @@ Settings come from the .env file (see .env.example):
 The older INFERENCE_* names (from the Vultr version) still work as a fallback.
 Semantic-search embeddings live in app/embeddings.py and run locally by default.
 """
+import json
 import os
 import re
 import threading
@@ -104,6 +105,46 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
     # Some reasoning models include their hidden thinking; remove it.
     content = re.sub(r"<think>.*?</think>", "", content, flags=re.DOTALL)
     return content.strip()
+
+
+def chat_stream(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = ""):
+    """Like chat(), but yields the answer piece by piece as the model writes it."""
+    model = model or MODEL
+    if not model:
+        raise LLMError("Lipsește AI_MODEL în fișierul .env")
+    payload = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens, "stream": True}
+    if DISABLE_THINKING:
+        if IS_OPENROUTER:
+            payload["reasoning"] = {"enabled": False}
+        else:
+            payload["chat_template_kwargs"] = {"thinking": False, "enable_thinking": False}
+    try:
+        r = requests.post(f"{BASE_URL}/chat/completions", headers=_headers(), json=payload, timeout=TIMEOUT, stream=True)
+    except requests.RequestException as exc:
+        raise LLMError(f"Nu pot contacta serviciul AI: {exc}") from exc
+    if r.status_code != 200:
+        raise LLMError(f"Eroare AI {r.status_code}: {r.text[:300]}")
+    r.encoding = "utf-8"
+    _usage.value = {}
+    with r:
+        for line in r.iter_lines(decode_unicode=True):
+            if not line or not line.startswith("data:"):
+                continue                          # keep-alive comments (": OPENROUTER PROCESSING")
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                chunk = json.loads(data)
+            except ValueError:
+                continue
+            if chunk.get("usage"):
+                _usage.value = chunk["usage"]
+                if isinstance(chunk["usage"].get("cost"), (int, float)):
+                    _usage.spent = getattr(_usage, "spent", 0.0) + float(chunk["usage"]["cost"])
+            for ch in chunk.get("choices") or []:
+                piece = (ch.get("delta") or {}).get("content")
+                if piece:
+                    yield piece
 
 
 def embed(texts: list, model: str) -> list:

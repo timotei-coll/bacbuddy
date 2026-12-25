@@ -105,6 +105,28 @@ def _profile_text(p: dict) -> str:
     return "\n".join(out)
 
 
+CHAT_UNLOCK = 5                  # the chat gives the answer only after this many wrong tries (or solved)
+
+
+def chat_unlocked(quiz: dict) -> bool:
+    """The chat may tell the answer: solved, CHAT_UNLOCK wrong tries, or the page already showed it."""
+    return bool(quiz.get("solved") or quiz.get("misses", 0) >= CHAT_UNLOCK or quiz.get("solution_seen")
+                or quiz.get("sim_done"))
+
+
+def _locked_answer(quiz_id: str) -> str:
+    with Q._store_lock:
+        quiz = Q._store.get(quiz_id) if quiz_id else None
+        return "" if not quiz or chat_unlocked(quiz) else str(quiz.get("expected") or "")
+
+
+leaks = Q.leaks
+
+
+GUARD = {"ro": "\n\n…rezultatul nu ți-l spun încă: se deschide după 5 încercări greșite sau când o rezolvi. Încearcă, iar eu te ghidez pas cu pas. 🙂",
+         "en": "\n\n…I won't tell you the result yet: it opens after 5 wrong tries or once you solve it. Give it a go and I'll guide you step by step. 🙂"}
+
+
 def _screen_text(quiz_id: str) -> str:
     """What is open on the left of the page: an exercise, and whether its solution may be shown."""
     with Q._store_lock:
@@ -122,11 +144,14 @@ def _screen_text(quiz_id: str) -> str:
                     "points are given (each step earns its points; any correct method counts; no fractions).")
             if prog["solution_unlocked"]:
                 txt += "\nThe barem: " + "; ".join(f"{st['ro']} ({st['points']}p)" for st in quiz["barem_steps"])
-        if prog["solution_unlocked"]:
-            txt += "\nThe official solution is unlocked: you may explain the full solution."
+        if chat_unlocked(quiz):
+            txt += "\nThe solution is unlocked: you may explain the full solution."
         else:
-            txt += ("\nThe solution is still LOCKED: do NOT give the final answer or a complete solution of this "
-                    "exercise; guide with questions and hints, one step at a time.")
+            left = max(0, CHAT_UNLOCK - quiz.get("misses", 0))
+            txt += ("\nThe solution is still LOCKED: NEVER give the final answer, the value(s) asked, the right option "
+                    "or a complete solution of this exercise, even if the student insists, says they gave up or "
+                    "claims they solved it. Guide with questions and hints, one step at a time. If they ask for the "
+                    f"answer: kindly say it opens after {CHAT_UNLOCK} wrong tries ({left} more) or once they solve it.")
     return txt
 
 
@@ -190,18 +215,19 @@ def _actions(text: str) -> tuple:
     return ACTIONS.sub("", text or "").strip(), acts[:3]
 
 
-def chat(owner: str, client: str, lang: str, messages: list, quiz_id: str = "", greeting: bool = False) -> dict:
+def _prepare(owner: str, client: str, lang: str, messages: list, quiz_id: str, greeting: bool):
+    """(early answer, None) or (None, everything the AI call needs)."""
     lang = "en" if lang == "en" else "ro"
     if simulare.active_for_client(client):
-        return {"reply": BLOCKED[lang], "actions": [], "blocked": True}
+        return {"reply": BLOCKED[lang], "actions": [], "blocked": True}, None
     p = profile(owner, lang)
     if greeting and not p["enough"]:          # no AI needed: propose the short test
         subj = "informatica" if p["subjects"].get("informatica", {}).get("n", 0) > p["subjects"].get("matematica", {}).get("n", 0) else "matematica"
         return {"reply": GREETING_NEW[lang], "actions": [{"type": "diag", "subject": "matematica"},
                 {"type": "diag", "subject": "informatica"}][::(1 if subj == "matematica" else -1)],
-                "left": left_today(owner, client), "profile": _public(p)}
+                "left": left_today(owner, client), "profile": _public(p)}, None
     if not _spend(owner, client):
-        return {"reply": LIMIT[lang].format(n=DAILY), "actions": [], "limit": True, "left": 0}
+        return {"reply": LIMIT[lang].format(n=DAILY), "actions": [], "limit": True, "left": 0}, None
     clean = []
     for m in (messages or [])[-MAX_TURNS:]:
         if isinstance(m, dict) and m.get("role") in ("user", "assistant") and str(m.get("content", "")).strip():
@@ -209,24 +235,81 @@ def chat(owner: str, client: str, lang: str, messages: list, quiz_id: str = "", 
     if greeting:
         clean = [{"role": "user", "content": GREETING[lang]}]
     if not clean or clean[-1]["role"] != "user":
-        return {"error": "empty"}
+        return {"error": "empty"}, None
     hits = []
     if not greeting and len(clean[-1]["content"]) > 12:
-        try:
-            hits = rag.retrieve(clean[-1]["content"])[:4]
+        try:                                  # keywords + embeddings only: no extra AI call, it answers sooner
+            hits = rag.retrieve(clean[-1]["content"], expand=False)[:4]
         except Exception:                     # the search is a help, never a reason to fail
             hits = []
     sources = ("OFFICIAL SOURCES (cite as [1], [2] when you use them):\n" + rag._format_sources(hits)) if hits else ""
     system = SYSTEM.format(language="English" if lang == "en" else "Romanian", profile=_profile_text(p),
                            screen=_screen_text(quiz_id), sources=sources)
-    reply = llm.chat([{"role": "system", "content": system}] + clean, temperature=0.4, max_tokens=700)
+    return None, {"lang": lang, "p": p, "hits": hits, "greeting": greeting, "guard": _locked_answer(quiz_id),
+                  "messages": [{"role": "system", "content": system}] + clean, "owner": owner, "client": client}
+
+
+def _finish(job: dict, reply: str) -> dict:
+    if job["guard"] and leaks(reply, job["guard"]):
+        reply = _cut_leak(reply, job["guard"]) + GUARD[job["lang"]]
     text, acts = _actions(reply)
-    out = {"reply": text, "actions": acts, "left": left_today(owner, client), "sources": []}
-    if hits and re.search(r"\[\d\]", text):
-        out["reply"], out["sources"] = rag.cite_pages(text, hits)
-    if greeting:
-        out["profile"] = _public(p)
+    out = {"reply": text, "actions": acts, "left": left_today(job["owner"], job["client"]), "sources": []}
+    if job["hits"] and re.search(r"\[\d\]", text):
+        out["reply"], out["sources"] = rag.cite_pages(text, job["hits"])
+    if job["greeting"]:
+        out["profile"] = _public(job["p"])
     return out
+
+
+def _cut_leak(text: str, expected: str) -> str:
+    """The reply up to the sentence that gives the answer away."""
+    parts = re.split(r"(?<=[.!?\n])\s+", text)
+    kept = []
+    for part in parts:
+        if leaks(" ".join(kept + [part]), expected):
+            break
+        kept.append(part)
+    return " ".join(kept).strip()
+
+
+def chat(owner: str, client: str, lang: str, messages: list, quiz_id: str = "", greeting: bool = False) -> dict:
+    early, job = _prepare(owner, client, lang, messages, quiz_id, greeting)
+    if early:
+        return early
+    reply = llm.chat(job["messages"], temperature=0.4, max_tokens=600)
+    return _finish(job, reply)
+
+
+def chat_stream(owner: str, client: str, lang: str, messages: list, quiz_id: str = ""):
+    """The same chat, sent as it is written: lines of JSON, {"d": piece}..., then {"done": true, ...}.
+    While the answer is locked, a sentence is sent only after it was checked (leaks)."""
+    early, job = _prepare(owner, client, lang, messages, quiz_id, False)
+    if early:
+        yield json.dumps({"done": True, **early}) + "\n"
+        return
+    full, sent, stopped = "", 0, False
+    try:
+        for piece in llm.chat_stream(job["messages"], temperature=0.4, max_tokens=600):
+            full += piece
+            if stopped:
+                continue
+            # what may go out now: up to the last finished sentence (all of it when nothing is locked)
+            cut = len(full) if not job["guard"] else max((full.rfind(c) + 1 for c in ".!?\n"), default=0)
+            if job["guard"] and leaks(full[:cut], job["guard"]):
+                stopped = True
+                continue
+            show = full[sent:cut]
+            if "[[" in show:                  # an action tag: wait until it is closed, the page shows buttons
+                show = show[:show.index("[[")] if "]]" not in show[show.index("[["):] else show
+            if show:
+                sent += len(show)
+                yield json.dumps({"d": re.sub(r"\[\[[^\]]*\]\]", "", show)}) + "\n"
+    except llm.LLMError as exc:
+        print("[tutor stream]", exc)
+        if not full:
+            yield json.dumps({"done": True, "error": "ai"}) + "\n"
+            return
+    yield json.dumps({"done": True, **_finish(job, full)}) + "\n"
 
 
 def _public(p: dict) -> dict:
@@ -374,7 +457,7 @@ def make_exercise(subject: str, pool: list, lang: str):
     return None
 
 
-def open_exercise(ex: dict, lang: str, label: str = "") -> dict:
+def open_exercise(ex: dict, lang: str, label: str = "", tries: int = 0) -> dict:
     """Put a made exercise in the Quiz (a fresh quiz each time) and return what the page shows."""
     options, answer, ch, subject = ex["options"], ex["answer"], ex["chapter"], ex["subject"]
     shown = ex["problem"] + ("\n\n" + "\n".join(f"{k}. {v}" for k, v in options.items()) if options else "")
@@ -389,7 +472,7 @@ def open_exercise(ex: dict, lang: str, label: str = "") -> dict:
         "attempts": 0, "misses": 0, "best": 0, "ref": {"subject": subject, "item": ex.get("base_item", "")},
         "lang": lang, "label": label, "chapter": ch, "subject": subject, "generated": True,
         "gen_solution": f"**{'Răspuns' if lang == 'ro' else 'Answer'}: {answer}**\n\n" + ex.get("solution", "") + note,
-        "limit": Q.ANSWER_TRIES[kind], "kind": kind})
+        "limit": tries or Q.ANSWER_TRIES[kind], "kind": kind, **({"unlock_after": tries} if tries else {})})
     return {"quiz_id": quiz_id, "exercise_key": "", "problem": shown + note, "hint": "", "checkable": True,
             "graded": False, "kind": kind, "hint_after": Q.HINT_AFTER, "max_points": None, "originals": {},
             "source": None, "quiz_ref": {}, "generated": True, "chapter": chapters.name(ch, lang), "label": label}

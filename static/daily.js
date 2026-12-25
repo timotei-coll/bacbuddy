@@ -164,11 +164,15 @@ async function dyAsk(text) {
   text = String(text || "").trim(); if (!text || !currentQuiz) return;
   const t = dyT();
   dyBubble("user", text); dyMsgs.push({ role: "user", content: text });
-  const wait = dyBubble("assistant", "…"); wait.classList.add("wait"); wait.innerHTML = `<span class="spinner"></span>`;
-  let r; try { r = await post("/api/tutor/chat", { token, messages: dyMsgs.slice(-10), quiz_id: currentQuiz.quiz_id }); } catch (e) { r = { error: "net" }; }
-  wait.remove();
+  const bub = dyBubble("assistant", "…"); bub.classList.add("wait"); bub.innerHTML = `<span class="spinner"></span>`;
+  const box = document.querySelector(".dy-msgs"), show = (txt) => {
+    bub.classList.remove("wait"); bub.innerHTML = render(txt, "dy" + box.children.length, false); renderMath(bub); box.scrollTop = box.scrollHeight; };
+  let r, last = 0;
+  try { r = await tutorStream({ messages: dyMsgs.slice(-10), quiz_id: currentQuiz.quiz_id },
+          (soFar) => { if (Date.now() - last > 90) { last = Date.now(); show(soFar); } }); }
+  catch (e) { r = { error: "net" }; }
   const reply = r.reply || t.chatErr;
-  dyBubble("assistant", reply);
+  show(reply);
   if (r.reply && !r.limit) dyMsgs.push({ role: "assistant", content: reply });
   const left = document.querySelector(".dy-left");
   if (left && r.left !== undefined && typeof pt === "function") left.textContent = pt().left(r.left);

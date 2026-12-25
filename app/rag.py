@@ -201,8 +201,9 @@ def _hybrid(query: str, qvec, k: int, subject, year, doc_type=None) -> list:
     return fuse(keyword, semantic, k=k)
 
 
-def retrieve(question: str, subject=None, year=None) -> list:
-    """Hybrid retrieval: LLM query expansion + BM25 keywords + semantic embeddings (RRF)."""
+def retrieve(question: str, subject=None, year=None, expand: bool = True) -> list:
+    """Hybrid retrieval: LLM query expansion + BM25 keywords + semantic embeddings (RRF).
+    expand=False skips the AI rewriting of the question (one AI call less: the tutor's chat)."""
     subject = subject or detect_subject(question)
     if not year:                                 # "... in 2024 August?" -> the 2024 papers
         years = set(re.findall(r"\b(202[4-6])\b", question))
@@ -217,7 +218,7 @@ def retrieve(question: str, subject=None, year=None) -> list:
             print("[embeddings unavailable, keyword search only]", exc)
             return None
     vec_job = _POOL.submit(_embed)
-    query = expand_query(question)
+    query = expand_query(question) if expand else question
     qvec = vec_job.result()
     hits = _hybrid(query, qvec, TOP_K, subject, year)
     # Grading questions must see the actual grading schemes (bareme), not only the curriculum.

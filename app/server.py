@@ -15,7 +15,7 @@ import io
 import segno
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -361,6 +361,11 @@ async def tutor_api(request):
         return JSONResponse(db.plan_get(owner) or {})
     if _rate_limited(request, body):
         return _too_many()
+    if action == "stream":                    # the chat, sent piece by piece as the AI writes it
+        msgs = body.get("messages") if isinstance(body.get("messages"), list) else []
+        db.log_event("tutor_chat", client, country, lang, "", True)
+        return StreamingResponse(tutor.chat_stream(owner, client, lang, msgs, str(body.get("quiz_id", ""))[:64]),
+                                 media_type="text/event-stream", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})   # event-stream: Caddy passes it on at once
     try:
         if action == "chat":
             msgs = body.get("messages") if isinstance(body.get("messages"), list) else []
