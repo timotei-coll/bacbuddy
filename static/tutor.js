@@ -35,8 +35,13 @@ const PT = {
 };
 let tutorOpen = false, tutorBusy = false, tutorMsgs = [], tutorChipsFor = new Set(), tutorChips = [];
 const pt = () => PT[lang];
-function tutorLoad() { try { tutorMsgs = JSON.parse(store("bb_tutor") || "[]"); } catch (e) { tutorMsgs = []; } }
-function tutorStore() { store("bb_tutor", JSON.stringify(tutorMsgs.slice(-40))); }
+// the conversation stays as it was left; a message repeated right after itself (old greetings) shows once
+function tutorLoad() {
+  try { tutorMsgs = JSON.parse(store("bb_tutor") || "[]"); } catch (e) { tutorMsgs = []; }
+  tutorMsgs = tutorMsgs.filter((m, i, a) => !m.err && !(i && a[i - 1].role === m.role && a[i - 1].content === m.content)
+                                            && !(m.greet && a.slice(0, i).some(x => x.greet && x.content === m.content)));
+}
+function tutorStore() { store("bb_tutor", JSON.stringify(tutorMsgs.filter(m => !m.err).slice(-40))); }   // errors are not kept
 
 function tutorPanelHtml() {
   const t = pt();
@@ -127,7 +132,7 @@ async function tutorSend(text) {
     Object.assign(msg, { content: r.reply, actions: r.actions || [], sources: r.sources || [] });
     if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
   } catch (e) {
-    if (msg) msg.content = e.message; else tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now() });
+    if (msg) { msg.content = e.message; msg.err = true; } else tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now(), err: true });
   }
   tutorBusy = false; tutorStore(); tutorRender();
 }
@@ -136,7 +141,7 @@ async function tutorGreet() {
   try {
     const r = await tutorCall({ greeting: true, messages: [] });
     tutorMsgs.push({ role: "assistant", content: r.reply, actions: r.actions || [], ts: Date.now(), greet: true });
-  } catch (e) { tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now() }); }
+  } catch (e) { tutorMsgs.push({ role: "assistant", content: e.message, ts: Date.now(), err: true }); }
   tutorBusy = false; tutorStore(); tutorRender();
 }
 
@@ -181,9 +186,8 @@ function openTutorNow() {
   $("tutor-panel").innerHTML = tutorPanelHtml(); $("tutor-dot").classList.add("hidden");
   store("bb_tutor_on", "1");
   tutorLoad(); openTutorWire();
-  const last = tutorMsgs.length ? tutorMsgs[tutorMsgs.length - 1].ts || 0 : 0;
-  // a fresh look at the student when the tutor opens after a break (or after something new happened)
-  if (!simRunning() && (Date.now() - last > 30 * 60 * 1000 || tutorNudged)) tutorGreet();
+  // the greeting only the very first time (or after "start over"); otherwise the conversation goes on as it was
+  if (!simRunning() && !tutorMsgs.length) tutorGreet();
   tutorNudged = false; store("bb_tutor_seen", String(Date.now() / 1000));
 }
 function closeTutor() {
