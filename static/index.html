@@ -44,6 +44,60 @@
   .phead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .phead h2 { margin: 0; font-size: 19px; }
   .pclose { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 4px 8px; }
+  /* the progress screen (static/progress.js) */
+  .pg-rings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 10px; }
+  .pg-rcard { min-width: 0; text-align: center; padding: 16px 10px 14px; border-radius: 18px; background: var(--panel-2); border: 1px solid var(--line);
+              opacity: 0; transform: translateY(12px); transition: opacity .5s var(--d), transform .6s cubic-bezier(.2,1.2,.4,1) var(--d); }
+  .pg.in .pg-rcard, .pg.in .pg-card { opacity: 1; transform: none; }
+  .pg-rwrap { position: relative; width: 118px; height: 118px; margin: 0 auto 6px; }
+  .pg-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .pg-ring circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+  .pg-ring .tr { stroke: var(--line); }
+  .pg-ring.unknown .tr { stroke-dasharray: 3 9; stroke: var(--muted); opacity: .6; }
+  .pg-ring .fl { stroke: var(--pg, #3c8f62); transition: stroke-dashoffset 1.2s cubic-bezier(.3,.1,.2,1) calc(var(--d, 0ms) + 150ms); }
+  .pg.in .pg-ring .fl { stroke-dashoffset: var(--to); }
+  .pg-rcard { --pg: #3c8f62; } .pg-rcard.ok { --pg: #d4a93a; } .pg-rcard.weak { --pg: #c8642c; }
+  .pg-card.strong { --pg: #3c8f62; } .pg-card.ok { --pg: #d4a93a; } .pg-card.weak { --pg: #c8642c; }
+  .pg-rnum { position: absolute; inset: 0; display: grid; place-content: center; grid-auto-flow: column; align-items: baseline; }
+  .pg-rnum b { font-size: 30px; } .pg-rnum small { font-size: 14px; color: var(--muted); margin-left: 1px; }
+  .pg-rname { font-weight: 800; } .pg-rmeta { color: var(--muted); font-size: 12.5px; }
+  .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+  .pg-chips span { padding: 6px 12px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .pg-chips b { color: var(--text); }
+  .pg-focus { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 14px; margin-bottom: 8px;
+              background: linear-gradient(135deg, rgba(200,100,44,.14), rgba(212,169,58,.1)); border: 1px solid rgba(200,100,44,.35); }
+  .pg-focus span { color: var(--muted); font-size: 13px; } .pg-focus b { flex: 1; font-size: 16px; }
+  .pg-sec h3 { margin: 18px 0 8px; font-size: 16px; }
+  .pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .pg-card { position: relative; padding: 12px 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden;
+             opacity: 0; transform: translateY(10px); transition: opacity .45s var(--d), transform .5s ease var(--d), box-shadow .2s; }
+  .pg-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pg); }
+  .pg-card:hover { box-shadow: 0 10px 26px rgba(31,58,46,.16); }
+  .pg-ctop { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .pg-cname { font-weight: 700; font-size: 14.5px; }
+  .pg-tag { flex: none; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px;
+            color: var(--pg); border: 1px solid var(--pg); }
+  .pg-cpct { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; } .pg-cpct b { font-size: 20px; min-width: 52px; }
+  .pg-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .pg-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--pg); transition: width 1s cubic-bezier(.3,.1,.2,1) calc(var(--d) + 200ms); }
+  .pg.in .pg-bar i { width: var(--w); }
+  .pg-cmeta { color: var(--muted); font-size: 12px; }
+  .pg-go { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--pg); font-weight: 800; font-size: 13px; cursor: pointer; }
+  .pg-go:hover { text-decoration: underline; }
+  .pg-empty { text-align: center; padding: 18px 16px; border-radius: 16px; border: 1px dashed var(--muted); background: var(--panel-2); }
+  .pg-eico { font-size: 30px; } .pg-empty p { margin: 6px 0 12px; color: var(--muted); }
+  .pg-thin { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .pg-thin em { font-style: normal; padding: 4px 9px; border-radius: 99px; border: 1px dashed var(--line); }
+  .pg-thin small { opacity: .75; }
+  .pg-rule { color: var(--muted); font-size: 12px; margin-top: 16px; }
+  /* in the Profesor mode: the dark gold look */
+  body.prof .ppanel { background: radial-gradient(120% 70% at 50% 0%, #1d3a29, #0d1f17 70%); color: #f3e8cd; border-color: rgba(236,206,128,.3);
+                      --panel-2: rgba(255,255,255,.04); --line: rgba(236,206,128,.18); --muted: rgba(243,232,205,.62); --text: #fbf3dc; }
+  body.prof .pclose { color: #f3e8cd; }
+  body.prof .pg .btn { background: linear-gradient(135deg, #f3dc9a, #d4a93a); color: #2a1d05; border: 0; font-weight: 800; }
+  .pg-chips span { font-size: 12.5px; padding: 5px 10px; }
+  @media (max-width: 520px) { .pg-rwrap { width: 84px; height: 84px; } .pg-rnum b { font-size: 22px; } .pg-rcard { padding: 12px 6px; } .pg-rname { font-size: 14px; } .pg-chips { gap: 5px; } .pg-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .pg-rcard, .pg-card, .pg-bar i, .pg-ring .fl { transition: none; } }
   .pstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; }
   .pstat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
   .pstat b { display: block; font-size: 21px; }
@@ -985,8 +1039,9 @@
 <script src="/static/sim.js?v=10"></script>
 <script src="/static/tutor.js?v=11"></script>
 <script src="/static/pro.js?v=1"></script>
-<script src="/static/prof.js?v=15"></script>
+<script src="/static/prof.js?v=16"></script>
 <script src="/static/history.js?v=2"></script>
+<script src="/static/progress.js?v=3"></script>
 <script src="/static/hero.js?v=5"></script>
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
@@ -2163,25 +2218,7 @@ async function openProgress() {
   try {
     const r = await post("/api/progress", { token, lang });
     if (r.error) throw new Error(t.errGeneric);
-    if (!r.total) { box.innerHTML = `<p class="pnote" style="margin-top:14px">${t.pEmpty}</p>`; return; }
-    const pct = (x) => Math.round(x * 100) + "%";
-    const chapter = (c) => {
-      const cls = c.weak ? "weak" : c.avg < 0.8 ? "mid" : "";
-      return `<div class="pch ${cls}"><div class="top"><span>${esc(c.name)}${c.weak ? `<span class="ptag">${t.pWeak}</span>` : ""}</span><b>${pct(c.avg)}</b></div>
-        <div class="pbar"><i style="width:${Math.max(3, Math.round(c.avg * 100))}%"></i></div>
-        <div class="meta">${t.pMeta(c.n, c.solved, c.hint)}</div></div>`;
-    };
-    const subs = ["matematica", "informatica"].filter(s => r.subjects[s]);
-    const listed = subs.reduce((a, s) => a + r.subjects[s].reduce((b, c) => b + c.n, 0), 0);
-    box.innerHTML = `<div class="pstats">
-        <div class="pstat"><b>${r.total}</b><span>${t.pTotal}</span></div>
-        <div class="pstat"><b>${pct(r.avg)}</b><span>${t.pAvg}</span></div>
-        <div class="pstat"><b>${r.solved}</b><span>${t.pSolved}</span></div></div>
-      ${r.weakest ? `<p class="pnote">⚠️ ${t.pWeakest}: <strong style="color:var(--text)">${esc(r.weakest)}</strong>
-        ${r.strongest && r.strongest !== r.weakest ? `<br>💪 ${t.pStrongest}: <strong style="color:var(--text)">${esc(r.strongest)}</strong>` : ""}</p>` : ""}
-      ${simListHtml(r.sims, t)}
-      ${subs.map(s => `<h3 class="psub">${t.pSubjects[s]}</h3>${r.subjects[s].map(chapter).join("")}`).join("")}
-      <p class="pnote" style="margin-top:14px">${t.pRule}${listed < r.total ? "<br>" + t.pOld : ""}</p>`;
+    progressRender(r, box);                 // static/progress.js
   } catch (e) { showError(box, e.message); }
 }
 

@@ -6,12 +6,12 @@
 // tutor.js (tutorOpen, tutorBusy, tutorAction, tutorMsgs, pt, closeTutor).
 const PS = {
   ro: { title: "BacBuddy", fns: "Funcții", props: "Probleme propuse", none: "Când îți propun ceva, apare aici.",
-        back: "Înapoi la BacBuddy", ask: "Întreabă", quiz: "Quiz", sim: "Simulare", diag: "Test scurt", plan: "Plan", prog: "Progres" },
+        back: "Înapoi la BacBuddy", ask: "Întreabă", quiz: "Quiz", sim: "Simulare", diag: "Test scurt", plan: "Plan", prog: "Progres", hist: "Istoric" },
   en: { title: "BacBuddy", fns: "Functions", props: "Proposed problems", none: "When I propose something, it shows up here.",
-        back: "Back to BacBuddy", ask: "Ask", quiz: "Quiz", sim: "Mock exam", diag: "Short test", plan: "Plan", prog: "Progress" },
+        back: "Back to BacBuddy", ask: "Ask", quiz: "Quiz", sim: "Mock exam", diag: "Short test", plan: "Plan", prog: "Progress", hist: "History" },
 };
-const FNS = ["ask", "quiz", "sim", "diag", "plan", "prog"];
-const FN_ICON = { ask: "?", quiz: "◎", sim: "⧗", diag: "✦", plan: "☰", prog: "↗" };
+const FNS = ["ask", "quiz", "sim", "diag", "plan", "prog", "hist"];
+const FN_ICON = { ask: "?", quiz: "◎", sim: "⧗", diag: "✦", plan: "☰", prog: "↗", hist: "⟲" };
 const ACT_NODE = { quiz: "quiz", similar: "quiz", sim: "sim", diag: "diag", plan: "plan" };
 
 // ---------- the crown: layers of zigzag teeth, each a little smaller and turned further ----------
@@ -192,6 +192,7 @@ function profNode(k) {
   if (k === "diag") { tutorAction({ type: "diag", subject }); return; }
   profMini(true);
   if (k === "prog") { openProgress(); return; }
+  if (k === "hist") { if (typeof openHist === "function") openHist(); return; }
   showTab(k);
   setTimeout(() => $("view-" + k)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
 }
