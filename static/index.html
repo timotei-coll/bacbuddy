@@ -842,14 +842,14 @@
   </footer>
 </div>
 
-<script src="/static/sim.js?v=8"></script>
+<script src="/static/sim.js?v=9"></script>
 <script src="/static/tutor.js?v=7"></script>
 <script src="/static/prof.js?v=14"></script>
 <script src="/static/history.js?v=1"></script>
 <script src="/static/hero.js?v=3"></script>
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
-<script src="/static/inbox.js?v=1"></script>
+<script src="/static/inbox.js?v=2"></script>
 <script>
 const T = {
   ro: {
@@ -866,10 +866,10 @@ const T = {
     pts: "puncte", yourAnswer: "Răspunsul tău final (ex.: 3, x=2, {1,4}, b)", check: "Verifică",
     correct: "Corect!", wrong: "Nu chiar.", officialAnswer: "Răspuns din baremul oficial",
     notCheckable: "Exercițiul ăsta nu are un rezultat de verificat automat. Vezi baremul oficial.",
-    streakBonus: "bonus serie", hintUsed: "cu indiciu", season: "🗓️ Scorul e pe sezon: se resetează în fiecare luni. Crește-ți copacul de aur până atunci!",
+    streakBonus: "bonus serie", hintUsed: "cu indiciu", season: "🌱 Punctele nu se pierd: fiecare problemă și fiecare simulare îți crește copacul până la Bac.",
     nextBelt: (n, b) => `Încă ${n} puncte până la ${b}.`, maxBelt: "Copacul tău e de aur. Respect! 🌳", fontNow: (f) => `fontul site-ului: ${f}`,
     levelUp: "Nivel nou!", download: "Descarcă cardul", share: "Distribuie", cont: "Continuă",
-    cardLine: (p) => `${p} puncte la exerciții oficiale de Bac săptămâna asta`, cardCta: "Încearcă și tu:",
+    cardLine: (p) => `${p} puncte la exerciții și simulări oficiale de Bac`, cardCta: "Încearcă și tu:",
     expired: "Problema a expirat. Cere una nouă.",
     errGeneric: "A apărut o eroare. Încearcă din nou.",
     solPh: "Scrie rezolvarea completă, pas cu pas, ca pe foaia de examen.\nFormulele le poți scrie simplu: x^2, sqrt(x), integrala de la 0 la 1 din f(x) dx, lim x->0 …",
@@ -956,10 +956,10 @@ const T = {
     pts: "points", yourAnswer: "Your final answer (e.g. 3, x=2, {1,4}, b)", check: "Check",
     correct: "Correct!", wrong: "Not quite.", officialAnswer: "Answer from the official grading scheme",
     notCheckable: "This exercise has no final result to check automatically. See the official grading.",
-    streakBonus: "streak bonus", hintUsed: "with hint", season: "🗓️ Scores are weekly: they reset every Monday. Grow your golden tree before then!",
+    streakBonus: "streak bonus", hintUsed: "with hint", season: "🌱 Your points never reset: every problem and every mock exam grows your tree until the Bac.",
     nextBelt: (n, b) => `${n} more points to ${b}.`, maxBelt: "Your tree is golden. Respect! 🌳", fontNow: (f) => `site font: ${f}`,
     levelUp: "Level up!", download: "Download card", share: "Share", cont: "Continue",
-    cardLine: (p) => `${p} points on official Bac exam problems this week`, cardCta: "Try it too:",
+    cardLine: (p) => `${p} points on official Bac problems and mock exams`, cardCta: "Try it too:",
     expired: "This problem expired. Get a new one.",
     errGeneric: "Something went wrong. Please try again.",
     solPh: "Write your full solution, step by step, as on the exam sheet.\nYou can type formulas plainly: x^2, sqrt(x), integral from 0 to 1 of f(x) dx, lim x->0 …",
@@ -1187,31 +1187,31 @@ const BELTS = [
   // bg: the page background of the level ("the forest grows": earth, green, blossom, gold);
   // ink: the level colour for text (points, links), dark enough to read on that background
   { min: 0,   ro: "Sămânța",            en: "The seed",            font: "Inter",            accent: "#c8642c", ink: "#fff",    glow: "#10281f", bg: "#f3ebdf", lvInk: "#a64b1a" },
-  { min: 50,  ro: "Mugurul",            en: "The sprout",          font: "Nunito",           accent: "#7fbf6a", ink: "#0b2219", glow: "#123a26", bg: "#eff0df", lvInk: "#44702a" },
-  { min: 100, ro: "Puiețul",            en: "The sapling",         font: "Outfit",           accent: "#4f9d6e", ink: "#0b2219", glow: "#123a26", bg: "#eaf0e0", lvInk: "#2e7349" },
-  { min: 200, ro: "Copăcelul",          en: "The young tree",      font: "Lora",             accent: "#2f7a55", ink: "#fff",    glow: "#0f3322", bg: "#e5eee2", lvInk: "#256446" },
-  { min: 300, ro: "Copacul cu coroană", en: "The crowned tree",    font: "Fraunces",         accent: "#3c8f62", ink: "#fff",    glow: "#0f3322", bg: "#e1ebe1", lvInk: "#1f5a40" },
-  { min: 450, ro: "Copacul înflorit",   en: "The blossoming tree", font: "Literata",         accent: "#f0b8a8", ink: "#2a1410", glow: "#3a1f24", bg: "#f6e9e5", lvInk: "#a8483a" },
-  { min: 650, ro: "Copacul de aur",     en: "The golden tree",     font: "Playfair Display", accent: "#e7c873", ink: "#1a1400", glow: "#2a2208", bg: "#f6ecd1", lvInk: "#80600c" },
+  { min: 100, ro: "Mugurul",            en: "The sprout",          font: "Nunito",           accent: "#7fbf6a", ink: "#0b2219", glow: "#123a26", bg: "#eff0df", lvInk: "#44702a" },
+  { min: 300, ro: "Puiețul",            en: "The sapling",         font: "Outfit",           accent: "#4f9d6e", ink: "#0b2219", glow: "#123a26", bg: "#eaf0e0", lvInk: "#2e7349" },
+  { min: 700, ro: "Copăcelul",          en: "The young tree",      font: "Lora",             accent: "#2f7a55", ink: "#fff",    glow: "#0f3322", bg: "#e5eee2", lvInk: "#256446" },
+  { min: 1500, ro: "Copacul cu coroană", en: "The crowned tree",    font: "Fraunces",         accent: "#3c8f62", ink: "#fff",    glow: "#0f3322", bg: "#e1ebe1", lvInk: "#1f5a40" },
+  { min: 3000, ro: "Copacul înflorit",   en: "The blossoming tree", font: "Literata",         accent: "#f0b8a8", ink: "#2a1410", glow: "#3a1f24", bg: "#f6e9e5", lvInk: "#a8483a" },
+  { min: 6000, ro: "Copacul de aur",     en: "The golden tree",     font: "Playfair Display", accent: "#e7c873", ink: "#1a1400", glow: "#2a2208", bg: "#f6ecd1", lvInk: "#80600c" },
 ];
 const MOTIVATION = {
   ro: ["Ai pus sămânța. Bacul se câștigă exercițiu cu exercițiu!",
        "A ieșit mugurul! Fiecare problemă îl udă puțin.",
-       "100 de puncte: ai un puiet adevărat. Așa arată cineva care chiar învață. 🔥",
+       "300 de puncte: ai un puiet adevărat. Așa arată cineva care chiar învață. 🔥",
        "Copăcelul prinde ramuri: baremul începe să fie prietenul tău.",
        "Coroana e plină: rezolvi ca la examen. Ține-o tot așa!",
        "Copacul tău a înflorit. Ești la un pas de vârf!",
        "COPACUL DE AUR! Ești pregătit de Bac. Respect total! 🌳"],
   en: ["You planted the seed. The Bac is won one exercise at a time!",
        "The sprout is out! Every problem waters it a little.",
-       "100 points: a real sapling. That's what real Bac preparation looks like. 🔥",
+       "300 points: a real sapling. That's what real Bac preparation looks like. 🔥",
        "Your young tree is branching out: the grading scheme is becoming your friend.",
        "A full crown: you solve like it's exam day. Keep it up!",
        "Your tree is in bloom. One step from the top!",
        "THE GOLDEN TREE! You're ready for the Bac. Total respect! 🌳"],
 };
 
-// growth 0..1 over the whole season: each stage is one sixth of the way
+// growth 0..1 over the whole way to the Bac: each stage is one sixth of the way
 function treeGrowth(points) {
   const i = beltIndex(points), b = BELTS[i], n = BELTS[i + 1];
   return n ? (i + (points - b.min) / (n.min - b.min)) / (BELTS.length - 1) : 1;
@@ -1339,8 +1339,13 @@ function isoWeek(d = new Date()) {
 function loadScore() {
   let s = null; try { s = JSON.parse(store("bb_score") || "null"); } catch (e) {}
   const week = isoWeek();
-  if (s && s.week !== week && s.points > 0) store("bb_prev_week", JSON.stringify({ week: s.week, points: s.points }));
-  if (!s || s.week !== week) s = { week, points: 0, streak: 0, belt: 0 };   // weekly reset (Monday)
+  // the points never reset; weekPts counts this week only (for the Sunday letter)
+  if (!s) s = { week, points: 0, weekPts: 0, streak: 0, belt: 0 };
+  if (s.weekPts === undefined) s.weekPts = s.week === week ? s.points : 0;   // from the weekly score
+  if (s.week !== week) {
+    if (s.weekPts > 0) store("bb_prev_week", JSON.stringify({ week: s.week, points: s.weekPts }));
+    s.week = week; s.weekPts = 0;
+  }
   return s;
 }
 let score = loadScore();
@@ -1369,6 +1374,7 @@ function renderScore() {
 function addPoints(delta) {
   const before = beltIndex(score.points);
   score.points = Math.max(0, score.points + delta);
+  score.weekPts = Math.max(0, (score.weekPts || 0) + delta);
   const after = beltIndex(score.points);
   if (after > score.belt) score.belt = after;
   saveScore(); renderScore();

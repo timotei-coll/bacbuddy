@@ -13,7 +13,7 @@ const IB = {
     from: { bacbuddy: "BacBuddy", prof: "Profesorul" }, sign: { bacbuddy: "BacBuddy", prof: "Profesorul" },
     dear: "Dragă elevule,",
     levelT: (n) => `Felicitări: ${n}!`,
-    levelB: (n, f, m, pts) => `Ai ajuns la nivelul **${n}**, cu ${pts} de puncte în săptămâna asta.\n\n${m}\n\nDe azi, tot site-ul îți vorbește cu un font nou, ${f}, iar pagina a luat culoarea copacului tău. Mai jos e cardul tău, dacă vrei să te lauzi puțin.`,
+    levelB: (n, f, m, pts) => `Ai ajuns la nivelul **${n}**, cu ${pts} de puncte strânse până acum.\n\n${m}\n\nDe azi, tot site-ul îți vorbește cu un font nou, ${f}, iar pagina a luat culoarea copacului tău. Mai jos e cardul tău, dacă vrei să te lauzi puțin.`,
     share: "Distribuie", download: "Descarcă",
     bacAskT: "Când dai Bacul?", bacAskB: "Ca să știu cât timp mai avem, spune-mi data primei tale probe scrise. Îți scriu din când în când câte zile au rămas, ca să le folosim bine.",
     bacSave: "Salvează data", bacSaved: (d) => `Am notat: ${d}. Ne vedem acolo! 🎓`, bacChange: "Schimbă data Bacului",
@@ -23,9 +23,9 @@ const IB = {
       : d <= 30 ? `Încă ${d} zile. E momentul simulărilor complete: câte una pe săptămână, cu ceasul pornit, ca la examen.`
       : `Încă ${d} zile. E timp destul dacă lucrăm puțin în fiecare zi: câteva probleme pe zi fac diferența.`,
     weekT: "Săptămâna ta pe BacBuddy",
-    weekB: (w) => `Săptămâna asta ai strâns **${w.points} de puncte** și ai ajuns la nivelul **${w.level}**.` +
+    weekB: (w) => `Săptămâna asta ai strâns **${w.points} de puncte**; copacul tău e acum **${w.level}**.` +
       (w.n ? `\n\nAi lucrat **${w.n} ${w.n === 1 ? "problemă" : "probleme"}**${w.best ? `; cel mai bine ți-a mers la **${w.best}**` : ""}${w.weak && w.weak !== w.best ? `, iar **${w.weak}** mai vrea puțină atenție` : ""}.` : "") +
-      `\n\nLuni punctele o iau de la capăt: copacul crește din nou de la sămânță. Hai să-l facem de aur!`,
+      `\n\nPunctele rămân ale tale, deci fiecare săptămână îl duce mai aproape de copacul de aur. Hai mai departe!`,
     recT: { full: "Primul tău 10/10!", prog: "Primul program perfect!", streak: (n) => `${n} răspunsuri corecte la rând!`, days: (n) => `${n} zile la rând pe BacBuddy` },
     recB: { full: "Ai luat toate punctele pe o rezolvare completă, ca la examen. Exact așa arată o lucrare de 10. Ține minte cum ai gândit-o!",
             prog: "Programul tău a trecut toate testele din prima. Corectorul de la Bac ar fi mulțumit. 👏",
@@ -43,7 +43,7 @@ const IB = {
     from: { bacbuddy: "BacBuddy", prof: "The Profesor" }, sign: { bacbuddy: "BacBuddy", prof: "Profesorul" },
     dear: "Dear student,",
     levelT: (n) => `Congratulations: ${n}!`,
-    levelB: (n, f, m, pts) => `You reached **${n}**, with ${pts} points this week.\n\n${m}\n\nFrom today the whole site speaks to you in a new font, ${f}, and the page took the colour of your tree. Your card is below, if you want to show off a little.`,
+    levelB: (n, f, m, pts) => `You reached **${n}**, with ${pts} points so far.\n\n${m}\n\nFrom today the whole site speaks to you in a new font, ${f}, and the page took the colour of your tree. Your card is below, if you want to show off a little.`,
     share: "Share", download: "Download",
     bacAskT: "When is your Bac?", bacAskB: "So I know how much time we have, tell me the date of your first written exam. Now and then I'll write how many days are left, so we use them well.",
     bacSave: "Save the date", bacSaved: (d) => `Noted: ${d}. See you there! 🎓`, bacChange: "Change the Bac date",
@@ -53,9 +53,9 @@ const IB = {
       : d <= 30 ? `${d} more days. Time for full mock exams: one a week, with the clock running, like the real thing.`
       : `${d} more days. Plenty of time if we work a little every day: a few problems a day make the difference.`,
     weekT: "Your week on BacBuddy",
-    weekB: (w) => `This week you earned **${w.points} points** and reached **${w.level}**.` +
+    weekB: (w) => `This week you earned **${w.points} points**; your tree is now **${w.level}**.` +
       (w.n ? `\n\nYou worked on **${w.n} ${w.n === 1 ? "problem" : "problems"}**${w.best ? `; your best chapter was **${w.best}**` : ""}${w.weak && w.weak !== w.best ? `, and **${w.weak}** needs a bit more care` : ""}.` : "") +
-      `\n\nOn Monday the points start again: the tree grows from a seed once more. Let's make it golden!`,
+      `\n\nThe points stay yours, so every week brings it closer to the golden tree. Keep going!`,
     recT: { full: "Your first 10/10!", prog: "Your first perfect program!", streak: (n) => `${n} correct answers in a row!`, days: (n) => `${n} days in a row on BacBuddy` },
     recB: { full: "Full marks on a complete written solution, exam style. That is what a 10 looks like. Remember how you thought it through!",
             prog: "Your program passed every test at the first run. The Bac examiner would be pleased. 👏",
@@ -220,7 +220,7 @@ function ibActions(l, box) {
 // ---------- what writes letters ----------
 function inboxLevel(i, from) {
   const b = BELTS[i], t = ibT();
-  return inboxAdd({ kind: "level", key: `level-${score.week}-${i}`, title: t.levelT(b[lang]),
+  return inboxAdd({ kind: "level", key: `level-${i}`, title: t.levelT(b[lang]),
     body: t.levelB(b[lang], b.font, MOTIVATION[lang][i] || "", score.points), act: { type: "card", level: i, points: score.points } }, from);
 }
 function ibBacAsk(force) {
@@ -258,14 +258,15 @@ function ibRecord(what, n) {
 async function ibWeek() {
   const m = ibMeta(), now = new Date(), t = ibT();
   let week = null, points = 0;
-  if (now.getDay() === 0 && now.getHours() >= 18 && m.weekSent !== score.week) { week = score.week; points = score.points; }
+  if (now.getDay() === 0 && now.getHours() >= 18 && m.weekSent !== score.week) { week = score.week; points = score.weekPts || 0; }
   else {
     let prev = null; try { prev = JSON.parse(store("bb_prev_week") || "null"); } catch (e) {}
     if (prev && prev.week !== score.week && m.weekSent !== prev.week && prev.points > 0) { week = prev.week; points = prev.points; }
   }
   if (!week) return;
   ibMeta({ weekSent: week });
-  const w = { points, level: BELTS[beltIndex(points)][lang], n: 0, best: "", weak: "" };
+  if (!points) return;
+  const w = { points, level: BELTS[beltIndex(score.points)][lang], n: 0, best: "", weak: "" };
   try {     // what was worked on in the last 7 days, from the score history
     const r = await post("/api/history", { token }), since = Date.now() / 1000 - 7 * 86400;
     const items = (r.items || []).filter(x => x.ts >= since); w.n = items.length;

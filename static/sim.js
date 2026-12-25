@@ -357,6 +357,7 @@ async function simWaitResult() {
     let r; try { r = await post("/api/sim/result", { sim_id: sim.id, token }); } catch (e) { return; }
     if (r.error) { clearInterval(simPoll); toast(simT().gone); simShowStart(); return; }
     if (r.status === "done") { clearInterval(simPoll); sim.status = "done"; store("bb_sim", ""); store("bb_sim_answers", ""); simShowResult(r);
+      if (r.points > 0 && typeof addPoints === "function") setTimeout(() => { addPoints(r.points); toast(`+${r.points} 🌱`); }, 900);
       if (typeof inboxHook === "function") setTimeout(() => inboxHook("sim_done", { label: r.nota !== undefined ? `${r.nota.toFixed(2)}` : `${r.points}/${r.max}` }), 2500); }
   }, 2500);
 }
