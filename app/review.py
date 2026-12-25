@@ -6,6 +6,8 @@ A package is a folder /opt/bacbuddy/staging/<id>/ uploaded by deploy/stage.ps1:
     report.md                                      what the agent found, built and checked
     meta.json                                      {"id", "created", "commit", "token_sha256", ...}
 
+    python -m app.review nothing "<text>"   e-mails the owner that a run found nothing new (the text says what
+                                       was checked); every run ends with a mail, so silence means a broken run
     python -m app.review send <id>     e-mails the owner (REVIEW_EMAIL in .env) with the PDFs and two
                                        links: Approve / Reject (each opens a page with a confirm button,
                                        so mail scanners that open links cannot decide anything)
@@ -104,6 +106,22 @@ iar raportul e mai jos. <b>Nimic nu e pe site până nu aprobi.</b></p>
     return mailer.send(to, f"BacBuddy · verifică materialul nou ({pid})", body, files, dry_run_dir=_dir(pid))
 
 
+def nothing(text: str, subject: str = "BacBuddy · agentul de subiecte: nimic nou") -> str:
+    """The mail of a run that found no new official material (so the owner knows the agent did run)."""
+    to = os.environ.get("REVIEW_EMAIL", "").strip()
+    if not to:
+        raise SystemExit("REVIEW_EMAIL is not set in .env")
+    body = f"""<div style="font:15px/1.5 system-ui;max-width:640px">
+<h2>BacBuddy: nu am găsit subiecte noi</h2>
+<p>Agentul a verificat site-urile oficiale (subiecte.edu.ro) la Matematică M_mate-info și Informatică C/C++.
+<b>Nu e nimic nou de pus pe site</b>, deci nu ai nimic de aprobat.</p>
+<pre style='white-space:pre-wrap;font:13px/1.5 system-ui;background:#f4f4f4;padding:12px;border-radius:8px'>{html.escape(text[:8000])}</pre>
+<p style="color:#666;font-size:13px">Următoarea rulare: 15 ianuarie / aprilie / iulie / octombrie.</p></div>"""
+    out = STAGING / "_runs"
+    out.mkdir(parents=True, exist_ok=True)
+    return mailer.send(to, subject, body, (), dry_run_dir=out)
+
+
 PAGE = """<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>BacBuddy · verificare material nou</title>
 <style>body{{font:16px/1.5 system-ui;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}}main{{max-width:680px;margin:auto}}
@@ -133,5 +151,7 @@ def page(pid: str, token: str, wanted: str, posted: bool) -> tuple:
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "send":
         print(send(sys.argv[2]))
+    elif len(sys.argv) >= 3 and sys.argv[1] == "nothing":
+        print(nothing(sys.argv[2], *(sys.argv[3:4])))
     else:
         print(__doc__)

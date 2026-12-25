@@ -3,6 +3,7 @@
     python -m app.exam_watch scan      # lists the archives (zip) on the official pages, downloads the new
                                        # ones and keeps the PDFs we do not have yet in data/incoming/
     python -m app.exam_watch seed      # records the hashes of the PDFs already on the site (first run)
+    python -m app.exam_watch pending   # the PDFs found earlier that are not on the site yet (still to prepare)
 
 What is "new" is decided by the file's SHA-256 (its digital fingerprint): the same PDF uploaded again
 under another name is still recognised. The list of what was seen lives in data/sources.json.
@@ -57,6 +58,17 @@ class _Links(HTMLParser):
 def _get(url: str, timeout: int = 60) -> bytes:
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return r.read()
+
+
+def _size(url: str):
+    """The archive's size from a HEAD request (None when the server does not say)."""
+    try:
+        req = urllib.request.Request(url, headers=UA, method="HEAD")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            n = r.headers.get("Content-Length")
+            return int(n) if n and n.isdigit() else None
+    except Exception:
+        return None
 
 
 def _load() -> dict:
@@ -133,6 +145,16 @@ def _zip_name(info: zipfile.ZipInfo) -> str:
     return n
 
 
+def pending() -> list:
+    """PDFs downloaded by an earlier scan and not prepared for the site yet ("used_as" still empty)."""
+    out = []
+    for h, p in _load()["pdfs"].items():
+        if p.get("status") == "incoming" and not p.get("used_as"):
+            kind = next(((s, k) for s, k, rx in PDF_KINDS if rx.search(p["name"])), ("?", "?"))
+            out.append({"subject": kind[0], "kind": kind[1], "file": p["name"], "archive": p.get("from", "")})
+    return out
+
+
 def scan(limit: int = 40) -> dict:
     """Downloads the archives not checked yet and keeps the new Math/CS PDFs in data/incoming/."""
     state = _load()
@@ -142,7 +164,12 @@ def scan(limit: int = 40) -> dict:
     report = {"checked": 0, "skipped_known": 0, "new": [], "errors": []}
     for url, page in list_archives()[:limit]:
         if url in state["zips"]:
-            continue
+            # the Ministry sometimes replaces an archive under the same name: look again only if its size changed
+            size = _size(url)
+            if size is None or size == state["zips"][url].get("size"):
+                report["skipped_known"] += 1
+                continue
+            report.setdefault("changed", []).append(url)
         try:
             blob = _get(url, 300)
         except Exception as exc:
@@ -178,6 +205,9 @@ def scan(limit: int = 40) -> dict:
                                   "archive": url})
         state["zips"][url] = entry
         _save(state)
+    # found by an earlier scan but never prepared: still new for the site, so the agent works on them too
+    seen_now = {n["file"].rsplit("/", 1)[-1] for n in report["new"]}
+    report["pending"] = [p for p in pending() if p["file"] not in seen_now]
     return report
 
 
@@ -185,6 +215,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "scan"
     if cmd == "seed":
         print(f"{seed()} PDF-uri marcate ca existente")
+    elif cmd == "pending":
+        print(json.dumps(pending(), ensure_ascii=False, indent=1))
     elif cmd == "list":
         for u, _ in list_archives():
             print(u)

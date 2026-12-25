@@ -26,7 +26,11 @@ Scopul: material oficial nou → gata de pus pe site → **aprobat de proprietar
 ## Pasul 1 — caută
 `python -m app.exam_watch scan` (cu `.venv\Scripts\python`).
 - Descarcă arhivele noi de pe `subiecte{an}.edu.ro/{an}/bacalaureat/Subiecte_si_bareme/`, `.../modeledesubiecte/probescrise/`, `.../simulare/simulare_bac_XII/` (anul curent și următorul) și păstrează în `data/incoming/` doar PDF-urile noi (după SHA-256; lista în `data/sources.json`).
-- Dacă `new` e gol: scrie-i utilizatorului „Nimic nou pe site-urile oficiale” și te oprești.
+- De lucrat = `new` (descărcate acum) **plus** `pending` (găsite la o rulare anterioară, dar încă nepregătite pentru site; le vezi și cu `python -m app.exam_watch pending`). Nu le ignora pe cele din `pending`.
+- Dacă **și `new`, și `pending` sunt goale**: trimiți mailul „nimic nou” și te oprești:
+  `ssh root@213.199.42.42 "cd /opt/bacbuddy && sudo -u bacbuddy .venv/bin/python -m app.review nothing '<ce ai verificat: câte arhive, ce ani, data>'"`
+  (fiecare rulare se termină cu un mail, ca utilizatorul să știe că agentul a mers). Apoi îi spui utilizatorului „Nimic nou pe site-urile oficiale, ți-am trimis mail”.
+- Dacă rularea se oprește din cauza unei erori (site-ul oficial nu răspunde etc.), trimiți tot un mail `nothing` cu subiectul „BacBuddy · agentul de subiecte: eroare” și textul erorii (al 3-lea argument e subiectul).
 - Fiecare set = subiect + barem (aceeași arhivă, aceeași variantă). Set incomplet → îl treci în raport, nu îl procesezi.
 
 ## Pasul 2 — verifici că e bun
