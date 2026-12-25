@@ -11,7 +11,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
   const small = innerWidth < 760 || saveData;
-  const src = name => `/static/hero/${name}${small ? "-sm" : ""}.mp4`;
+  const src = name => `/static/hero/${name}${small ? "-sm" : ""}.mp4${name === "intro" ? "?v=2" : ""}`;   // v=2: the 4 s intro
   const title = document.querySelector(".hero-title");
   const showTitle = () => title && title.classList.add("show");
 
