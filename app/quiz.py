@@ -206,8 +206,9 @@ def _progress(quiz: dict) -> dict:
             "practice": bool(quiz.get("solution_seen"))}
 
 
-def _originals(problem_id: str) -> dict:
-    """URLs of the images cut from the official PDFs (exact formulas), if they exist."""
+def _originals(problem_id: str, lang: str = "ro") -> dict:
+    """URLs of the images cut from the official PDFs (exact formulas), if they exist; in English
+    the same cut of the English copy (<item>_barem.en.png), else the Romanian original."""
     p = grader.PROBLEMS.get(problem_id)
     if not p:
         return {}
@@ -216,7 +217,14 @@ def _originals(problem_id: str) -> dict:
     names = {"subiect": f"{item}_subiect.png", "barem": f"{item}_barem.png"}
     if item.count(".") == 2:
         names["enunt"] = f"{group}_enunt.png"
-    return {k: f"/crops/{session}/{n}" for k, n in names.items() if (CROPS_DIR / session / n).exists()}
+    out = {}
+    for k, n in names.items():
+        en = n.replace(".png", ".en.png")
+        if lang == "en" and (CROPS_DIR / session / en).exists():
+            out[k] = f"/crops/{session}/{en}"
+        elif (CROPS_DIR / session / n).exists():
+            out[k] = f"/crops/{session}/{n}"
+    return out
 
 
 def _page_for(item: dict) -> dict:
@@ -278,7 +286,7 @@ def new_quiz(subject=None, lang: str = "ro", seen=None, item_id: str = "", chapt
         "kind": "grila" if item.get("options") else ("redactare" if graded else "raspuns"),
         "hint_after": HINT_AFTER,
         "max_points": grader.PROBLEMS[item["id"]]["points"] if graded else None,
-        "originals": _originals(item["id"]) if graded else {},
+        "originals": _originals(item["id"], lang) if graded else {},
         "source": _public_source(1, page),
         "quiz_ref": ref,
     }
@@ -850,6 +858,26 @@ def _item_words(item: str) -> str:
     if len(parts) > 2:
         words.append(f"part {parts[2]}.")
     return " (" + ", ".join(words) + " in the grading scheme)"
+
+
+def barem_image(quiz_id: str, lang: str = "ro"):
+    """The piece of the official barem PDF for an open item (python -m app.pdf_crops), in the
+    site's language when the English copy exists. Asked for only with the official solution."""
+    with _store_lock:
+        quiz = _store.get(quiz_id)
+        pid = quiz.get("problem_id") if quiz and not quiz.get("generated") else None
+    item = next((b for b in BANK if b["id"] == pid), None) if pid else None
+    if not item or not item.get("item"):
+        return ""
+    m = re.match(r"(?:.*/)?(.+)_subiect\.pdf$", item["file"])
+    if not m:
+        return ""
+    sub = "informatica/" if item["subject"] == "informatica" else ""
+    base = f"{sub}{m.group(1)}/{item['item']}_barem"
+    for name in ([base + ".en.png"] if lang == "en" else []) + [base + ".png"]:
+        if (CROPS_DIR / name).exists():
+            return "/crops/" + name
+    return ""
 
 
 def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:

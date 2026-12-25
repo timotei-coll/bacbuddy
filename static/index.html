@@ -1774,7 +1774,10 @@ async function showSolution() {
   try {
     const r = await post("/api/quiz/solution", { quiz_ref: currentQuiz.quiz_ref, quiz_id: currentQuiz.quiz_id });
     if (r.error) throw new Error(r.error === "expired" ? T[lang].expired : T[lang].baremLocked(1));
-    box.innerHTML = `<div style="margin-top:14px" class="body">${render(r.answer, "s")}</div>
+    // the barem itself, cut from the PDF in the site's language (a graded item shows it in its correction already)
+    const img = r.barem_img && !(currentQuiz.graded && $("verdict").querySelector(".orig")) ? r.barem_img : "";
+    box.innerHTML = `${img ? `<details class="orig" open><summary>${T[lang].seeBaremImg}</summary>${origImg(img)}</details>` : ""}
+      <div style="margin-top:14px" class="body">${render(r.answer, "s")}</div>
       ${sourcesHtml(r.sources, "s")}${feedbackHtml("quiz")}`;
     renderMath(box); wireCitations(box); wireFeedback(box); btn.remove();
   } catch (e) { showError(box, e.message); btn.disabled = false; }

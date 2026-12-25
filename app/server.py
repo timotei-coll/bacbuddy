@@ -149,7 +149,10 @@ async def quiz_solution(request):
     _, _, lang, _, _ = _clean(body)
     try:
         quiz_id = str(body.get("quiz_id") or "")[:64]
-        return JSONResponse(await run_in_threadpool(quizzes.solution, ref, lang, quiz_id))
+        result = await run_in_threadpool(quizzes.solution, ref, lang, quiz_id)
+        if "error" not in result:     # the barem image opens together with the official solution
+            result["barem_img"] = quizzes.barem_image(quiz_id, lang)
+        return JSONResponse(result)
     except LLMError as exc:
         return _ai_error(exc)
 
