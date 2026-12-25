@@ -29,7 +29,13 @@
   const LIFE = 900;
 
   const subject = () => (document.getElementById("quiz-subject")?.value === "informatica" ? "code" : "math");
-  const inkColor = () => document.body.classList.contains("prof") ? "236,206,128" : "31,58,46";
+  // the ink is the colour of the student's level (set by applyTheme in index.html); gold in Profesor
+  const inkColor = () => {
+    if (document.body.classList.contains("prof")) return "236,206,128";
+    const h = getComputedStyle(document.documentElement).getPropertyValue("--lv-ink").trim();
+    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h);
+    return m ? [1, 2, 3].map(i => parseInt(m[i], 16)).join(",") : "31,58,46";
+  };
 
   // one tile of the sheet, the size of the window; it scrolls with the page (a little slower)
   function build() {

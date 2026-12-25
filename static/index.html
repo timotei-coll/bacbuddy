@@ -16,13 +16,16 @@
     --text: #1f3a2e; --muted: #6a776d; --accent: #c8642c; --accent-ink: #ffffff;
     --green: #1f3a2e; --green-ink: #f6f1e7; --blue: #2f6b55; --good: #2e8b57; --bad: #c0392b;
     --radius: 14px; --belt: #f1f3fa;
+    /* the colour of the level (set by applyTheme): fills, and a darker one for text */
+    --lv: #c8642c; --lv-ink: #a64b1a;
+    --line: color-mix(in srgb, var(--lv) 18%, #e2d6c2); --panel-2: color-mix(in srgb, var(--bg) 55%, #f7f0e4);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: var(--font, Inter), Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--text); line-height: 1.55; min-height: 100vh;
   }
-  a { color: var(--blue); }
+  a { color: var(--lv-ink); }
   .wrap { max-width: 860px; margin: 0 auto; padding: 24px 18px 60px; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 12px; }
@@ -33,7 +36,7 @@
   .top-right { display: flex; align-items: center; gap: 8px; }
   .pbtn { background: rgba(255, 253, 248, .7); backdrop-filter: blur(6px); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 6px 12px;
           cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600; }
-  .pbtn:hover { border-color: var(--accent); }
+  .pbtn:hover { border-color: var(--lv); }
   .pback { position: fixed; inset: 0; background: rgba(31, 58, 46, .35); z-index: 50; display: flex;
            align-items: flex-start; justify-content: center; padding: 6vh 14px; overflow-y: auto; }
   .ppanel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); width: 100%;
@@ -65,7 +68,7 @@
   #hero-bg { position: absolute; top: 0; left: 0; right: 0; height: min(84vh, 820px); z-index: 0; pointer-events: none; overflow: hidden;
              background: #e8dac7 url(/static/hero/poster.jpg) center 62% / cover; }
   #hero-bg video { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block; }
-  #hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 42%; background: linear-gradient(rgba(243, 235, 223, 0), var(--bg) 88%); }
+  #hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 42%; background: linear-gradient(color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 88%); }
   .wrap { position: relative; z-index: 1; }
   .brand > div:not(.logo) { display: none; }              /* the big title says the name */
   .hero { height: clamp(320px, 64vh, 640px); display: flex; align-items: flex-start; justify-content: center; padding-top: 1vh; }
@@ -349,7 +352,7 @@
   .tab { flex: 1; background: var(--panel); border: 1px solid var(--line); color: var(--muted); padding: 10px;
          border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 15px; }
   .tab.on { color: var(--green-ink); border-color: var(--green); background: var(--green); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; transition: border-color .8s; }
   textarea { width: 100%; min-height: 86px; resize: vertical; background: #fff; color: var(--text);
              border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: inherit; font-size: 15.5px; }
   textarea:focus, select:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
@@ -427,7 +430,7 @@
   .sim-nota.ok, .sim-pts.ok { color: var(--good); } .sim-nota.low, .sim-pts.low { color: var(--bad); } .sim-pts.mid { color: var(--accent); }
   .sim-pts { font-weight: 800; }
   .err { color: var(--bad); margin-top: 12px; }
-  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent);
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--lv);
              border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .hint { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--panel-2); border-radius: 8px; }
@@ -453,9 +456,9 @@
   .belt-chip small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
   body.font-swap .wrap { animation: fontswap 1.2s ease both; }
   @keyframes fontswap { 30% { opacity: .15; filter: blur(3px); } }
-  .pts { font-size: 26px; font-weight: 800; color: var(--accent); }
+  .pts { font-size: 26px; font-weight: 800; color: var(--lv-ink); transition: color .8s; }
   .bar { flex: 1; min-width: 140px; height: 8px; background: var(--panel-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
-  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .6s; }
+  .bar > div { height: 100%; background: var(--lv); width: 0; transition: width .6s, background-color .8s; }
   /* the problem on exam paper, the answer on squared paper, the hint on a sticky note, the correction in red pen */
   .zone { position: relative; margin-top: 22px; border-radius: 6px; }
   .zone::before { content: attr(data-tag); position: absolute; top: -11px; left: 14px; padding: 2px 10px; border-radius: 99px; font-size: 11px;
@@ -555,7 +558,7 @@
   .modal-box p { font-size: .92rem; margin: 6px 0; }
   .modal-box .row { flex-wrap: wrap; gap: 8px; }
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--accent);
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--lv);
            padding: 10px 16px; border-radius: 12px; z-index: 40; font-weight: 600; }
   .katex { font-size: 1.05em; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
@@ -763,7 +766,7 @@
 <script src="/static/history.js?v=1"></script>
 <script src="/static/hero.js?v=3"></script>
 <script src="/static/ring.js?v=5"></script>
-<script src="/static/sheet.js?v=1"></script>
+<script src="/static/sheet.js?v=2"></script>
 <script>
 const T = {
   ro: {
@@ -1098,13 +1101,15 @@ async function ask(q) {
 // ---------- SCORE + THE TREE (the stages kept the old name BELTS in the code) ----------
 // Each stage is a step of a tree growing from a seed, and gives the whole site its own font.
 const BELTS = [
-  { min: 0,   ro: "Sămânța",            en: "The seed",            font: "Inter",            accent: "#c8642c", ink: "#fff", glow: "#10281f" },
-  { min: 50,  ro: "Mugurul",            en: "The sprout",          font: "Nunito",           accent: "#7fbf6a", ink: "#0b2219", glow: "#123a26" },
-  { min: 100, ro: "Puiețul",            en: "The sapling",         font: "Outfit",           accent: "#4f9d6e", ink: "#0b2219", glow: "#123a26" },
-  { min: 200, ro: "Copăcelul",          en: "The young tree",      font: "Lora",             accent: "#2f7a55", ink: "#fff",    glow: "#0f3322" },
-  { min: 300, ro: "Copacul cu coroană", en: "The crowned tree",    font: "Fraunces",         accent: "#3c8f62", ink: "#fff",    glow: "#0f3322" },
-  { min: 450, ro: "Copacul înflorit",   en: "The blossoming tree", font: "Literata",         accent: "#f0b8a8", ink: "#2a1410", glow: "#3a1f24" },
-  { min: 650, ro: "Copacul de aur",     en: "The golden tree",     font: "Playfair Display", accent: "#e7c873", ink: "#1a1400", glow: "#2a2208" },
+  // bg: the page background of the level ("the forest grows": earth, green, blossom, gold);
+  // ink: the level colour for text (points, links), dark enough to read on that background
+  { min: 0,   ro: "Sămânța",            en: "The seed",            font: "Inter",            accent: "#c8642c", ink: "#fff",    glow: "#10281f", bg: "#f3ebdf", lvInk: "#a64b1a" },
+  { min: 50,  ro: "Mugurul",            en: "The sprout",          font: "Nunito",           accent: "#7fbf6a", ink: "#0b2219", glow: "#123a26", bg: "#eff0df", lvInk: "#44702a" },
+  { min: 100, ro: "Puiețul",            en: "The sapling",         font: "Outfit",           accent: "#4f9d6e", ink: "#0b2219", glow: "#123a26", bg: "#eaf0e0", lvInk: "#2e7349" },
+  { min: 200, ro: "Copăcelul",          en: "The young tree",      font: "Lora",             accent: "#2f7a55", ink: "#fff",    glow: "#0f3322", bg: "#e5eee2", lvInk: "#256446" },
+  { min: 300, ro: "Copacul cu coroană", en: "The crowned tree",    font: "Fraunces",         accent: "#3c8f62", ink: "#fff",    glow: "#0f3322", bg: "#e1ebe1", lvInk: "#1f5a40" },
+  { min: 450, ro: "Copacul înflorit",   en: "The blossoming tree", font: "Literata",         accent: "#f0b8a8", ink: "#2a1410", glow: "#3a1f24", bg: "#f6e9e5", lvInk: "#a8483a" },
+  { min: 650, ro: "Copacul de aur",     en: "The golden tree",     font: "Playfair Display", accent: "#e7c873", ink: "#1a1400", glow: "#2a2208", bg: "#f6ecd1", lvInk: "#80600c" },
 ];
 const MOTIVATION = {
   ro: ["Ai pus sămânța. Bacul se câștigă exercițiu cu exercițiu!",
@@ -1130,26 +1135,74 @@ function treeGrowth(points) {
 }
 const rnd = (id) => { const x = Math.sin(id * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
 // a tree drawn from its growth: the same seed every time, so it only grows, it never changes shape
+// the first three stages, before the branches: the seed (it cracks, a root, then a hooked shoot),
+// the sprout (a stem, two round seed leaves and a closed bud) and the sapling (a taller stem with
+// leaves coming one by one). s = 0..3 across the three stages.
+function drawLeaf(g, x, y, len, ang, color) {
+  const w = len * 0.42, ex = x + Math.sin(ang) * len, ey = y - Math.cos(ang) * len;
+  const nx = Math.cos(ang) * w, ny = Math.sin(ang) * w, mx = (x + ex) / 2, my = (y + ey) / 2;
+  g.fillStyle = color; g.beginPath(); g.moveTo(x, y);
+  g.quadraticCurveTo(mx + nx, my + ny, ex, ey); g.quadraticCurveTo(mx - nx, my - ny, x, y); g.fill();
+  g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = Math.max(0.5, len * 0.04);
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x + (ex - x) * 0.8, y + (ey - y) * 0.8); g.stroke();
+}
+function drawYoung(g, x, y, H, s, t, dark) {
+  const sway = Math.sin(t * 1.4) * 0.04, green = "#5c9a52", light = "#8cc874", deep = "#3f7d45";
+  if (s < 1) {                                        // Sămânța: the seed, half in the soil
+    const f = s;
+    if (f > 0.25) {                                   // a root going down into the soil
+      const r = H * 0.09 * Math.min(1, (f - 0.25) / 0.5);
+      g.strokeStyle = dark ? "rgba(236,206,128,.5)" : "rgba(122,86,52,.75)"; g.lineWidth = Math.max(1, H * 0.009);
+      g.beginPath(); g.moveTo(x - H * 0.01, y); g.quadraticCurveTo(x - H * 0.03, y + r * 0.6, x - H * 0.005, y + r); g.stroke();
+    }
+    g.fillStyle = "#8a5a34"; g.beginPath(); g.ellipse(x, y - H * 0.025, H * 0.075, H * 0.05, -0.35, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(255,235,205,.35)"; g.beginPath(); g.ellipse(x - H * 0.025, y - H * 0.045, H * 0.025, H * 0.012, -0.35, 0, Math.PI * 2); g.fill();
+    if (f > 0.25) {                                   // the crack
+      g.strokeStyle = "#5a3a20"; g.lineWidth = Math.max(0.8, H * 0.006);
+      g.beginPath(); g.moveTo(x - H * 0.03, y - H * 0.05); g.lineTo(x, y - H * 0.03); g.lineTo(x + H * 0.03, y - H * 0.055); g.stroke();
+    }
+    if (f > 0.55) {                                   // the hooked shoot comes out
+      const k = Math.min(1, (f - 0.55) / 0.45), h = H * 0.13 * k;
+      g.strokeStyle = light; g.lineWidth = Math.max(1.2, H * 0.016);
+      g.beginPath(); g.moveTo(x + H * 0.005, y - H * 0.06);
+      g.quadraticCurveTo(x + H * 0.01, y - H * 0.06 - h, x + H * 0.045 * k, y - H * 0.06 - h * 0.85); g.stroke();
+    }
+    return;
+  }
+  if (s < 2) {                                        // Mugurul: a stem, two seed leaves, a bud on top
+    const f = s - 1, h = H * (0.2 + 0.16 * f), tx = x + Math.sin(sway) * h, ty = y - h;
+    g.strokeStyle = green; g.lineWidth = Math.max(1.4, H * 0.02);
+    g.beginPath(); g.moveTo(x, y - H * 0.01); g.quadraticCurveTo(x + H * 0.02, y - h * 0.5, tx, ty); g.stroke();
+    const cl = H * (0.08 + 0.04 * f), cy = y - h * 0.62, cx = x + Math.sin(sway) * h * 0.62;
+    drawLeaf(g, cx, cy, cl, -1.15 + sway, light); drawLeaf(g, cx, cy, cl, 1.15 + sway, light);
+    const bw = H * (0.032 + 0.012 * f), bh = H * (0.06 + 0.02 * f);  // the closed bud, opening a little at the end
+    g.fillStyle = deep; g.beginPath(); g.ellipse(tx, ty - bh * 0.5, bw, bh * 0.6, sway, 0, Math.PI * 2); g.fill();
+    g.fillStyle = light; g.beginPath(); g.ellipse(tx, ty - bh * 0.75, bw * 0.45, bh * 0.3, sway, 0, Math.PI * 2); g.fill();
+    if (f > 0.6) { const o = (f - 0.6) / 0.4 * H * 0.05; drawLeaf(g, tx, ty - bh * 0.6, o, -0.5 + sway, light); drawLeaf(g, tx, ty - bh * 0.6, o, 0.5 + sway, light); }
+    return;
+  }
+  // Puiețul: a taller woody stem, leaves coming one by one (2 -> 6), still no branches
+  const f = s - 2, h = H * (0.38 + 0.2 * f), n = 2 + Math.floor(f * 4.999);
+  const at = (q) => [x + Math.sin(sway * q) * h * q + H * 0.02 * Math.sin(q * 3), y - h * q];
+  g.lineWidth = Math.max(1.6, H * 0.024);
+  const grd = g.createLinearGradient(x, y, x, y - h); grd.addColorStop(0, dark ? "#c9a46a" : "#7a5634"); grd.addColorStop(1, green);
+  g.strokeStyle = grd; g.beginPath(); g.moveTo(x, y - H * 0.01);
+  for (let q = 0.1; q <= 1.001; q += 0.1) { const [px, py] = at(q); g.lineTo(px, py); }
+  g.stroke();
+  for (let k = 0; k < n; k++) {
+    const q = 0.35 + 0.6 * (k / Math.max(1, n - 1)) * 0.92, [px, py] = at(q), side = k % 2 ? 1 : -1;
+    const grow = k === n - 1 ? Math.min(1, (f * 4.999) % 1 + 0.35) : 1;          // the newest leaf is still growing
+    drawLeaf(g, px, py, H * (0.11 - 0.03 * q) * grow, side * (0.95 - 0.25 * q) + sway, k % 3 ? light : green);
+  }
+  const [px, py] = at(1);
+  drawLeaf(g, px, py, H * 0.06, -0.35 + sway, light); drawLeaf(g, px, py, H * 0.06, 0.35 + sway, light);
+}
 function drawTree(g, x, y, H, grow, t = 0, dark = false) {
   const stage = Math.min(6, Math.floor(grow * 6 + 1e-6));
   g.save(); g.lineCap = "round";
   g.fillStyle = dark ? "rgba(236, 206, 128, .16)" : "rgba(107, 74, 46, .22)";       // the soil
   g.beginPath(); g.ellipse(x, y, H * 0.3, H * 0.055, 0, 0, Math.PI * 2); g.fill();
-  if (grow < 1 / 6) {                                   // a seed with a sprout coming out of it
-    const f = grow * 6;
-    g.fillStyle = "#8a5a34"; g.beginPath(); g.ellipse(x, y - H * 0.02, H * 0.06, H * 0.04, -0.4, 0, Math.PI * 2); g.fill();
-    if (f > 0.05) {
-      const h = H * 0.3 * f, sw = Math.sin(t * 1.5) * H * 0.012;
-      g.strokeStyle = "#5c9a52"; g.lineWidth = Math.max(1.2, H * 0.018);
-      g.beginPath(); g.moveTo(x, y - H * 0.04); g.quadraticCurveTo(x + H * 0.04, y - h * 0.5, x + sw, y - h); g.stroke();
-      if (f > 0.35) {
-        g.fillStyle = "#7fbf6a"; const k = Math.min(1, (f - 0.35) / 0.5) * H * 0.07;
-        g.beginPath(); g.ellipse(x + sw - k * 0.6, y - h, k, k * 0.45, -0.5, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.ellipse(x + sw + k * 0.6, y - h - k * 0.2, k, k * 0.45, 0.5, 0, Math.PI * 2); g.fill();
-      }
-    }
-    g.restore(); return;
-  }
+  if (grow < 0.5) { drawYoung(g, x, y, H, grow * 6, t, dark); g.restore(); return; }
   const maxD = 1.5 + grow * 5.3, tips = [];
   const L0 = H * (0.3 + 0.5 * grow) * (1 - 0.76) / (1 - Math.pow(0.76, maxD));   // the whole tree stays inside its box
   const bark = dark ? "#c9a46a" : "#6b4a2e";
@@ -1214,6 +1267,9 @@ function applyTheme(i) {
   const b = BELTS[i], r = document.documentElement.style;
   r.setProperty("--belt", b.accent);
   r.setProperty("--font", `"${b.font}"`);                // every stage of the tree has its own font
+  // ... and its own light: the background and the accents of the page take the level's colours
+  r.setProperty("--bg", b.bg); r.setProperty("--lv", b.accent); r.setProperty("--lv-ink", b.lvInk);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", b.bg);
 }
 function renderScore() {
   const i = beltIndex(score.points), b = BELTS[i], next = BELTS[i + 1], t = T[lang];
