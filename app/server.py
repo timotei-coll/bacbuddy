@@ -19,7 +19,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Redire
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, daily, db, letters, photos, sync, quiz as quizzes, rag, review, simulare, tutor
+from app import chapters, daily, db, letters, photos, pro, sync, quiz as quizzes, rag, review, simulare, tutor
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -242,9 +242,35 @@ async def history(request):
     return JSONResponse({"items": db.history(db.owner_of(body.get("token")))})
 
 
+PRO_ONLY = {"error": "pro"}          # the page asks for the Pro code again
+
+
+def _pro(body: dict) -> bool:
+    return pro.valid(body.get("pro"))
+
+
+def _daily_chat(quiz_id: str) -> bool:
+    """The small chat of the general problem of the day is free (the rest of the Profesor is Pro)."""
+    with quizzes._store_lock:
+        quiz = quizzes._store.get(quiz_id) if quiz_id else None
+        return bool(quiz and quiz.get("problem_id") == "gen:daily")
+
+
+async def pro_api(request):
+    """POST /api/pro/unlock {code} -> {pro: pass} | {error: wrong / too_many}; /api/pro/check {pro}."""
+    body = await _json_body(request)
+    if request.path_params["action"] == "check":
+        return JSONResponse({"ok": _pro(body)})
+    result = pro.unlock(str(body.get("code") or "")[:40], _client_ip(request))
+    db.log_event("pro_unlock", str(body.get("client") or "anon"), str(body.get("country") or ""), "", "", "pro" in result)
+    return JSONResponse(result)
+
+
 async def letter(request):
     """An AI letter from the Profesor for the inbox (1 a day per student, 5 $ a month in all)."""
     body = await _json_body(request)
+    if not _pro(body):
+        return JSONResponse(PRO_ONLY)
     if _rate_limited(request, body):
         return _too_many()
     _, _, lang, client, _ = _clean(body)
@@ -264,6 +290,8 @@ async def daily_api(request):
     subject, _, lang, _, _ = _clean(body)
     owner = db.owner_of(body.get("token"))
     personal = bool(body.get("personal"))
+    if personal and not _pro(body):
+        return JSONResponse(PRO_ONLY)
     try:
         if body.get("open"):
             return JSONResponse(await run_in_threadpool(daily.open_quiz, subject, lang, owner, personal))
@@ -305,6 +333,8 @@ async def sessions(request):
 
 async def sim_start(request):
     body = await _json_body(request)
+    if not _pro(body):
+        return JSONResponse(PRO_ONLY)
     if _rate_limited(request, body):
         return _too_many()
     _, _, lang, client, country = _clean(body)
@@ -359,6 +389,8 @@ async def tutor_api(request):
         return JSONResponse(tutor.nudge(owner, since))
     if action == "plan" and body.get("get"):
         return JSONResponse(db.plan_get(owner) or {})
+    if not _pro(body) and not (action in ("stream", "chat") and _daily_chat(str(body.get("quiz_id", ""))[:64])):
+        return JSONResponse(PRO_ONLY)
     if _rate_limited(request, body):
         return _too_many()
     if action == "stream":                    # the chat, sent piece by piece as the AI writes it
@@ -373,6 +405,8 @@ async def tutor_api(request):
                                              str(body.get("quiz_id", ""))[:64], bool(body.get("greeting")))
         elif action == "plan":
             result = await run_in_threadpool(tutor.plan, owner, client, lang)
+        elif action == "tips":
+            result = await run_in_threadpool(tutor.tips, str(body.get("quiz_id", ""))[:64], lang)
         elif action == "similar":
             chapter = str(body.get("chapter", ""))[:20]
             result = await run_in_threadpool(tutor.similar, owner, client, lang, str(body.get("subject", "")),
@@ -606,6 +640,7 @@ app = Starlette(routes=[
     Route("/p/{code}", photo_phone_page),
     Route("/api/history", history, methods=["POST"]),
     Route("/api/letter", letter, methods=["POST"]),
+    Route("/api/pro/{action}", pro_api, methods=["POST"]),
     Route("/api/daily", daily_api, methods=["POST"]),
     Route("/api/sync/qr", sync_qr),
     Route("/api/sync/{action}", sync_api, methods=["POST"]),

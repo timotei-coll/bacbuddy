@@ -68,9 +68,9 @@ function dailyOpen() {
       <div class="dy-cards">
         <article class="dy-card all" data-k="all"><div class="dy-face"><span class="dy-tag">${t.all}</span><h3 class="dy-ch">…</h3><p class="dy-note">${t.allNote}</p><div class="dy-act"></div></div></article>
         <article class="dy-card mine${prof ? "" : " locked"}" data-k="personal">
-          ${prof ? `<div class="dy-face"><span class="dy-tag">${t.mine}</span><h3 class="dy-ch">…</h3><p class="dy-note">${t.mineNote}</p><div class="dy-act"></div></div>`
+          ${prof ? `<div class="dy-face"><span class="dy-tag">${t.mine}</span><span class="pro-tag">PRO</span><h3 class="dy-ch">…</h3><p class="dy-note">${t.mineNote}</p><div class="dy-act"></div></div>`
             : `<div class="dy-face dy-back"><div class="dy-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
-              <span class="dy-tag">${t.mine}</span><h3>${t.lockT}</h3><p class="dy-note">${t.lockB}</p><div class="dy-act"><button class="btn" type="button" id="dy-prof">${t.toProf}</button></div></div>`}
+              <span class="dy-tag">${t.mine}</span><span class="pro-tag">PRO</span><h3>${t.lockT}</h3><p class="dy-note">${t.lockB}</p><div class="dy-act"><button class="btn" type="button" id="dy-prof">${t.toProf}</button></div></div>`}
         </article>
       </div>
       <div class="dy-foot"><span class="dy-next">${t.next} <b id="dy-clock">${dyLeft()}</b></span><button class="btn ghost" type="button" id="dy-later">${t.later}</button></div>

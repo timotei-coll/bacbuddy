@@ -88,7 +88,7 @@ async function tutorCall(body) {
 // the answer comes piece by piece (POST /api/tutor/stream: lines of JSON); onPiece(textSoFar)
 async function tutorStream(body, onPiece) {
   const res = await fetch("/api/tutor/stream", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ token, lang, client, country: $("country").value, ...body }) });
+    body: JSON.stringify({ token, lang, client, country: $("country").value, pro: typeof proKey === "function" ? proKey() : "", ...body }) });
   if (!res.ok || !res.body) throw new Error(pt().errAi);
   const reader = res.body.getReader(), dec = new TextDecoder();
   let buf = "", text = "", done = null;
@@ -105,6 +105,8 @@ async function tutorStream(body, onPiece) {
     }
     if (end) break;
   }
+  if (!done && buf.trim()) { try { done = JSON.parse(buf.trim()); } catch (e) {} }   // an answer without a stream
+  if (done && done.error === "pro" && typeof proForget === "function") proForget(true);
   if (!done || done.error) throw new Error(pt().errAi);
   return done;
 }
@@ -170,7 +172,10 @@ async function tutorAction(a) {
 
 // ---------- the mode: open / close, phone layout, nudges ----------
 function tutorMobile(chat) { document.body.classList.toggle("tp-chat", !!chat); }
-function openTutor() {
+function openTutor() {                   // the Profesor is Pro: the code first (static/pro.js)
+  if (typeof proGate === "function") proGate(openTutorNow); else openTutorNow();
+}
+function openTutorNow() {
   tutorOpen = true; document.body.classList.add("prof"); tutorMobile(true);
   if (typeof profTurn === "function") profTurn(true);
   $("tutor-panel").innerHTML = tutorPanelHtml(); $("tutor-dot").classList.add("hidden");
@@ -196,7 +201,22 @@ async function tutorNudge() {
 }
 
 // hooks called by the Quiz and the simulation
+// the Profesor mode: when a problem is finished, 2-3 short tips under the correction (once per problem)
+const tutorTipsFor = new Set();
+async function tutorTips(r) {
+  const id = currentQuiz && currentQuiz.quiz_id, box = $("verdict");
+  if (!tutorOpen || !id || !box || tutorTipsFor.has(id) || !(r.solved || r.attempts_left === 0)) return;
+  tutorTipsFor.add(id);
+  const ro = lang !== "en", card = document.createElement("div"); card.className = "tips-card";
+  card.innerHTML = `<div class="tips-h">💡 ${ro ? "Sfaturile Profesorului" : "The Profesor's tips"}</div><div class="tips-b"><span class="spinner"></span></div>`;
+  box.appendChild(card);
+  let t; try { t = await post("/api/tutor/tips", { token, quiz_id: id }); } catch (e) { t = {}; }
+  if (!t.tips || !t.tips.length) { card.remove(); return; }
+  card.querySelector(".tips-b").innerHTML = `<ul>${t.tips.map(x => `<li>${render(x, "tp" + id, false).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>`;
+  renderMath(card);
+}
 function tutorAfterAttempt(r) {
+  tutorTips(r);
   const wrong = r && (r.correct === false || (r.points !== undefined && r.max && r.points < r.max) || r.full === false);
   if (!wrong) { setTimeout(tutorNudge, 500); return; }
   if (!tutorOpen) { setTimeout(tutorNudge, 500); return; }

@@ -321,6 +321,7 @@ async function ibSessions() {
 async function ibProf(reason, extra) {
   const t = ibT();
   let title = reason === "sim" ? t.simT : t.profT, body = "";
+  if (typeof isPro === "function" && !isPro()) return;      // the Profesor's letters are Pro
   try {
     const r = await post("/api/letter", { token, reason });
     if (r.title && r.body) { title = r.title; body = r.body; }

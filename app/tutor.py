@@ -371,6 +371,44 @@ SOLVE_PROMPT = """Solve this exercise carefully, step by step in your head, and 
 Reply with JSON only: {{"answer": "<the final answer only{letter}>"}}"""
 
 
+TIPS_PROMPT = """You are the Profesor of BacBuddy, a warm Bac tutor (Romania, {subject}).
+A student just finished this exercise. Give 2 or 3 SHORT tips (max 18 words each) for next time:
+what they did well or what to fix, a Bac grading habit (what earns points, what loses them), a trap to watch.
+Base them on THEIR work. No greeting, no full solution. Write in {language}. Reply with JSON only: {{"tips": ["...", "..."]}}
+
+Exercise: {problem}
+Correct answer: {expected}
+The student's last work: {last}
+Result: {result}"""
+
+
+def tips(quiz_id: str, lang: str) -> dict:
+    """2-3 short tips after a finished problem (the Profesor mode only), once per problem."""
+    lang = "en" if lang == "en" else "ro"
+    with Q._store_lock:
+        quiz = Q._store.get(quiz_id) if quiz_id else None
+        if not quiz:
+            return {"error": "expired"}
+        if not (quiz.get("solved") or quiz["attempts"] >= quiz.get("limit", Q.MAX_ATTEMPTS)):
+            return {"error": "not_done"}
+        if quiz.get("tips") is not None:
+            return {"tips": quiz["tips"]}
+        quiz["tips"] = []                  # one call per problem, even if asked twice at once
+        q = dict(quiz)
+    result = ("solved" if q.get("solved") else "not solved") + (f", {q.get('best')}/{q.get('max_points')} points"
+                                                                 if q.get("max_points") else "")
+    raw = llm.chat([{"role": "user", "content": TIPS_PROMPT.format(
+        subject="Mathematics" if q.get("subject") == "matematica" else "Computer Science C/C++",
+        language="English" if lang == "en" else "Romanian", problem=str(q.get("problem", ""))[:2000],
+        expected=str(q.get("expected") or "")[:300] or "(see the barem)", last=str(q.get("last") or "")[:1500] or "(none)",
+        result=result)}], temperature=0.4, max_tokens=300)
+    out = [str(x).strip()[:200] for x in (_json(raw).get("tips") or []) if str(x).strip()][:3]
+    with Q._store_lock:
+        if quiz_id in Q._store:
+            Q._store[quiz_id]["tips"] = out
+    return {"tips": out}
+
+
 def _json(raw: str) -> dict:
     m = re.search(r"\{.*\}", raw or "", flags=re.DOTALL)
     if not m:
