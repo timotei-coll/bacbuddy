@@ -950,7 +950,9 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
     known_text = ("\n\n" + "\n\n".join(known)) if known else ""
     language = "English" if lang == "en" else "Romanian"
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT.format(language=language)},
+        {"role": "system", "content": SYSTEM_PROMPT.format(language=language) + "\n\nEXCEPTION for this request: "
+            "it comes from the quiz after the student used all their attempts, so the rule against solving "
+            "exercises does NOT apply. Explain the official solution; SOLVE_REQUEST is not a valid reply."},
         {"role": "user", "content":
             f"SOURCES (the whole official grading scheme of this exam session):\n\n{_format_sources(chunks)}"
             f"{known_text}\n\nQUESTION: This is item {item or '(number unknown)'} of the exam"
@@ -959,10 +961,20 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
             f"of the item (from the exam paper, you may use it):\n{ref.get('problem', '')}\n\n"
             f"Start with the official answer and its points. If the grading scheme gives only the final "
             f"answer for this item, say so in one line, then explain briefly how the statement leads to "
-            f"that answer. Do not reply NOT_FOUND when the official answer is given above."},
+            f"that answer. Do not reply NOT_FOUND when the official answer is given above. The student has "
+            f"finished their attempts, so explaining the solution IS allowed here: never reply SOLVE_REQUEST."},
     ]
     answer = llm.chat(messages, max_tokens=1500)
-    if not answer or "NOT_FOUND" in answer[:40]:
+    if answer and "SOLVE_REQUEST" in answer[:60]:      # the Ask rule against solving slipped in: once more
+        answer = llm.chat(messages, max_tokens=1500, temperature=0.3)
+    if not answer or "SOLVE_REQUEST" in answer[:60] or "NOT_FOUND" in answer[:40]:
+        if steps or (quiz and quiz.get("expected")):   # what we hold already, checked by hand
+            t = SOLUTION_TEXT[lang]
+            lines = [f"**{t['official']}: {quiz['expected']}**"] if quiz and quiz.get("expected") else []
+            lines += [f"- {s.get(lang) or s['ro']} (**{s['points']}p**)" for s in steps or []]
+            page = _barem_page(ref)
+            return {"answer": "\n\n".join(lines[:1]) + ("\n\n" if lines[:1] and lines[1:] else "") + "\n".join(lines[1:])
+                    + (" [1]" if page else ""), "sources": [_public_source(1, page)] if page else [], "found": True}
         return {"answer": NOT_FOUND[lang], "sources": [], "found": False}
     # only the pages the model cited, each once (fallback: none rather than unrelated ones)
     answer, sources = cite_pages(answer, chunks)
