@@ -409,6 +409,38 @@
     .pst-chat { height: min(58vh, 480px); }
   }
   @media (prefers-reduced-motion: reduce) { .wrap.pturn-out > *, .note-in, .pnode.call, .pnode.zap, .pfog, .pmini { animation: none !important; } body { transition: none; } }
+  /* "Misiunea" (static/mission.js): the goal + the agent's journal in the right margin, the bar in the corner */
+  .pmission { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+  .pm-goal { background: rgba(16, 40, 31, .82); border: 1px solid rgba(236, 206, 128, .38); border-radius: 12px; padding: 10px 12px; color: #f3ead2;
+    display: flex; flex-direction: column; gap: 3px; box-shadow: 0 8px 22px rgba(0, 0, 0, .28); }
+  .pm-goal b { font-size: 20px; color: #ecce80; letter-spacing: .02em; } .pm-goal span { font-size: 12.5px; color: #c9d6cc; }
+  .pm-goal .pm-focus { color: #ecce80; } .pm-none span { line-height: 1.45; }
+  .pm-bar { display: block; height: 4px; border-radius: 4px; background: rgba(236, 206, 128, .18); margin-top: 6px; overflow: hidden; }
+  .pm-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8fd6a0, #ecce80); border-radius: 4px; transition: width .8s ease; }
+  .pm-log { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
+  .pm-pos { font-size: 12px; color: #ecce80; margin-bottom: 2px; }
+  .pm-step { display: grid; grid-template-columns: 22px 1fr; gap: 6px; align-items: start; font-size: 12.5px; color: #dfe8e1; opacity: .72;
+    animation: pmIn .5s ease both; }
+  .pm-step.last { opacity: 1; } .pm-step i { font-style: normal; text-align: center; }
+  .pm-step b { font-weight: 600; display: block; line-height: 1.35; } .pm-step span { display: block; color: #9fb7a6; font-size: 11.5px; line-height: 1.35; }
+  .pm-step.wait b::after { content: " …"; animation: pmDots 1.2s steps(3) infinite; }
+  @keyframes pmIn { from { opacity: 0; transform: translateY(6px); } } @keyframes pmDots { 50% { opacity: .2; } }
+  .pm-live { font-size: 13px; line-height: 1.45; margin-top: 4px; animation: pmIn .45s ease both; } .pm-live span { color: var(--muted); font-size: 12px; }
+  .pm-trace { border-left: 2px solid rgba(236, 206, 128, .55); padding: 2px 0 4px 10px; margin-bottom: 8px; }
+  .pmbar { display: none; }
+  body.prof.pmini-on .pmbar:not(:empty) { display: flex; flex-direction: column; gap: 4px; position: fixed; left: 18px; bottom: 18px; z-index: 46; width: min(380px, calc(100vw - 150px));
+    background: #10281f; color: #f3ead2; border: 1px solid rgba(236, 206, 128, .4); border-radius: 14px; padding: 10px 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    font-size: 13px; animation: pmIn .45s ease both; }
+  .pmb-goal { color: #ecce80; font-weight: 700; font-size: 12.5px; } .pmb-pos { color: #c9d6cc; font-size: 12px; }
+  .pmb-step { line-height: 1.4; } .pmb-say { background: #fbf5e8; color: var(--text); border-radius: 3px 10px 10px 10px; padding: 8px 10px; line-height: 1.45; }
+  .pmb-say p { margin: 0; } .pmb-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .pmb-acts:empty { display: none; }
+  .pmb-acts .linkbtn { color: #c9d6cc; }
+  .pmb-fold { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: #ecce80; font-size: 14px; cursor: pointer; padding: 2px 6px; }
+  .pmbar.small .pmb-pos, .pmbar.small .pmb-step, .pmbar.small .pmb-say { display: none; }
+  body.prof.pmini-on .pmbar.small:not(:empty) { width: auto; max-width: min(380px, calc(100vw - 150px)); padding-right: 34px; }
+  @media (max-width: 760px) { .pm-log { max-height: none; } .pm-step:not(.last) { display: none; } .pmission { flex-direction: row; margin: 0; }
+    .pm-goal, .pm-log { min-width: 200px; } body.prof.pmini-on .pmbar:not(:empty) { left: 8px; right: 8px; bottom: 84px; width: auto; } }
+  @media (prefers-reduced-motion: reduce) { .pm-step, .pm-live, .pmbar { animation: none !important; } }
   /* the 3D ring of mode cards (static/ring.js); the old tab buttons stay hidden and do the work */
   .tabs { display: none; }
   .ring { position: relative; height: 380px; margin: -30px 0 18px; perspective: 1100px; outline: none; touch-action: pan-y;
@@ -1072,6 +1104,7 @@
 <script src="/static/tutor.js?v=13"></script>
 <script src="/static/pro.js?v=2"></script>
 <script src="/static/prof.js?v=19"></script>
+<script src="/static/mission.js?v=3"></script>
 <script src="/static/history.js?v=2"></script>
 <script src="/static/progress.js?v=4"></script>
 <script src="/static/hero.js?v=5"></script>
@@ -1844,6 +1877,12 @@ async function checkAnswer() {
   try {
     const r = await post("/api/quiz/check", { quiz_id: currentQuiz.quiz_id, answer: input.value, token });
     if (r.error) throw new Error(r.error === "expired" ? t.expired : t.errGeneric);
+    if (r.pending) {                         // two AI checkers disagree: a teacher decides (the try does not count)
+      box.innerHTML = `<div class="verdict pop">⏳ ${esc(r.explanation)}</div>`;
+      btn.disabled = false; input.disabled = false;
+      if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
+      return;
+    }
     let delta = 0, detail = "";
     const done = r.solved || r.attempts_left <= 0;
     if (r.practice) detail = t.practice;
@@ -1983,6 +2022,12 @@ async function gradeSolution() {
     if (r.error === "empty") {               // too short to be a solution: the try does not count
       box.innerHTML = `<p class="muted" style="margin:0">${t.needSteps}</p>`;
       btn.disabled = false; setSolutionEnabled(true); focusSolution(); return;
+    }
+    if (r.error === "pending") {             // two AI graders disagree: a teacher decides (the try does not count)
+      box.innerHTML = `<div class="verdict pop">⏳ ${esc(r.message)}</div>`;
+      btn.disabled = false; setSolutionEnabled(true);
+      if (typeof tutorAfterAttempt === "function") tutorAfterAttempt({ pending: true, method: "pending" });
+      return;
     }
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
     if (r.stage === "hint") {                // not yet: only a hint, and one more try

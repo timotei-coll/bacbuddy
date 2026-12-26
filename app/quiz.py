@@ -471,12 +471,35 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
         if quiz["attempts"] >= quiz.get("limit", MAX_ATTEMPTS):
             return {"error": "too_many_attempts"}
         quiz["attempts"] += 1             # counted up front so parallel clicks can't exceed the cap
-    try:
+    def grade_with(model=""):
         if quiz.get("barem_steps"):       # a problem of the day with its own (AI-written) barem
-            result = grader.grade_steps(quiz["barem_steps"], quiz["max_points"], quiz["problem_ro"], solution,
-                                        quiz["lang"], quiz.get("subject", "matematica"))
-        else:
-            result = grader.grade(quiz["problem_id"], quiz["problem_ro"], solution, quiz["lang"])
+            return grader.grade_steps(quiz["barem_steps"], quiz["max_points"], quiz["problem_ro"], solution,
+                                      quiz["lang"], quiz.get("subject", "matematica"), model=model)
+        return grader.grade(quiz["problem_id"], quiz["problem_ro"], solution, quiz["lang"], model=model)
+    try:
+        result = grade_with()
+        # a method other than the barem's: a second agent (another model) grades it too. They agree
+        # (same verdict, at most 1 point apart): the lower score stands. They don't: a person decides.
+        if "error" not in result and result.get("method") == "alternative":
+            from app import waiting_room
+            try:
+                second = grade_with(waiting_room.SECOND_MODEL)
+            except llm.LLMError:
+                second = None
+            if second and "error" not in second and second.get("final_ok") == result.get("final_ok") \
+                    and abs(second["score"] - result["score"]) <= 1:
+                if second["score"] < result["score"]:
+                    result = second
+            else:
+                waiting_room.add("solution", "disagree", quiz.get("subject", ""), quiz["problem_ro"],
+                                 {"Rezolvarea elevului": solution,
+                                  "Agentul 1 (DeepSeek)": f"{result['score']}/{result['max']} · rezultat final corect: {result.get('final_ok')}",
+                                  "Agentul 2 (Gemini)": "fără răspuns" if not second or "error" in second else
+                                  f"{second['score']}/{second['max']} · rezultat final corect: {second.get('final_ok')}"},
+                                 dedupe=quiz_id + ":" + str(quiz["attempts"]))
+                with _store_lock:
+                    quiz["attempts"] -= 1  # a person decides: the try doesn't count
+                return {"error": "pending", "message": PENDING_SOLUTION["en" if quiz["lang"] == "en" else "ro"]}
     except llm.LLMError:
         with _store_lock:
             quiz["attempts"] -= 1         # the AI failed, not the student: the try doesn't count
@@ -598,6 +621,17 @@ def check_answer(quiz_id: str, student: str) -> dict:
         with _store_lock:
             quiz["attempts"] -= 1       # the AI failed, not the student: the try doesn't count
         raise
+    if result.get("pending"):           # the two agents disagree: a person decides, the try doesn't count
+        from app import waiting_room
+        waiting_room.add("answer", "disagree", quiz.get("subject", ""), quiz["problem"],
+                         {"Răspunsul așteptat": result["expected"], "Răspunsul elevului": student,
+                          "Voturi (DeepSeek, Gemini): corect?": str(result.pop("votes"))}, dedupe=quiz_id)
+        with _store_lock:
+            quiz["attempts"] -= 1
+            result.update(_progress(quiz))
+        result["expected"] = ""
+        result["explanation"] = PENDING_TEXT["en" if quiz["lang"] == "en" else "ro"]
+        return result
     with _store_lock:
         if result["correct"]:
             quiz["solved"] = True
@@ -611,6 +645,22 @@ def check_answer(quiz_id: str, student: str) -> dict:
             if result.get("method") == "ai":
                 result["explanation"] = ""
     return result
+
+
+PENDING_TEXT = {
+    "ro": "Doi corectori AI au judecat diferit răspunsul tău, așa că nu ți-l notez acum: l-am trimis la un profesor. "
+          "Încercarea nu ți se scade.",
+    "en": "Two AI graders judged your answer differently, so I don't mark it now: I sent it to a teacher. "
+          "This try doesn't count.",
+}
+
+
+PENDING_SOLUTION = {
+    "ro": "Ai rezolvat cu altă metodă decât baremul, iar doi corectori AI au dat note diferite. Nu ți-o notez la "
+          "întâmplare: am trimis-o la un profesor. Încercarea nu ți se scade.",
+    "en": "You used a method other than the barem's and two AI graders gave different marks. I won't guess: "
+          "I sent it to a teacher. This try doesn't count.",
+}
 
 
 def _check_answer(quiz: dict, student: str) -> dict:
@@ -646,18 +696,37 @@ def _check_answer(quiz: dict, student: str) -> dict:
     if not options and normalize_answer(student, ordered) == normalize_answer(expected, ordered):
         return {"correct": True, "expected": shown, "method": "exact", "explanation": ""}
 
-    # Layer 2: AI equivalence check.
-    try:
-        raw = llm.chat([{"role": "user", "content": CHECK_PROMPT.format(
-            problem=quiz["problem"][:1500], expected=expected_for_ai, student=student,
-            language=language)}], temperature=0.0, max_tokens=200)
-        m = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+    # Layer 2: AI equivalence check, by two agents at the same time (two different models).
+    # They agree: that is the verdict. They don't: the case waits for a person (app/waiting_room.py).
+    from concurrent.futures import ThreadPoolExecutor
+    from app import waiting_room
+    prompt = CHECK_PROMPT.format(problem=quiz["problem"][:1500], expected=expected_for_ai, student=student,
+                                 language=language)
+
+    def one(model):
+        raw = llm.chat([{"role": "user", "content": prompt}], temperature=0.0, model=model,   # the 2nd model must think
+                       max_tokens=2500 if model else 200, think="low" if model else "")
+        m = re.search(r"\{.*\}", raw or "", flags=re.DOTALL)
         data = json.loads(m.group(0)) if m else {}
-        correct = data.get("correct") is True
-        explanation = str(data.get("explanation", ""))[:300]
-    except (llm.LLMError, ValueError):
+        if not isinstance(data.get("correct"), bool):
+            raise ValueError("no verdict")
+        return data
+
+    with ThreadPoolExecutor(2) as ex:
+        jobs = [ex.submit(one, model) for model in ("", waiting_room.SECOND_MODEL)]
+        votes = []
+        for j in jobs:
+            try:
+                votes.append(j.result())
+            except (llm.LLMError, ValueError):
+                votes.append(None)
+    if votes[0] is None and votes[1] is None:
         raise llm.LLMError("check failed")
-    return {"correct": correct, "expected": shown, "method": "ai", "explanation": explanation}
+    if None in votes or votes[0]["correct"] != votes[1]["correct"]:
+        return {"correct": False, "pending": True, "expected": shown, "method": "pending",
+                "votes": [None if v is None else v["correct"] for v in votes], "explanation": ""}
+    return {"correct": votes[0]["correct"], "expected": shown, "method": "ai",
+            "explanation": str(votes[0].get("explanation", ""))[:300]}
 
 
 # ---------------------------------------------------------------- official solution

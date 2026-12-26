@@ -397,21 +397,26 @@ Here is an OFFICIAL exercise (chapter: {chapter}):
 {problem}
 >>>
 Official answer: {answer}
-
+{barem}
 Write ONE NEW exercise of the same type and difficulty that practises the same method, with different \
 numbers / data (not a copy), in {language}. It must have ONE short, exact final answer (a number, an \
 expression, a set, a letter for multiple choice, or the exact values printed). {options_rule}
 Math in LaTeX ($...$). In C/C++ code, strings and characters use plain ASCII letters only (no Romanian \
 diacritics like ă, â, î, ș, ț: in C++ they take 2 bytes and change strlen, indexes and comparisons).
-Then solve it yourself carefully.
+It must be solvable with the methods of the Romanian Bac syllabus only (programa de Bacalaureat).
+Then solve it yourself carefully, the way the official barem solves and scores it (the same steps).
 Reply with JSON only:
 {{"problem": "...", "options": {{}} , "answer": "...", "hint": "<one sentence that points to the method, no answer>", \
-"solution": "<the worked solution, short steps, Markdown + LaTeX>"}}"""
+"solution": "<the worked solution in the barem's style: short steps, Markdown + LaTeX>"}}"""
 
-SOLVE_PROMPT = """Solve this exercise carefully, step by step in your head, and give ONLY the final answer.
+SOLVE_PROMPT = """You solve an exercise for the Romanian Baccalaureate ({subject_name}). Solve it carefully, \
+step by step in your head, the way the official barem (grading scheme) does, using ONLY methods of the Bac \
+syllabus (programa de Bacalaureat). Give ONLY the final answer.
 {problem}
 {options}
-Reply with JSON only: {{"answer": "<the final answer only{letter}>"}}"""
+Reply with JSON only: {{"answer": "<the final answer only{letter}>", "status": "ok" | "unknown" | "off_syllabus"}}
+status: "unknown" if you cannot solve it or are not sure of the result (then answer ""); "off_syllabus" \
+if it can only be solved with methods outside the Bac syllabus."""
 
 
 TIPS_PROMPT = """You are the Profesor of BacBuddy, a warm Bac tutor (Romania, {subject}).
@@ -509,13 +514,40 @@ def similar(owner: str, client: str, lang: str, subject: str, chapter: str = "")
     return out
 
 
+def _barem_of(base: dict) -> str:
+    """The official barem steps of the model exercise (verified transcription), to copy its style."""
+    p = Q.grader.PROBLEMS.get(base["id"])
+    if not p:
+        return ""
+    steps = "\n".join(f"- [{x['points']}p] {x['ro']}" for x in p["steps"])
+    return f"Official barem of this exercise (how it is solved and scored):\n{steps}\n"
+
+
+def _solve(problem: str, options: dict, subject: str, model: str = "") -> dict:
+    """One agent solves the exercise alone (it never sees the author's answer)."""
+    raw = llm.chat([{"role": "user", "content": SOLVE_PROMPT.format(
+        subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
+        problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
+        letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=6000, fast=True,
+        think="low", model=model)        # it thinks apart: thinking aloud used to run out of room before the answer
+    # the solver may think aloud (with LaTeX braces) before its JSON: take its LAST "answer"
+    found = re.findall(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', raw or "")
+    status = re.findall(r'"status"\s*:\s*"(\w+)"', raw or "")
+    return {"answer": found[-1].replace("\\\\", "\\") if found else "",
+            "status": status[-1] if status and status[-1] in ("ok", "unknown", "off_syllabus") else "ok"}
+
+
 def make_exercise(subject: str, pool: list, lang: str):
-    """A new exercise like one of `pool`, written by GEN_MODEL and solved again by the site's model;
-    None when the two answers do not agree (two tries). The result can be stored and opened later."""
+    """A new exercise like one of `pool`: GEN_MODEL writes it in the style of the official barem, then two
+    agents (the site's model and GEN_MODEL, each alone) solve it. It is given only when the author and
+    both solvers reach the same answer with syllabus methods. A case none of the tries could settle
+    goes to the waiting room (app/waiting_room.py) and the function returns None."""
+    from concurrent.futures import ThreadPoolExecutor
+    from app import waiting_room
     language = "English" if lang == "en" else "Romanian"
-    t0 = time.time()
-    for k in range(3):                 # the exercise is given only when both models agree; a third try
-        if k == 2 and time.time() - t0 > 40:      # only while the student has not waited long
+    t0, last = time.time(), None
+    for k in range(3):                 # the exercise is given only when all agree; a third try
+        if k == 2 and time.time() - t0 > 45:      # only while the student has not waited long
             break
         base = Q.random.choice(pool)
         has_opts = bool(base.get("options"))
@@ -524,7 +556,8 @@ def make_exercise(subject: str, pool: list, lang: str):
             subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
             chapter=chapters.name(Q.chapter_of(base), "en"), problem=base["problem"]["ro"][:2500],
             answer=base.get("answer") or "(none: the official item asks for a proof or a long solution; write a "
-            "computation on the same method whose final answer is short and exact)", language=language,
+            "computation on the same method whose final answer is short and exact)", barem=_barem_of(base),
+            language=language,
             options_rule="Give 4 options a, b, c, d in \"options\" and the letter as the answer." if has_opts
             else "Leave \"options\" empty.")}], temperature=0.7, max_tokens=6000, model=GEN_MODEL, think="low",
             fast=True)                   # a student is waiting: the fastest provider
@@ -536,25 +569,35 @@ def make_exercise(subject: str, pool: list, lang: str):
         options = {str(k).strip(" .)").lower()[:1]: str(v) for k, v in options.items() if str(k).strip()} if has_opts else {}
         if not problem or not answer or (has_opts and len(options) < 3):
             continue
+        with ThreadPoolExecutor(2) as pool2:     # the two agents solve at the same time
+            jobs = [pool2.submit(_solve, problem, options, subject, m) for m in ("", GEN_MODEL)]
+            sols = []
+            for j in jobs:
+                try:
+                    sols.append(j.result())
+                except llm.LLMError:
+                    sols.append({"answer": "", "status": "unknown"})
         try:
-            solved = llm.chat([{"role": "user", "content": SOLVE_PROMPT.format(
-                problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
-                letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=6000, fast=True,
-                think="low")        # it thinks apart: thinking aloud used to run out of room before the answer
+            agree = [bool(x["answer"]) and x["status"] == "ok" and _same(problem, answer, x["answer"], options, lang)
+                     for x in sols]
         except llm.LLMError:
-            continue
-        # the solver may think aloud (with LaTeX braces) before its JSON: take its LAST "answer"
-        found = re.findall(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', solved or "")
-        their = found[-1].replace("\\\\", "\\") if found else ""
-        try:
-            same = bool(their) and _same(problem, answer, their, options, lang)
-        except llm.LLMError:
-            same = False
-        if not same:
-            continue
-        return {"subject": subject, "base": base["id"], "base_item": base.get("item", ""), "chapter": Q.chapter_of(base),
-                "problem": problem, "answer": answer, "options": options, "hint": str(ex.get("hint", "")),
-                "solution": str(ex.get("solution", ""))}
+            agree = [False, False]
+        if all(agree):
+            return {"subject": subject, "base": base["id"], "base_item": base.get("item", ""), "chapter": Q.chapter_of(base),
+                    "problem": problem, "answer": answer, "options": options, "hint": str(ex.get("hint", "")),
+                    "solution": str(ex.get("solution", ""))}
+        last = (base, problem, answer, options, ex, sols)
+    if last:                              # no try was settled: a person looks at the last one
+        base, problem, answer, options, ex, sols = last
+        st = [x["status"] for x in sols]
+        reason = "off_syllabus" if "off_syllabus" in st else "unknown" if "unknown" in st or not all(x["answer"] for x in sols) else "disagree"
+        waiting_room.add("exercise", reason, subject,
+                         problem + ("\n" + "\n".join(f"{k}. {v}" for k, v in options.items()) if options else ""),
+                         {"Exercițiul oficial de la care a pornit": f"{base.get('id')} · {base.get('item', '')}",
+                          "Răspunsul autorului (Gemini)": answer,
+                          "Rezolvarea autorului": str(ex.get("solution", "")),
+                          "Agentul 1 (DeepSeek)": f"{sols[0]['answer'] or '-'} · {sols[0]['status']}",
+                          "Agentul 2 (Gemini)": f"{sols[1]['answer'] or '-'} · {sols[1]['status']}"})
     return None
 
 

@@ -101,17 +101,17 @@ def _parse(raw: str, n_steps: int):
     return data
 
 
-def grade(problem_id: str, problem_text: str, solution: str, lang: str = "ro") -> dict:
+def grade(problem_id: str, problem_text: str, solution: str, lang: str = "ro", model: str = "") -> dict:
     """Returns {"score", "max", "steps": [{"points", "awarded", "text", "comment"}], "summary", "method"}."""
     p = PROBLEMS[problem_id]
-    out = grade_steps(p["steps"], p["points"], problem_text, solution, lang)
+    out = grade_steps(p["steps"], p["points"], problem_text, solution, lang, model=model)
     if "error" not in out:
         out["barem_page"], out["barem_file"] = p["barem"]["page"], p["barem"]["file"]
     return out
 
 
 def grade_steps(steps: list, points: int, problem_text: str, solution: str, lang: str = "ro",
-                subject: str = "matematica") -> dict:
+                subject: str = "matematica", model: str = "") -> dict:
     """The same grading on any barem: [{"points", "ro", "en"}] (the official one, or one written by
     the AI with a problem of the day, app/daily.py)."""
     lang = "en" if lang == "en" else "ro"
@@ -126,8 +126,8 @@ def grade_steps(steps: list, points: int, problem_text: str, solution: str, lang
     data = None
     for _ in range(2):                      # one retry if the reply is not valid JSON
         try:
-            data = _parse(llm.chat([{"role": "user", "content": prompt}], temperature=0.0,
-                                   max_tokens=1300), len(steps))
+            data = _parse(llm.chat([{"role": "user", "content": prompt}], temperature=0.0, model=model,
+                                   max_tokens=6000 if model else 1300, think="low" if model else ""), len(steps))
             break
         except ValueError:
             continue

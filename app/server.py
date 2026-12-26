@@ -20,7 +20,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Redire
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, daily, db, letters, photos, pro, sync, quiz as quizzes, rag, review, simulare, tutor
+from app import chapters, daily, db, letters, mission, photos, pro, sync, quiz as quizzes, rag, review, simulare, tutor
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -434,6 +434,64 @@ async def tutor_api(request):
     return JSONResponse(result)
 
 
+async def mission_api(request):
+    """The Profesor as an agent (app/mission.py): run a request, decide after an attempt, confirm a goal."""
+    body = await _json_body(request)
+    action = request.path_params["action"]
+    _, _, lang, client, country = _clean(body)
+    owner = db.owner_of(body.get("token"))
+    if action == "state":
+        return JSONResponse(mission.public_state(owner, client, lang))
+    if not _pro(body):
+        return JSONResponse(PRO_ONLY)
+    if _rate_limited(request, body):
+        return _too_many()
+    quiz_id = str(body.get("quiz_id", ""))[:64]
+    headers = {"Cache-Control": "no-store", "X-Accel-Buffering": "no"}
+    if action == "run":
+        seen = body.get("seen") if isinstance(body.get("seen"), list) else []
+        try:
+            minutes = max(0, min(240, int(body.get("minutes") or 0)))
+        except (TypeError, ValueError):
+            minutes = 0
+        db.log_event("mission_run", client, country, lang, "", True)
+        return StreamingResponse(_threaded(mission.run, owner, client, lang, str(body.get("text", "")), seen, minutes),
+                                 media_type="text/event-stream", headers=headers)
+    if action == "next":
+        db.log_event("mission_next", client, country, lang, "", True)
+        return StreamingResponse(_threaded(mission.next_step, owner, client, lang, quiz_id, str(body.get("method", ""))[:20]),
+                                 media_type="text/event-stream", headers=headers)
+    if action == "bind":
+        return JSONResponse(mission.bind(owner, client, quiz_id))
+    if action == "confirm":
+        data = body.get("data") if isinstance(body.get("data"), dict) else {}
+        return JSONResponse(mission.confirm(owner, client, lang, str(body.get("kind", ""))[:10], data))
+    return JSONResponse({"error": "action"}, status_code=404)
+
+
+async def _threaded(fn, *args):
+    """Run a blocking generator (AI calls) in a thread, sending each line as soon as it is ready."""
+    import asyncio
+    loop, q, end = asyncio.get_running_loop(), asyncio.Queue(), object()
+
+    def work():
+        try:
+            for line in fn(*args):
+                loop.call_soon_threadsafe(q.put_nowait, line)
+        except Exception as exc:              # never a broken stream: the page gets an error line
+            print("[stream]", fn.__name__, exc)
+            loop.call_soon_threadsafe(q.put_nowait, json.dumps({"done": True, "error": "ai"}) + "\n")
+        finally:
+            loop.call_soon_threadsafe(q.put_nowait, end)
+
+    loop.run_in_executor(None, work)
+    while True:
+        line = await q.get()
+        if line is end:
+            break
+        yield line
+
+
 WEAK_BELOW, WEAK_MIN = 0.6, 2       # a chapter is weak under 60% of the points, from 2+ exercises
 
 
@@ -648,6 +706,7 @@ app = Starlette(routes=[
     Route("/api/progress", progress, methods=["POST"]),
     Route("/api/sim/start", sim_start, methods=["POST"]),
     Route("/api/tutor/{action}", tutor_api, methods=["POST"]),
+    Route("/api/mission/{action}", mission_api, methods=["POST"]),
     Route("/api/sim/{action}", sim_action, methods=["POST"]),
     Route("/api/photo/read", photo_read, methods=["POST"]),
     Route("/api/photo/session", photo_session, methods=["POST"]),
