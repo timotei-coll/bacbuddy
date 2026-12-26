@@ -241,7 +241,13 @@ function profNode(k) {
   setTimeout(() => $("view-" + k)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
 }
 // a chapter key (m_matrice) as words (Matrice)
-const profChapter = (c) => { const w = String(c).replace(/^[mi]_/, "").replace(/_/g, " "); return w.charAt(0).toUpperCase() + w.slice(1); };
+// (the real names, in the page's language, come from /api/progress; until then the key itself, tidied)
+let CH_NAMES = null;
+const profChapter = (c) => {
+  const n = CH_NAMES && CH_NAMES[c]; if (n) return n[typeof lang !== "undefined" && lang === "en" ? 1 : 0];
+  const w = String(c).replace(/^[mi]_/, "").replace(/_/g, " "); return w.charAt(0).toUpperCase() + w.slice(1);
+};
+setTimeout(() => { try { post("/api/progress", { token, lang }).then(r => { if (r && r.names) { CH_NAMES = r.names; if (typeof tutorRender === "function" && document.body.classList.contains("prof")) tutorRender(); } }); } catch (e) {} }, 1200);
 // the problems it proposed, newest first; any of them can be opened at any time
 function profProps() {
   const box = $("pprops"); if (!box) return;
