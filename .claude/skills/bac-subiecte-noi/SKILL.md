@@ -10,7 +10,7 @@ Scopul: material oficial nou → gata de pus pe site → **aprobat de proprietar
 
 ## Reguli care nu se încalcă
 - **Nimic nu ajunge pe site fără „Aprob” din mail.** Nu rula `deploy\deploy.ps1` pentru material nou; folosești doar `deploy\stage.ps1` (sala de așteptare).
-- Lucrezi pe o ramură separată `subiecte-noi/<data>` (ex. `subiecte-noi/2027-01-15`), niciodată direct pe `main`.
+- Lucrezi pe o ramură separată `subiecte-noi/<data>` (ex. `subiecte-noi/2027-01-15`), **pornită din commit-ul live** (`ssh root@213.199.42.42 cat /opt/bacbuddy/LIVE_COMMIT`), niciodată direct pe `main`. Pachetul conține tot site-ul: dacă pornește din altă versiune, aprobarea ar da înapoi ce s-a urcat între timp (`stage.ps1` și `apply.sh` refuză asta).
 - Nu folosi `git add .` (folderele `2/` și `bac_pdfs/` nu se adaugă); adaugi fișierele pe nume.
 - Nu ceri și nu atingi chei, parole, `.env`. Mailul îl trimite serverul (cheia e acolo).
 - Doar Matematică **M_mate-info** și Informatică **C/C++, specializarea mate-info (MI)**.
@@ -45,7 +45,8 @@ Denumire: `data/<materie>/NN_AAAA_<sesiune>_subiect.pdf` / `_barem.pdf`, NN = ur
    - informatică II.1.b / II.1.d / II.2 / II.3: specificațiile din `app/info_ii.py` (B, D, EXACT) și `app/programs_ii.py`;
    - informatică II.1.c și III: `app/programs_iii.py` (model + idee oficială), apoi pe server `programs_build` (comanda din memorie/README) — refuză orice model care nu ia tot punctajul pe teste;
    - capitolele vin singure din `app/chapters.py`; verifică noul exercițiu în distribuție.
-3. **Engleză:** subiect + barem — informatică prin `python -m app.en_overlay extract/apply`, matematică prin `app/en_docs.py` (JSON tradus de mână → PDF). Fiecare segment tradus complet.
+3. **Marchează PDF-urile folosite** în `data/sources.json`: la fiecare PDF din `data/incoming` pus pe site, `used_as` = `materie/NN_..._subiect.pdf` (sau `_barem`) și `status` = `used`; altfel rămâne „pending” la fiecare rulare.
+4. **Engleză:** subiect + barem — informatică prin `python -m app.en_overlay extract/apply`, matematică prin `app/en_docs.py` (JSON tradus de mână → PDF). Fiecare segment tradus complet.
 
 ## Pasul 4 — verifici tot
 - `python -m app.verify_all` → `problems: 0` (grile = barem, II.1.a = barem, verificări exacte RO+EN, II.1.d, pașii din barem).
@@ -57,5 +58,6 @@ Denumire: `data/<materie>/NN_AAAA_<sesiune>_subiect.pdf` / `_barem.pdf`, NN = ur
 1. Commit pe ramura `subiecte-noi/<data>` (fișiere pe nume).
 2. Scrie `staging-report.md` (în română, scurt): ce s-a găsit (arhivă, URL), ce exerciții au intrat (pe item), ce a fost lăsat deoparte și de ce, rezultatele verificărilor, costul AI.
 3. `powershell -File deploy\stage.ps1 -Server root@213.199.42.42 -Id <data> -Summary "<ex: modelele 2027 la mate și info>" -Pdfs <subiectele și baremele noi>`
+   `stage.ps1` face singur rezumatul din mail (`app/review_pack.py`: materii, câte cerințe, verificări trecute/căzute, exemple). Previzualizare fără mail: pe server `python -m app.review send <id> /tmp/preview.html`.
 4. Spune-i utilizatorului: pachetul așteaptă, a primit mail pe adresa de verificare (sau, dacă serverul nu are încă cheia Resend, mailul e în `/opt/bacbuddy/staging/<id>/mail.eml`).
 După „Aprob” serverul publică singur (deploy/approvals/apply.sh) și trimite mail de confirmare; ramura se unește în `main` la rularea următoare (Pasul 0) sau când utilizatorul cere.

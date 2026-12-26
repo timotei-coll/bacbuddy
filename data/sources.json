@@ -357,27 +357,27 @@
   },
   "bb4f8ea0b2ea1e1d743278b935eafd0244a1119e21a9986bfe6089c80cbdaf92": {
    "name": "E_c_matematica_M_mate-info_2027_bar_model.pdf",
-   "used_as": "",
+   "used_as": "matematica/11_2027_model_barem.pdf",
    "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_c_Matematica_modele.zip",
-   "status": "incoming"
+   "status": "used"
   },
   "65dc13a10b7f7cddc434ab02869457a187aacd2677c1152cd1e8d55dd6fb9fdf": {
    "name": "E_c_matematica_M_mate-info_2027_var_model.pdf",
-   "used_as": "",
+   "used_as": "matematica/11_2027_model_subiect.pdf",
    "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_c_Matematica_modele.zip",
-   "status": "incoming"
+   "status": "used"
   },
   "9cfab7744789cc3d575404525ce01e2c669cda84bc0fff91e5e25b8aecce3fde": {
    "name": "E_d_informatica_2027_sp_MI_bar_model.pdf",
-   "used_as": "",
+   "used_as": "informatica/11_2027_model_barem.pdf",
    "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_d_Informatica_modele.zip",
-   "status": "incoming"
+   "status": "used"
   },
   "8348e3af458e7b3f2152686e78019ddc7d27472bf282f76531d05890c0ae8328": {
    "name": "E_d_Informatica_2027_sp_MI_C_var_model.pdf",
-   "used_as": "",
+   "used_as": "informatica/11_2027_model_subiect.pdf",
    "from": "https://subiecte.edu.ro/2027/bacalaureat/modeledesubiecte/probescrise/Bac_2027_E_d_Informatica_modele.zip",
-   "status": "incoming"
+   "status": "used"
   }
  }
 }

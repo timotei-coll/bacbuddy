@@ -21,7 +21,7 @@ if (git status --porcelain --untracked-files=no) {
 
 $tar = Join-Path $env:TEMP "bacbuddy-deploy.tar"
 git archive --format=tar -o $tar HEAD
-$commit = git rev-parse --short HEAD
+$commit = git rev-parse --short=7 HEAD
 
 Write-Host "==> Uploading commit $commit"
 scp -q $tar "${Server}:/tmp/bacbuddy-deploy.tar"
@@ -58,6 +58,8 @@ systemctl restart bacbuddy
 for i in `$(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 2; done
 echo
 systemctl is-active bacbuddy
+# what is live: a package staged on top of another commit is refused at approval (deploy/approvals/apply.sh)
+echo $commit > $AppDir/LIVE_COMMIT
 rm -f /tmp/bacbuddy-deploy.sh
 "@
 # Written to a file (LF, no BOM) and run with bash: piping text into ssh from Windows

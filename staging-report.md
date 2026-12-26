@@ -1,4 +1,4 @@
-# Pachet subiecte noi · 2026-12-26 · modelele BAC 2027 (mate + info)
+# Pachet subiecte noi · 2026-12-27 · modelele de Bacalaureat 2027 (mate + info)
 
 ## Ce s-a găsit
 Scanare: 17 arhive pe subiecte2026.edu.ro și subiecte.edu.ro/2027. 6 seturi complete (subiect + barem) nepregătite:
@@ -12,9 +12,9 @@ Verificat: e M_mate-info / informatică MI C/C++, baremul e al aceleiași varian
 **Matematică 2027 model** (18 cerințe, toate cu pașii din barem RO+EN):
 - Quiz cu răspuns scurt (9): I.1 `-1`, I.2 `t=4`, I.3 `x=4`, I.4 `10`, I.6 `√3`, II.1.c `a=3 și b=-2`, II.2.b `a=3/2`, II.2.c `(2,2,8), (2,3,5) și (2,4,4)`, III.1.b `a=1 sau a=3` — fiecare comparat cu rândul din barem (identic).
 - Demonstrații corectate pe pașii din barem (9): I.5, II.1.a, II.1.b, II.2.a, III.1.a, III.1.c, III.2.a, III.2.b, III.2.c.
-- Verificare independentă: un AI a rezolvat singur cele 9 itemi scurți în RO și EN: 17/18 identice cu baremul; singura diferență (II.1.c RO, AI a dat b=-4) e o greșeală a AI-ului: $A^2=2I_3-A \Rightarrow A^3=3A-2I_3$, deci b=-2 ca în barem.
+- Verificare independentă: un AI a rezolvat singur cele 9 itemi scurți în RO și EN: 17/18 identice cu baremul; singura diferență (II.1.c RO, AI a dat b=-4) e o greșeală a AI-ului: A² = 2I₃ − A ⇒ A³ = 3A − 2I₃, deci b=-2 ca în barem.
 
-**Informatică 2027 model** (13 cerințe):
+**Informatică 2027 model** (14 cerințe):
 - Grilă I.1–I.5 (A, D, C, D, B) și II.1.a (`2048`) — rezolvate de mână, identice cu baremul.
 - II.1.b: algoritmul oficial e rulat pe numerele elevului (3p/număr; corecte: 3, 4, 5).
 - II.1.d: algoritm în pseudocod rulat pe 12 teste lângă cel oficial + verificarea structurii (cât timp → repetă, cu tratarea lui x=0).
@@ -40,7 +40,10 @@ Verificat: e M_mate-info / informatică MI C/C++, baremul e al aceleiași varian
 ~0,02 $ (verificarea independentă a răspunsurilor).
 
 ## De știut înainte de „Aprob”
-- Pachetul conține tot site-ul de la commit-ul `c6979ed` (live acum) + materialul nou. Dacă se urcă altceva pe site înainte de aprobare, pachetul trebuie refăcut (altfel ar da înapoi acele schimbări).
+- Pachetul conține tot site-ul de la commit-ul `0cd7a39` (live acum: Misiunea, Pro) + materialul nou. Pachetul de azi-noapte pornea din `c6979ed` și ar fi dat înapoi aceste funcții, de aceea a fost refăcut peste versiunea live.
+- Dacă se urcă altceva pe site înainte de aprobare, serverul **refuză** pachetul (nu mai dă înapoi nimic) și îți trimite mail că trebuie refăcut.
+- Dacă instalarea nu merge, serverul pune singur înapoi versiunea de dinainte.
 - „Aprob” repornește serverul (simulările/quiz-urile deschise în acel moment se pierd), ca la orice actualizare.
-- Căutare: 353 de bucăți de text (316 acum), 33 din documentele 2027; întrebările despre „parcele”, „bac.txt”, „II.2 model 2027” găsesc paginile noi.
-- Reparat azi-noapte în agent (`deploy/stage.ps1`): PDF-urile de mate și info cu același nume se suprascriau în mail (veneau 2 atașamente în loc de 4). Acum fiecare are materia în față (`matematica_…`, `informatica_…`). Dacă ai primit două mailuri, e valabil doar **ultimul** (linkul din primul nu mai merge).
+- Căutare: 353 de bucăți de text, refăcută azi peste versiunea live; imaginile itemilor refăcute.
+- Verificări refăcute azi: `verify_all` **problems: 0** (grile 54, II.1.a 11, exacte 22, II.1.d 11), `barem_review`: toate trec.
+- PDF-urile 2027 sunt marcate „folosite” în `data/sources.json` (nu mai apar ca „în așteptare” la rularea următoare).
