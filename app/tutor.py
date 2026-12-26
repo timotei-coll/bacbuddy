@@ -492,29 +492,43 @@ def make_exercise(subject: str, pool: list, lang: str):
     """A new exercise like one of `pool`, written by GEN_MODEL and solved again by the site's model;
     None when the two answers do not agree (two tries). The result can be stored and opened later."""
     language = "English" if lang == "en" else "Romanian"
-    for _ in range(2):                 # two tries: the exercise is given only when both models agree
+    t0 = time.time()
+    for k in range(3):                 # the exercise is given only when both models agree; a third try
+        if k == 2 and time.time() - t0 > 40:      # only while the student has not waited long
+            break
         base = Q.random.choice(pool)
         has_opts = bool(base.get("options"))
-        raw = llm.chat([{"role": "user", "content": GEN_PROMPT.format(
+        try:
+          raw = llm.chat([{"role": "user", "content": GEN_PROMPT.format(
             subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
             chapter=chapters.name(Q.chapter_of(base), "en"), problem=base["problem"]["ro"][:2500],
             answer=base.get("answer") or "(none: the official item asks for a proof or a long solution; write a "
             "computation on the same method whose final answer is short and exact)", language=language,
             options_rule="Give 4 options a, b, c, d in \"options\" and the letter as the answer." if has_opts
-            else "Leave \"options\" empty.")}], temperature=0.7, max_tokens=6000, model=GEN_MODEL, think="low")
+            else "Leave \"options\" empty.")}], temperature=0.7, max_tokens=6000, model=GEN_MODEL, think="low",
+            fast=True)                   # a student is waiting: the fastest provider
+        except llm.LLMError:             # one slow or failed try: the next one
+            continue
         ex = _json(raw)
         problem, answer = str(ex.get("problem", "")).strip(), str(ex.get("answer", "")).strip()
         options = ex.get("options") if isinstance(ex.get("options"), dict) else {}
         options = {str(k).strip(" .)").lower()[:1]: str(v) for k, v in options.items() if str(k).strip()} if has_opts else {}
         if not problem or not answer or (has_opts and len(options) < 3):
             continue
-        solved = llm.chat([{"role": "user", "content": SOLVE_PROMPT.format(
-            problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
-            letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=2500)
+        try:
+            solved = llm.chat([{"role": "user", "content": SOLVE_PROMPT.format(
+                problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
+                letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=2500, fast=True)
+        except llm.LLMError:
+            continue
         # the solver may think aloud (with LaTeX braces) before its JSON: take its LAST "answer"
         found = re.findall(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', solved or "")
         their = found[-1].replace("\\\\", "\\") if found else ""
-        if not their or not _same(problem, answer, their, options, lang):
+        try:
+            same = bool(their) and _same(problem, answer, their, options, lang)
+        except llm.LLMError:
+            same = False
+        if not same:
             continue
         return {"subject": subject, "base": base["id"], "base_item": base.get("item", ""), "chapter": Q.chapter_of(base),
                 "problem": problem, "answer": answer, "options": options, "hint": str(ex.get("hint", "")),

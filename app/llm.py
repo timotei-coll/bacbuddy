@@ -68,7 +68,9 @@ def spent() -> float:
     return getattr(_usage, "spent", 0.0)
 
 
-FAST = {"sort": "throughput"}    # OpenRouter: the fastest provider of the same model (a bit pricier, still <0.1 cent)
+# only providers that do not keep or train on what is sent (the privacy page promises it)
+PRIVATE = {"data_collection": "deny"}
+FAST = {"sort": "throughput", **PRIVATE}    # OpenRouter: the fastest provider of the same model (a bit pricier, still <0.1 cent)
 
 
 def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model: str = "", think: str = "",
@@ -84,8 +86,8 @@ def chat(messages: list, temperature: float = 0.2, max_tokens: int = 1500, model
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
-    if fast and IS_OPENROUTER:                # a student is waiting for this one
-        payload["provider"] = FAST
+    if IS_OPENROUTER:                         # fast: a student is waiting for this one
+        payload["provider"] = FAST if fast else dict(PRIVATE)
     if think and IS_OPENROUTER:
         payload["reasoning"] = {"effort": think}
     elif DISABLE_THINKING:

@@ -42,7 +42,7 @@
   <!-- ===================== ROMÂNĂ ===================== -->
   <div data-l="ro">
     <h1>Confidențialitate</h1>
-    <p class="muted">Ultima actualizare: 24 decembrie 2026 (istoricul punctajelor și butonul de ștergere) · Pe scurt: nu ai cont, nu îți cerem numele sau emailul și nu păstrăm ce scrii sau fotografiezi.</p>
+    <p class="muted">Ultima actualizare: 26 decembrie 2026 (modul Profesor, simulările și problema zilei) · Pe scurt: nu ai cont, nu îți cerem numele sau emailul și nu păstrăm ce scrii sau fotografiezi.</p>
 
     <div class="card">
       <h2>Ce păstrăm (statistici)</h2>
@@ -58,9 +58,10 @@
 
     <div class="card">
       <h2>Istoricul punctajelor („📒 Istoricul meu”)</h2>
-      <p>Ca să-ți vezi progresul, pentru fiecare problemă încercată păstrăm: eticheta problemei (de ex. „Matematică, 2024, august · II.2.c”), data, punctele pe fiecare pas din barem și numărul de încercări. <strong>Nu păstrăm textul rezolvării și nici poza.</strong></p>
+      <p>Ca să-ți vezi progresul, pentru fiecare problemă încercată păstrăm: eticheta problemei (de ex. „Matematică, 2024, august · II.2.c”), data, punctele pe fiecare pas din barem și numărul de încercări; la o simulare, punctele pe fiecare exercițiu și nota. <strong>Nu păstrăm textul rezolvării și nici poza.</strong></p>
       <p>Istoricul e legat de o <strong>cheie secretă</strong> generată de browserul tău; pe server ajunge doar o amprentă (hash) a ei, din care cheia nu poate fi aflată. Fără cheie, nimeni nu-ți poate vedea istoricul. Pe alt dispozitiv începi de la zero, dacă nu-l legi cu un cod (vezi mai jos).</p>
       <p><strong>Dispozitive legate.</strong> Ca punctele, copacul și scrisorile din inbox să fie aceleași pe telefon și pe laptop, serverul păstrează o copie a lor, legată de aceeași amprentă a cheii. Legi un dispozitiv nou cu un cod de 6 litere, valabil 10 minute și o singură dată; codul îi dă dispozitivului nou cheia ta, care trece doar prin memoria serverului, fără să fie salvată.</p>
+      <p><strong>Modul Profesor (Pro).</strong> Ce îi scrii Profesorului trimitem la AI împreună cu un rezumat al punctajelor tale pe capitole (fără cod anonim, IP sau țară); conversația rămâne doar în browserul tău. Pe server păstrăm, legate de amprenta cheii: <strong>planul de învățare</strong> scris de Profesor, câte mesaje i-ai trimis azi (pentru limita zilnică) și, câteva zile, <strong>problema zilei personalizată</strong> (exercițiul făcut pentru tine, nu rezolvarea ta). Permisul Pro (după cod) stă doar în memoria serverului, cel mult 12 ore.</p>
     </div>
 
     <div class="card good">
@@ -69,7 +70,7 @@
         <li><strong>Întrebările</strong> pe care le scrii și <strong>rezolvările</strong> tale: sunt trimise la AI ca să primești răspunsul sau punctajul, apoi nu le salvăm.</li>
         <li><strong>Pozele</strong> cu rezolvarea: sunt ținute doar în memorie cât le citește AI-ul, apoi șterse. Nu ajung niciodată pe disc.</li>
         <li><strong>Programele C/C++</strong> pe care le rulezi: sunt compilate și rulate pe serverul nostru, izolat (fără internet, fără acces la alte date), într-un dosar temporar șters imediat după teste. Nu le trimitem la AI și nu le păstrăm.</li>
-        <li>Problema curentă și încercările tale stau câteva ore doar în memoria serverului (ca să știm punctajul și când se deschide indiciul), apoi dispar.</li>
+        <li>Problema curentă și încercările tale stau câteva ore doar în memoria serverului (ca să știm punctajul și când se deschide indiciul), apoi dispar. La fel, răspunsul la o întrebare din tabul Întreabă stă până la 6 ore în memorie (fără cine a întrebat), ca aceeași întrebare să primească răspunsul imediat.</li>
       </ul>
     </div>
 
@@ -80,14 +81,14 @@
 
     <div class="card">
       <h2>În browserul tău</h2>
-      <p>Pe dispozitivul tău (localStorage) rămân: codul anonim, scorul și nivelul, scrisorile din inbox, data Bacului pe care o alegi, problemele deja văzute, limba și țara. La noi ajung codul, limba, țara și o copie a scorului, a scrisorilor și a datei Bacului (pentru dispozitivele legate). Le ștergi oricând din setările browserului („șterge datele site-ului”).</p>
+      <p>Pe dispozitivul tău (localStorage) rămân: codul anonim, scorul și nivelul, scrisorile din inbox, data Bacului pe care o alegi, problemele deja văzute, conversația cu Profesorul, răspunsurile unei simulări în curs, limba, țara și dacă vrei sunete. La noi ajung codul, limba, țara și o copie a scorului, a scrisorilor și a datei Bacului (pentru dispozitivele legate). Le ștergi oricând din setările browserului („șterge datele site-ului”).</p>
     </div>
 
     <div class="card">
       <h2>Cine ne ajută să funcționăm</h2>
       <table>
         <tr><th>Serviciu</th><th>De ce</th><th>Ce vede</th></tr>
-        <tr><td>OpenRouter și modelul AI ales</td><td>răspunsuri, corectare, citirea pozei</td><td>textul sau poza trimisă, fără cod anonim, IP sau țară. Folosim doar furnizori care nu se antrenează pe date.</td></tr>
+        <tr><td>OpenRouter și modelul AI ales</td><td>răspunsuri, corectare, citirea pozei</td><td>textul sau poza trimisă, fără cod anonim, IP sau țară. Fiecare cerere îi cere lui OpenRouter doar furnizori care nu păstrează datele și nu se antrenează pe ele.</td></tr>
         <tr><td>Contabo</td><td>serverul pe care rulează site-ul</td><td>datele de mai sus, stocate pe server</td></tr>
         <tr><td>Cloudflare</td><td>domeniul bacbuddy.app și emailul de contact</td><td>cererile DNS și emailurile trimise la contact</td></tr>
         <tr><td>jsDelivr</td><td>încarcă scripturile pentru formule (KaTeX) și tabla de formule (MathLive)</td><td>adresa IP a browserului, ca la orice site care încarcă fișiere</td></tr>
@@ -98,7 +99,8 @@
       <h2>Cât timp</h2>
       <ul>
         <li>Statisticile anonime: cât timp există proiectul.</li>
-        <li>Istoricul punctajelor: se șterge automat la <strong>12 luni de la ultima folosire</strong>.</li>
+        <li>Istoricul punctajelor, simulările, planul Profesorului și copia pentru dispozitivele legate: se șterg automat la <strong>12 luni de la ultima folosire</strong>.</li>
+        <li>Problema zilei personalizată: câteva zile.</li>
         <li>Jurnalele serverului: 14 zile.</li>
         <li>Pozele, întrebările și rezolvările: nu se păstrează.</li>
       </ul>
@@ -116,7 +118,7 @@
   <!-- ===================== ENGLISH ===================== -->
   <div data-l="en">
     <h1>Privacy</h1>
-    <p class="muted">Last updated: 24 December 2026 (score history and delete button) · In short: no account, we never ask for your name or email, and we do not keep what you write or photograph.</p>
+    <p class="muted">Last updated: 26 December 2026 (the Profesor mode, mock exams and the problem of the day) · In short: no account, we never ask for your name or email, and we do not keep what you write or photograph.</p>
 
     <div class="card">
       <h2>What we keep (statistics)</h2>
@@ -132,9 +134,10 @@
 
     <div class="card">
       <h2>Score history (“📒 My history”)</h2>
-      <p>So you can see your progress, for each problem you try we keep: the problem's label (e.g. “Matematică, 2024, august · II.2.c”), the date, the points for each grading-scheme step and the number of attempts. <strong>We do not keep the text of your solution or the photo.</strong></p>
+      <p>So you can see your progress, for each problem you try we keep: the problem's label (e.g. “Matematică, 2024, august · II.2.c”), the date, the points for each grading-scheme step and the number of attempts; for a mock exam, the points of each exercise and the grade. <strong>We do not keep the text of your solution or the photo.</strong></p>
       <p>The history is tied to a <strong>secret key</strong> created by your browser; the server only receives a fingerprint (hash) of it, from which the key cannot be recovered. Without the key, nobody can see your history. On another device you start from zero, unless you link it with a code (see below).</p>
       <p><strong>Linked devices.</strong> So that your points, tree and inbox letters are the same on your phone and laptop, the server keeps a copy of them, tied to the same key fingerprint. You link a new device with a 6-letter code, valid for 10 minutes and once; the code gives the new device your key, which only passes through the server's memory and is never saved.</p>
+      <p><strong>The Profesor mode (Pro).</strong> What you write to the Profesor is sent to the AI together with a summary of your scores per chapter (without the anonymous code, IP or country); the conversation stays in your browser only. On the server we keep, tied to the key fingerprint: the <strong>study plan</strong> the Profesor wrote, how many messages you sent today (for the daily limit) and, for a few days, your <strong>personal problem of the day</strong> (the exercise made for you, not your solution). The Pro pass (after the code) lives only in the server's memory, 12 hours at most.</p>
     </div>
 
     <div class="card good">
@@ -143,7 +146,7 @@
         <li>The <strong>questions</strong> you type and your <strong>solutions</strong>: they are sent to the AI so you get an answer or a grade, and then not saved.</li>
         <li><strong>Photos</strong> of your solution: held in memory only while the AI reads them, then dropped. They never reach the disk.</li>
         <li><strong>C/C++ programs</strong> you run: compiled and run on our own server, isolated (no internet, no access to other data), in a temporary folder deleted right after the tests. They are not sent to the AI and not kept.</li>
-        <li>The current problem and your attempts stay a few hours in the server's memory only (for your score and to know when the hint opens), then disappear.</li>
+        <li>The current problem and your attempts stay a few hours in the server's memory only (for your score and to know when the hint opens), then disappear. Likewise, the answer to a question in the Ask tab stays up to 6 hours in memory (without who asked), so the same question gets it at once.</li>
       </ul>
     </div>
 
@@ -154,14 +157,14 @@
 
     <div class="card">
       <h2>In your browser</h2>
-      <p>Your device (localStorage) keeps: the anonymous code, your score and level, your inbox letters, the Bac date you choose, the problems you have seen, the language and the country. We receive the code, language, country and a copy of the score, letters and Bac date (for linked devices). Clear them any time in your browser settings (“clear site data”).</p>
+      <p>Your device (localStorage) keeps: the anonymous code, your score and level, your inbox letters, the Bac date you choose, the problems you have seen, the conversation with the Profesor, the answers of a mock exam in progress, the language, the country and whether you want sounds. We receive the code, language, country and a copy of the score, letters and Bac date (for linked devices). Clear them any time in your browser settings (“clear site data”).</p>
     </div>
 
     <div class="card">
       <h2>Who helps us run the site</h2>
       <table>
         <tr><th>Service</th><th>Why</th><th>What it sees</th></tr>
-        <tr><td>OpenRouter and the chosen AI model</td><td>answers, grading, reading photos</td><td>the text or photo you send, without the anonymous code, IP or country. We only use providers that do not train on data.</td></tr>
+        <tr><td>OpenRouter and the chosen AI model</td><td>answers, grading, reading photos</td><td>the text or photo you send, without the anonymous code, IP or country. Every request asks OpenRouter for providers that neither keep the data nor train on it.</td></tr>
         <tr><td>Contabo</td><td>the server the site runs on</td><td>the data above, stored on the server</td></tr>
         <tr><td>Cloudflare</td><td>the bacbuddy.app domain and the contact email</td><td>DNS requests and emails sent to the contact address</td></tr>
         <tr><td>jsDelivr</td><td>serves the scripts for formulas (KaTeX) and the formula board (MathLive)</td><td>your browser's IP address, as with any site that loads files</td></tr>
@@ -172,7 +175,8 @@
       <h2>How long</h2>
       <ul>
         <li>Anonymous statistics: as long as the project exists.</li>
-        <li>Score history: deleted automatically <strong>12 months after last use</strong>.</li>
+        <li>Score history, mock exams, the Profesor's plan and the copy for linked devices: deleted automatically <strong>12 months after last use</strong>.</li>
+        <li>The personal problem of the day: a few days.</li>
         <li>Server logs: 14 days.</li>
         <li>Photos, questions and solutions: not kept.</li>
       </ul>

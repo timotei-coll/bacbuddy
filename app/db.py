@@ -188,6 +188,10 @@ def cleanup_history() -> int:
                           "GROUP BY owner HAVING MAX(ts_last) < ?)", (cutoff,)).rowcount
         _conn.execute("DELETE FROM sims WHERE ts < ? AND owner NOT IN (SELECT owner FROM history)", (cutoff,))
         _conn.execute("DELETE FROM state WHERE ts < ?", (cutoff,))
+        _conn.execute("DELETE FROM tutor_plan WHERE ts < ?", (cutoff,))
+        # the problems of the day are needed for their day only: keep a week, then forget them
+        week = time.strftime("%Y-%m-%d", time.localtime(time.time() - 7 * 24 * 3600))
+        _conn.execute("DELETE FROM daily WHERE day < ?", (week,))
         _conn.commit()
     return n
 

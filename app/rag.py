@@ -56,7 +56,7 @@ exam is structured and graded. If the question asks you to solve a specific exer
 specific result, to write a specific program, function or code sequence, to check the student's own \
 solution, or to give the official answer / solution of a given exam item, reply exactly \
 SOLVE_REQUEST and nothing else. Explaining a method in general ("how do I compute a 3x3 \
-determinant?", "what is backtracking?") is allowed, without solving a given exercise.
+determinant?", "what is backtracking?") is allowed, without solving a given exercise. These are GENERAL and must be answered: how a part of the exam is graded ("how is subject III graded?"), what a notion means ("what does O(n log n) mean?", "what is an oblique asymptote?"), how a method works ("how does binary search work?"), what the syllabus contains.
 1. Answer ONLY using the numbered SOURCES provided. Never use outside knowledge to state facts \
 about the exam, its content, points or grading.
 2. After every claim, cite the source number in square brackets, e.g. [1] or [2][3].
@@ -250,6 +250,28 @@ def ask(question: str, subject=None, year=None, lang: str = "ro") -> dict:
     return out
 
 
+CHECK_PROMPT = """A student asked a Bac study assistant this question:
+
+{question}
+
+Does it ask to solve ONE GIVEN exercise (with its own numbers, function, matrix or data), to compute a given result, to write a given program, or to check the student's own solution? Questions about theory, notions, methods in general, the syllabus, the exam's structure or how it is graded are NOT. Reply with one word: EXERCISE or GENERAL."""
+
+
+def _really_exercise(question: str) -> bool:
+    """The answer model replied SOLVE_REQUEST: a short second look, since it sometimes refuses a
+    general question ("how is subject III graded?"). True when it really asks for a given exercise."""
+    try:
+        verdict = llm.chat([{"role": "user", "content": CHECK_PROMPT.format(question=question[:1500])}],
+                           temperature=0.0, max_tokens=5, fast=True)
+    except llm.LLMError:
+        return True                  # in doubt: keep the refusal
+    return "GENERAL" not in verdict.upper()
+
+
+GENERAL_NOTE = ("\n\n(This question was checked: it is a GENERAL question, not a given exercise. "
+                "Answer it from the sources; do not reply SOLVE_REQUEST.)")
+
+
 def ask_stream(question: str, subject=None, year=None, lang: str = "ro"):
     """ask(), sent as it is written: lines of JSON, {"d": piece}..., then {"done": true, answer, sources, found}.
     The first words wait a little, so a NOT_FOUND / SOLVE_REQUEST reply is never shown as text."""
@@ -268,15 +290,19 @@ def ask_stream(question: str, subject=None, year=None, lang: str = "ro"):
     messages = [{"role": "system", "content": SYSTEM_PROMPT.format(language=language)},
                 {"role": "user", "content": f"SOURCES:\n\n{_format_sources(hits)}\n\nQUESTION: {question}"}]
     yield json.dumps({"stage": "writing"}) + "\n"
-    full, sent = "", 0
-    for piece in llm.chat_stream(messages, max_tokens=1500):
-        full += piece
-        if len(full) < 60 and not sent:       # long enough to know it is a real answer
-            continue
-        if not sent and ("SOLVE_REQUEST" in full[:60] or "NOT_FOUND" in full[:40]):
+    for attempt in range(2):
+        full, sent = "", 0
+        for piece in llm.chat_stream(messages, max_tokens=1500):
+            full += piece
+            if len(full) < 60 and not sent:       # long enough to know it is a real answer
+                continue
+            if not sent and ("SOLVE_REQUEST" in full[:60] or "NOT_FOUND" in full[:40]):
+                break
+            yield json.dumps({"d": full[sent:]}) + "\n"
+            sent = len(full)
+        if attempt or "SOLVE_REQUEST" not in full[:60] or _really_exercise(question):
             break
-        yield json.dumps({"d": full[sent:]}) + "\n"
-        sent = len(full)
+        messages[-1]["content"] += GENERAL_NOTE  # a general question refused by mistake: answer it
     if "SOLVE_REQUEST" in full[:60]:
         out = {"answer": SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True}
     elif not full or "NOT_FOUND" in full[:40]:
@@ -301,7 +327,10 @@ def _ask(question: str, subject, year, lang: str) -> dict:
         {"role": "system", "content": SYSTEM_PROMPT.format(language=language)},
         {"role": "user", "content": f"SOURCES:\n\n{_format_sources(hits)}\n\nQUESTION: {question}"},
     ]
-    answer = llm.chat(messages)
+    answer = llm.chat(messages, fast=True)
+    if answer and "SOLVE_REQUEST" in answer[:60] and not _really_exercise(question):
+        messages[-1]["content"] += GENERAL_NOTE
+        answer = llm.chat(messages, fast=True)
     if answer and "SOLVE_REQUEST" in answer[:60]:
         return {"answer": SOLVE_BLOCKED[lang], "sources": [], "found": False, "blocked": True}
     if not answer or "NOT_FOUND" in answer[:40]:
