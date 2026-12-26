@@ -518,7 +518,8 @@ def make_exercise(subject: str, pool: list, lang: str):
         try:
             solved = llm.chat([{"role": "user", "content": SOLVE_PROMPT.format(
                 problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
-                letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=2500, fast=True)
+                letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=6000, fast=True,
+                think="low")        # it thinks apart: thinking aloud used to run out of room before the answer
         except llm.LLMError:
             continue
         # the solver may think aloud (with LaTeX braces) before its JSON: take its LAST "answer"

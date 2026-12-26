@@ -112,15 +112,16 @@ def chapter_for(day: str, subject: str) -> str:
 
 
 def generate(subject: str, chapter: str, lang: str, full: bool, seed: str):
-    """An original exercise on one topic of the chapter, checked by a second AI (3 tries)."""
+    """An original exercise on one topic of the chapter, checked by a second AI (3 tries, 5 for a hard one)."""
     topics = TOPICS.get(chapter) or [chapters.name(chapter, "ro")]
     rnd = random.Random(seed)
     language = "English" if lang == "en" else "Romanian"
-    for _ in range(3):
+    for _ in range(5 if full else 3):        # a hard problem is more often wrong: the checker throws it away
         topic = rnd.choice(topics)
         choice = False                       # the general one: always a short written answer, no options
         points = rnd.choice([10, 15]) if full else 0
-        raw = llm.chat([{"role": "user", "content": GEN_PROMPT.format(
+        try:
+          raw = llm.chat([{"role": "user", "content": GEN_PROMPT.format(
             subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
             chapter=chapters.name(chapter, "ro"), topic=topic, language=language,
             level=("Subiectul al III-lea, a harder problem that needs at least 3 linked steps of reasoning "
@@ -128,7 +129,10 @@ def generate(subject: str, chapter: str, lang: str, full: bool, seed: str):
                   "Subiectul I, a short item solved in 2-3 minutes, with a short answer",
             kind_rule=FULL_RULE.format(points=points) if full else (CHOICE_RULE if choice else ANSWER_RULE),
             barem_field=BAREM_FIELD if full else "")}],
-            temperature=0.8, max_tokens=6000, model=tutor.GEN_MODEL, think="low")
+            temperature=0.8, max_tokens=6000, model=tutor.GEN_MODEL, think="low", fast=True)
+        except llm.LLMError as exc:          # one slow or failed try: the next one
+            print("[daily gen]", exc)
+            continue
         ex = tutor._json(raw)
         problem, answer = str(ex.get("problem", "")).strip(), str(ex.get("answer", "")).strip()
         options = ex.get("options") if isinstance(ex.get("options"), dict) else {}
@@ -144,12 +148,20 @@ def generate(subject: str, chapter: str, lang: str, full: bool, seed: str):
                 barem = []
             if not (2 <= len(barem) <= 5) or sum(s["points"] for s in barem) != points or min(s["points"] for s in barem) < 1:
                 continue
-        solved = llm.chat([{"role": "user", "content": tutor.SOLVE_PROMPT.format(
-            problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
-            letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=2500)
-        found = re.findall(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', solved or "")
-        their = found[-1].replace("\\\\", "\\") if found else ""
-        if not their or not tutor._same(problem, answer, their, options, lang):
+        their = ""
+        try:
+            solved = llm.chat([{"role": "user", "content": tutor.SOLVE_PROMPT.format(
+                problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
+                letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=6000,
+                fast=True, think="low")
+            found = re.findall(r'"answer"\s*:\s*"((?:[^"\\]|\\.)*)"', solved or "")
+            their = found[-1].replace("\\\\", "\\") if found else ""
+            same = bool(their) and tutor._same(problem, answer, their, options, lang)
+        except llm.LLMError as exc:
+            print("[daily check]", exc)
+            same = False
+        if not same:
+            print("[daily] rejected: %r vs %r" % (answer[:60], their[:60]))
             continue
         return {"subject": subject, "chapter": chapter, "topic": topic, "problem": problem, "answer": answer,
                 "options": options, "hint": str(ex.get("hint", "")), "solution": str(ex.get("solution", "")),
