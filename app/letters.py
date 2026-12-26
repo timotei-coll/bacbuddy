@@ -11,7 +11,7 @@ import os
 import re
 import time
 
-from app import db, llm, tutor
+from app import chapters, db, llm, tutor
 
 BUDGET_USD = float(os.getenv("LETTER_BUDGET_USD", "5"))
 # price of the site's model on OpenRouter (deepseek-v4.1-flash-1017, read on 26 Dec 2026), used when
@@ -26,7 +26,8 @@ Reason for the letter: {reason}
 Rules: 70-130 words; NO greeting and NO signature (the page writes "Dragă elevule," above and signs \
 below); be concrete: name the chapter, the score or the mock exam from the data; end with ONE \
 clear next step on the site (a chapter to practise in Quiz, a mock exam part...). No markdown \
-headings, no lists longer than 3 items, math in LaTeX between $...$.
+headings, no lists longer than 3 items, math in LaTeX between $...$. Name chapters by their NAMES \
+(e.g. "Algoritmi" / "Algorithms"), never the [key ...] codes such as i_algoritmi or m_matrice.
 Answer as JSON: {{"title_ro": "a 3-7 word subject line", "body_ro": "the letter", "title_en": "the same subject line in English", "body_en": "the same letter in English"}}
 
 What you know about the student:
@@ -75,6 +76,10 @@ def write(owner: str, client: str, lang: str, reason: str) -> dict:
         data = json.loads(m.group(0)) if m else {}
     except ValueError:
         data = {}
+    for k, (ro, en) in chapters.NAMES.items():     # a code that slipped through anyway: its name
+        for key in ("body_ro", "body_en", "title_ro", "title_en"):
+            if isinstance(data.get(key), str):
+                data[key] = re.sub(rf"\b{k}\b", en if key.endswith("en") else ro, data[key])
     both = {}
     for L, default in (("ro", "Scrisoare de la Profesor"), ("en", "A letter from the Profesor")):
         body = str(data.get("body_" + L) or "").strip()[:2000]
