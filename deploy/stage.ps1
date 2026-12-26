@@ -25,7 +25,13 @@ git archive --format=tar -o "$tmp/bacbuddy-deploy.tar" HEAD
 Copy-Item index/chunks.json, index/exam_pages.json, index/vectors.npy, index/vectors_meta.json "$tmp/index/"
 # the archive name is relative: GNU tar (Git Bash) would read "C:" as a remote host
 if (Test-Path index/crops) { Push-Location $tmp; tar -cf crops.tar -C (Join-Path $PSScriptRoot "..\index") crops; Pop-Location }
-foreach ($p in $Pdfs) { Copy-Item $p "$tmp/attachments/" }
+# "-File stage.ps1 -Pdfs a.pdf,b.pdf" passes one string: split it. Math and informatics papers share
+# file names (11_2027_model_subiect.pdf), so each attachment is named after its subject folder too.
+$Pdfs = @($Pdfs | ForEach-Object { $_ -split "," } | Where-Object { $_ })
+foreach ($p in $Pdfs) {
+    $item = Get-Item $p
+    Copy-Item $item.FullName "$tmp/attachments/$($item.Directory.Name)_$($item.Name)"
+}
 Copy-Item $Report "$tmp/report.md"
 $meta = @{ id = $Id; summary = $Summary; commit = (git rev-parse --short HEAD); branch = (git branch --show-current) } | ConvertTo-Json
 [System.IO.File]::WriteAllText("$tmp/meta.json", $meta, (New-Object System.Text.UTF8Encoding $false))

@@ -43,3 +43,4 @@ Verificat: e M_mate-info / informatică MI C/C++, baremul e al aceleiași varian
 - Pachetul conține tot site-ul de la commit-ul `c6979ed` (live acum) + materialul nou. Dacă se urcă altceva pe site înainte de aprobare, pachetul trebuie refăcut (altfel ar da înapoi acele schimbări).
 - „Aprob” repornește serverul (simulările/quiz-urile deschise în acel moment se pierd), ca la orice actualizare.
 - Căutare: 353 de bucăți de text (316 acum), 33 din documentele 2027; întrebările despre „parcele”, „bac.txt”, „II.2 model 2027” găsesc paginile noi.
+- Reparat azi-noapte în agent (`deploy/stage.ps1`): PDF-urile de mate și info cu același nume se suprascriau în mail (veneau 2 atașamente în loc de 4). Acum fiecare are materia în față (`matematica_…`, `informatica_…`). Dacă ai primit două mailuri, e valabil doar **ultimul** (linkul din primul nu mai merge).
