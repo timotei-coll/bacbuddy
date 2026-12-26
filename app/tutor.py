@@ -187,7 +187,8 @@ ACTIONS: you can act on the site by putting tags on their own line at the end of
 [[sound:on]] / [[sound:off]]  turns the site sounds on or off (only when they ask)
 When the student asks you to open or change one of these, answer in one short sentence and ALWAYS add \
 the tag: without the tag nothing happens on the site, so never say it is done without it.
-subject = matematica or informatica; chapter keys are the [key ...] values above (e.g. m_polinoame).
+subject = matematica or informatica; chapter key = one of these, ALWAYS from this list (also for a chapter \
+they have not practised yet): {all_keys}
 
 RULES:
 - Base what you say about their level ONLY on the data above; say when there is too little data.
@@ -211,6 +212,26 @@ GREETING_NEW = {
 }
 
 
+ALL_KEYS = ", ".join(f"{k} ({v[1]})" for k, v in chapters.NAMES.items())
+
+
+def _chapter_key(text: str, subject: str = "") -> str:
+    """The chapter key the AI meant: exact, or a near spelling ("progresii", "m_progresie", the name)."""
+    t = text.strip().lower()
+    if t in chapters.NAMES:
+        return t
+    pre = {"matematica": "m_", "informatica": "i_"}.get(subject, "")
+    keys = [k for k in chapters.NAMES if not pre or k.startswith(pre)]
+    for k in keys:                       # the key's own stem in what was written ("progresii" ⊃ "progre")
+        if k.split("_", 1)[1][:6] in t:
+            return k
+    for k in keys:                       # the chapter's name, in either language
+        ro, en = chapters.NAMES[k]
+        if t in (ro.lower(), en.lower()) or any(w[:6] in (ro + " " + en).lower() for w in t.split() if len(w) >= 6 and w[:6] not in ("arithm", "number")):
+            return k
+    return ""
+
+
 def _actions(text: str) -> tuple:
     acts = []
     for kind, arg in ACTIONS.findall(text or ""):
@@ -226,8 +247,8 @@ def _actions(text: str) -> tuple:
             a["to"] = parts[0]
         elif kind not in ("plan", "progress", "history", "daily"):
             continue
-        if kind in ("quiz", "similar") and len(parts) > 1 and parts[1] in chapters.NAMES:
-            a["chapter"] = parts[1]
+        if kind in ("quiz", "similar") and len(parts) > 1 and _chapter_key(parts[1], a.get("subject", "")):
+            a["chapter"] = _chapter_key(parts[1], a.get("subject", ""))
         if kind == "sim":
             a["part"] = parts[1] if len(parts) > 1 and parts[1] in ("all", "I", "II", "III") else "all"
         if a not in acts:
@@ -264,7 +285,7 @@ def _prepare(owner: str, client: str, lang: str, messages: list, quiz_id: str, g
             hits = []
     sources = ("OFFICIAL SOURCES (cite as [1], [2] when you use them):\n" + rag._format_sources(hits)) if hits else ""
     system = SYSTEM.format(language="English" if lang == "en" else "Romanian", profile=_profile_text(p),
-                           screen=_screen_text(quiz_id), sources=sources)
+                           screen=_screen_text(quiz_id), sources=sources, all_keys=ALL_KEYS)
     return None, {"lang": lang, "p": p, "hits": hits, "greeting": greeting, "guard": _locked_answer(quiz_id),
                   "messages": [{"role": "system", "content": system}] + clean, "owner": owner, "client": client}
 
