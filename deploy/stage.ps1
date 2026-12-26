@@ -50,10 +50,12 @@ if ($LASTEXITCODE -ne 0) { throw "app.review_pack failed" }
 $meta = @{ id = $Id; summary = $Summary; commit = (git rev-parse --short=7 HEAD); base = $live; branch = (git branch --show-current) } | ConvertTo-Json
 [System.IO.File]::WriteAllText("$tmp/meta.json", $meta, (New-Object System.Text.UTF8Encoding $false))
 
+# The mail is sent by the package's own app/review.py (extracted to $dest/mailcode), so a new mail
+# layout works before the site is updated; it finds the server's .env two folders up.
 Write-Host "==> Uploading package $Id to the waiting room"
 ssh $Server "rm -rf $dest.tmp && mkdir -p $dest.tmp"
 scp -q -r "$tmp/*" "${Server}:$dest.tmp/"
-ssh $Server "test -s $AppDir/LIVE_COMMIT || echo $live > $AppDir/LIVE_COMMIT; rm -rf $dest && mv $dest.tmp $dest && chown -R bacbuddy:bacbuddy $AppDir/staging && cd $AppDir && sudo -u bacbuddy .venv/bin/python -m app.review send $Id"
+ssh $Server "test -s $AppDir/LIVE_COMMIT || echo $live > $AppDir/LIVE_COMMIT; rm -rf $dest && mv $dest.tmp $dest && chown -R bacbuddy:bacbuddy $AppDir/staging && cd $dest && sudo -u bacbuddy mkdir -p mailcode && sudo -u bacbuddy tar -xf bacbuddy-deploy.tar -C mailcode app/__init__.py app/review.py app/mailer.py && cd mailcode && sudo -u bacbuddy env STAGING_DIR=$AppDir/staging $AppDir/.venv/bin/python -m app.review send $Id"
 if ($LASTEXITCODE -ne 0) { throw "Staging failed on the server (exit $LASTEXITCODE)" }
 Remove-Item -Recurse -Force $tmp
 Write-Host "==> Package $Id waits for approval (e-mail sent, or mail.eml written if RESEND_API_KEY is not set yet)"
