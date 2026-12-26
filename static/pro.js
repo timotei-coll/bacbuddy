@@ -6,14 +6,14 @@ const PRO_T = {
         items: ["🎓 Profesorul personal, care te cunoaște", "☀️ Problema zilei făcută după greșelile tale, notată pe barem",
                 "⏳ Simularea de examen, cu notă ca la Bac", "✉️ Scrisori scrise de Profesor, doar pentru tine",
                 "💡 Sfaturi scurte după fiecare problemă rezolvată"],
-        ph: "Codul de acces", go: "Intră în Pro", wrong: "Codul nu e bun. Mai încearcă.", many: "Prea multe încercări. Revino peste câteva minute.",
+        ph: "Codul de acces", go: "Intră în Pro", free: "Deocamdată Pro e gratuit: codul este <b>go</b>.", wrong: "Codul nu e bun. Mai încearcă.", many: "Prea multe încercări. Revino peste câteva minute.",
         net: "Nu am putut verifica codul. Încearcă din nou.", soon: "Pro vine în curând pentru toți elevii. Până atunci, intri cu un cod de acces.",
         notify: "Anunță-mă când apare", notified: "✓ Îți scriem în inbox când apare.", close: "Închide", expired: "Sesiunea Pro s-a încheiat. Scrie codul din nou." },
   en: { tag: "PRO", title: "BacBuddy Pro", sub: "The Profesor's universe, for those who want to push hard.",
         items: ["🎓 A personal Profesor who knows you", "☀️ A problem of the day made from your mistakes, graded on a barem",
                 "⏳ The mock exam, marked like the Bac", "✉️ Letters written by the Profesor, just for you",
                 "💡 Short tips after every problem you solve"],
-        ph: "Access code", go: "Enter Pro", wrong: "That code isn't right. Try again.", many: "Too many tries. Come back in a few minutes.",
+        ph: "Access code", go: "Enter Pro", free: "For now Pro is free: the code is <b>go</b>.", wrong: "That code isn't right. Try again.", many: "Too many tries. Come back in a few minutes.",
         net: "Couldn't check the code. Try again.", soon: "Pro is coming soon for every student. Until then, it opens with an access code.",
         notify: "Tell me when it's out", notified: "✓ We'll write to your inbox when it's out.", close: "Close", expired: "Your Pro session ended. Enter the code again." },
 };
@@ -52,6 +52,7 @@ function proGate(then) {
       <h2>${t.title}</h2><p class="pw-sub">${t.sub}</p>
       <ul>${t.items.map(x => `<li>${x}</li>`).join("")}</ul>
       <form class="pw-form"><input id="pw-code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.ph}" maxlength="40"><button class="btn" type="submit">${t.go}</button></form>
+      <p class="pw-free">${t.free}</p>
       <p class="pw-msg" aria-live="polite"></p>
       <div class="pw-soon"><p>${t.soon}</p><button class="pw-notify" type="button" ${told ? "disabled" : ""}>${told ? t.notified : t.notify}</button></div>
     </div>`;
