@@ -1,5 +1,5 @@
 // The top of the page: a Kling video of the jade "function mountain".
-// First visit of the day: a full-screen intro (from space down to the sculpture), then the calm loop.
+// First visit of the day: a full-screen intro (matte jade dots fly in and build the mountain), then the calm loop.
 // The loop stops when it is not on screen; phones get smaller files; "reduce motion" gets a still picture.
 (function () {
   const box = document.getElementById("hero-bg");
@@ -11,7 +11,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
   const small = innerWidth < 760 || saveData;
-  const src = name => `/static/hero/${name}${small ? "-sm" : ""}.mp4${name === "intro" ? "?v=3" : ""}`;   // v=3: the 4 s intro, champagne gold
+  const src = name => `/static/hero/${name}${small ? "-sm" : ""}.mp4${name === "intro" ? "?v=4" : ""}`;   // v=4: the 6 s intro, matte jade dots build the mountain on cream
   const title = document.querySelector(".hero-title");
   const showTitle = () => title && title.classList.add("show");
 
