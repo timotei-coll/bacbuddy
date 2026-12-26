@@ -139,6 +139,6 @@ function syncInit() {
   const m = /#sync=([A-Za-z0-9]{6})/.exec(location.hash);       // opened from the QR on the other device
   if (m) { store("bb_daily_seen", ibDay()); setTimeout(() => { ibOpen(); syncPanel("enter", m[1].toUpperCase()); }, 600); }
   else if ((ibMeta().days || []).length >= 2) {
-    const t = syT(); inboxAdd({ kind: "new", key: "sync-intro", title: t.introT, body: t.introB, act: { type: "sync" } });
+    const t = syT(); inboxAdd({ kind: "new", key: "sync-intro", title: t.introT, body: t.introB, tpl: { k: "sync" }, act: { type: "sync" } });
   }
 }

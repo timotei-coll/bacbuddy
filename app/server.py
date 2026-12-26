@@ -448,7 +448,8 @@ async def progress(request):
     out = {"total": n, "avg": round(sum(r["avg"] * r["n"] for r in rows) / n, 3) if n else 0,
            "solved": sum(r["solved"] for r in rows), "hint": sum(r["hint"] for r in rows),
            "weak_below": WEAK_BELOW, "weak_min": WEAK_MIN, "subjects": {},
-           "sims": db.sims(db.owner_of(body.get("token")))}
+           "sims": db.sims(db.owner_of(body.get("token"))),
+           "names": {k: list(v) for k, v in chapters.NAMES.items()}}   # for letters that switch language
     for r in rows:
         if not r["chapter"]:
             continue                    # tried before chapters were recorded: in the totals only
@@ -460,6 +461,7 @@ async def progress(request):
     ranked = [r for lst in out["subjects"].values() for r in lst if r["n"] >= WEAK_MIN]
     if ranked:
         out["weakest"] = min(ranked, key=lambda r: r["avg"])["name"]
+        out["weakest_key"] = min(ranked, key=lambda r: r["avg"])["chapter"]
         out["strongest"] = max(ranked, key=lambda r: r["avg"])["name"]
     return JSONResponse(out)
 

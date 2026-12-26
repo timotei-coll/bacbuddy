@@ -21,13 +21,13 @@ PRICE_OUT = float(os.getenv("LETTER_PRICE_OUT", "0.0000003"))
 REASONS = ("sim", "advice")
 
 PROMPT = """You are "Profesorul", the warm, direct AI teacher of BacBuddy (Romanian Bac: Math \
-M_mate-info and Computer Science C/C++). Write a short personal LETTER to your student, in {language}.
+M_mate-info and Computer Science C/C++). Write a short personal LETTER to your student, in Romanian, and the same letter in English.
 Reason for the letter: {reason}
 Rules: 70-130 words; NO greeting and NO signature (the page writes "Dragă elevule," above and signs \
 below); be concrete: name the chapter, the score or the mock exam from the data; end with ONE \
 clear next step on the site (a chapter to practise in Quiz, a mock exam part...). No markdown \
 headings, no lists longer than 3 items, math in LaTeX between $...$.
-Answer as JSON: {{"title": "a 3-7 word subject line", "body": "the letter"}}
+Answer as JSON: {{"title_ro": "a 3-7 word subject line", "body_ro": "the letter", "title_en": "the same subject line in English", "body_en": "the same letter in English"}}
 
 What you know about the student:
 {profile}"""
@@ -68,14 +68,20 @@ def write(owner: str, client: str, lang: str, reason: str) -> dict:
         return {"error": "limit"}
     db.tutor_use("letter:" + owner, day, 1)
     raw = llm.chat([{"role": "user", "content": PROMPT.format(
-        language="Romanian" if lang == "ro" else "English", reason=WHY[reason], profile=tutor._profile_text(p))}],
-        temperature=0.6, max_tokens=700)
+        reason=WHY[reason], profile=tutor._profile_text(p))}], temperature=0.6, max_tokens=1400)
     db.letter_spend(_month(), _cost(llm.last_usage()))
     m = re.search(r"\{.*\}", raw, re.DOTALL)
     try:
         data = json.loads(m.group(0)) if m else {}
     except ValueError:
         data = {}
-    body = str(data.get("body") or raw).strip()[:2000]
-    title = str(data.get("title") or ("Scrisoare de la Profesor" if lang == "ro" else "A letter from the Profesor"))[:80]
-    return {"title": title, "body": body}
+    both = {}
+    for L, default in (("ro", "Scrisoare de la Profesor"), ("en", "A letter from the Profesor")):
+        body = str(data.get("body_" + L) or "").strip()[:2000]
+        if body:
+            both[L] = {"title": str(data.get("title_" + L) or default)[:80], "body": body}
+    if not both:                      # not JSON: the raw text, in the page's language only
+        both[lang] = {"title": "Scrisoare de la Profesor" if lang == "ro" else "A letter from the Profesor",
+                      "body": raw.strip()[:2000]}
+    one = both.get(lang) or next(iter(both.values()))
+    return {**one, "i18n": both}

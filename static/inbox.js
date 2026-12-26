@@ -76,6 +76,43 @@ const IB = {
   },
 };
 const ibT = () => IB[lang] || IB.ro;
+
+// A letter keeps what it was written from (tpl: the kind and its numbers; i18n: the AI's letter in
+// both languages), so it reads in the page's language whatever the language was when it came.
+const ibName = (x) => !x ? "" : typeof x === "string" ? x : (x[lang] || x.ro || "");
+function ibCompose(p) {
+  const t = ibT(), belt = (i) => (BELTS[i] || BELTS[0])[lang], f = (x, n) => typeof x === "function" ? x(n) : x;
+  switch (p.k) {
+    case "level": return { title: t.levelT(belt(p.i)), body: t.levelB(belt(p.i), (BELTS[p.i] || BELTS[0]).font, MOTIVATION[lang][p.i] || "", p.pts) };
+    case "bacAsk": return { title: t.bacAskT, body: t.bacAskB };
+    case "bac": return { title: t.bacT(p.days), body: t.bacB(p.days) };
+    case "week": return { title: t.weekT, body: t.weekB({ ...p.w, level: belt(p.w.lv), best: ibName(p.w.best), weak: ibName(p.w.weak) }) };
+    case "record": return t.recT[p.what] ? { title: f(t.recT[p.what], p.n), body: f(t.recB[p.what], p.n) } : null;
+    case "new": return { title: t.newT, body: t.newB(p.list.map(x => typeof srcLabel === "function" ? srcLabel(x) : x)) };
+    case "prof": return { title: t.profT, body: t.profB(ibName(p.weak)) };
+    case "sim": return { title: t.simT, body: t.simB(p.label || "") };
+    case "rev": return { title: t.revT, body: t.revB(p.n, p.again) };
+    case "sync": if (typeof syT === "function") { const s = syT(); return { title: s.introT, body: s.introB }; }
+  }
+  return null;
+}
+// letters kept before tpl existed: recognised from their key or title, where that is enough
+function ibOld(l) {
+  const k = l.key || "", a = l.act || {}, num = +((l.title || "").match(/\d+/) || [0])[0];
+  let m;
+  if ((m = k.match(/^level-(\d+)$/))) return ibCompose({ k: "level", i: +m[1], pts: a.points || 0 });
+  if (k === "bac-ask") return ibCompose({ k: "bacAsk" });
+  if (k === "sync-intro") return ibCompose({ k: "sync" });
+  if (/^bac-.+-\d+$/.test(k)) return ibCompose({ k: "bac", days: num || 1 });
+  if (k.startsWith("rev-")) return ibCompose({ k: "rev", n: (a.items || []).length || 1, again: /săptămân|a week ago/.test(l.body || "") });
+  if (l.kind === "record")
+    for (const L of ["ro", "en"]) for (const [what, v] of Object.entries(IB[L].recT))
+      if ((typeof v === "function" ? v(num) : v) === l.title) return ibCompose({ k: "record", what, n: num });
+  return null;
+}
+function ibText(l) {
+  return (l.i18n && l.i18n[lang]) || (l.tpl && ibCompose(l.tpl)) || ibOld(l) || l;
+}
 const IB_MAX = 40, BAC_MARKS = [365, 200, 100, 60, 30, 14, 7, 3, 1];
 
 // the same letter twice (same key, or the same title and text): one stays, read if any copy was read
@@ -162,7 +199,7 @@ function ibList() {
   const date = (ts) => new Date(ts).toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "short" });
   d.innerHTML = `<div class="ib-drawer"><div class="ib-head"><h2>✉ ${t.inbox}</h2><button class="ib-x" type="button" aria-label="${t.close}">✕</button></div>
     ${list.length ? `<div class="ib-list">${list.map(l => `<button class="ib-item${l.read ? "" : " new"}" type="button" data-id="${l.id}">
-      ${ibEnvelope(l)}<span class="ib-meta"><b>${esc(l.title)}</b><small>${esc(t.from[l.from] || l.from)} · ${esc(date(l.ts))}</small></span></button>`).join("")}</div>`
+      ${ibEnvelope(l)}<span class="ib-meta"><b>${esc(ibText(l).title)}</b><small>${esc(t.from[l.from] || l.from)} · ${esc(date(l.ts))}</small></span></button>`).join("")}</div>`
       : `<p class="ib-empty">${t.empty}</p>`}
     <div class="ib-foot">${typeof syncPanel === "function" ? `<button class="ib-link" type="button" id="ib-sync">${syT().open}</button>` : ""}
     ${store("bb_bac_date") ? `<button class="ib-link" type="button" id="ib-bac">${t.bacChange}</button>` : ""}</div></div>`;
@@ -179,15 +216,15 @@ function ibRead(id) {
   if (!l) { ibList(); return; }
   l.read = true; ibSave(list); ibBadge(); if (!STILL) sfx("open");
   const when = new Date(l.ts).toLocaleDateString(lang === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const sign = t.sign[l.from] || "BacBuddy";
+  const sign = t.sign[l.from] || "BacBuddy", tx = ibText(l);
   d.innerHTML = `<div class="ib-stage${STILL ? " still" : ""}">
     <button class="ib-back" type="button">${t.back}</button>
     <div class="ib-open">${ibEnvelope(l, true)}</div>
     <article class="ib-paper" tabindex="-1">
       <div class="ib-date">${esc(when)}</div>
-      <h3>${esc(l.title)}</h3>
+      <h3>${esc(tx.title)}</h3>
       <p class="ib-dear">${t.dear}</p>
-      <div class="ib-body">${typeof render === "function" ? render(l.body || "", "l" + l.id, false) : esc(l.body || "")}</div>
+      <div class="ib-body">${typeof render === "function" ? render(tx.body || "", "l" + l.id, false) : esc(tx.body || "")}</div>
       <div class="ib-acts"></div>
       <svg class="ib-sign" viewBox="0 0 340 90" aria-label="${esc(sign)}"><text x="8" y="66">${esc(sign)}</text></svg>
     </article></div>`;
@@ -227,7 +264,7 @@ function ibActions(l, box) {
       setTimeout(ibCountdown, 400);
     };
   } else if (a.type === "redo") {
-    box.innerHTML = (a.items || []).map((x, k) => `<div class="ib-redo"><span>${esc(x.label)}</span><button class="btn ghost" type="button" data-k="${k}">${t.redo}</button></div>`).join("");
+    box.innerHTML = (a.items || []).map((x, k) => `<div class="ib-redo"><span>${esc(typeof srcLabel === "function" ? srcLabel(x.label) : x.label)}</span><button class="btn ghost" type="button" data-k="${k}">${t.redo}</button></div>`).join("");
     box.querySelectorAll("button").forEach(b => b.onclick = () => {
       const x = a.items[+b.dataset.k]; ibClose(); showTab("quiz");
       if (x.subject && $("quiz-subject").value !== x.subject) $("quiz-subject").value = x.subject;
@@ -248,12 +285,12 @@ function ibActions(l, box) {
 // ---------- what writes letters ----------
 function inboxLevel(i, from) {
   const b = BELTS[i], t = ibT();
-  return inboxAdd({ kind: "level", key: `level-${i}`, title: t.levelT(b[lang]),
+  return inboxAdd({ kind: "level", key: `level-${i}`, title: t.levelT(b[lang]), tpl: { k: "level", i, pts: score.points },
     body: t.levelB(b[lang], b.font, MOTIVATION[lang][i] || "", score.points), act: { type: "card", level: i, points: score.points } }, from);
 }
 function ibBacAsk(force) {
   const t = ibT();
-  return inboxAdd({ kind: "bac", key: force ? undefined : "bac-ask", title: t.bacAskT, body: t.bacAskB, act: { type: "bac" } }) ||
+  return inboxAdd({ kind: "bac", key: force ? undefined : "bac-ask", title: t.bacAskT, body: t.bacAskB, tpl: { k: "bacAsk" }, act: { type: "bac" } }) ||
     ibLoad().find(x => x.key === "bac-ask");
 }
 function ibCountdown() {
@@ -263,7 +300,7 @@ function ibCountdown() {
   if (mark === undefined || sent.includes(String(mark))) return;     // the server keeps them as text
   ibMeta({ bacSent: sent.concat(String(mark)) });
   const t = ibT();
-  inboxAdd({ kind: "bac", key: `bac-${v}-${mark}`, title: t.bacT(days), body: t.bacB(days), act: { type: "quiz" } });
+  inboxAdd({ kind: "bac", key: `bac-${v}-${mark}`, title: t.bacT(days), body: t.bacB(days), tpl: { k: "bac", days }, act: { type: "quiz" } });
 }
 function ibDaysInRow() {
   const m = ibMeta(), days = new Set(m.days || []), today = ibDay();
@@ -280,7 +317,7 @@ function ibRecord(what, n) {
   const title = typeof t.recT[what] === "function" ? t.recT[what](n) : t.recT[what];
   const body = typeof t.recB[what] === "function" ? t.recB[what](n) : t.recB[what];
   const c = document.getElementById("tree-c")?.getBoundingClientRect();
-  inboxAdd({ kind: "record", title, body }, c && c.width ? { x: c.left + c.width / 2, y: c.top + c.height / 2 } : null);
+  inboxAdd({ kind: "record", title, body, tpl: { k: "record", what, n } }, c && c.width ? { x: c.left + c.width / 2, y: c.top + c.height / 2 } : null);
 }
 // the week's summary: on Sunday evening, or at the first visit of a new week for the one that ended
 async function ibWeek() {
@@ -294,17 +331,20 @@ async function ibWeek() {
   if (!week) return;
   ibMeta({ weekSent: week });
   if (!points) return;
-  const w = { points, level: BELTS[beltIndex(score.points)][lang], n: 0, best: "", weak: "" };
+  const lv = beltIndex(score.points), w = { points, level: BELTS[lv][lang], n: 0, best: "", weak: "" }, keep = { points, lv, n: 0, best: "", weak: "" };
   try {     // what was worked on in the last 7 days, from the score history
     const r = await post("/api/history", { token }), since = Date.now() / 1000 - 7 * 86400;
     const items = (r.items || []).filter(x => x.ts >= since); w.n = items.length;
     const by = {};
     items.forEach(x => { if (!x.chapter || !x.max) return; const c = by[x.chapter] || (by[x.chapter] = [0, 0]); c[0] += x.score; c[1] += x.max; });
     const ch = Object.entries(by).map(([k, [s, mx]]) => [k, s / mx]).sort((a, b) => b[1] - a[1]);
-    const nm = (k) => typeof profChapter === "function" ? profChapter(k) : k;
-    if (ch.length) { w.best = nm(ch[0][0]); w.weak = ch.length > 1 ? nm(ch[ch.length - 1][0]) : ""; }
+    let names = {}; try { names = (await post("/api/progress", { token, lang })).names || {}; } catch (e) {}
+    const nm = (k) => names[k] ? { ro: names[k][0], en: names[k][1] } : "";     // never the bare key (m_progresii)
+    w.n = keep.n = items.length;
+    if (ch.length) { keep.best = nm(ch[0][0]); keep.weak = ch.length > 1 ? nm(ch[ch.length - 1][0]) : ""; }
+    w.best = ibName(keep.best); w.weak = ibName(keep.weak);
   } catch (e) {}
-  inboxAdd({ kind: "week", key: "week-" + week, title: t.weekT, body: t.weekB(w), act: { type: "quiz" } });
+  inboxAdd({ kind: "week", key: "week-" + week, title: t.weekT, body: t.weekB(w), tpl: { k: "week", w: keep }, act: { type: "quiz" } });
 }
 async function ibSessions() {
   try {
@@ -314,28 +354,31 @@ async function ibSessions() {
     if (!fresh.length) return;
     ibMeta({ sessions: all });
     const t = ibT();
-    inboxAdd({ kind: "new", title: t.newT, body: t.newB(fresh.map(x => typeof srcLabel === "function" ? srcLabel(x) : x)), act: { type: "quiz" } });
+    inboxAdd({ kind: "new", title: t.newT, body: t.newB(fresh.map(x => typeof srcLabel === "function" ? srcLabel(x) : x)), tpl: { k: "new", list: fresh }, act: { type: "quiz" } });
   } catch (e) {}
 }
 // the Profesor: written by the AI when the server allows (1 a day, 5 $ a month), else a template
 async function ibProf(reason, extra) {
   const t = ibT();
-  let title = reason === "sim" ? t.simT : t.profT, body = "";
+  let title = reason === "sim" ? t.simT : t.profT, body = "", tpl = null, i18n = null;
   if (typeof isPro === "function" && !isPro()) return;      // the Profesor's letters are Pro
   try {
     const r = await post("/api/letter", { token, reason });
-    if (r.title && r.body) { title = r.title; body = r.body; }
+    if (r.title && r.body) { title = r.title; body = r.body; i18n = r.i18n || null; }
     else if (r.error === "today" || r.error === "no_data" || r.error === "no_owner") { if (reason !== "sim") return; }
   } catch (e) {}
   if (!body) {
-    if (reason === "sim") body = t.simB(extra || "");
+    if (reason === "sim") { body = t.simB(extra || ""); tpl = { k: "sim", label: extra || "" }; }
     else {
       let weak = "";
-      try { const p = await post("/api/progress", { token, lang }); weak = p.weakest || ""; } catch (e) {}
-      body = t.profB(weak);
+      try {
+        const p = await post("/api/progress", { token, lang }), n = (p.names || {})[p.weakest_key];
+        weak = n ? { ro: n[0], en: n[1] } : (p.weakest || "");
+      } catch (e) {}
+      body = t.profB(ibName(weak)); tpl = { k: "prof", weak };
     }
   }
-  inboxAdd({ kind: "prof", from: "prof", title, body, act: { type: reason === "sim" ? "quiz" : "prof" } });
+  inboxAdd({ kind: "prof", from: "prof", title, body, tpl, i18n, act: { type: reason === "sim" ? "quiz" : "prof" } });
   ibMeta({ profAt: Date.now() });
 }
 // spaced repetition: an official problem you got wrong comes back after 3 days, and once more a week
@@ -359,8 +402,8 @@ async function ibReview() {
   const pick = due.slice(0, 3), again = pick.every(([, st]) => st === 1), t = ibT();
   pick.forEach(([x, st]) => { rev[x.item] = { stage: st + 1, at: now }; });
   ibMeta({ rev, revDay: today });
-  inboxAdd({ kind: "prof", from: "prof", key: "rev-" + today, title: t.revT, body: t.revB(pick.length, again),
-    act: { type: "redo", items: pick.map(([x]) => ({ id: x.item, label: (typeof srcLabel === "function" ? srcLabel(x.label) : x.label), subject: x.subject })) } });
+  inboxAdd({ kind: "prof", from: "prof", key: "rev-" + today, title: t.revT, body: t.revB(pick.length, again), tpl: { k: "rev", n: pick.length, again },
+    act: { type: "redo", items: pick.map(([x]) => ({ id: x.item, label: x.label, subject: x.subject })) } });
 }
 // the page tells the inbox what happened (index.html, sim.js)
 function inboxHook(what, data) {
