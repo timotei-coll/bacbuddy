@@ -24,6 +24,7 @@ import html
 import json
 import os
 import re
+import threading
 import time
 
 from app import chapters, db, llm, mailer, rag, simulare, tutor
@@ -275,7 +276,10 @@ def _t_pick(ctx, args):
         typed = [b for b in pool if _kind(b) == kind]
         if typed:
             pool = typed
-        else:                              # never a dead end: the closest type of this chapter
+        elif not args.get("_fallback"):    # say which chapters have that type, so the next pick is right
+            have = [c for c, _ in _frequent(subject) if any(_kind(b) == kind for b in _items(subject, c))][:5]
+            return (f"This chapter has no {kind} items. Chapters that have them: " + ", ".join(have) + "."), ""
+        else:                              # the last resort: the closest type of this chapter
             note += f"(no {kind} item in this chapter: the closest ones instead) "
     if level == 1 and pool and min(_part(b) for b in pool) >= 3 and not args.get("_fallback"):
         # "easy" means Subiectul I: this chapter has none, so say which chapters do
@@ -332,7 +336,15 @@ def _open(entry: dict, lang: str) -> dict:
     return {"item": entry["item"], "subject": entry["subject"]}
 
 
+_LANG = threading.local()
+
+
 def _ev(**kw) -> str:
+    lang = getattr(_LANG, "v", "ro")          # every text the agent shows: never "Bac"
+    if isinstance(kw.get("say"), str):
+        kw["say"] = llm.no_bac(kw["say"], lang)
+    if isinstance(kw.get("step"), dict):
+        kw["step"] = {k: llm.no_bac(v, lang) if isinstance(v, str) else v for k, v in kw["step"].items()}
     return json.dumps(kw, ensure_ascii=False) + "\n"
 
 
@@ -350,6 +362,7 @@ def _log(m: dict, icon: str, text: str, detail: str = ""):
 def run(owner: str, client: str, lang: str, text: str, seen=None, minutes: int = 0):
     """Lines of JSON: {"step"}, then one of {"open"}, {"ask"}, {"talk"}, {"say"}; then {"done"}."""
     lang = "en" if lang == "en" else "ro"
+    _LANG.v = lang
     t = TXT[lang]
     if simulare.active_for_client(client):
         yield _ev(say=t["blocked"]); yield _ev(done=True); return
@@ -400,8 +413,11 @@ def run(owner: str, client: str, lang: str, text: str, seen=None, minutes: int =
     if not final and not ctx["queue"] and ctx.get("want"):
         # it wanted exercises but ran out of steps: never hand the student a button, pick and open
         w = ctx["want"]
-        for ch in [w.get("chapter")] + [c for c, _ in _frequent(w.get("subject"))
-                                        if w.get("level") != "easy" or any(_part(b) == 1 for b in _items(w.get("subject"), c))]:
+        kind = w.get("type") if w.get("type") in ("grila", "short", "full") and not (
+            w.get("type") == "grila" and w.get("subject") == "matematica") else ""
+        for ch in [c for c, _ in _frequent(w.get("subject"))
+                   if (w.get("level") != "easy" or any(_part(b) == 1 for b in _items(w.get("subject"), c)))
+                   and (not kind or any(_kind(b) == kind for b in _items(w.get("subject"), c)))] + [w.get("chapter")]:
             _t_pick(ctx, {**w, "chapter": ch, "count": w.get("count") or 2, "_fallback": True})
             if ctx["queue"]:
                 break
@@ -490,6 +506,7 @@ def bind(owner: str, client: str, quiz_id: str):
 
 def next_step(owner: str, client: str, lang: str, quiz_id: str, method: str = ""):
     lang = "en" if lang == "en" else "ro"
+    _LANG.v = lang
     t = TXT[lang]
     s = state(owner, client)
     m = s.get("mission")
@@ -538,6 +555,9 @@ def next_step(owner: str, client: str, lang: str, quiz_id: str, method: str = ""
     expected = str(quiz.get("expected") or "")
     if say and expected and not tutor.chat_unlocked(quiz) and Q.leaks(say, expected):
         say = ""                              # the same lock as the chat: never the answer
+    if decision != "guide" and "?" in say:
+        # the exercise is over (the barem and the tips are on the page): no new question, only the sentences without one
+        say = " ".join(x for x in re.split(r"(?<=[.!?])\s+", say) if not x.rstrip().endswith("?")).strip()
     if pending:
         _log(m, ICON["unsure"], t["pending"])
         yield _ev(step={"icon": ICON["unsure"], "text": t["pending"], "detail": ""})

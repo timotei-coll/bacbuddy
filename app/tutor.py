@@ -294,7 +294,7 @@ def _prepare(owner: str, client: str, lang: str, messages: list, quiz_id: str, g
 def _finish(job: dict, reply: str) -> dict:
     if job["guard"] and leaks(reply, job["guard"]):
         reply = _cut_leak(reply, job["guard"]) + GUARD[job["lang"]]
-    text, acts = _actions(reply)
+    text, acts = _actions(llm.no_bac(reply, job["lang"]))
     out = {"reply": text, "actions": acts, "left": left_today(job["owner"], job["client"]), "sources": []}
     if job["hits"] and re.search(r"\[\d\]", text):
         out["reply"], out["sources"] = rag.cite_pages(text, job["hits"])
@@ -453,7 +453,7 @@ def tips(quiz_id: str, lang: str) -> dict:
         language="English" if lang == "en" else "Romanian", problem=str(q.get("problem", ""))[:2000],
         expected=str(q.get("expected") or "")[:300] or "(see the barem)", last=str(q.get("last") or "")[:1500] or "(none)",
         result=result)}], temperature=0.4, max_tokens=300, fast=True)
-    out = [str(x).strip()[:200] for x in (_json(raw).get("tips") or []) if str(x).strip()][:3]
+    out = [llm.no_bac(str(x).strip()[:200], lang) for x in (_json(raw).get("tips") or []) if str(x).strip()][:3]
     with Q._store_lock:
         if quiz_id in Q._store:
             Q._store[quiz_id]["tips"] = out

@@ -428,14 +428,25 @@
   @keyframes pmIn { from { opacity: 0; transform: translateY(6px); } } @keyframes pmDots { 50% { opacity: .2; } }
   .pm-live { font-size: 13px; line-height: 1.45; margin-top: 4px; animation: pmIn .45s ease both; } .pm-live span { color: var(--muted); font-size: 12px; }
   .pm-trace { border-left: 2px solid rgba(236, 206, 128, .55); padding: 2px 0 4px 10px; margin-bottom: 8px; }
-  .pmbar { display: none; }
-  body.prof.pmini-on .pmbar:not(:empty) { display: flex; flex-direction: column; gap: 4px; position: fixed; left: 18px; bottom: 18px; z-index: 46; width: min(380px, calc(100vw - 150px));
+  .pmbar { display: none; } .pmbar.off { display: none !important; }
+  body.prof.pmini-on .pmbar:not(:empty) { display: flex; flex-direction: column; gap: 4px; position: fixed; left: 18px; bottom: 18px; z-index: 46;
+    width: clamp(240px, calc((100vw - 860px) / 2 - 36px), 400px); max-height: calc(100vh - 120px); overflow-y: auto;
     background: #10281f; color: #f3ead2; border: 1px solid rgba(236, 206, 128, .4); border-radius: 14px; padding: 10px 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
     font-size: 13px; animation: pmIn .45s ease both; }
   .pmb-goal { color: #ecce80; font-weight: 700; font-size: 12.5px; } .pmb-pos { color: #c9d6cc; font-size: 12px; }
   .pmb-step { line-height: 1.4; } .pmb-say { background: #fbf5e8; color: var(--text); border-radius: 3px 10px 10px 10px; padding: 8px 10px; line-height: 1.45; }
   .pmb-say p { margin: 0; } .pmb-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .pmb-acts:empty { display: none; }
   .pmb-acts .linkbtn { color: #c9d6cc; }
+  .pmb-chat { display: flex; flex-direction: column; gap: 6px; }
+  .pmb-chat .q { align-self: flex-end; background: #1d3a2e; border-radius: 10px 3px 10px 10px; padding: 6px 10px; max-width: 90%; }
+  .pmb-chat .a { background: #fbf5e8; color: var(--text); border-radius: 3px 10px 10px 10px; padding: 8px 10px; line-height: 1.45; }
+  .pmb-chat .a p { margin: 0 0 4px; } .pmb-chat .a p:last-child { margin: 0; }
+  .pmb-ask { display: flex; gap: 6px; } .pmb-ask input { flex: 1; min-width: 0; border-radius: 10px; border: 1px solid rgba(236, 206, 128, .4);
+    background: #0d2219; color: #f3ead2; padding: 7px 10px; font: inherit; font-size: 13px; }
+  .pmb-ask button { border: 0; border-radius: 10px; background: #ecce80; color: #10281f; font-weight: 700; padding: 0 12px; cursor: pointer; }
+  /* a screen too narrow for the bar beside the exercise: it sits under it, and the page leaves room */
+  @media (max-width: 1340px) { body.prof.pmini-on .pmbar:not(:empty) { width: auto; right: 110px; max-height: 42vh; }
+    body.prof.pmini-on .wrap { padding-bottom: 46vh; } }
   .pmb-fold { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: #ecce80; font-size: 14px; cursor: pointer; padding: 2px 6px; }
   .pmbar.small .pmb-pos, .pmbar.small .pmb-step, .pmbar.small .pmb-say { display: none; }
   body.prof.pmini-on .pmbar.small:not(:empty) { width: auto; max-width: min(380px, calc(100vw - 150px)); padding-right: 34px; }
@@ -1105,7 +1116,7 @@
 <script src="/static/tutor.js?v=13"></script>
 <script src="/static/pro.js?v=2"></script>
 <script src="/static/prof.js?v=19"></script>
-<script src="/static/mission.js?v=4"></script>
+<script src="/static/mission.js?v=6"></script>
 <script src="/static/history.js?v=2"></script>
 <script src="/static/progress.js?v=4"></script>
 <script src="/static/hero.js?v=5"></script>
@@ -1192,7 +1203,7 @@ const T = {
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
-    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", notYetHint: "Încă nu e bine. Uite un indiciu.", needSteps: "Scrie și pașii, nu doar rezultatul: se notează pe barem, pas cu pas.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
+    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", notYetHint: "Încă nu e bine. Uite un indiciu.", notYetProf: "Încă nu e bine. Sfatul Profesorului e în colț, jos.", needSteps: "Scrie și pașii, nu doar rezultatul: se notează pe barem, pas cu pas.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
     gradeGood: "Rezolvat!", improveLabel: "Unde mai puteai lua puncte", askHint: "Cere un indiciu",
     hintCost: "scorul pe problemă va fi mai mic", noHint: "Indiciul nu e disponibil acum. Încearcă din nou.",
     baremLocked: (n) => `🔒 Baremul oficial se deschide după ce rezolvi sau după încă ${n} ${n === 1 ? "încercare greșită" : "încercări greșite"}.`,
@@ -1282,7 +1293,7 @@ const T = {
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
-    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", notYetHint: "Not right yet. Here's a hint.", needSteps: "Write the steps too, not just the result: it is graded step by step against the barem.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
+    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", notYetHint: "Not right yet. Here's a hint.", notYetProf: "Not right yet. The Profesor's advice is in the corner, below.", needSteps: "Write the steps too, not just the result: it is graded step by step against the barem.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
     gradeGood: "Solved!", improveLabel: "Where you could still gain points", askHint: "Ask for a hint",
     hintCost: "your score on this problem will be lower", noHint: "The hint is not available right now. Try again.",
     baremLocked: (n) => `🔒 The official grading opens once you solve it or after ${n} more wrong ${n === 1 ? "attempt" : "attempts"}.`,
@@ -1906,7 +1917,7 @@ async function checkAnswer() {
     afterAttempt(r);
     if (done) btn.remove();
     if (!done) {                         // one more try: the hint, and the box opens again
-      box.innerHTML = `<p class="muted" style="margin:0">${t.notYetHint} · ${t.triesLeft(r.attempts_left)}</p>`; autoHint();
+      box.innerHTML = `<p class="muted" style="margin:0">${profHint() ? t.notYetProf : t.notYetHint} · ${t.triesLeft(r.attempts_left)}</p>`; hintOrProf();
       btn.disabled = false; input.disabled = false; input.select(); btn.textContent = t.tryAgain;
     } else if (!r.correct && $("barem-btn")) showSolution();
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }
@@ -1948,8 +1959,8 @@ async function runProgram() {
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noRuns
       : r.error === "busy" ? t.busy : r.error === "too_long" ? t.tooLong : r.error === "judge_unavailable" || r.error === "judge_failed" ? t.judgeOff : t.errGeneric);
     if (r.stage === "hint") {                // a first miss: only the hint, and one more run
-      sfx("no"); box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
-      autoHint(); btn.disabled = false; btn.textContent = t.tryAgain;
+      sfx("no"); box.innerHTML = `<p class="muted" style="margin:0">${profHint() ? t.notYetProf + " · " + t.triesLeft(r.attempts_left) : t.notYet}</p>`;
+      hintOrProf(); btn.disabled = false; btn.textContent = t.tryAgain;
       if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
       return;
     }
@@ -2032,8 +2043,8 @@ async function gradeSolution() {
     }
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
     if (r.stage === "hint") {                // not yet: only a hint, and one more try
-      sfx("no"); if (r.hint) showHint(r.hint); else autoHint();   // the server sends no hint: ask for it
-      box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
+      sfx("no"); hintOrProf(r.hint);   // the server sends no hint: ask for it (not in the agent's exercises)
+      box.innerHTML = `<p class="muted" style="margin:0">${profHint() ? t.notYetProf + " · " + t.triesLeft(r.attempts_left) : t.notYet}</p>`;
       btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain;
       if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
       return;
@@ -2250,6 +2261,12 @@ function showHint(text) {
   const z = $("hint-zone"); if (!z || !text) return;
   z.innerHTML = `<div class="hint" id="hint-text">${render(text, "q", false)}</div>`;
   renderMath(z);
+}
+// an exercise the Profesor agent opened (static/mission.js): after a miss, only its advice in the corner
+const profHint = () => typeof misOwns === "function" && misOwns();
+function hintOrProf(text) {
+  if (profHint()) { const z = $("hint-zone"); if (z) z.innerHTML = ""; return; }
+  if (text) showHint(text); else autoHint();
 }
 async function autoHint() {                    // the hint that comes after a first miss, without asking
   const z = $("hint-zone"); if (z) z.innerHTML = `<p class="muted" style="margin:0"><span class="spinner"></span>${T[lang].hintMaking}</p>`;

@@ -180,3 +180,16 @@ if __name__ == "__main__":
     else:
         print(f"{BASE_URL} · {MODEL}")
         print(chat([{"role": "user", "content": "Spune 'salut' în română, într-un cuvânt."}]))
+
+
+_BAC = __import__("re").compile(r"\b(Bacului|Bacul|BAC|Bac)\b")
+
+
+def no_bac(text: str, lang: str = "ro") -> str:
+    """The exam is never called "Bac" on the site (owner's rule): a model that writes it anyway is corrected
+    here, before the text reaches the student. "BacBuddy" is a name and stays."""
+    if not text:
+        return text
+    ro = lang != "en"
+    full = {"Bacului": "Bacalaureatului", "Bacul": "Bacalaureatul"} if ro else {}
+    return _BAC.sub(lambda m: full.get(m.group(1), "Bacalaureat" if ro else "Baccalaureate"), text)

@@ -779,7 +779,7 @@ def _grila_solution(quiz: dict, ref: dict, lang: str) -> dict:
         m = pattern.search(line["text"]) if line and part else None
         pts = m.group(1) if m else ""
     shown = f"{letter}. {options[letter]}" if letter in options else letter
-    answer = f"**{t['official']}: {shown}**" + (f" ({pts}p)" if pts else "") + (" [1]" if line else "")
+    answer = f"**{t['official']}:** {shown}" + (f" ({pts}p)" if pts else "") + (" [1]" if line else "")
     # II.1.a (what does the algorithm print?): no AI story, the algorithm itself in C++, which was run
     # on the statement's data and printed exactly the official answer (checked when it was built)
     bank_ref = next((b["ref"] for b in BANK if b["id"] == quiz.get("problem_id")), "")
@@ -925,6 +925,7 @@ def hint(quiz_id: str) -> dict:
             language="English" if lang == "en" else "Romanian")}], temperature=0.2, max_tokens=300, fast=True).strip()
     except llm.LLMError:
         text = ""
+    text = llm.no_bac(text, lang)
     if text and leaks(text, str(quiz.get("expected") or "")):   # the hint must never hold the answer
         text = ""
     text = text or quiz.get("hint", "") or quiz.get("ai_hint") or ""   # the AI did not answer: the hint written by the authors
@@ -942,7 +943,7 @@ def _checked_solution(quiz: dict, ref: dict, lang: str) -> dict:
     page = _barem_page(ref)
     why = "Cum ajungi la el" if lang == "ro" else "How to get there"
     pts = "câte 3p pentru fiecare valoare corectă" if lang == "ro" else "3p for each right value"
-    answer = f"**{t['official']}: {quiz['expected']}** (6p) [1]\n\n{why}: {quiz.get('hint', '')}"
+    answer = f"**{t['official']}:** {quiz['expected']} (6p) [1]\n\n{why}: {quiz.get('hint', '')}"
     if quiz.get("check", "").startswith("b:"):
         answer += f"\n\n_{'Barem: ' if lang == 'ro' else 'Grading scheme: '}{pts}._"
     return {"answer": answer, "sources": [_public_source(1, page)] if page else [], "found": True}
@@ -1040,7 +1041,7 @@ def solution(ref: dict, lang: str = "ro", quiz_id: str = "") -> dict:
     if not answer or "SOLVE_REQUEST" in answer[:60] or "NOT_FOUND" in answer[:40]:
         if steps or (quiz and quiz.get("expected")):   # what we hold already, checked by hand
             t = SOLUTION_TEXT[lang]
-            lines = [f"**{t['official']}: {quiz['expected']}**"] if quiz and quiz.get("expected") else []
+            lines = [f"**{t['official']}:** {quiz['expected']}"] if quiz and quiz.get("expected") else []
             lines += [f"- {s.get(lang) or s['ro']} (**{s['points']}p**)" for s in steps or []]
             page = _barem_page(ref)
             return {"answer": "\n\n".join(lines[:1]) + ("\n\n" if lines[:1] and lines[1:] else "") + "\n".join(lines[1:])

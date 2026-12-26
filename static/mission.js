@@ -6,14 +6,14 @@
 // currentQuiz, toast), tutor.js (tutorSend, tutorRender, tutorMsgs, tutorBusy, tutorStore, tutorMsgHtml,
 // tutorAction, tutorAfterAttempt, pt) and prof.js (profOn, profMini, profWire, profRing).
 const MS = {
-  ro: { goal: "Scopul tău", today: "Azi", setGoal: "Spune-mi și scopul (nota și data) și îl țin aici.", noGoal: "Încă n-ai un scop. Scrie-mi, de exemplu: „vreau 9 la mate pe 22 iunie”.",
+  ro: { goal: "Scopul tău", today: "Azi", ask: "Întreabă-l pe Profesor", askPh: "Ce nu înțelegi?", setGoal: "Spune-mi și scopul (nota și data) și îl țin aici.", noGoal: "Încă n-ai un scop. Scrie-mi, de exemplu: „vreau 9 la mate pe 22 iunie”.",
         days: (n) => n === 0 ? "examenul e azi" : n === 1 ? "mai e o zi" : `mai sunt ${n} zile`, now: (g) => `acum ~${g}`,
         focus: "azi", journal: "Ce face agentul", empty: "Spune-mi ce vrei să lucrezi: îți pregătesc eu sesiunea.",
         working: "Agentul lucrează", step: (p, n) => `exercițiul ${p} din ${n}`, yes: "Da", no: "Nu acum",
         goalSaved: "✅ Am salvat scopul. De acum îți aleg exercițiile după el.", noChange: "Bine, nu schimb nimic.",
         goalCard: (g) => `**${g.subject === "matematica" ? "Mate" : "Info"} · nota ${g.target} · ${g.exam_date}**${g.focus_name ? `\nÎncep cu: ${g.focus_name}` : ""}`,
         nextIn: (s) => `se deschide în ${s} s`, openNow: "Deschide acum", stay: "Mai stau aici", back: "Înapoi la Profesor", sessionDone: "Sesiune terminată" },
-  en: { goal: "Your goal", today: "Today", setGoal: "Tell me your goal too (grade and date) and I'll keep it here.", noGoal: "No goal yet. Tell me, for example: \"I want a 9 in math on 22 June\".",
+  en: { goal: "Your goal", today: "Today", ask: "Ask the Profesor", askPh: "What don't you get?", setGoal: "Tell me your goal too (grade and date) and I'll keep it here.", noGoal: "No goal yet. Tell me, for example: \"I want a 9 in math on 22 June\".",
         days: (n) => n === 0 ? "the exam is today" : n === 1 ? "one day left" : `${n} days left`, now: (g) => `now ~${g}`,
         focus: "today", journal: "What the agent does", empty: "Tell me what you want to work on: I'll prepare the session.",
         working: "The agent is working", step: (p, n) => `exercise ${p} of ${n}`, yes: "Yes", no: "Not now",
@@ -77,31 +77,73 @@ function misPanel() {
 // ---------- the bar in the corner while an exercise is open ----------
 function misBar() {
   let bar = $("pmbar");
-  if (!bar) { bar = document.createElement("div"); bar.id = "pmbar"; bar.className = "pmbar"; document.body.appendChild(bar); }
+  if (!bar) {                    // built once: the head changes, the chat and the countdown stay
+    bar = document.createElement("div"); bar.id = "pmbar"; bar.className = "pmbar";
+    bar.innerHTML = `<button class="pmb-fold" id="pmb-fold" type="button" aria-label="−"></button><div id="pmb-head"></div>
+      <div class="pmb-chat" id="pmb-chat"></div><div class="pmb-acts"><span id="pmb-ask-btn"></span><span id="pmb-next"></span></div>`;
+    document.body.appendChild(bar);
+    $("pmb-fold").onclick = () => { store("bb_pmbar", store("bb_pmbar") === "small" ? "" : "small"); misBar(); };
+  }
   const m = misState.mission, g = misState.goal, t = ms();
-  if (!m && !g) { bar.innerHTML = ""; return; }
+  bar.classList.toggle("off", !m && !g);
   const last = (misLive.length ? misLive : (m && m.log) || []).slice(-1)[0];
   bar.classList.toggle("small", store("bb_pmbar") === "small");
-  bar.innerHTML = `<button class="pmb-fold" id="pmb-fold" type="button" aria-label="−">${store("bb_pmbar") === "small" ? "▴" : "▾"}</button>${g ? `<div class="pmb-goal">🎯 ${g.subject === "matematica" ? (lang === "ro" ? "Mate" : "Math") : (lang === "ro" ? "Info" : "CS")} ${esc(String(g.target))}${g.days != null ? " · " + esc(t.days(g.days)) : ""}</div>` : ""}
-    ${m ? `<div class="pmb-pos">${m.done ? "🏁 " + t.sessionDone : esc(m.title) + " · " + esc(t.step(m.pos + 1, m.total))}</div>` : ""}
-    ${last ? `<div class="pmb-step">${esc(last.icon || "")} ${esc(last.text || "")}${misBusy ? ' <span class="spinner"></span>' : ""}</div>` : ""}
-    ${misSay ? `<div class="pmb-say">${render(misSay, "pmb", false)}</div>` : ""}
-    <div class="pmb-acts"><span id="pmb-next"></span></div>`;
-  renderMath(bar);
-  $("pmb-fold").onclick = () => { store("bb_pmbar", store("bb_pmbar") === "small" ? "" : "small"); misBar(); };
+  $("pmb-fold").textContent = store("bb_pmbar") === "small" ? "▴" : "▾";
+  $("pmb-head").innerHTML = `${g ? `<div class="pmb-goal">🎯 ${g.subject === "matematica" ? (lang === "ro" ? "Mate" : "Math") : (lang === "ro" ? "Info" : "CS")} ${esc(String(g.target))}${g.days != null ? " · " + esc(t.days(g.days)) : ""}</div>` : ""}
+    ${m && !m.done ? `<div class="pmb-pos">${esc(m.title) + " · " + esc(t.step(m.pos + 1, m.total))}</div>` : ""}
+    ${last && !(m && m.done && misSay) ? `<div class="pmb-step">${esc(last.icon || "")} ${esc(last.text || "")}${misBusy ? ' <span class="spinner"></span>' : ""}</div>` : ""}
+    ${misSay ? `<div class="pmb-say">${render(misSay, "pmb", false)}</div>` : ""}`;
+  renderMath($("pmb-head"));
+  const ask = $("pmb-ask-btn");                 // talk to the Profesor about this exercise, right here
+  ask.innerHTML = misOwns() && !misAskOpen ? `<button class="tp-chip" id="pmb-ask" type="button">💬 ${t.ask}</button>` : "";
+  if ($("pmb-ask")) $("pmb-ask").onclick = () => { misAskOpen = true; misChatDraw(); misBar(); $("pmb-in") && $("pmb-in").focus(); };
+}
+
+// ---------- the small chat in the corner: questions about the open exercise ----------
+let misAskOpen = false, misQA = [], misQAFor = "";
+function misOwns() {           // the open exercise is one the agent gave (its own help rules apply)
+  const m = misState.mission;
+  return !!(typeof profOn === "function" && profOn() && m && !m.done && currentQuiz && currentQuiz.quiz_id && currentQuiz.quiz_id === misBound);
+}
+function misChatDraw() {
+  const box = $("pmb-chat"); if (!box) return;
+  if (misQAFor !== misBound) { misQA = []; misQAFor = misBound; misAskOpen = misAskOpen && false; }
+  if (!misAskOpen) { box.innerHTML = ""; return; }
+  const t = ms();
+  box.innerHTML = misQA.map(x => `<div class="q">${esc(x.q)}</div>${x.a === null ? '<div class="a"><span class="spinner"></span></div>'
+    : `<div class="a">${render(x.a, "pmq", false)}</div>`}`).join("") +
+    `<form class="pmb-ask" id="pmb-form"><input id="pmb-in" maxlength="500" placeholder="${esc(t.askPh)}"><button type="submit">➤</button></form>`;
+  renderMath(box);
+  $("pmb-form").onsubmit = (e) => { e.preventDefault(); misAsk($("pmb-in").value); };
+}
+async function misAsk(text) {
+  text = String(text || "").trim();
+  if (!text || misQA.some(x => x.a === null)) return;
+  const item = { q: text, a: null }; misQA.push(item); misChatDraw();
+  // the Profesor's chat, about the open exercise: the server keeps the answer locked until it is allowed
+  const hist = [];
+  if (misSay) hist.push({ role: "assistant", content: misSay });
+  misQA.forEach(x => { hist.push({ role: "user", content: x.q }); if (x.a) hist.push({ role: "assistant", content: x.a }); });
+  try {
+    const r = await tutorStream({ messages: hist.slice(-10), quiz_id: misBound }, (soFar) => { item.a = soFar; misChatDraw(); });
+    item.a = r.reply || item.a || "…";
+  } catch (e) { item.a = e.message; }
+  tutorMsgs.push({ role: "user", content: text, ts: Date.now() }, { role: "assistant", content: item.a, ts: Date.now() });
+  tutorStore(); misChatDraw();
+  $("pmb-in") && $("pmb-in").focus();
 }
 
 // ---------- opening what the agent prepared, at once ----------
 async function misOpen(o) {
   if (!o) return;
   clearInterval(misTimer); $("pmb-next") && ($("pmb-next").innerHTML = "");
-  misSay = "";
+  misSay = ""; misAskOpen = false; misQA = [];
   if (typeof profMini === "function") profMini(true);
   tutorMobile(false);
   showTab("quiz"); if (o.subject) $("quiz-subject").value = o.subject;
   await newQuiz(o.given ? { given: o.given } : { item: o.item });
   if (currentQuiz && currentQuiz.quiz_id) {
-    misBound = currentQuiz.quiz_id;
+    misBound = currentQuiz.quiz_id; misChatDraw();
     try { await post("/api/mission/bind", { token, quiz_id: misBound, pro: typeof proKey === "function" ? proKey() : "" }); } catch (e) {}
   }
   setTimeout(() => $("view-quiz")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
@@ -192,13 +234,18 @@ tutorAfterAttempt = async function (r) {
   if (!profOn() || !currentQuiz || currentQuiz.quiz_id !== misBound || !misState.mission || misState.mission.done) return;
   misBusy = true; misSay = ""; misBar();
   let open = null;
-  try {
-    await misStream("next", { quiz_id: misBound, method: (r && r.method) || "" }, (ev) => {
-      if (ev.step) { misLive = (misState.mission && misState.mission.log ? misState.mission.log.slice(-6) : misLive).concat(ev.step); misPanel(); misBar(); }
-      if (ev.say) { misSay = ev.say; tutorMsgs.push({ role: "assistant", content: ev.say, ts: Date.now(), agent: true }); misBar(); }
-      if (ev.open) open = ev.open;
-    });
-  } catch (e) {}
+  for (let k = 0; k < 2; k++) {       // a busy minute or a network hiccup: one more try, so the session never stalls
+    let got = false;
+    try {
+      await misStream("next", { quiz_id: misBound, method: (r && r.method) || "" }, (ev) => {
+        got = true;
+        if (ev.step) { misLive = (misState.mission && misState.mission.log ? misState.mission.log.slice(-6) : misLive).concat(ev.step); misPanel(); misBar(); }
+        if (ev.say) { misSay = ev.say; tutorMsgs.push({ role: "assistant", content: ev.say, ts: Date.now(), agent: true }); misBar(); }
+        if (ev.open) open = ev.open;
+      });
+      break;
+    } catch (e) { if (got) break; await new Promise(res => setTimeout(res, 6000)); }
+  }
   misBusy = false; misLive = []; tutorStore(); misBar(); misPanel();
   if (open) misCountdown(open, !!(r && (r.good || r.correct || r.solved || r.full || r.pending)));
 };
@@ -209,6 +256,6 @@ profWire = function () { misWire(); misPanel(); };
 const misOpenNow = openTutorNow;
 openTutorNow = function () { misOpenNow(); misLoad(); };
 const misClose = closeTutor;
-closeTutor = function () { misClose(); const b = $("pmbar"); if (b) b.innerHTML = ""; clearInterval(misTimer); };
+closeTutor = function () { misClose(); const b = $("pmbar"); if (b) b.classList.add("off"); clearInterval(misTimer); };
 // the mode may already be open when the page loads (it was left open): fill the margins then
 setTimeout(() => { if (typeof profOn === "function" && profOn()) misLoad(); }, 600);

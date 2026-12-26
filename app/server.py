@@ -77,7 +77,10 @@ def _rate_limited(request, body: dict, cheap: bool = False) -> bool:
     ip = "ip" + tag + ":" + _client_ip(request)
     if cheap:
         return _over_limit(ip, LIMIT_PER_IP * 3, now) or _over_limit(client, LIMIT_PER_CLIENT * 5, now)
-    return _over_limit(ip, LIMIT_PER_IP, now) or _over_limit(client, LIMIT_PER_CLIENT, now)
+    # a Pro student in an agent session makes several AI requests per exercise (check, the agent's
+    # decision, tips, barem): twice the budget, still capped per browser and per IP
+    per_client = LIMIT_PER_CLIENT * (2 if pro.valid(body.get("pro")) else 1)
+    return _over_limit(ip, LIMIT_PER_IP, now) or _over_limit(client, per_client, now)
 
 
 def _clean(body: dict):
@@ -444,7 +447,7 @@ async def mission_api(request):
         return JSONResponse(mission.public_state(owner, client, lang))
     if not _pro(body):
         return JSONResponse(PRO_ONLY)
-    if _rate_limited(request, body):
+    if _rate_limited(request, body, cheap=action in ("bind", "confirm")):    # these two use no AI
         return _too_many()
     quiz_id = str(body.get("quiz_id", ""))[:64]
     headers = {"Cache-Control": "no-store", "X-Accel-Buffering": "no"}
