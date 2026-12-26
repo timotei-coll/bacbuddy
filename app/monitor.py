@@ -5,7 +5,8 @@ It e-mails the owner (ALERT_EMAIL, else REVIEW_EMAIL) when something is wrong:
 - new errors in the server's log (Python errors, pages that failed with 5xx);
 - tomorrow's problem of the day is still missing at 22:00 Romanian time;
 - e-mails (parents, approvals) were refused by Resend;
-- the disk is almost full.
+- the disk is almost full;
+- less than MONEY_LOW dollars are left for the AI (OpenRouter account or key limit, whichever ends first).
 The same problem is mailed at most once an hour; when it is gone, one "solved" mail follows.
 Only the standard library and app/mailer.py: it never touches the site's database for writing.
 
@@ -33,6 +34,7 @@ SLOW_SECS = 6            # GUESS: slower than this counts as "slow"
 REPEAT_SECS = 3600       # the same problem is mailed again at most once an hour
 DISK_FULL = 0.90
 DAILY_BY_HOUR = 22       # tomorrow's problem of the day must exist by 22:00 Romanian time
+MONEY_LOW = 2.0          # dollars left for the AI (OpenRouter) below which the owner is warned
 ERROR_LINES = re.compile(r"Traceback|\bERROR\b|Exception:|\" 5\d\d ")
 MAIL_FAILED = re.compile(r"Resend refused|mail failed|\[parents?\].*fail", re.I)
 
@@ -83,7 +85,28 @@ def _journal(since: float) -> list:
     return out.splitlines()
 
 
-def checks(now: float, since: float, journal=_journal, get=_get) -> dict:
+def _money():
+    """Dollars left for the AI: the smaller of the account's credit and the key's limit. None if unknown."""
+    base = (os.getenv("AI_BASE_URL") or os.getenv("INFERENCE_BASE_URL") or "https://openrouter.ai/api/v1").rstrip("/")
+    key = (os.getenv("AI_API_KEY") or os.getenv("INFERENCE_API_KEY") or "").strip()
+    if not key or "openrouter.ai" not in base:
+        return None
+    left = []
+    for path, pick in (("/credits", lambda d: d["total_credits"] - d["total_usage"]),
+                       ("/key", lambda d: d["limit_remaining"])):
+        try:
+            req = urllib.request.Request(base + path, headers={"Authorization": f"Bearer {key}",
+                                                              "User-Agent": "bacbuddy-monitor/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                v = pick(json.load(r)["data"])
+            if v is not None:
+                left.append(float(v))
+        except Exception:                 # unknown is not an alert: the other checks still run
+            pass
+    return min(left) if left else None
+
+
+def checks(now: float, since: float, journal=_journal, get=_get, money=_money) -> dict:
     """{problem key: text} of everything wrong right now ({} = all good)."""
     bad = {}
     code, secs = get(LOCAL + "/health")
@@ -110,6 +133,10 @@ def checks(now: float, since: float, journal=_journal, get=_get) -> dict:
     du = shutil.disk_usage("/")
     if du.used / du.total > DISK_FULL:
         bad["disk"] = f"Discul serverului e plin în proporție de {du.used / du.total:.0%}."
+    left = money()
+    if left is not None and left < MONEY_LOW:
+        bad["money"] = (f"Mai sunt doar ${left:.2f} pentru AI pe OpenRouter. Când se termină, Profesorul, corectarea "
+                        f"și problema zilei se opresc. Adaugă credit pe openrouter.ai.")
     return bad
 
 
@@ -126,7 +153,7 @@ def _daily_missing(day: str) -> list:
 
 TITLES = {"down": "site-ul nu merge", "slow": "site-ul merge greu", "public": "bacbuddy.app nu se deschide",
           "errors": "erori noi pe server", "mail": "mailuri care n-au plecat", "daily": "lipsește problema zilei",
-          "disk": "discul e aproape plin", "test": "alertă de probă"}
+          "disk": "discul e aproape plin", "money": "se termină banii pentru AI", "test": "alertă de probă"}
 
 
 def _mail(subject: str, items: list, solved: bool = False) -> str:
@@ -153,14 +180,15 @@ def _mail(subject: str, items: list, solved: bool = False) -> str:
         return "failed"
 
 
-def run(now: float = None, journal=_journal, get=_get) -> dict:
+def run(now: float = None, journal=_journal, get=_get, money=_money) -> dict:
     now = now or time.time()
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     since = state.get("last", now - 300)
-    bad = checks(now, since, journal, get)
+    left = money()                           # asked once: "unknown" must not count as "solved"
+    bad = checks(now, since, journal, get, lambda: left)
     open_ = state.get("open", {})            # key -> time of the last mail about it
     due = [(k, t) for k, t in bad.items() if now - open_.get(k, 0) >= REPEAT_SECS]
-    gone = [k for k in open_ if k not in bad and k != "errors" and k != "mail"]
+    gone = [k for k in open_ if k not in bad and k not in ("errors", "mail") and not (k == "money" and left is None)]
     # errors and refused mails are events, not states: they are "solved" after an hour without new ones
     gone += [k for k in ("errors", "mail") if k in open_ and k not in bad and now - open_[k] >= REPEAT_SECS]
     sent = {}
