@@ -1,16 +1,16 @@
-# 📚 BacBuddy
+# ðŸ“š BacBuddy
 
 **An AI teacher for the Romanian Baccalaureate (Bac). It grades your work step by step like the official marking scheme, gives hints instead of answers, and never makes things up.**
 
-🔗 **Try it:** https://bacbuddy.app (Romanian and English, phone and laptop) · **Pro code: `go`**
-🎬 **Demo video:** *link on the Devpost page*
-🏁 Built solo. Started at HackGlobal 2026 (November), finished during **Checkpoint × Lineage** (21–27 December 2026), from commit [`ec3795c`](https://github.com/timotei-coll/bacbuddy/commit/ec3795cca21ec79d367a1ecb71fd3615bdb5045f).
+ðŸ”— **Try it:** https://bacbuddy.app (Romanian and English, phone and laptop) Â· **Pro code: `go`**
+ðŸŽ¬ **Demo video:** *link on the Devpost page*
+ðŸ Built solo. Started at HackGlobal 2026 (November), finished during **Checkpoint Ã— Lineage** (21â€“27 December 2026), from commit [`ec3795c`](https://github.com/timotei-coll/bacbuddy/commit/ec3795cca21ec79d367a1ecb71fd3615bdb5045f).
 
 ## Why
 
 I'm in 11th grade and I'll take the Bac myself. The official papers and marking schemes are free, but they are just PDFs. Nobody marks your work step by step, gives you a hint instead of the answer, or tells you where you lose points. Normal chatbots invent rules and give the answer away. So I built BacBuddy.
 
-## Before → after (this week)
+## Before â†’ after (this week)
 
 | | Before (November) | After |
 |---|---|---|
@@ -19,7 +19,7 @@ I'm in 11th grade and I'll take the Bac myself. The official papers and marking 
 | Help | answer shown any time | you try first, then an **AI hint**, then the official solution |
 | Levels | karate belts, reset every Monday | a **growing tree**, 7 levels, points never reset; each level changes the colours and the **font** of the site |
 | New modes | Ask, Quiz | **Problem of the day, Profesor (AI tutor), Mock exam, Progress, History, Letters** |
-| Pro | – | **BacBuddy Pro**, free for now with the code `go` |
+| Pro | â€“ | **BacBuddy Pro**, free for now with the code `go` |
 | New papers | added by hand | an **agent** finds and prepares them, then asks me by e-mail |
 | English | interface only | also **every official paper and marking scheme** |
 | Look | dark page with tabs | **new 3D interface** |
@@ -30,7 +30,7 @@ I'm in 11th grade and I'll take the Bac myself. The official papers and marking 
 ## Features
 
 - **Ask:** answers only from the official documents. Every claim links to the exact PDF page.
-- **Quiz:** real exam problems from 2024–2026.
+- **Quiz:** real exam problems from 2024â€“2026.
   - Math: 180 problems with official marking steps.
   - CS: 49 programs with tests.
   - The right answer is never shown before you earn it.
@@ -64,16 +64,6 @@ Python (Starlette), SQLite, my own Ubuntu server with HTTPS.
 | AI | through OpenRouter, with spending caps |
 | C/C++ judge | a sandbox with no network and limited memory |
 | Privacy | no accounts; scores stay in your browser; AI providers may not keep the data; [privacy page](https://bacbuddy.app/privacy) |
-
-**Run it:**
-```bash
-git clone https://github.com/timotei-coll/bacbuddy.git && cd bacbuddy
-python -m venv .venv && .venv/Scripts/activate   # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env            # add your OpenRouter API key
-python -m app.ingest            # build the search index
-uvicorn app.server:app --reload # open http://127.0.0.1:8000
-```
 
 ## Next
 
