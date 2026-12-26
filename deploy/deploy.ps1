@@ -52,6 +52,8 @@ chown -R bacbuddy:bacbuddy $AppDir
 bash $AppDir/deploy/judge/install.sh
 # Publishes the packages of new exam material approved by e-mail (app/review.py, deploy/approvals).
 bash $AppDir/deploy/approvals/install.sh
+# The smoke detector: checks the site every 5 minutes and e-mails alerts (app/monitor.py).
+bash $AppDir/deploy/monitor/install.sh
 # Download the local search model once (about 1 GB) so the first visitor doesn't wait for it.
 sudo -u bacbuddy .venv/bin/python -c "from app import embeddings as e; e.enabled() and e.embed_query('test'); print('search model:', e.describe())"
 systemctl restart bacbuddy
