@@ -177,6 +177,8 @@ def _make(day: str, subject: str, lang: str, owner: str = "", chapter: str = "")
         ex = None
         try:
             ex = generate(subject, chapter, lang, bool(owner), f"{day}{subject}{lang}{owner}")
+            if not ex and owner:     # no hard problem passed the check: a short one on the same weak chapter
+                ex = generate(subject, chapter, lang, False, f"{day}{subject}{lang}{owner}short")
         except llm.LLMError as exc:
             print("[daily]", exc)
         db.letter_spend(("personal-" if owner else "daily-") + time.strftime("%Y-%m"), llm.spent() - before)
