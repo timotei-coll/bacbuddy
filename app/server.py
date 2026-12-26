@@ -20,7 +20,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Redire
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app import chapters, daily, db, letters, mission, photos, pro, sync, quiz as quizzes, rag, review, simulare, tutor
+from app import attempts, chapters, daily, db, letters, mission, parents, photos, pro, sync, quiz as quizzes, rag, review, simulare, tutor
 from app.llm import LLMError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +49,14 @@ def _daily_cleanup():
 
 
 threading.Thread(target=_daily_cleanup, daemon=True, name="history-cleanup").start()
+
+
+def _parent_reports():
+    from app import parent_report         # the parents' weekly report, Sunday evening (app/parent_report.py)
+    parent_report.loop()
+
+
+threading.Thread(target=_parent_reports, daemon=True, name="parent-reports").start()
 
 
 def _client_ip(request) -> str:
@@ -196,12 +204,13 @@ async def quiz_check(request):
         result = await run_in_threadpool(quizzes.check_answer, quiz_id, body.get("answer", ""))
     except LLMError as exc:
         return _ai_error(exc)
+    etype = result.pop("_etype", "")     # for the parents' report only: never sent to the page
     if "error" not in result and not result.get("practice"):
         db.log_event("quiz_answer", client, country, lang, None, result["correct"])
         if "points" in result:          # checked item by item (II.1.b, II.2): the barem points out of 6
-            _save_history(body, quiz_id, result["points"], result.get("max", 6), [])
+            _save_history(body, quiz_id, result["points"], result.get("max", 6), [], etype, result["correct"])
         else:
-            _save_history(body, quiz_id, 1 if result["correct"] else 0, 1, [])
+            _save_history(body, quiz_id, 1 if result["correct"] else 0, 1, [], etype, result["correct"])
     return JSONResponse(result)
 
 
@@ -216,11 +225,12 @@ async def quiz_grade(request):
         result = await run_in_threadpool(quizzes.grade_solution, quiz_id, str(body.get("solution", "")))
     except LLMError as exc:
         return _ai_error(exc)
+    etype = result.pop("_etype", "")
     log = result.pop("_log", None) or ({"score": result["score"], "max": result["max"], "ok": result["score"] == result["max"],
                                          "steps": [[s["awarded"], s["points"]] for s in result["steps"]]} if "error" not in result else None)
     if log and not result.get("practice"):
         db.log_event("quiz_grade", client, country, lang, "matematica", log["ok"])
-        _save_history(body, quiz_id, log["score"], log["max"], log["steps"])
+        _save_history(body, quiz_id, log["score"], log["max"], log["steps"], etype, bool(result.get("good")))
     return JSONResponse(result)
 
 
@@ -239,17 +249,22 @@ async def quiz_run(request):
                "ok": result["passed"] == result["total"], "steps": []}
     if log and not result.get("practice"):
         db.log_event("quiz_run", client, country, lang, "informatica", log["ok"])
-        _save_history(body, quiz_id, log["score"], log["max"], log["steps"])
+        _save_history(body, quiz_id, log["score"], log["max"], log["steps"], "", log["ok"])
     return JSONResponse(result)
 
 
-def _save_history(body, quiz_id, score, max_points, steps):
-    """Scores only (never the solution or the photo), under the hash of the browser's secret token."""
+def _save_history(body, quiz_id, score, max_points, steps, etype="", ok=None):
+    """Scores only (never the solution or the photo), under the hash of the browser's secret token.
+    Every try also goes to app/attempts.py (time, mistake type) for the parents' weekly report."""
     owner = db.owner_of(body.get("token"))
     info = quizzes.history_info(quiz_id) if owner else None
     if info:
         db.save_score(owner, quiz_id, info["label"], info["subject"], info["kind"],
                       score, max_points, steps, info["attempts"], info["chapter"], info["hint"], info["item"])
+        try:
+            attempts.record(owner, quiz_id, score >= max_points if ok is None else ok, score, max_points, etype)
+        except Exception as exc:        # never lose a grade over the report's log
+            print("[attempts]", exc)
 
 
 async def history(request):
@@ -389,6 +404,7 @@ async def sim_action(request):
             db.save_sim(s["owner"], sim_id, s["subject"], s["part"], s["points"], s["max"], s["nota"])
             for qid, label, subject, kind, score, mx, chapter in simulare.history_rows(sim_id):
                 db.save_score(s["owner"], qid, label, subject, kind, score, mx, [], 1, chapter, False)
+                attempts.record(s["owner"], qid, score >= mx, score, mx, "", mode="sim")
         return JSONResponse(r)
     return JSONResponse({"error": "action"}, status_code=404)
 
@@ -447,6 +463,9 @@ async def mission_api(request):
         return JSONResponse(mission.public_state(owner, client, lang))
     if not _pro(body):
         return JSONResponse(PRO_ONLY)
+    # owner's rule: no Pro agent before the parent's address is given (app/parents.py)
+    if action in ("run", "daily", "sim") and (not owner or parents.status(owner).get("required")):
+        return JSONResponse({"error": "parent"})
     if _rate_limited(request, body, cheap=action in ("bind", "confirm")):    # these two use no AI
         return _too_many()
     quiz_id = str(body.get("quiz_id", ""))[:64]
@@ -549,12 +568,49 @@ async def review_page(request):
     return HTMLResponse(body, status_code=status, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
 
+async def parents_api(request):
+    """The parent's report, the student's side: see it, enter the address once (Pro; required)."""
+    body = await _json_body(request)
+    action = request.path_params["action"]
+    if _rate_limited(request, body, cheap=action == "status"):
+        return _too_many()
+    owner = db.owner_of(body.get("token"))
+    if not owner:
+        return JSONResponse({"error": "token"})
+    if action == "status":
+        return JSONResponse(parents.status(owner))
+    if action == "set":                    # once per student; then only the parent can stop it
+        if not _pro(body):
+            return JSONResponse({"error": "pro"})
+        _, _, lang, _, _ = _clean(body)
+        return JSONResponse(await run_in_threadpool(parents.set_parent, owner, body.get("email", ""),
+                                                    body.get("name", ""), lang))
+    return JSONResponse({"error": "action"}, status_code=404)
+
+
+async def parent_page(request):
+    """The link in the parent's mails: GET shows a button, POST confirms / stops."""
+    token = request.path_params["token"][:100]
+    if request.method == "POST":
+        if _rate_limited(request, {}):
+            return _too_many()
+        raw = await _read_capped(request, 1024) or b""
+        action = {k: v[0] for k, v in parse_qs(raw.decode("utf-8", "replace")).items()}.get("a", "")
+    else:
+        action = request.query_params.get("a", "")
+    action = "yes" if action == "yes" else "stop"
+    body, status = await run_in_threadpool(parents.page, token, action, request.method == "POST")
+    return HTMLResponse(body, status_code=status, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+
 async def delete_my_data(request):
     """'Delete my data': score history + anonymous statistics of this browser."""
     body = await _json_body(request)
     if _rate_limited(request, body):
         return _too_many()
-    return JSONResponse({"deleted": db.delete_data(db.owner_of(body.get("token")), body.get("client"))})
+    owner = db.owner_of(body.get("token"))
+    parents.forget(owner)                 # the parent's address too (app/parents.py)
+    return JSONResponse({"deleted": db.delete_data(owner, body.get("client"))})
 
 
 async def _read_capped(request, cap: int):
@@ -705,6 +761,8 @@ app = Starlette(routes=[
     Route("/", homepage),
     Route("/privacy", privacy_page),
     Route("/review/{pid}", review_page, methods=["GET", "POST"]),
+    Route("/api/parents/{action}", parents_api, methods=["POST"]),
+    Route("/parinti/{token}", parent_page, methods=["GET", "POST"]),
     Route("/doc/en/{path:path}", doc_en),
     Route("/api/ask", ask, methods=["POST"]),
     Route("/api/quiz", quiz, methods=["POST"]),

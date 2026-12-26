@@ -88,6 +88,10 @@ Reply with JSON only, one entry per barem step, in order:
 as tu/you: what you did for this step or what is missing>"}}], "method": "barem" or "alternative", \
 "summary": "<one or two short sentences in {language} for the student>", \
 "final_ok": <true if the student's final result or conclusion is correct (equal or equivalent to the barem's), else false>, \
+"error_type": "<only if points were lost, else "": "calcul" = the method is right but an arithmetic, sign or \
+algebra slip spoils it (e.g. 2+2=5, a lost minus); "metoda" = a wrong or missing method; "enunt" = \
+they answered a different question or misread the data; "incomplet" = right start, missing values or \
+not finished; "gol" = blank or meaningless>", \
 "next": "<if points were lost: in {language}, what the student should do to earn them, as concrete \
 directions (which formula or step to use, which mistake to fix), WITHOUT writing the solution or the \
 final result; empty string if full marks>"}}"""
@@ -151,4 +155,5 @@ def grade_steps(steps: list, points: int, problem_text: str, solution: str, lang
             # the final result is right: the AI says so, or (if it didn't answer) the last step got full points
             "final_ok": bool(data["final_ok"]) if isinstance(data.get("final_ok"), bool)
                         else out_steps[-1]["awarded"] == out_steps[-1]["points"],
-            "next": "" if total == p["points"] else str(data.get("next", ""))[:600]}
+            "next": "" if total == p["points"] else str(data.get("next", ""))[:600],
+            "_etype": "" if total == p["points"] else str(data.get("error_type") or "")}

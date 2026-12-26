@@ -42,7 +42,7 @@
   <!-- ===================== ROMÂNĂ ===================== -->
   <div data-l="ro">
     <h1>Confidențialitate</h1>
-    <p class="muted">Ultima actualizare: 26 decembrie 2026 (modul Profesor, simulările și problema zilei) · Pe scurt: nu ai cont, nu îți cerem numele sau emailul și nu păstrăm ce scrii sau fotografiezi.</p>
+    <p class="muted">Ultima actualizare: 26 decembrie 2026 (raportul săptămânal pentru părinți) · Pe scurt: nu ai cont și nu păstrăm ce scrii sau fotografiezi. Singurul e-mail pe care îl cerem e al unui părinte, doar în modul Pro.</p>
 
     <div class="card">
       <h2>Ce păstrăm (statistici)</h2>
@@ -62,6 +62,19 @@
       <p>Istoricul e legat de o <strong>cheie secretă</strong> generată de browserul tău; pe server ajunge doar o amprentă (hash) a ei, din care cheia nu poate fi aflată. Fără cheie, nimeni nu-ți poate vedea istoricul. Pe alt dispozitiv începi de la zero, dacă nu-l legi cu un cod (vezi mai jos).</p>
       <p><strong>Dispozitive legate.</strong> Ca punctele, copacul și scrisorile din inbox să fie aceleași pe telefon și pe laptop, serverul păstrează o copie a lor, legată de aceeași amprentă a cheii. Legi un dispozitiv nou cu un cod de 6 litere, valabil 10 minute și o singură dată; codul îi dă dispozitivului nou cheia ta, care trece doar prin memoria serverului, fără să fie salvată.</p>
       <p><strong>Modul Profesor (Pro).</strong> Ce îi scrii Profesorului trimitem la AI împreună cu un rezumat al punctajelor tale pe capitole (fără cod anonim, IP sau țară); conversația rămâne doar în browserul tău. Pe server păstrăm, legate de amprenta cheii: <strong>planul de învățare</strong> scris de Profesor, câte mesaje i-ai trimis azi (pentru limita zilnică) și, câteva zile, <strong>problema zilei personalizată</strong> (exercițiul făcut pentru tine, nu rezolvarea ta). Permisul Pro (după cod) stă doar în memoria serverului, cel mult 12 ore.</p>
+    </div>
+
+    <div class="card">
+      <h2>Raportul pentru părinți (doar în modul Pro)</h2>
+      <p>Modul Pro include un raport săptămânal pentru un părinte. La prima intrare în Pro îți cerem <strong>adresa de e-mail a unui părinte</strong> și, dacă vrei, un prenume cu care să-ți spunem în raport. Adresa nu se mai poate schimba sau opri din site după ce o trimiți.</p>
+      <ul>
+        <li><strong>Confirmarea:</strong> părintele primește întâi un mail și trebuie să apese „Da, vreau raportul”. Fără confirmare nu pleacă niciun raport, iar după 14 zile invitația se șterge singură.</li>
+        <li><strong>Ce primește părintele</strong>, duminică seara: zilele în care ai lucrat, minutele, câte exerciții, nota estimată, ultima simulare, capitolele planificate și cel mult două sfaturi pentru părinți (de exemplu, semne de oboseală).</li>
+        <li><strong>Ce NU primește:</strong> răspunsurile tale, greșelile una câte una și conversațiile cu Profesorul.</li>
+        <li><strong>Ce păstrăm pentru raport:</strong> la fiecare încercare, ora, cât a durat, capitolul, punctele și tipul greșelii stabilit de corector (calcul, metodă, enunț citit greșit, neterminat, gol). Nu păstrăm textul rezolvării.</li>
+        <li><strong>Oprirea:</strong> părintele oprește raportul oricând, din linkul din fiecare mail.</li>
+      </ul>
+      <p>Sfaturile vin din reguli fixe, nu dintr-un AI care te judecă. Sunt semne, nu diagnostice.</p>
     </div>
 
     <div class="card good">
@@ -89,6 +102,7 @@
       <table>
         <tr><th>Serviciu</th><th>De ce</th><th>Ce vede</th></tr>
         <tr><td>OpenRouter și modelul AI ales</td><td>răspunsuri, corectare, citirea pozei</td><td>textul sau poza trimisă, fără cod anonim, IP sau țară. Fiecare cerere îi cere lui OpenRouter doar furnizori care nu păstrează datele și nu se antrenează pe ele.</td></tr>
+        <tr><td>Resend</td><td>trimite mailurile către părinți</td><td>adresa părintelui, prenumele ales și conținutul mailului</td></tr>
         <tr><td>Contabo</td><td>serverul pe care rulează site-ul</td><td>datele de mai sus, stocate pe server</td></tr>
         <tr><td>Cloudflare</td><td>domeniul bacbuddy.app și emailul de contact</td><td>cererile DNS și emailurile trimise la contact</td></tr>
         <tr><td>jsDelivr</td><td>încarcă scripturile pentru formule (KaTeX) și tabla de formule (MathLive)</td><td>adresa IP a browserului, ca la orice site care încarcă fișiere</td></tr>
@@ -101,6 +115,7 @@
         <li>Statisticile anonime: cât timp există proiectul.</li>
         <li>Istoricul punctajelor, simulările, planul Profesorului și copia pentru dispozitivele legate: se șterg automat la <strong>12 luni de la ultima folosire</strong>.</li>
         <li>Problema zilei personalizată: câteva zile.</li>
+        <li>Încercările pentru raportul părinților: 12 luni. Adresa părintelui: până o oprește părintele sau până apeși „Șterge datele mele”; o invitație neconfirmată, 14 zile.</li>
         <li>Jurnalele serverului: 14 zile.</li>
         <li>Pozele, întrebările și rezolvările: nu se păstrează.</li>
       </ul>
@@ -108,7 +123,7 @@
 
     <div class="card">
       <h2>Drepturile tale</h2>
-      <p><strong>Ștergere:</strong> butonul de mai jos șterge definitiv, pentru browserul acesta, istoricul punctajelor și statisticile anonime de pe server, plus scorul, centura și problemele văzute din browser. Jurnalele serverului (IP și pagini) nu pot fi separate pe persoane; ele se șterg singure după 14 zile.</p>
+      <p><strong>Ștergere:</strong> butonul de mai jos șterge definitiv, pentru browserul acesta, istoricul punctajelor, încercările, adresa părintelui și statisticile anonime de pe server, plus scorul, centura și problemele văzute din browser. Jurnalele serverului (IP și pagini) nu pot fi separate pe persoane; ele se șterg singure după 14 zile. Dacă folosești apoi din nou modul Pro, ți se cere iar adresa unui părinte.</p>
       <p><button class="del" data-del>🗑️ Șterge datele mele</button></p>
       <p>Pentru o copie a datelor sau orice întrebare, scrie-ne la <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>.</p>
       <p class="muted">BacBuddy e un proiect de elev, în dezvoltare. Pagina descrie sincer cum funcționează site-ul acum; o vom actualiza când se schimbă ceva.</p>
@@ -118,7 +133,7 @@
   <!-- ===================== ENGLISH ===================== -->
   <div data-l="en">
     <h1>Privacy</h1>
-    <p class="muted">Last updated: 26 December 2026 (the Profesor mode, mock exams and the problem of the day) · In short: no account, we never ask for your name or email, and we do not keep what you write or photograph.</p>
+    <p class="muted">Last updated: 26 December 2026 (the weekly report for parents) · In short: no account, and we do not keep what you write or photograph. The only e-mail we ask for is a parent's, in the Pro mode only.</p>
 
     <div class="card">
       <h2>What we keep (statistics)</h2>
@@ -138,6 +153,19 @@
       <p>The history is tied to a <strong>secret key</strong> created by your browser; the server only receives a fingerprint (hash) of it, from which the key cannot be recovered. Without the key, nobody can see your history. On another device you start from zero, unless you link it with a code (see below).</p>
       <p><strong>Linked devices.</strong> So that your points, tree and inbox letters are the same on your phone and laptop, the server keeps a copy of them, tied to the same key fingerprint. You link a new device with a 6-letter code, valid for 10 minutes and once; the code gives the new device your key, which only passes through the server's memory and is never saved.</p>
       <p><strong>The Profesor mode (Pro).</strong> What you write to the Profesor is sent to the AI together with a summary of your scores per chapter (without the anonymous code, IP or country); the conversation stays in your browser only. On the server we keep, tied to the key fingerprint: the <strong>study plan</strong> the Profesor wrote, how many messages you sent today (for the daily limit) and, for a few days, your <strong>personal problem of the day</strong> (the exercise made for you, not your solution). The Pro pass (after the code) lives only in the server's memory, 12 hours at most.</p>
+    </div>
+
+    <div class="card">
+      <h2>The report for parents (Pro mode only)</h2>
+      <p>The Pro mode includes a weekly report for a parent. The first time you enter Pro we ask for <strong>a parent's e-mail address</strong> and, if you like, a first name to call you by in the report. Once sent, the address cannot be changed or stopped from the site.</p>
+      <ul>
+        <li><strong>Confirmation:</strong> the parent first gets a mail and must click “Yes, send me the report”. Without it no report is sent, and after 14 days the invitation deletes itself.</li>
+        <li><strong>What the parent gets</strong>, on Sunday evening: the days you studied, the minutes, how many exercises, the estimated grade, the last mock exam, the planned chapters and at most two tips for parents (for example, signs of tiredness).</li>
+        <li><strong>What they do NOT get:</strong> your answers, your mistakes one by one and your conversations with the Profesor.</li>
+        <li><strong>What we keep for the report:</strong> for each try, the time, how long it took, the chapter, the points and the kind of mistake set by the grader (calculation, method, misread task, unfinished, blank). We do not keep the text of your solution.</li>
+        <li><strong>Stopping:</strong> the parent stops the report any time, from the link in every mail.</li>
+      </ul>
+      <p>The tips come from fixed rules, not from an AI judging you. They are signs, not diagnoses.</p>
     </div>
 
     <div class="card good">
@@ -165,6 +193,7 @@
       <table>
         <tr><th>Service</th><th>Why</th><th>What it sees</th></tr>
         <tr><td>OpenRouter and the chosen AI model</td><td>answers, grading, reading photos</td><td>the text or photo you send, without the anonymous code, IP or country. Every request asks OpenRouter for providers that neither keep the data nor train on it.</td></tr>
+        <tr><td>Resend</td><td>sends the mails to parents</td><td>the parent's address, the chosen first name and the mail's content</td></tr>
         <tr><td>Contabo</td><td>the server the site runs on</td><td>the data above, stored on the server</td></tr>
         <tr><td>Cloudflare</td><td>the bacbuddy.app domain and the contact email</td><td>DNS requests and emails sent to the contact address</td></tr>
         <tr><td>jsDelivr</td><td>serves the scripts for formulas (KaTeX) and the formula board (MathLive)</td><td>your browser's IP address, as with any site that loads files</td></tr>
@@ -177,6 +206,7 @@
         <li>Anonymous statistics: as long as the project exists.</li>
         <li>Score history, mock exams, the Profesor's plan and the copy for linked devices: deleted automatically <strong>12 months after last use</strong>.</li>
         <li>The personal problem of the day: a few days.</li>
+        <li>The tries for the parents' report: 12 months. The parent's address: until the parent stops it or you press “Delete my data”; an unconfirmed invitation, 14 days.</li>
         <li>Server logs: 14 days.</li>
         <li>Photos, questions and solutions: not kept.</li>
       </ul>
@@ -184,7 +214,7 @@
 
     <div class="card">
       <h2>Your rights</h2>
-      <p><strong>Deletion:</strong> the button below permanently deletes, for this browser, the score history and the anonymous statistics on the server, plus the score, belt and seen problems in the browser. Server logs (IP and pages) cannot be separated per person; they delete themselves after 14 days.</p>
+      <p><strong>Deletion:</strong> the button below permanently deletes, for this browser, the score history, the tries, the parent's address and the anonymous statistics on the server, plus the score, belt and seen problems in the browser. Server logs (IP and pages) cannot be separated per person; they delete themselves after 14 days. If you then use the Pro mode again, you are asked for a parent's address again.</p>
       <p><button class="del" data-del>🗑️ Delete my data</button></p>
       <p>For a copy of your data or any question, write to <a href="mailto:contact@bacbuddy.app">contact@bacbuddy.app</a>.</p>
       <p class="muted">BacBuddy is a student project in development. This page honestly describes how the site works today; we will update it when anything changes.</p>

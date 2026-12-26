@@ -172,6 +172,10 @@ def delete_data(owner, client) -> dict:
             h += _conn.execute("DELETE FROM tutor_plan WHERE owner=?", (owner,)).rowcount
             h += _conn.execute("DELETE FROM state WHERE owner=?", (owner,)).rowcount
             h += _conn.execute("DELETE FROM daily WHERE owner=?", (owner,)).rowcount
+            try:                          # the tries of the parents' report (app/attempts.py)
+                h += _conn.execute("DELETE FROM attempts WHERE owner=?", (owner,)).rowcount
+            except sqlite3.OperationalError:
+                pass
         e = f = 0
         if len(client) >= 8:            # never a blank/"anon" code that many browsers share
             e = _conn.execute("DELETE FROM events WHERE client=?", (client,)).rowcount
@@ -189,6 +193,10 @@ def cleanup_history() -> int:
         _conn.execute("DELETE FROM sims WHERE ts < ? AND owner NOT IN (SELECT owner FROM history)", (cutoff,))
         _conn.execute("DELETE FROM state WHERE ts < ?", (cutoff,))
         _conn.execute("DELETE FROM tutor_plan WHERE ts < ?", (cutoff,))
+        try:                              # the tries for the parents' report: 12 months like the history
+            _conn.execute("DELETE FROM attempts WHERE ts < ?", (cutoff,))
+        except sqlite3.OperationalError:
+            pass
         # the problems of the day are needed for their day only: keep a week, then forget them
         week = time.strftime("%Y-%m-%d", time.localtime(time.time() - 7 * 24 * 3600))
         _conn.execute("DELETE FROM daily WHERE day < ?", (week,))

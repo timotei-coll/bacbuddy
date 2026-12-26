@@ -12,6 +12,21 @@ const MS = {
         notTried: "netestat", streak: (n) => n === 1 ? "🔥 1 zi" : `🔥 ${n} zile la rând`,
         daily: "Misiunea zilei", dailyLine: (d) => `~${d.minutes} min · ${d.reviews ? `${d.reviews} reluări${d.chapters.length ? " + " : ""}` : ""}${d.chapters.join(", ")}`,
         start: "Începe", dailyDone: "✅ Făcută azi", dailyAgain: "Încă o sesiune", week: "Săptămâna ta",
+        par: "Raport pentru părinți", parInvite: "📧 Trimite-le raportul", parEmail: "Adresa de e-mail a părintelui",
+        parName: "Cum să-ți spună în raport (opțional, ex. Andrei)", parSend: "Trimite invitația", cancel: "Renunț",
+        parNote: "O dată pe săptămână, duminică seara, părintele primește progresul tău (zile lucrate, nota estimată, simulări) și cel mult două sfaturi pentru părinți, bazate pe felul în care lucrezi. Nu primește răspunsurile tale și nici conversațiile cu Profesorul. Raportul pornește doar după ce părintele confirmă din mail.",
+        parPending: (e) => `⏳ Așteaptă confirmarea de la ${e}`, parActive: (e) => `✅ Merge la ${e}, duminică seara`,
+        parStoppedParent: "Părintele a oprit raportul.", parStoppedYou: "Ai oprit raportul.",
+        parStop: "Oprește raportul", parStopQ: "Sigur? Părintele va primi un mail că raportul a fost oprit.", parStopQPending: "Sigur? Invitația trimisă nu va mai fi valabilă.", yesStop: "Da, opresc",
+        parAgain: "Trimite o invitație nouă",
+        gateT: "Înainte să începi: adresa unui părinte", gateGo: "Trimite și continuă", gateOut: "Ies din Profesor",
+        gateB: "Modul Pro include un raport săptămânal pentru părinți. Scrie adresa de e-mail a unui părinte: îi trimitem un mail să confirme.",
+        gateLock: "Verifică adresa: după ce o trimiți nu o mai poți schimba. Dacă părintele nu confirmă în 14 zile, ți-o cerem din nou.",
+        parLocked: "Adresa a fost deja trimisă.", parActiveOnly: (e) => `✅ Raportul merge la ${e}, duminică seara`,
+        parExpired: "",  parSent: "Invitația a plecat. Raportul pornește când părintele confirmă.",
+        parErr: { email: "Adresa nu pare corectă.", limit: "Ai trimis deja 3 invitații azi. Încearcă mâine.",
+                  same: "Invitația a fost deja trimisă la adresa asta.", pro: "Raportul pentru părinți e doar în Pro.",
+                  locked: "Adresa a fost deja trimisă și nu se mai poate schimba." },
         wd: ["Du", "Lu", "Ma", "Mi", "Jo", "Vi", "Sâ"], redo: (n) => `🔁 ${n}`,
         again: "🔄 Explică-mi altfel",
         styles: ["Explică-mi altfel, cu un exemplu concret cu numere mici.", "Explică-mi altfel, în pași mai mici, câte unul pe rând.",
@@ -28,6 +43,21 @@ const MS = {
         notTried: "not tried", streak: (n) => n === 1 ? "🔥 1 day" : `🔥 ${n} days in a row`,
         daily: "Today's mission", dailyLine: (d) => `~${d.minutes} min · ${d.reviews ? `${d.reviews} to redo${d.chapters.length ? " + " : ""}` : ""}${d.chapters.join(", ")}`,
         start: "Start", dailyDone: "✅ Done today", dailyAgain: "One more session", week: "Your week",
+        par: "Report for parents", parInvite: "📧 Send them the report", parEmail: "Your parent's e-mail address",
+        parName: "What the report should call you (optional, e.g. Andrei)", parSend: "Send the invitation", cancel: "Cancel",
+        parNote: "Once a week, on Sunday evening, your parent gets your progress (days studied, estimated grade, mock exams) and at most two tips for parents based on how you work. They never get your answers or your chats with the tutor. The report starts only after your parent confirms by mail.",
+        parPending: (e) => `⏳ Waiting for ${e} to confirm`, parActive: (e) => `✅ Goes to ${e}, Sunday evening`,
+        parStoppedParent: "Your parent stopped the report.", parStoppedYou: "You stopped the report.",
+        parStop: "Stop the report", parStopQ: "Sure? Your parent will get a mail saying the report was stopped.", parStopQPending: "Sure? The invitation you sent will no longer work.", yesStop: "Yes, stop it",
+        parAgain: "Send a new invitation",
+        gateT: "Before you start: a parent's address", gateGo: "Send and continue", gateOut: "Leave the tutor",
+        gateB: "The Pro mode includes a weekly report for parents. Write a parent's e-mail address: we send them a mail to confirm.",
+        gateLock: "Check the address: once sent you can't change it. If your parent doesn't confirm within 14 days, we ask you again.",
+        parLocked: "The address was already sent.", parActiveOnly: (e) => `✅ The report goes to ${e}, Sunday evening`,
+        parExpired: "",  parSent: "The invitation is on its way. The report starts when your parent confirms.",
+        parErr: { email: "That address doesn't look right.", limit: "You already sent 3 invitations today. Try tomorrow.",
+                  same: "The invitation was already sent to this address.", pro: "The parents' report is Pro only.",
+                  locked: "The address was already sent and can't be changed." },
         wd: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], redo: (n) => `🔁 ${n}`,
         again: "🔄 Explain it differently",
         styles: ["Explain it differently, with a concrete example with small numbers.", "Explain it differently, in smaller steps, one at a time.",
@@ -57,11 +87,13 @@ async function misStream(path, body, onEv) {
       if (!line) continue;
       let m; try { m = JSON.parse(line); } catch (e) { continue; }
       if (m.error === "pro" && typeof proForget === "function") { proForget(true); throw new Error(pt().errAi); }
+      if (m.error === "parent") { misPar = { status: "none", required: true }; misGate(); throw new Error(ms().gateT); }
       if (m.done) done = m; else onEv(m);
     }
     if (end) {                   // a short answer without a final newline (e.g. {"error":"pro"})
       let m = null; try { m = buf.trim() ? JSON.parse(buf) : null; } catch (e) {}
       if (m && m.error === "pro") { if (typeof proForget === "function") proForget(true); throw new Error(pt().errAi); }
+      if (m && m.error === "parent") { misPar = { status: "none", required: true }; misGate(); throw new Error(ms().gateT); }
       if (m && m.error) throw new Error(pt().errAi);
       break;
     }
@@ -70,7 +102,11 @@ async function misStream(path, body, onEv) {
   if (done && done.error) throw new Error(pt().errAi);
   return done || {};
 }
-function misSetState(s) { misState = s || { goal: null, mission: null }; misPanel(); misBar(); }
+let misParAsked = false;
+function misSetState(s) {
+  misState = s || { goal: null, mission: null }; misPanel(); misBar();
+  if (!misParAsked && typeof proKey === "function" && proKey()) { misParAsked = true; misParentLoad(); }
+}
 async function misLoad() {
   try { misSetState(await post("/api/mission/state", { token })); } catch (e) {}
 }
@@ -103,11 +139,55 @@ function misPanel() {
       <span>${esc(t.step(m.pos + 1, m.total))}</span><i class="pm-bar"><i style="width:${Math.round(m.pos / Math.max(1, m.total) * 100)}%"></i></i></div>` : "";
   const log = (misLive.length ? misLive : (m && m.log) || []).slice(-7);
   const head = "";
-  box.innerHTML = goalFull + dailyHtml + today + `<div class="pm-log"><div class="pcap">${t.journal}</div>${head}
+  box.innerHTML = goalFull + dailyHtml + today + misParentHtml() + `<div class="pm-log"><div class="pcap">${t.journal}</div>${head}
     ${log.length ? log.map((s, i) => `<div class="pm-step${i === log.length - 1 ? " last" : ""}${s.wait ? " wait" : ""}"><i>${esc(s.icon || "•")}</i>
       <div><b>${esc(s.text || "")}</b>${s.detail ? `<span>${esc(s.detail)}</span>` : ""}</div></div>`).join("") : `<p class="pnone">${esc(t.empty)}</p>`}</div>`;
   const go = $("pm-daily-go"); if (go) go.onclick = () => misDaily();
+  misParentWire();
 }
+
+// ---------- the weekly report for parents (Pro): the address, the invitation, the stop ----------
+let misPar = null, misParMsg = "";
+async function misParentLoad() {
+  try { misPar = await post("/api/parents/status", { token }); } catch (e) { misPar = null; }
+  misPanel();
+  if (misPar && misPar.required && document.body.classList.contains("prof")) misGate();
+}
+function misParentHtml() {
+  const pro = typeof proKey === "function" && proKey();
+  if (!pro || !misPar || misPar.error || misPar.required) return "";
+  const t = ms(), p = misPar;
+  const line = p.status === "pending" ? t.parPending(p.email) : p.status === "active" ? t.parActiveOnly(p.email)
+    : p.stopped_by === "parent" ? t.parStoppedParent : "";
+  return line ? `<div class="pm-goal pm-parent"><div class="pcap">👪 ${t.par}</div><span>${esc(line)}</span></div>` : "";
+}
+function misParentWire() {}
+
+// the required window: every Pro student gives a parent's address once (owner's rule), before the agent works
+function misGate() {
+  if (!misPar || !misPar.required || $("pm-gate")) return;
+  const t = ms();
+  const g = document.createElement("div"); g.id = "pm-gate"; g.className = "pm-gate";
+  g.innerHTML = `<form class="pm-gatebox" id="pm-gateform"><div class="pcap">👪 ${t.par}</div><h2>${esc(t.gateT)}</h2>
+    <p>${esc(t.gateB)}</p><p class="pm-gatenote">${esc(t.parNote)}</p>
+    <input type="email" id="pm-gate-email" required maxlength="254" placeholder="${esc(t.parEmail)}" autocomplete="off">
+    <input type="text" id="pm-gate-name" maxlength="30" placeholder="${esc(t.parName)}">
+    <p class="pm-gatelock">${esc(t.gateLock)}</p><em class="pm-parmsg" id="pm-gate-msg"></em>
+    <div class="pm-dact"><button class="tp-chip pm-gatego" type="submit">${t.gateGo}</button><button class="tp-chip ghost" type="button" id="pm-gate-out">${t.gateOut}</button></div></form>`;
+  document.body.appendChild(g);
+  requestAnimationFrame(() => g.classList.add("on"));
+  setTimeout(() => $("pm-gate-email") && $("pm-gate-email").focus(), 300);
+  $("pm-gate-out").onclick = () => { misGateClose(); if (typeof closeTutor === "function") closeTutor(); };
+  $("pm-gateform").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    let r; try { r = await post("/api/parents/set", { token, email: $("pm-gate-email").value, name: $("pm-gate-name").value }); }
+    catch (er) { $("pm-gate-msg").textContent = er.message; if (btn) btn.disabled = false; return; }
+    if (r.error && r.error !== "locked") { $("pm-gate-msg").textContent = t.parErr[r.error] || T[lang].errGeneric; if (btn) btn.disabled = false; return; }
+    misPar = r; misParMsg = r.error ? "" : t.parSent; misGateClose(); misPanel();
+  };
+}
+function misGateClose() { const g = $("pm-gate"); if (g) { g.classList.remove("on"); setTimeout(() => g.remove(), 350); } }
 
 // today's mission: one click, then the agent opens everything itself
 async function misDaily() {
@@ -333,7 +413,10 @@ tutorAfterSim = async function (part) {
 const misWire = profWire;
 profWire = function () { misWire(); misPanel(); };
 const misOpenNow = openTutorNow;
-openTutorNow = function () { misOpenNow(); misLoad(); };
+openTutorNow = function () {
+  misOpenNow(); misLoad();
+  if (misPar && misPar.required) setTimeout(misGate, 900);     // after the Profesor's entrance
+};
 const misClose = closeTutor;
 closeTutor = function () { misClose(); const b = $("pmbar"); if (b) b.classList.add("off"); clearInterval(misTimer); };
 // the mode may already be open when the page loads (it was left open): fill the margins then

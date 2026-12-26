@@ -527,6 +527,7 @@ def grade_solution(quiz_id: str, solution: str) -> dict:
                 # for the server's statistics and history only (removed before it reaches the page)
                 "_log": {"score": result["score"], "max": result["max"], "ok": False,
                          "steps": [[s["awarded"], s["points"]] for s in result["steps"]]},
+                "_etype": result.get("_etype", ""),
                 "attempts_left": result["attempts_left"], "first_full": False, "good": False,
                 "hint_unlocked": True, "solution_unlocked": False, "practice": result.get("practice", False)}
     result["stage"] = "final"
@@ -595,7 +596,11 @@ EXERCISE: {problem}
 OFFICIAL ANSWER: {expected}
 STUDENT ANSWER: {student}
 
-Reply with JSON only: {{"correct": true or false, "explanation": "<one short sentence in {language}>"}}
+Reply with JSON only: {{"correct": true or false, "explanation": "<one short sentence in {language}>", \
+"error_type": "<only if not correct, else "": "calcul" = the method is right but an arithmetic, sign or \
+algebra slip spoils it (e.g. 2+2=5, a lost minus); "metoda" = a wrong or missing method; "enunt" = \
+they answered a different question or misread the data; "incomplet" = right start, missing values or \
+not finished; "gol" = blank or meaningless>"}}
 The explanation speaks to the student directly ("you" / "tu", never "the student"). It must NEVER \
 state, quote or hint at the official answer, an option letter or an option text: say only what is \
 wrong or missing in the student's answer (e.g. a value is missing, the order is wrong, the bracket \
@@ -726,7 +731,8 @@ def _check_answer(quiz: dict, student: str) -> dict:
         return {"correct": False, "pending": True, "expected": shown, "method": "pending",
                 "votes": [None if v is None else v["correct"] for v in votes], "explanation": ""}
     return {"correct": votes[0]["correct"], "expected": shown, "method": "ai",
-            "explanation": str(votes[0].get("explanation", ""))[:300]}
+            "explanation": str(votes[0].get("explanation", ""))[:300],
+            "_etype": "" if votes[0]["correct"] else str(votes[0].get("error_type") or votes[1].get("error_type") or "")}
 
 
 # ---------------------------------------------------------------- official solution

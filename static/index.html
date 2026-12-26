@@ -431,6 +431,32 @@
   .graph .gline { fill: none; stroke: #1f6b4f; stroke-width: 2.2; stroke-linejoin: round; } .graph .gt { font: 10px system-ui; fill: #7a705a; }
   .graph figcaption { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .pmb-again { align-self: flex-start; }
+  .mdtable { overflow-x: auto; margin: 8px 0; }
+  .mdtable table { border-collapse: collapse; font-size: 14px; }
+  .mdtable th, .mdtable td { border: 1px solid #e2d8bf; padding: 5px 10px; text-align: center; }
+  .mdtable th { background: #f3ecd9; font-weight: 600; }
+  .pm-parform { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .pm-parform input { background: rgba(255, 253, 246, .07); border: 1px solid rgba(236, 206, 128, .3); border-radius: 9px;
+    color: #f3ead2; padding: 7px 9px; font: inherit; font-size: 12.5px; }
+  .pm-parform input:focus { outline: none; border-color: #ecce80; }
+  .pm-parform small { color: #a9b9ad; font-size: 11px; line-height: 1.4; }
+  .pm-parmsg { display: block; font-style: normal; color: #ecce80; font-size: 12px; margin-bottom: 4px; }
+  .tp-chip.ghost { background: transparent; }
+  .pm-gate { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 18, 14, .72); backdrop-filter: blur(6px); opacity: 0; transition: opacity .35s ease; padding: 16px; }
+  .pm-gate.on { opacity: 1; }
+  .pm-gatebox { width: min(460px, 100%); background: #13241c; border: 1px solid rgba(236, 206, 128, .35); border-radius: 18px;
+    padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 9px; color: #e8e1cc;
+    transform: translateY(12px); transition: transform .35s ease; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+  .pm-gate.on .pm-gatebox { transform: none; }
+  .pm-gatebox h2 { margin: 0; font-size: 21px; color: #f3ead2; font-weight: 600; }
+  .pm-gatebox p { margin: 0; font-size: 14px; line-height: 1.5; }
+  .pm-gatebox .pm-gatenote { color: #a9b9ad; font-size: 12.5px; }
+  .pm-gatebox .pm-gatelock { color: #ecce80; font-size: 12.5px; }
+  .pm-gatebox input { background: rgba(255, 253, 246, .07); border: 1px solid rgba(236, 206, 128, .3); border-radius: 10px;
+    color: #f3ead2; padding: 10px 12px; font: inherit; font-size: 15px; }
+  .pm-gatebox input:focus { outline: none; border-color: #ecce80; }
+  .pm-gatebox .pm-gatego { background: #ecce80; color: #13241c; border-color: #ecce80; font-weight: 700; }
   .pm-bar { display: block; height: 4px; border-radius: 4px; background: rgba(236, 206, 128, .18); margin-top: 6px; overflow: hidden; }
   .pm-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8fd6a0, #ecce80); border-radius: 4px; transition: width .8s ease; }
   .pm-log { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
@@ -1132,7 +1158,7 @@
 <script src="/static/pro.js?v=2"></script>
 <script src="/static/prof.js?v=19"></script>
 <script src="/static/graph.js?v=1"></script>
-<script src="/static/mission.js?v=7"></script>
+<script src="/static/mission.js?v=9"></script>
 <script src="/static/history.js?v=2"></script>
 <script src="/static/progress.js?v=4"></script>
 <script src="/static/hero.js?v=5"></script>
@@ -1362,8 +1388,20 @@ function render(md, prefix, withCitations = true) {
         (x, n) => `<a class="cite" href="#${prefix}-${n}" data-ref="${prefix}-${n}">${n}</a>`));
     return out;
   }).join("");
-  for (const raw of lines) {
-    const line = raw.trim();
+  // a Markdown table: a "| a | b |" line, then a "|---|---|" line (a lone |x-1| is just math)
+  const isRow = (t) => /^\|.*\|$/.test(t), isSep = (t) => /^\|[\s:|-]+\|$/.test(t) && t.includes("-");
+  const cells = (t) => t.slice(1, -1).split("|").map(c => inline(c.trim()));
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (isRow(line) && i + 1 < lines.length && isSep(lines[i + 1].trim())) {
+      if (list) { html += `</${list}>`; list = null; }
+      let t = `<div class="mdtable"><table><thead><tr>${cells(line).map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+      i += 2;
+      for (; i < lines.length && isRow(lines[i].trim()); i++) t += `<tr>${cells(lines[i].trim()).map(c => `<td>${c}</td>`).join("")}</tr>`;
+      i--;
+      html += t + "</tbody></table></div>";
+      continue;
+    }
     const code = line.match(/^@@CODE(\d+)@@$/);
     if (code) {
       if (list) { html += `</${list}>`; list = null; }
