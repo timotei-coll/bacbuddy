@@ -1158,7 +1158,7 @@ const T = {
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
-    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
+    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", needSteps: "Scrie și pașii, nu doar rezultatul: se notează pe barem, pas cu pas.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
     gradeGood: "Rezolvat!", improveLabel: "Unde mai puteai lua puncte", askHint: "Cere un indiciu",
     hintCost: "scorul pe problemă va fi mai mic", noHint: "Indiciul nu e disponibil acum. Încearcă din nou.",
     baremLocked: (n) => `🔒 Baremul oficial se deschide după ce rezolvi sau după încă ${n} ${n === 1 ? "încercare greșită" : "încercări greșite"}.`,
@@ -1248,7 +1248,7 @@ const T = {
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
-    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
+    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", needSteps: "Write the steps too, not just the result: it is graded step by step against the barem.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
     gradeGood: "Solved!", improveLabel: "Where you could still gain points", askHint: "Ask for a hint",
     hintCost: "your score on this problem will be lower", noHint: "The hint is not available right now. Try again.",
     baremLocked: (n) => `🔒 The official grading opens once you solve it or after ${n} more wrong ${n === 1 ? "attempt" : "attempts"}.`,
@@ -1979,9 +1979,13 @@ async function gradeSolution() {
   btn.disabled = true; setSolutionEnabled(false); loading(box);
   try {
     const r = await post("/api/quiz/grade", { quiz_id: currentQuiz.quiz_id, solution: text, token });
+    if (r.error === "empty") {               // too short to be a solution: the try does not count
+      box.innerHTML = `<p class="muted" style="margin:0">${t.needSteps}</p>`;
+      btn.disabled = false; setSolutionEnabled(true); focusSolution(); return;
+    }
     if (r.error) throw new Error(r.error === "expired" ? t.expired : r.error === "too_many_attempts" ? t.noAttempts : t.errGeneric);
     if (r.stage === "hint") {                // not yet: only a hint, and one more try
-      sfx("no"); showHint(r.hint);
+      sfx("no"); if (r.hint) showHint(r.hint); else autoHint();   // the server sends no hint: ask for it
       box.innerHTML = `<p class="muted" style="margin:0">${t.notYet}</p>`;
       btn.disabled = false; setSolutionEnabled(true); btn.textContent = t.tryAgain;
       if (typeof tutorAfterAttempt === "function") tutorAfterAttempt(r);
