@@ -183,6 +183,8 @@ async function tutorAction(a) {
     tutorBusy = pt().making; tutorRender();
     try {
       const r = await post("/api/tutor/similar", { token, subject: a.subject, chapter: a.chapter || "" });
+      // a chapter of programs only: an official exercise of it instead
+      if (r.error === "no_base" && a.chapter) { tutorBusy = false; tutorRender(); return tutorAction({ type: "quiz", subject: a.subject, chapter: a.chapter }); }
       if (r.error) throw new Error(r.reply || pt().notVerified);
       if (r.left !== undefined) $("tp-left").textContent = pt().left(r.left);
       showTab("quiz"); $("quiz-subject").value = a.subject; newQuiz({ given: r });

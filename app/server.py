@@ -68,10 +68,15 @@ def _over_limit(key: str, limit: int, now: float) -> bool:
     return False
 
 
-def _rate_limited(request, body: dict) -> bool:
+def _rate_limited(request, body: dict, cheap: bool = False) -> bool:
+    """cheap: a database look (progress, history) with its own, larger budget, so moving around the
+    Profesor mode never eats the budget of the AI requests."""
     now = time.time()
-    client = "c:" + str(body.get("client") or "anon")[:64]
-    ip = "ip:" + _client_ip(request)
+    tag = "d" if cheap else "c"
+    client = tag + ":" + str(body.get("client") or "anon")[:64]
+    ip = "ip" + tag + ":" + _client_ip(request)
+    if cheap:
+        return _over_limit(ip, LIMIT_PER_IP * 3, now) or _over_limit(client, LIMIT_PER_CLIENT * 5, now)
     return _over_limit(ip, LIMIT_PER_IP, now) or _over_limit(client, LIMIT_PER_CLIENT, now)
 
 
@@ -247,7 +252,7 @@ def _save_history(body, quiz_id, score, max_points, steps):
 async def history(request):
     """The student's own score history (needs the secret token from their browser)."""
     body = await _json_body(request)
-    if _rate_limited(request, body):
+    if _rate_limited(request, body, cheap=True):
         return _too_many()
     return JSONResponse({"items": db.history(db.owner_of(body.get("token")))})
 
@@ -435,7 +440,7 @@ WEAK_BELOW, WEAK_MIN = 0.6, 2       # a chapter is weak under 60% of the points,
 async def progress(request):
     """The progress panel: overall summary + chapters from weakest to strongest, per subject."""
     body = await _json_body(request)
-    if _rate_limited(request, body):
+    if _rate_limited(request, body, cheap=True):
         return _too_many()
     _, _, lang, _, _ = _clean(body)
     rows = db.progress(db.owner_of(body.get("token")))

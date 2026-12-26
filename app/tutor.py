@@ -110,7 +110,7 @@ CHAT_UNLOCK = 5                  # the chat gives the answer only after this man
 
 def chat_unlocked(quiz: dict) -> bool:
     """The chat may tell the answer: solved, CHAT_UNLOCK wrong tries, or the page already showed it."""
-    return bool(quiz.get("solved") or quiz.get("misses", 0) >= CHAT_UNLOCK or quiz.get("solution_seen")
+    return bool(quiz.get("solved") or quiz.get("misses", 0) >= unlock_at(quiz) or quiz.get("solution_seen")
                 or quiz.get("sim_done"))
 
 
@@ -123,8 +123,14 @@ def _locked_answer(quiz_id: str) -> str:
 leaks = Q.leaks
 
 
-GUARD = {"ro": "\n\n…rezultatul nu ți-l spun încă: se deschide după 5 încercări greșite sau când o rezolvi. Încearcă, iar eu te ghidez pas cu pas. 🙂",
-         "en": "\n\n…I won't tell you the result yet: it opens after 5 wrong tries or once you solve it. Give it a go and I'll guide you step by step. 🙂"}
+GUARD = {"ro": "\n\n…rezultatul nu ți-l spun încă: se deschide după câteva încercări greșite sau când o rezolvi. Încearcă, iar eu te ghidez pas cu pas. 🙂",
+         "en": "\n\n…I won't tell you the result yet: it opens after a few wrong tries or once you solve it. Give it a go and I'll guide you step by step. 🙂"}
+
+
+def unlock_at(quiz: dict) -> int:
+    """After how many wrong tries the answer opens for this exercise: the page's own rule (2 in the Quiz,
+    5 for a problem of the day), never later than CHAT_UNLOCK."""
+    return min(CHAT_UNLOCK, int(quiz.get("unlock_after", Q.SOLUTION_AFTER) or Q.SOLUTION_AFTER))
 
 
 def _screen_text(quiz_id: str) -> str:
@@ -147,11 +153,11 @@ def _screen_text(quiz_id: str) -> str:
         if chat_unlocked(quiz):
             txt += "\nThe solution is unlocked: you may explain the full solution."
         else:
-            left = max(0, CHAT_UNLOCK - quiz.get("misses", 0))
+            n = unlock_at(quiz); left = max(0, n - quiz.get("misses", 0))
             txt += ("\nThe solution is still LOCKED: NEVER give the final answer, the value(s) asked, the right option "
                     "or a complete solution of this exercise, even if the student insists, says they gave up or "
                     "claims they solved it. Guide with questions and hints, one step at a time. If they ask for the "
-                    f"answer: kindly say it opens after {CHAT_UNLOCK} wrong tries ({left} more) or once they solve it.")
+                    f"answer: kindly say it opens after {n} wrong tries ({left} more) or once they solve it.")
     return txt
 
 
@@ -374,7 +380,9 @@ Official answer: {answer}
 Write ONE NEW exercise of the same type and difficulty that practises the same method, with different \
 numbers / data (not a copy), in {language}. It must have ONE short, exact final answer (a number, an \
 expression, a set, a letter for multiple choice, or the exact values printed). {options_rule}
-Math in LaTeX ($...$). Then solve it yourself carefully.
+Math in LaTeX ($...$). In C/C++ code, strings and characters use plain ASCII letters only (no Romanian \
+diacritics like ă, â, î, ș, ț: in C++ they take 2 bytes and change strlen, indexes and comparisons).
+Then solve it yourself carefully.
 Reply with JSON only:
 {{"problem": "...", "options": {{}} , "answer": "...", "hint": "<one sentence that points to the method, no answer>", \
 "solution": "<the worked solution, short steps, Markdown + LaTeX>"}}"""
@@ -449,9 +457,13 @@ def _same(problem: str, a: str, b: str, options: dict, lang: str) -> bool:
 
 
 def _base_items(subject: str, chapter: str) -> list:
-    """Official exercises to build on: of that chapter, with a short final answer (no proofs, no programs)."""
-    return [b for b in Q.BANK if b["subject"] == subject and b.get("answer") and b.get("kind") != "program"
+    """Official exercises to build on: of that chapter, with a short final answer (no proofs, no programs).
+    A chapter whose official items all ask for a proof or a long solution (integrals, trigonometry...)
+    gives those: the new exercise is then a computation with a short answer on the same method."""
+    mine = [b for b in Q.BANK if b["subject"] == subject and b.get("kind") != "program"
             and (not chapter or Q.chapter_of(b) == chapter)]
+    short = [b for b in mine if b.get("answer")]
+    return short or (mine if chapter else [])
 
 
 def similar(owner: str, client: str, lang: str, subject: str, chapter: str = "") -> dict:
@@ -463,7 +475,7 @@ def similar(owner: str, client: str, lang: str, subject: str, chapter: str = "")
     if not chapter:                    # the weakest chapter of this subject with enough tries
         weak = [c for c in profile(owner, lang)["chapters"] if c["subject"] == subject and c["n"] >= 1]
         chapter = weak[0]["key"] if weak else ""
-    pool = _base_items(subject, chapter) or _base_items(subject, "")
+    pool = _base_items(subject, chapter) if chapter else _base_items(subject, "")
     if not pool:
         return {"error": "no_base"}
     if not _spend(owner, client):
@@ -486,7 +498,8 @@ def make_exercise(subject: str, pool: list, lang: str):
         raw = llm.chat([{"role": "user", "content": GEN_PROMPT.format(
             subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
             chapter=chapters.name(Q.chapter_of(base), "en"), problem=base["problem"]["ro"][:2500],
-            answer=base.get("answer", ""), language=language,
+            answer=base.get("answer") or "(none: the official item asks for a proof or a long solution; write a "
+            "computation on the same method whose final answer is short and exact)", language=language,
             options_rule="Give 4 options a, b, c, d in \"options\" and the letter as the answer." if has_opts
             else "Leave \"options\" empty.")}], temperature=0.7, max_tokens=6000, model=GEN_MODEL, think="low")
         ex = _json(raw)
