@@ -1073,7 +1073,7 @@
 <script src="/static/pro.js?v=2"></script>
 <script src="/static/prof.js?v=19"></script>
 <script src="/static/history.js?v=2"></script>
-<script src="/static/progress.js?v=3"></script>
+<script src="/static/progress.js?v=4"></script>
 <script src="/static/hero.js?v=5"></script>
 <script src="/static/ring.js?v=5"></script>
 <script src="/static/sheet.js?v=2"></script>
@@ -1152,13 +1152,13 @@ const T = {
     myHistory: "📒 Istoricul meu", historyEmpty: "Încă nu ai rezolvat nicio problemă aici. Punctajele apar după prima corectare.",
     historyTitle: "Istoricul tău", historyNote: "Doar punctajele, în acest browser. Rezolvările și pozele nu se păstrează.",
     historySummary: (n, p) => `${n} probleme · ${p}% din punctaje`, attemptsN: (n) => n === 1 ? "1 încercare" : `${n} încercări`,
-    kindShort: { grila: "grilă", raspuns: "răspuns", redactare: "redactare", program: "program" },
+    kindShort: { grila: "grilă", raspuns: "răspuns", redactare: "redactare", program: "program", simulare: "simulare" },
     deleteData: "🗑️ Șterge datele mele",
     deleteConfirm: "Ștergi definitiv istoricul punctajelor și statisticile acestui browser? Scorul, copacul și problemele văzute se șterg și ele. Nu se poate anula.",
     deleted: "Gata, datele tale au fost șterse.",
     yourLetter: "Litera variantei corecte (a, b, c sau d)", nextLabel: "Ce ai de făcut", stepN: (n) => `Pasul ${n}`, stepHidden: "textul din barem apare la final (punctaj maxim sau după ultima încercare)",
     hintLocked: (n) => `🔒 Indiciul se deschide după ${n} încercări sub punctajul maxim.`,
-    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", needSteps: "Scrie și pașii, nu doar rezultatul: se notează pe barem, pas cu pas.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
+    hintFirst: "💡 Încearcă întâi singur. Dacă greșești, poți cere un indiciu.", notYet: "Încă nu e bine. Uite un indiciu: mai ai o încercare.", notYetHint: "Încă nu e bine. Uite un indiciu.", needSteps: "Scrie și pașii, nu doar rezultatul: se notează pe barem, pas cu pas.", hintMaking: "Îți scriu un indiciu…", compileFree: "O eroare de compilare nu îți consumă încercarea: repar-o și rulează din nou.",
     gradeGood: "Rezolvat!", improveLabel: "Unde mai puteai lua puncte", askHint: "Cere un indiciu",
     hintCost: "scorul pe problemă va fi mai mic", noHint: "Indiciul nu e disponibil acum. Încearcă din nou.",
     baremLocked: (n) => `🔒 Baremul oficial se deschide după ce rezolvi sau după încă ${n} ${n === 1 ? "încercare greșită" : "încercări greșite"}.`,
@@ -1242,13 +1242,13 @@ const T = {
     myHistory: "📒 My history", historyEmpty: "You have not solved any problem here yet. Scores appear after your first grading.",
     historyTitle: "Your history", historyNote: "Scores only, in this browser. Solutions and photos are not kept.",
     historySummary: (n, p) => `${n} problems · ${p}% of points`, attemptsN: (n) => n === 1 ? "1 attempt" : `${n} attempts`,
-    kindShort: { grila: "multiple choice", raspuns: "answer", redactare: "full solution", program: "program" },
+    kindShort: { grila: "multiple choice", raspuns: "answer", redactare: "full solution", program: "program", simulare: "mock exam" },
     deleteData: "🗑️ Delete my data",
     deleteConfirm: "Permanently delete the score history and statistics of this browser? Your score, tree and seen problems are deleted too. This cannot be undone.",
     deleted: "Done, your data has been deleted.",
     yourLetter: "Letter of the right option (a, b, c or d)", nextLabel: "What to do", stepN: (n) => `Step ${n}`, stepHidden: "the barem text is shown at the end (full marks or after the last attempt)",
     hintLocked: (n) => `🔒 The hint opens after ${n} attempts below full marks.`,
-    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", needSteps: "Write the steps too, not just the result: it is graded step by step against the barem.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
+    hintFirst: "💡 Try it on your own first. If you get it wrong, you can ask for a hint.", notYet: "Not right yet. Here's a hint: you have one more try.", notYetHint: "Not right yet. Here's a hint.", needSteps: "Write the steps too, not just the result: it is graded step by step against the barem.", hintMaking: "Writing you a hint…", compileFree: "A compile error doesn't use up your try: fix it and run again.",
     gradeGood: "Solved!", improveLabel: "Where you could still gain points", askHint: "Ask for a hint",
     hintCost: "your score on this problem will be lower", noHint: "The hint is not available right now. Try again.",
     baremLocked: (n) => `🔒 The official grading opens once you solve it or after ${n} more wrong ${n === 1 ? "attempt" : "attempts"}.`,
@@ -1866,7 +1866,7 @@ async function checkAnswer() {
     afterAttempt(r);
     if (done) btn.remove();
     if (!done) {                         // one more try: the hint, and the box opens again
-      box.innerHTML = `<p class="muted" style="margin:0">${t.notYet} · ${t.triesLeft(r.attempts_left)}</p>`; autoHint();
+      box.innerHTML = `<p class="muted" style="margin:0">${t.notYetHint} · ${t.triesLeft(r.attempts_left)}</p>`; autoHint();
       btn.disabled = false; input.disabled = false; input.select(); btn.textContent = t.tryAgain;
     } else if (!r.correct && $("barem-btn")) showSolution();
   } catch (e) { showError(box, e.message); btn.disabled = false; input.disabled = false; }

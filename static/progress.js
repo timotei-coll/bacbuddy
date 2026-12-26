@@ -6,14 +6,16 @@ const CH_MIN = 3, SUBJ_MIN = 5;
 const PG = {
   ro: { subj: { matematica: "Matematică", informatica: "Informatică" }, ex: (n) => `${n} ${n === 1 ? "exercițiu" : "exerciții"}`,
         total: "exerciții lucrate", solved: "rezolvate complet", avg: "media punctajelor",
-        few: "Încă puține date", noData: (s, n, need) => `Încă nu am destule detalii despre tine la ${s}. Am nevoie de cel puțin ${need} exerciții ca să-ți spun sincer unde stai${n ? ` (ai ${n})` : ""}.`,
+        few: "Încă puține date", noData: (s, n, need) => n >= need ? `Ai ${n} exerciții la ${s}, dar din capitole diferite. Ca să-ți spun sincer unde stai, am nevoie de cel puțin ${CH_MIN} din același capitol.`
+          : `Încă nu am destule detalii despre tine la ${s}. Am nevoie de cel puțin ${need} exerciții ca să-ți spun sincer unde stai${n ? ` (ai ${n})` : ""}.`,
         askProf: "Cere exerciții Profesorului", askMsg: (s) => `Dă-mi 3 exerciții scurte de ${s.toLowerCase()}, din capitole diferite, ca să-ți faci o idee despre nivelul meu.`,
         thin: "Prea puține date încă", thinNote: (n) => `mai ${n === 1 ? "un exercițiu" : n + " exerciții"} și apare`,
         weak: "de lucrat", ok: "aproape", strong: "stăpânit", practice: "Exersează", hints: (h) => `${h} cu indiciu`,
         weakest: "Cel mai mult contează acum", rule: `Un capitol apare după ${CH_MIN} exerciții, o materie după ${SUBJ_MIN}. Sub 60% e „de lucrat”, 60–80% „aproape”, peste 80% „stăpânit”.` },
   en: { subj: { matematica: "Mathematics", informatica: "Computer Science" }, ex: (n) => `${n} ${n === 1 ? "exercise" : "exercises"}`,
         total: "exercises done", solved: "fully solved", avg: "average score",
-        few: "Not enough data yet", noData: (s, n, need) => `I don't know enough about you in ${s} yet. I need at least ${need} exercises to tell you honestly where you stand${n ? ` (you have ${n})` : ""}.`,
+        few: "Not enough data yet", noData: (s, n, need) => n >= need ? `You have ${n} exercises in ${s}, but from different chapters. To tell you honestly where you stand, I need at least ${CH_MIN} from the same chapter.`
+          : `I don't know enough about you in ${s} yet. I need at least ${need} exercises to tell you honestly where you stand${n ? ` (you have ${n})` : ""}.`,
         askProf: "Ask the Profesor for exercises", askMsg: (s) => `Give me 3 short ${s} exercises from different chapters, so you get an idea of my level.`,
         thin: "Too little data yet", thinNote: (n) => `${n} more and it shows`,
         weak: "to work on", ok: "almost", strong: "mastered", practice: "Practise", hints: (h) => `${h} with a hint`,
