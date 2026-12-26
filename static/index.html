@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#f3ebdf">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BacBuddy · AI study assistant for Romania's Baccalaureate (Bac) with cited sources</title>
+<title>BacBuddy · AI study assistant for Romania's Baccalaureate with cited sources</title>
 <meta name="description" content="BacBuddy answers Baccalaureate questions only from official Romanian exam materials and cites the exact source.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -415,6 +415,7 @@
     display: flex; flex-direction: column; gap: 3px; box-shadow: 0 8px 22px rgba(0, 0, 0, .28); }
   .pm-goal b { font-size: 20px; color: #ecce80; letter-spacing: .02em; } .pm-goal span { font-size: 12.5px; color: #c9d6cc; }
   .pm-goal .pm-focus { color: #ecce80; } .pm-none span { line-height: 1.45; }
+  .pm-today b { font-size: 15px; line-height: 1.3; }
   .pm-bar { display: block; height: 4px; border-radius: 4px; background: rgba(236, 206, 128, .18); margin-top: 6px; overflow: hidden; }
   .pm-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8fd6a0, #ecce80); border-radius: 4px; transition: width .8s ease; }
   .pm-log { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; scrollbar-width: thin; }
@@ -1104,7 +1105,7 @@
 <script src="/static/tutor.js?v=13"></script>
 <script src="/static/pro.js?v=2"></script>
 <script src="/static/prof.js?v=19"></script>
-<script src="/static/mission.js?v=3"></script>
+<script src="/static/mission.js?v=4"></script>
 <script src="/static/history.js?v=2"></script>
 <script src="/static/progress.js?v=4"></script>
 <script src="/static/hero.js?v=5"></script>
@@ -1118,22 +1119,22 @@
 const T = {
   ro: {
     tagline: "Asistent AI pentru Bacalaureatul din România care răspunde doar din materialele oficiale",
-    b1: "🇷🇴 Bac România · Mate M_mate-info & Info C/C++ · 2024–2026", b2: "🔗 Fiecare răspuns are sursă", b3: "🚫 Nu inventează",
+    b1: "🇷🇴 Bacalaureat România · Mate M_mate-info & Info C/C++ · 2024–2026", b2: "🔗 Fiecare răspuns are sursă", b3: "🚫 Nu inventează",
     tabAsk: "💬 Întreabă", tabQuiz: "🎯 Quiz me",
-    placeholder: "Ex.: Cum se punctează studiul monotoniei unei funcții la Bac?",
+    placeholder: "Ex.: Cum se punctează studiul monotoniei unei funcții la Bacalaureat?",
     filters: "Filtre", allSubjects: "Toate materiile", math: "Mate", cs: "Info", allYears: "Toți anii",
     ask: "Întreabă", thinking: "Caut în materialele oficiale…", writing: "Scriu răspunsul…", sources: "Surse oficiale",
     docTypes: { barem: "barem", subiect: "subiect", programa: "programă" }, openPdf: "Deschide PDF-ul ↗", page: "pagina", helpful: "Ți-a fost util?", thanks: "Mulțumim! 💛",
-    quizIntro: "Primești o problemă dintr-un subiect oficial de Bac. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
+    quizIntro: "Primești o problemă dintr-un subiect oficial de Bacalaureat. Încearc-o, apoi vezi baremul oficial al aceleiași sesiuni.",
     newProblem: "Problemă nouă", hint: "Indiciu", showHint: "Arată indiciul", showBarem: "Arată baremul oficial",
     fromExam: "Din", whereFrom: "Din ce țară ești? ", privacyLink: "🔒 Confidențialitate",
     pts: "puncte", yourAnswer: "Răspunsul tău final (ex.: 3, x=2, {1,4}, b)", check: "Verifică",
     correct: "Corect!", wrong: "Nu chiar.", officialAnswer: "Răspuns din baremul oficial",
     notCheckable: "Exercițiul ăsta nu are un rezultat de verificat automat. Vezi baremul oficial.",
-    streakBonus: "bonus serie", hintUsed: "cu indiciu", season: "🌱 Punctele nu se pierd: fiecare problemă și fiecare simulare îți crește copacul până la Bac.",
+    streakBonus: "bonus serie", hintUsed: "cu indiciu", season: "🌱 Punctele nu se pierd: fiecare problemă și fiecare simulare îți crește copacul până la Bacalaureat.",
     nextBelt: (n, b) => `Încă ${n} puncte până la ${b}.`, maxBelt: "Copacul tău e de aur. Respect! 🌳", fontNow: (f) => `fontul site-ului: ${f}`,
     levelUp: "Nivel nou!", download: "Descarcă cardul", share: "Distribuie", cont: "Continuă",
-    cardLine: (p) => `${p} puncte la exerciții și simulări oficiale de Bac`, cardCta: "Încearcă și tu:",
+    cardLine: (p) => `${p} puncte la exerciții și simulări oficiale de Bacalaureat`, cardCta: "Încearcă și tu:",
     expired: "Problema a expirat. Cere una nouă.",
     errGeneric: "A apărut o eroare. Încearcă din nou.",
     solPh: "Scrie rezolvarea completă, pas cu pas, ca pe foaia de examen.\nFormulele le poți scrie simplu: x^2, sqrt(x), integrala de la 0 la 1 din f(x) dx, lim x->0 …",
@@ -1208,22 +1209,22 @@ const T = {
   },
   en: {
     tagline: "AI study assistant for Romania's Baccalaureate exam, answering only from official materials",
-    b1: "🇷🇴 Romanian Bac · Math M_mate-info & CS C/C++ · 2024–2026", b2: "🔗 Every answer is cited", b3: "🚫 Never makes things up",
+    b1: "🇷🇴 Romanian Baccalaureate · Math M_mate-info & CS C/C++ · 2024–2026", b2: "🔗 Every answer is cited", b3: "🚫 Never makes things up",
     tabAsk: "💬 Ask", tabQuiz: "🎯 Quiz me",
-    placeholder: "E.g.: What do I need to know about derivatives for the Bac?",
+    placeholder: "E.g.: What do I need to know about derivatives for the Baccalaureate?",
     filters: "Filters", allSubjects: "All subjects", math: "Math", cs: "CS", allYears: "All years",
     ask: "Ask", thinking: "Searching the official materials…", writing: "Writing the answer…", sources: "Official sources",
     docTypes: { barem: "grading scheme", subiect: "exam paper", programa: "curriculum" }, openPdf: "Open PDF ↗", page: "page", helpful: "Was this helpful?", thanks: "Thanks! 💛",
-    quizIntro: "Get a problem from a real Bac exam paper. Try it, then reveal the official grading scheme from the same session.",
+    quizIntro: "Get a problem from a real Baccalaureate exam paper. Try it, then reveal the official grading scheme from the same session.",
     newProblem: "New problem", hint: "Hint", showHint: "Show hint", showBarem: "Show official grading",
     fromExam: "From", whereFrom: "Where are you from? ", privacyLink: "🔒 Privacy",
     pts: "points", yourAnswer: "Your final answer (e.g. 3, x=2, {1,4}, b)", check: "Check",
     correct: "Correct!", wrong: "Not quite.", officialAnswer: "Answer from the official grading scheme",
     notCheckable: "This exercise has no final result to check automatically. See the official grading.",
-    streakBonus: "streak bonus", hintUsed: "with hint", season: "🌱 Your points never reset: every problem and every mock exam grows your tree until the Bac.",
+    streakBonus: "streak bonus", hintUsed: "with hint", season: "🌱 Your points never reset: every problem and every mock exam grows your tree until the Baccalaureate.",
     nextBelt: (n, b) => `${n} more points to ${b}.`, maxBelt: "Your tree is golden. Respect! 🌳", fontNow: (f) => `site font: ${f}`,
     levelUp: "Level up!", download: "Download card", share: "Share", cont: "Continue",
-    cardLine: (p) => `${p} points on official Bac problems and mock exams`, cardCta: "Try it too:",
+    cardLine: (p) => `${p} points on official Baccalaureate problems and mock exams`, cardCta: "Try it too:",
     expired: "This problem expired. Get a new one.",
     errGeneric: "Something went wrong. Please try again.",
     solPh: "Write your full solution, step by step, as on the exam sheet.\nYou can type formulas plainly: x^2, sqrt(x), integral from 0 to 1 of f(x) dx, lim x->0 …",
@@ -1488,23 +1489,23 @@ const BELTS = [
   { min: 6000, ro: "Copacul de aur",     en: "The golden tree",     font: "Playfair Display", accent: "#e7c873", ink: "#1a1400", glow: "#2a2208", bg: "#f6ecd1", lvInk: "#80600c" },
 ];
 const MOTIVATION = {
-  ro: ["Ai pus sămânța. Bacul se câștigă exercițiu cu exercițiu!",
+  ro: ["Ai pus sămânța. Bacalaureatul se câștigă exercițiu cu exercițiu!",
        "A ieșit mugurul! Fiecare problemă îl udă puțin.",
        "300 de puncte: ai un puiet adevărat. Așa arată cineva care chiar învață. 🔥",
        "Copăcelul prinde ramuri: baremul începe să fie prietenul tău.",
        "Coroana e plină: rezolvi ca la examen. Ține-o tot așa!",
        "Copacul tău a înflorit. Ești la un pas de vârf!",
-       "COPACUL DE AUR! Ești pregătit de Bac. Respect total! 🌳"],
-  en: ["You planted the seed. The Bac is won one exercise at a time!",
+       "COPACUL DE AUR! Ești pregătit de Bacalaureat. Respect total! 🌳"],
+  en: ["You planted the seed. The Baccalaureate is won one exercise at a time!",
        "The sprout is out! Every problem waters it a little.",
-       "300 points: a real sapling. That's what real Bac preparation looks like. 🔥",
+       "300 points: a real sapling. That's what real Baccalaureate preparation looks like. 🔥",
        "Your young tree is branching out: the grading scheme is becoming your friend.",
        "A full crown: you solve like it's exam day. Keep it up!",
        "Your tree is in bloom. One step from the top!",
-       "THE GOLDEN TREE! You're ready for the Bac. Total respect! 🌳"],
+       "THE GOLDEN TREE! You're ready for the Baccalaureate. Total respect! 🌳"],
 };
 
-// growth 0..1 over the whole way to the Bac: each stage is one sixth of the way
+// growth 0..1 over the whole way to the Baccalaureate: each stage is one sixth of the way
 function treeGrowth(points) {
   const i = beltIndex(points), b = BELTS[i], n = BELTS[i + 1];
   return n ? (i + (points - b.min) / (n.min - b.min)) / (BELTS.length - 1) : 1;

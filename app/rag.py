@@ -1,4 +1,4 @@
-"""Retrieval-augmented answers and quiz generation, grounded in official Bac documents."""
+"""Retrieval-augmented answers and quiz generation, grounded in official Baccalaureate documents."""
 import json
 import re
 import threading
@@ -47,7 +47,8 @@ SOLVE_BLOCKED = {
           "after the first mistake, and the official grading opens once you solve it or after 2 tries.",
 }
 
-SYSTEM_PROMPT = """You are BacBuddy, a study assistant for Romania's national Baccalaureate exam \
+SYSTEM_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You are BacBuddy, a study assistant for Romania's national Baccalaureate exam \
 (Mathematics M_mate-info and Computer Science, C/C++).
 
 STRICT RULES:
@@ -111,7 +112,7 @@ def _public_source(i: int, c: dict) -> dict:
     snippet = clean_snippet(c["text"])
     return {
         "n": i,
-        "label": c["label"],
+        "label": c["label"].replace(", Bac ", ", Bacalaureat "),   # older index labels
         "page": c["page"],
         "url": _source_url(c),
         "snippet": snippet[:280] + ("…" if len(snippet) > 280 else ""),
@@ -250,7 +251,7 @@ def ask(question: str, subject=None, year=None, lang: str = "ro") -> dict:
     return out
 
 
-CHECK_PROMPT = """A student asked a Bac study assistant this question:
+CHECK_PROMPT = """A student asked a Baccalaureate study assistant this question:
 
 {question}
 

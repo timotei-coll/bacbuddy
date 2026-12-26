@@ -17,7 +17,7 @@ const PT = {
     level: "📍 Spune-mi nivelul meu", levelMsg: "Am terminat testul scurt. Unde mă aflu acum și ce să lucrez?",
     simLock: "🔒 Ai o simulare pornită, așa că acum nu pot vorbi cu tine (ar fi copiat 😉). Vorbim imediat ce o predai. Notez tot ce lucrezi.", simPh: "🔒 Vorbim după ce predai simularea", toSim: "Mergi la simulare", reset: "Conversație nouă",
     errAi: "Profesorul nu răspunde acum. Mai încearcă puțin mai târziu.",
-    hello: "Bună! Te ajut să înveți pentru BAC: îți spun unde ești, ce să lucrezi și îți dau exerciții. Scrie-mi ce vrei.",
+    hello: "Bună! Te ajut să înveți pentru Bacalaureat: îți spun unde ești, ce să lucrezi și îți dau exerciții. Scrie-mi ce vrei.",
   },
   en: {
     btn: "🧑‍🏫 Tutor", title: "BacBuddy", close: "Close tutor mode", toSite: "⬅ Site", toChat: "🧑‍🏫 Chat",
@@ -34,7 +34,7 @@ const PT = {
     level: "📍 Tell me my level", levelMsg: "I finished the short test. Where do I stand now and what should I work on?",
     simLock: "🔒 You have a mock exam running, so I can't talk to you now (that would be cheating 😉). We talk as soon as you hand it in. I'm noting everything you do.", simPh: "🔒 We talk after you hand in the mock exam", toSim: "Go to the mock exam", reset: "New conversation",
     errAi: "The tutor isn't answering right now. Try again a bit later.",
-    hello: "Hi! I help you prepare for the Bac: I tell you where you stand, what to work on, and give you exercises. Write to me.",
+    hello: "Hi! I help you prepare for the Baccalaureate: I tell you where you stand, what to work on, and give you exercises. Write to me.",
   },
 };
 let tutorOpen = false, tutorBusy = false, tutorMsgs = [], tutorChipsFor = new Set(), tutorChips = [];

@@ -2,7 +2,7 @@
 
 Everything is checked by rules or by two AI agents first (app/tutor.py makes exercises, app/quiz.py
 grades). A case comes here only when the two agents disagree, cannot reach a result, or would need a
-method outside the Bac syllabus. It is kept (state "waiting-room", newest last) and e-mailed; the student
+method outside the Baccalaureate syllabus. It is kept (state "waiting-room", newest last) and e-mailed; the student
 is never stopped by it (the agent gives an official exercise instead, or the grading waits for a person).
 At most MAIL_PER_DAY mails a day: past that the cases are only kept, and the next mail says how many."""
 import datetime
@@ -22,7 +22,7 @@ KEY = "waiting-room"
 REASONS = {
     "disagree": "Cei doi agenți AI au ajuns la rezultate diferite.",
     "unknown": "Agenții AI nu au știut să o rezolve sau nu au ajuns la un rezultat.",
-    "off_syllabus": "Rezolvarea cere metode care nu sunt în programa de Bac.",
+    "off_syllabus": "Rezolvarea cere metode care nu sunt în programa de Bacalaureat.",
 }
 
 

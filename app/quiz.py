@@ -1,4 +1,4 @@
-"""Quiz me: practice problems from official Bac papers, answer checking against the official
+"""Quiz me: practice problems from official Baccalaureate papers, answer checking against the official
 grading scheme (barem), and the official solution.
 
 Flow:
@@ -584,7 +584,7 @@ def _plain(option: str) -> str:
     return option.replace("`", "").strip()
 
 
-CHECK_PROMPT = """Compare a student's final answer with the official answer for a Bac exercise.
+CHECK_PROMPT = """Compare a student's final answer with the official answer for a Baccalaureate exercise.
 Decide if they are mathematically/logically EQUIVALENT (e.g. 1/2 and 0.5, x=2 and 2, {{1,3}} and \
 {{3,1}}, sqrt(4) and 2). Ignore formatting. Be strict: if the official answer has several values, \
 the student must give all of them and no extra ones; intervals must have the same endpoints and the \
@@ -851,7 +851,8 @@ def _program_solution(quiz: dict, ref: dict, lang: str) -> dict:
     return {"answer": answer, "sources": [_public_source(1, page)] if page else [], "found": True}
 
 
-HINT_PROMPT = """A student is practising this item from the Romanian Baccalaureate exam and got it wrong.
+HINT_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+A student is practising this item from the Romanian Baccalaureate exam and got it wrong.
 
 ITEM ({item}):
 {problem}

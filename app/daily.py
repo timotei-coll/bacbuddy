@@ -1,13 +1,13 @@
 """The problem of the day (static/daily.js), for Math and for Computer Science.
 
-Both are written by the AI from the Bac SYLLABUS (a chapter and one of its topics, below), not
+Both are written by the AI from the Baccalaureate SYLLABUS (a chapter and one of its topics, below), not
 taken from past papers, and a second AI solves them again: a problem is given only when the two
 final answers agree.
 - For everyone: one a day per subject and language, the same for every student, with a short final
   answer. The chapter comes by rotation (the frequent ones more often), then a topic of it.
 - Personal (Profesor mode, the future Pro): one a day per student and subject, from their weakest
   chapter, solved IN FULL like at the exam, with its own barem (steps and points, also written by
-  the AI); the student's solution is graded on it step by step, as at the Bac (grader.grade_steps).
+  the AI); the student's solution is graded on it step by step, as at the Baccalaureate (grader.grade_steps).
   At most PERSONAL_BUDGET_USD a month for the whole site.
 Made at the first request of the day, in the background (the page waits); the next day's is made
 ahead after 20:00. Kept in the `daily` table for 3 days.
@@ -28,7 +28,7 @@ SUBJECTS = ("matematica", "informatica")
 TRIES = 5                          # tries on a problem of the day; the answer opens only after 5 misses
 RETRY_AFTER = 600                  # a day whose problem could not be made is tried again after 10 min
 
-# the syllabus: chapters of the Bac (M_mate-info; Informatică C/C++) and the topics in each
+# the syllabus: chapters of the Baccalaureate (M_mate-info; Informatică C/C++) and the topics in each
 TOPICS = {
     "m_numere": ["puteri și radicali", "logaritmi și proprietățile lor", "partea întreagă și partea fracționară", "modulul unui număr real", "media aritmetică și geometrică"],
     "m_complexe": ["forma algebrică, conjugatul și modulul", "ecuații în mulțimea numerelor complexe", "puteri ale lui i", "forma trigonometrică"],
@@ -55,10 +55,11 @@ TOPICS = {
     "i_eficienta": ["numărul de pași ai unui algoritm", "căutarea binară", "frecvențe de apariție ale valorilor"],
 }
 
-GEN_PROMPT = """You write ORIGINAL practice exercises for the Romanian Baccalaureate ({subject_name}), \
+GEN_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You write ORIGINAL practice exercises for the Romanian Baccalaureate ({subject_name}), \
 from the official syllabus. Do NOT copy or adapt an exercise from a past paper: invent a new one.
 Chapter: {chapter}. Topic: {topic}.
-Write ONE exercise in {language}, at the level of the Bac ({level}). {kind_rule}
+Write ONE exercise in {language}, at the level of the Baccalaureate ({level}). {kind_rule}
 Math in LaTeX ($...$); code or pseudocode in a ``` block. Then solve it yourself carefully.
 Reply with JSON only:
 {{"problem": "...", "options": {{}}, "answer": "<the short exact final answer>", \
@@ -72,7 +73,7 @@ CHOICE_RULE = ("Make it multiple choice: 4 options a, b, c, d in \"options\", ex
 FULL_RULE = ("ONE question only (no a), b), c) sub-points). "
              "It is solved IN FULL, with a written solution (like Subiectul al III-lea), and still "
              "ends with ONE short, exact final result for \"answer\". Leave \"options\" empty. Also write its "
-             "barem as at the Bac: 3 to 5 steps whose points add up to {points}, each step the milestone a "
+             "barem as at the Baccalaureate: 3 to 5 steps whose points add up to {points}, each step the milestone a "
              "student must reach (the formula or result of that step).")
 BAREM_FIELD = ', "barem": [{{"points": <whole number>, "ro": "<the step, in Romanian>", "en": "<the same step, in English>"}}]'
 
@@ -266,11 +267,11 @@ def open_quiz(subject: str, lang: str, owner: str = "", personal: bool = False) 
 
 
 def _open_full(data: dict, lang: str, label: str) -> dict:
-    """A personal problem solved in full and graded on its own barem, like at the Bac."""
-    note = ("\n\n_Problemă creată de Profesor (AI) din programa de Bac și verificată de un al doilea AI. "
-            "Baremul e scris tot de AI, după regulile de la Bac._" if lang == "ro" else
-            "\n\n_Problem made by the Tutor (AI) from the Bac syllabus and checked by a second AI. "
-            "The grading scheme is written by the AI too, following the Bac rules._")
+    """A personal problem solved in full and graded on its own barem, like at the Baccalaureate."""
+    note = ("\n\n_Problemă creată de Profesor (AI) din programa de Bacalaureat și verificată de un al doilea AI. "
+            "Baremul e scris tot de AI, după regulile de la Bacalaureat._" if lang == "ro" else
+            "\n\n_Problem made by the Tutor (AI) from the Baccalaureate syllabus and checked by a second AI. "
+            "The grading scheme is written by the AI too, following the Baccalaureate rules._")
     steps_txt = "\n".join(f"- {s[lang]} (**{s['points']}p**)" for s in data["barem"])
     sol = (f"**{'Barem' if lang == 'ro' else 'Grading scheme'} ({data['points']}p):**\n{steps_txt}\n\n"
            f"**{'Rezolvare' if lang == 'ro' else 'Solution'}:**\n{data.get('solution', '')}" + note)

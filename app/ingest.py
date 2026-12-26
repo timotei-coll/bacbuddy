@@ -1,4 +1,4 @@
-"""Reads the official Bac PDFs from data/ and builds index/chunks.json.
+"""Reads the official Baccalaureate PDFs from data/ and builds index/chunks.json.
 
 Run from the project folder:
     python -m app.ingest
@@ -68,7 +68,7 @@ def describe_file(folder: str, filename: str):
             "year": int(year),
             "session": None,
             "doc_type": "programa",
-            "label": f"Programa de examen {SUBJECTS[subject_key]}, Bac {year}",
+            "label": f"Programa de examen {SUBJECTS[subject_key]}, Bacalaureat {year}",
         }
     return None
 

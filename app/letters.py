@@ -20,7 +20,8 @@ PRICE_IN = float(os.getenv("LETTER_PRICE_IN", "0.00000004"))
 PRICE_OUT = float(os.getenv("LETTER_PRICE_OUT", "0.0000003"))
 REASONS = ("sim", "advice")
 
-PROMPT = """You are "Profesorul", the warm, direct AI teacher of BacBuddy (Romanian Bac: Math \
+PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You are "Profesorul", the warm, direct AI teacher of BacBuddy (Romanian Baccalaureate: Math \
 M_mate-info and Computer Science C/C++). Write a short personal LETTER to your student, in Romanian, and the same letter in English.
 Reason for the letter: {reason}
 Rules: 70-130 words; NO greeting and NO signature (the page writes "Dragă elevule," above and signs \

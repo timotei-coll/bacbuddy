@@ -146,7 +146,7 @@ def _screen_text(quiz_id: str) -> str:
             txt += f"\nTheir last attempt: {str(quiz['last'])[:800]}"
         if quiz.get("barem_steps"):           # a problem of the day with its own barem (app/daily.py)
             pts = " + ".join(f"{st['points']}p" for st in quiz["barem_steps"])
-            txt += (f"\nIt is graded like at the Bac on a barem of {quiz.get('max_points')} points ({pts}): explain how "
+            txt += (f"\nIt is graded like at the Baccalaureate on a barem of {quiz.get('max_points')} points ({pts}): explain how "
                     "points are given (each step earns its points; any correct method counts; no fractions).")
             if prog["solution_unlocked"]:
                 txt += "\nThe barem: " + "; ".join(f"{st['ro']} ({st['points']}p)" for st in quiz["barem_steps"])
@@ -161,7 +161,8 @@ def _screen_text(quiz_id: str) -> str:
     return txt
 
 
-SYSTEM = """You are "Profesorul", the personal AI tutor of BacBuddy, a site for Romania's \
+SYSTEM = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You are "Profesorul", the personal AI tutor of BacBuddy, a site for Romania's \
 Baccalaureate (Math M_mate-info and Computer Science C/C++). You talk like a warm, direct, \
 encouraging teacher, in {language}, short (usually under 120 words), with formulas in LaTeX ($...$).
 
@@ -193,7 +194,7 @@ they have not practised yet): {all_keys}
 RULES:
 - Base what you say about their level ONLY on the data above; say when there is too little data.
 - Recommend concretely: which chapter, which action, why. Prefer their weak chapters.
-- Explanations of BAC rules or grading come from the OFFICIAL SOURCES above when given; do not \
+- Explanations of Baccalaureate rules or grading come from the OFFICIAL SOURCES above when given; do not \
 invent barem rules. You may explain math / programming methods in general.
 - Never write out the full solution of an exercise whose solution is locked (see above).
 - Name chapters by their names; the [key ...] codes go ONLY inside action tags.
@@ -360,7 +361,8 @@ def _public(p: dict) -> dict:
 
 # ---------------------------------------------------------------- the study plan
 
-PLAN_PROMPT = """Write a study plan ("plan de bătaie") for this Romanian Baccalaureate student, in {language}.
+PLAN_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+Write a study plan ("plan de bătaie") for this Romanian Baccalaureate student, in {language}.
 Today is {today}. The exam: the June–July session (written exams usually in late June).
 
 STUDENT DATA:
@@ -403,25 +405,26 @@ numbers / data (not a copy), in {language}. It must have ONE short, exact final 
 expression, a set, a letter for multiple choice, or the exact values printed). {options_rule}
 Math in LaTeX ($...$). In C/C++ code, strings and characters use plain ASCII letters only (no Romanian \
 diacritics like ă, â, î, ș, ț: in C++ they take 2 bytes and change strlen, indexes and comparisons).
-It must be solvable with the methods of the Romanian Bac syllabus only (programa de Bacalaureat).
+It must be solvable with the methods of the Romanian Baccalaureate syllabus only (programa de Bacalaureat).
 Then solve it yourself carefully, the way the official barem solves and scores it (the same steps).
 Reply with JSON only:
 {{"problem": "...", "options": {{}} , "answer": "...", "hint": "<one sentence that points to the method, no answer>", \
 "solution": "<the worked solution in the barem's style: short steps, Markdown + LaTeX>"}}"""
 
 SOLVE_PROMPT = """You solve an exercise for the Romanian Baccalaureate ({subject_name}). Solve it carefully, \
-step by step in your head, the way the official barem (grading scheme) does, using ONLY methods of the Bac \
+step by step in your head, the way the official barem (grading scheme) does, using ONLY methods of the Baccalaureate \
 syllabus (programa de Bacalaureat). Give ONLY the final answer.
 {problem}
 {options}
 Reply with JSON only: {{"answer": "<the final answer only{letter}>", "status": "ok" | "unknown" | "off_syllabus"}}
 status: "unknown" if you cannot solve it or are not sure of the result (then answer ""); "off_syllabus" \
-if it can only be solved with methods outside the Bac syllabus."""
+if it can only be solved with methods outside the Baccalaureate syllabus."""
 
 
-TIPS_PROMPT = """You are the Profesor of BacBuddy, a warm Bac tutor (Romania, {subject}).
+TIPS_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You are the Profesor of BacBuddy, a warm Baccalaureate tutor (Romania, {subject}).
 A student just finished this exercise. Give 2 or 3 SHORT tips (max 18 words each) for next time:
-what they did well or what to fix, a Bac grading habit (what earns points, what loses them), a trap to watch.
+what they did well or what to fix, a Baccalaureate grading habit (what earns points, what loses them), a trap to watch.
 Base them on THEIR work. No greeting, no full solution. Write in {language}. Reply with JSON only: {{"tips": ["...", "..."]}}
 
 Exercise: {problem}

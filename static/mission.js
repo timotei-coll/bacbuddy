@@ -6,14 +6,14 @@
 // currentQuiz, toast), tutor.js (tutorSend, tutorRender, tutorMsgs, tutorBusy, tutorStore, tutorMsgHtml,
 // tutorAction, tutorAfterAttempt, pt) and prof.js (profOn, profMini, profWire, profRing).
 const MS = {
-  ro: { goal: "Scopul tău", noGoal: "Încă n-ai un scop. Scrie-mi, de exemplu: „vreau 9 la mate pe 22 iunie”.",
+  ro: { goal: "Scopul tău", today: "Azi", setGoal: "Spune-mi și scopul (nota și data) și îl țin aici.", noGoal: "Încă n-ai un scop. Scrie-mi, de exemplu: „vreau 9 la mate pe 22 iunie”.",
         days: (n) => n === 0 ? "examenul e azi" : n === 1 ? "mai e o zi" : `mai sunt ${n} zile`, now: (g) => `acum ~${g}`,
         focus: "azi", journal: "Ce face agentul", empty: "Spune-mi ce vrei să lucrezi: îți pregătesc eu sesiunea.",
         working: "Agentul lucrează", step: (p, n) => `exercițiul ${p} din ${n}`, yes: "Da", no: "Nu acum",
         goalSaved: "✅ Am salvat scopul. De acum îți aleg exercițiile după el.", noChange: "Bine, nu schimb nimic.",
         goalCard: (g) => `**${g.subject === "matematica" ? "Mate" : "Info"} · nota ${g.target} · ${g.exam_date}**${g.focus_name ? `\nÎncep cu: ${g.focus_name}` : ""}`,
         nextIn: (s) => `se deschide în ${s} s`, openNow: "Deschide acum", stay: "Mai stau aici", back: "Înapoi la Profesor", sessionDone: "Sesiune terminată" },
-  en: { goal: "Your goal", noGoal: "No goal yet. Tell me, for example: \"I want a 9 in math on 22 June\".",
+  en: { goal: "Your goal", today: "Today", setGoal: "Tell me your goal too (grade and date) and I'll keep it here.", noGoal: "No goal yet. Tell me, for example: \"I want a 9 in math on 22 June\".",
         days: (n) => n === 0 ? "the exam is today" : n === 1 ? "one day left" : `${n} days left`, now: (g) => `now ~${g}`,
         focus: "today", journal: "What the agent does", empty: "Tell me what you want to work on: I'll prepare the session.",
         working: "The agent is working", step: (p, n) => `exercise ${p} of ${n}`, yes: "Yes", no: "Not now",
@@ -63,10 +63,13 @@ function misPanel() {
       <span>${g.days !== null && g.days !== undefined ? esc(t.days(g.days)) : esc(g.exam_date)}${g.now ? " · " + esc(t.now(g.now)) : ""}</span>
       ${g.focus_name ? `<span class="pm-focus">${t.focus}: ${esc(g.focus_name)}</span>` : ""}
       ${g.now ? `<i class="pm-bar"><i style="width:${Math.max(4, Math.min(100, g.now / g.target * 100))}%"></i></i>` : ""}</div>`
+    : m && !m.done ? `<div class="pm-goal pm-none"><div class="pcap">🎯 ${t.goal}</div><span>${esc(t.setGoal)}</span></div>`
     : `<div class="pm-goal pm-none"><div class="pcap">🎯 ${t.goal}</div><span>${esc(t.noGoal)}</span></div>`;
+  const today = m && !m.done ? `<div class="pm-goal pm-today"><div class="pcap">📍 ${t.today}</div><b>${esc(m.title)}</b>
+      <span>${esc(t.step(m.pos + 1, m.total))}</span><i class="pm-bar"><i style="width:${Math.round(m.pos / Math.max(1, m.total) * 100)}%"></i></i></div>` : "";
   const log = (misLive.length ? misLive : (m && m.log) || []).slice(-7);
-  const head = m && !m.done ? `<span class="pm-pos">${esc(m.title)} · ${esc(t.step(m.pos + 1, m.total))}</span>` : "";
-  box.innerHTML = goal + `<div class="pm-log"><div class="pcap">${t.journal}</div>${head}
+  const head = "";
+  box.innerHTML = goal + today + `<div class="pm-log"><div class="pcap">${t.journal}</div>${head}
     ${log.length ? log.map((s, i) => `<div class="pm-step${i === log.length - 1 ? " last" : ""}${s.wait ? " wait" : ""}"><i>${esc(s.icon || "•")}</i>
       <div><b>${esc(s.text || "")}</b>${s.detail ? `<span>${esc(s.detail)}</span>` : ""}</div></div>`).join("") : `<p class="pnone">${esc(t.empty)}</p>`}</div>`;
 }

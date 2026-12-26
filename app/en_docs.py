@@ -1,4 +1,4 @@
-"""English versions of the official Bac PDFs (subject + barem), laid out like the originals.
+"""English versions of the official Baccalaureate PDFs (subject + barem), laid out like the originals.
 
 Each document is described in data/en/<subject>/<name>.json (translated by hand, checked against
 the PDF) and rendered to data/en/<subject>/<name>.pdf with the same structure: ministry header,

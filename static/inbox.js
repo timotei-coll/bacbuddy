@@ -1,7 +1,7 @@
 // The inbox in the bottom-left corner: letters in sealed envelopes. A letter opens (the flap
 // lifts, the paper unfolds) and is signed by hand in front of you. Who writes:
 //   BacBuddy  - a new level (with the shareable card), records, the week's summary, new exam
-//               papers, the countdown to the Bac (each student sets their own exam date);
+//               papers, the countdown to the Baccalaureate (each student sets their own exam date);
 //   Profesorul - written by the AI from the student's history (after a mock exam, or advice every
 //               few days; 1 a day and 5 $ a month in all, see app/letters.py), else from templates.
 // Everything stays in this browser (localStorage), like the points.
@@ -15,9 +15,9 @@ const IB = {
     levelT: (n) => `Felicitări: ${n}!`,
     levelB: (n, f, m, pts) => `Ai ajuns la nivelul **${n}**, cu ${pts} de puncte strânse până acum.\n\n${m}\n\nDe azi, tot site-ul îți vorbește cu un font nou, ${f}, iar pagina a luat culoarea copacului tău. Mai jos e cardul tău, dacă vrei să te lauzi puțin.`,
     share: "Distribuie", download: "Descarcă",
-    bacAskT: "Când dai Bacul?", bacAskB: "Ca să știu cât timp mai avem, spune-mi data primei tale probe scrise. Îți scriu din când în când câte zile au rămas, ca să le folosim bine.",
-    bacSave: "Salvează data", bacSaved: (d) => `Am notat: ${d}. Ne vedem acolo! 🎓`, bacChange: "Schimbă data Bacului",
-    bacT: (d) => d === 1 ? "Mâine e Bacul!" : `Mai sunt ${d} zile până la Bac`,
+    bacAskT: "Când dai Bacalaureatul?", bacAskB: "Ca să știu cât timp mai avem, spune-mi data primei tale probe scrise. Îți scriu din când în când câte zile au rămas, ca să le folosim bine.",
+    bacSave: "Salvează data", bacSaved: (d) => `Am notat: ${d}. Ne vedem acolo! 🎓`, bacChange: "Schimbă data Bacalaureatului",
+    bacT: (d) => d === 1 ? "Mâine e Bacalaureatul!" : `Mai sunt ${d} zile până la Bacalaureat`,
     bacB: (d) => d === 1 ? "Mâine e ziua. Ai muncit pentru asta. Dormi bine, mănâncă ceva bun și intră liniștit: știi mai mult decât crezi. Baftă! 🍀"
       : d <= 7 ? `Încă ${d} zile. Acum nu mai învățăm lucruri noi: repetăm ce știm, facem câte o simulare și ne odihnim.`
       : d <= 30 ? `Încă ${d} zile. E momentul simulărilor complete: câte una pe săptămână, cu ceasul pornit, ca la examen.`
@@ -28,14 +28,14 @@ const IB = {
       `\n\nPunctele rămân ale tale, deci fiecare săptămână îl duce mai aproape de copacul de aur. Hai mai departe!`,
     recT: { full: "Primul tău 10/10!", prog: "Primul program perfect!", streak: (n) => `${n} răspunsuri corecte la rând!`, days: (n) => `${n} zile la rând pe BacBuddy` },
     recB: { full: "Ai luat toate punctele pe o rezolvare completă, ca la examen. Exact așa arată o lucrare de 10. Ține minte cum ai gândit-o!",
-            prog: "Programul tău a trecut toate testele din prima. Corectorul de la Bac ar fi mulțumit. 👏",
+            prog: "Programul tău a trecut toate testele din prima. Corectorul de la Bacalaureat ar fi mulțumit. 👏",
             streak: (n) => `${n} la rând, fără greșeală. Asta e concentrare adevărată!`,
             days: (n) => `Ai intrat ${n} zile la rând. Puțin în fiecare zi bate mult o dată pe lună.` },
     newT: "Au apărut subiecte noi!", newB: (l) => `Am adăugat pe site:\n\n${l.map(x => "- " + x).join("\n")}\n\nLe găsești în Quiz și în simulări.`,
     tryNew: "Încearcă o problemă", toProf: "Vorbește cu Profesorul",
     profT: "Un gând de la Profesor", simT: "Despre simularea ta",
     revT: "Azi reluăm câteva probleme", redo: "↻ Reia",
-    revB: (n, again) => again ? `Le-ai greșit acum mai bine de o săptămână. Acum e momentul ideal să le reiei: dacă îți ies, rămân ale tale pentru Bac.`
+    revB: (n, again) => again ? `Le-ai greșit acum mai bine de o săptămână. Acum e momentul ideal să le reiei: dacă îți ies, rămân ale tale pentru Bacalaureat.`
       : `Acum câteva zile ${n === 1 ? "o problemă nu ți-a ieșit" : "câteva probleme nu ți-au ieșit"}. Creierul ține minte cel mai bine când revii după câteva zile, nu imediat. Reia-le acum, fără grabă:`,
     profB: (c) => c ? `M-am uitat peste ce ai lucrat. La **${c}** încă pierzi puncte, așa că săptămâna asta hai să facem acolo câteva probleme în fiecare zi. Ia-le pe rând și citește baremul după fiecare: acolo se văd punctele pe care le lași pe masă.`
       : "Mă bucur că lucrezi. Ca să-ți pot da sfaturi pe măsură, mai fă câteva probleme din capitole diferite, apoi îți scriu exact unde merită să insistăm.",
@@ -48,9 +48,9 @@ const IB = {
     levelT: (n) => `Congratulations: ${n}!`,
     levelB: (n, f, m, pts) => `You reached **${n}**, with ${pts} points so far.\n\n${m}\n\nFrom today the whole site speaks to you in a new font, ${f}, and the page took the colour of your tree. Your card is below, if you want to show off a little.`,
     share: "Share", download: "Download",
-    bacAskT: "When is your Bac?", bacAskB: "So I know how much time we have, tell me the date of your first written exam. Now and then I'll write how many days are left, so we use them well.",
-    bacSave: "Save the date", bacSaved: (d) => `Noted: ${d}. See you there! 🎓`, bacChange: "Change the Bac date",
-    bacT: (d) => d === 1 ? "The Bac is tomorrow!" : `${d} days to the Bac`,
+    bacAskT: "When is your Baccalaureate?", bacAskB: "So I know how much time we have, tell me the date of your first written exam. Now and then I'll write how many days are left, so we use them well.",
+    bacSave: "Save the date", bacSaved: (d) => `Noted: ${d}. See you there! 🎓`, bacChange: "Change the Baccalaureate date",
+    bacT: (d) => d === 1 ? "The Baccalaureate is tomorrow!" : `${d} days to the Baccalaureate`,
     bacB: (d) => d === 1 ? "Tomorrow is the day. You worked for it. Sleep well, eat something good and walk in calm: you know more than you think. Good luck! 🍀"
       : d <= 7 ? `${d} more days. No new topics now: we revise what we know, do one mock exam and rest.`
       : d <= 30 ? `${d} more days. Time for full mock exams: one a week, with the clock running, like the real thing.`
@@ -61,14 +61,14 @@ const IB = {
       `\n\nThe points stay yours, so every week brings it closer to the golden tree. Keep going!`,
     recT: { full: "Your first 10/10!", prog: "Your first perfect program!", streak: (n) => `${n} correct answers in a row!`, days: (n) => `${n} days in a row on BacBuddy` },
     recB: { full: "Full marks on a complete written solution, exam style. That is what a 10 looks like. Remember how you thought it through!",
-            prog: "Your program passed every test at the first run. The Bac examiner would be pleased. 👏",
+            prog: "Your program passed every test at the first run. The Baccalaureate examiner would be pleased. 👏",
             streak: (n) => `${n} in a row, no mistakes. That's real focus!`,
             days: (n) => `You came ${n} days in a row. A little every day beats a lot once a month.` },
     newT: "New exam papers are in!", newB: (l) => `New on the site:\n\n${l.map(x => "- " + x).join("\n")}\n\nYou'll find them in Quiz and in the mock exams.`,
     tryNew: "Try a problem", toProf: "Talk to the Profesor",
     profT: "A thought from the Profesor", simT: "About your mock exam",
     revT: "Today we revisit a few problems", redo: "↻ Redo",
-    revB: (n, again) => again ? `You got these wrong more than a week ago. Now is the ideal moment to redo them: once they work, they stay yours for the Bac.`
+    revB: (n, again) => again ? `You got these wrong more than a week ago. Now is the ideal moment to redo them: once they work, they stay yours for the Baccalaureate.`
       : `A few days ago ${n === 1 ? "one problem didn't work out" : "a few problems didn't work out"}. Memory holds best when you come back after a few days, not right away. Redo them now, calmly:`,
     profB: (c) => c ? `I looked at what you've done. You still lose points on **${c}**, so this week let's do a few problems there every day. One at a time, and read the barem after each: that's where the points you leave on the table show.`
       : "I'm glad you're practising. To give you advice that fits, do a few more problems from different chapters, then I'll write exactly where it's worth insisting.",

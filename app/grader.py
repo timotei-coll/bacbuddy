@@ -41,7 +41,8 @@ def has_steps(problem_id: str) -> bool:
     return problem_id in PROBLEMS
 
 
-GRADE_PROMPT = """You are an examiner for the Romanian Baccalaureate ({subject_name}). \
+GRADE_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You are an examiner for the Romanian Baccalaureate ({subject_name}). \
 Grade the STUDENT SOLUTION of one exercise against the OFFICIAL GRADING SCHEME (barem).
 
 Official rules of this barem:

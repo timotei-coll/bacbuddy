@@ -1,4 +1,4 @@
-"""BM25 keyword search over the indexed Bac documents (no external services)."""
+"""BM25 keyword search over the indexed Baccalaureate documents (no external services)."""
 import json
 import math
 from collections import Counter

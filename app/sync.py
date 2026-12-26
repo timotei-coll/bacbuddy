@@ -7,7 +7,7 @@ exams, plan). The key only passes through memory here, never the database.
 The points and the letters live in the browser, so the server also keeps a copy per owner that
 every device merges into: points are ADDED (each device sends what it earned since it last synced,
 so nothing is lost when both are used), the letters are joined by id (read on one = read on all),
-the small records are joined, and the Bac date follows the latest change.
+the small records are joined, and the Baccalaureate date follows the latest change.
 """
 import secrets
 import threading
