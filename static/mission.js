@@ -6,14 +6,32 @@
 // currentQuiz, toast), tutor.js (tutorSend, tutorRender, tutorMsgs, tutorBusy, tutorStore, tutorMsgHtml,
 // tutorAction, tutorAfterAttempt, pt) and prof.js (profOn, profMini, profWire, profRing).
 const MS = {
-  ro: { goal: "Scopul tău", today: "Azi", ask: "Întreabă-l pe Profesor", askPh: "Ce nu înțelegi?", setGoal: "Spune-mi și scopul (nota și data) și îl țin aici.", noGoal: "Încă n-ai un scop. Scrie-mi, de exemplu: „vreau 9 la mate pe 22 iunie”.",
+  ro: { goal: "Scopul tău", today: "Azi",
+        road: (n, g) => n > 0 ? `Pentru ${g} îți lipsesc ~${n} puncte` : `Ești pe drumul spre ${g}: ține-o tot așa!`,
+        roadNow: (p, g) => `acum ~${p}/90 puncte · nota ~${g}`, rough: (n) => `estimare aproximativă: doar ${n} ${n === 1 ? "exercițiu lucrat" : "exerciții lucrate"}`,
+        notTried: "netestat", streak: (n) => n === 1 ? "🔥 1 zi" : `🔥 ${n} zile la rând`,
+        daily: "Misiunea zilei", dailyLine: (d) => `~${d.minutes} min · ${d.reviews ? `${d.reviews} reluări${d.chapters.length ? " + " : ""}` : ""}${d.chapters.join(", ")}`,
+        start: "Începe", dailyDone: "✅ Făcută azi", dailyAgain: "Încă o sesiune", week: "Săptămâna ta",
+        wd: ["Du", "Lu", "Ma", "Mi", "Jo", "Vi", "Sâ"], redo: (n) => `🔁 ${n}`,
+        again: "🔄 Explică-mi altfel",
+        styles: ["Explică-mi altfel, cu un exemplu concret cu numere mici.", "Explică-mi altfel, în pași mai mici, câte unul pe rând.",
+                 "Explică-mi altfel, cu un desen (un grafic sau un tabel)."], ask: "Întreabă-l pe Profesor", askPh: "Ce nu înțelegi?", setGoal: "Spune-mi și scopul (nota și data) și îl țin aici.", noGoal: "Încă n-ai un scop. Scrie-mi, de exemplu: „vreau 9 la mate pe 22 iunie”.",
         days: (n) => n === 0 ? "examenul e azi" : n === 1 ? "mai e o zi" : `mai sunt ${n} zile`, now: (g) => `acum ~${g}`,
         focus: "azi", journal: "Ce face agentul", empty: "Spune-mi ce vrei să lucrezi: îți pregătesc eu sesiunea.",
         working: "Agentul lucrează", step: (p, n) => `exercițiul ${p} din ${n}`, yes: "Da", no: "Nu acum",
         goalSaved: "✅ Am salvat scopul. De acum îți aleg exercițiile după el.", noChange: "Bine, nu schimb nimic.",
         goalCard: (g) => `**${g.subject === "matematica" ? "Mate" : "Info"} · nota ${g.target} · ${g.exam_date}**${g.focus_name ? `\nÎncep cu: ${g.focus_name}` : ""}`,
         nextIn: (s) => `se deschide în ${s} s`, openNow: "Deschide acum", stay: "Mai stau aici", back: "Înapoi la Profesor", sessionDone: "Sesiune terminată" },
-  en: { goal: "Your goal", today: "Today", ask: "Ask the Profesor", askPh: "What don't you get?", setGoal: "Tell me your goal too (grade and date) and I'll keep it here.", noGoal: "No goal yet. Tell me, for example: \"I want a 9 in math on 22 June\".",
+  en: { goal: "Your goal", today: "Today",
+        road: (n, g) => n > 0 ? `For a ${g} you're missing ~${n} points` : `You're on track for ${g}: keep it up!`,
+        roadNow: (p, g) => `now ~${p}/90 points · grade ~${g}`, rough: (n) => `a rough estimate: only ${n} ${n === 1 ? "exercise" : "exercises"} done`,
+        notTried: "not tried", streak: (n) => n === 1 ? "🔥 1 day" : `🔥 ${n} days in a row`,
+        daily: "Today's mission", dailyLine: (d) => `~${d.minutes} min · ${d.reviews ? `${d.reviews} to redo${d.chapters.length ? " + " : ""}` : ""}${d.chapters.join(", ")}`,
+        start: "Start", dailyDone: "✅ Done today", dailyAgain: "One more session", week: "Your week",
+        wd: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], redo: (n) => `🔁 ${n}`,
+        again: "🔄 Explain it differently",
+        styles: ["Explain it differently, with a concrete example with small numbers.", "Explain it differently, in smaller steps, one at a time.",
+                 "Explain it differently, with a drawing (a graph or a table)."], ask: "Ask the Profesor", askPh: "What don't you get?", setGoal: "Tell me your goal too (grade and date) and I'll keep it here.", noGoal: "No goal yet. Tell me, for example: \"I want a 9 in math on 22 June\".",
         days: (n) => n === 0 ? "the exam is today" : n === 1 ? "one day left" : `${n} days left`, now: (g) => `now ~${g}`,
         focus: "today", journal: "What the agent does", empty: "Tell me what you want to work on: I'll prepare the session.",
         working: "The agent is working", step: (p, n) => `exercise ${p} of ${n}`, yes: "Yes", no: "Not now",
@@ -41,7 +59,12 @@ async function misStream(path, body, onEv) {
       if (m.error === "pro" && typeof proForget === "function") { proForget(true); throw new Error(pt().errAi); }
       if (m.done) done = m; else onEv(m);
     }
-    if (end) break;
+    if (end) {                   // a short answer without a final newline (e.g. {"error":"pro"})
+      let m = null; try { m = buf.trim() ? JSON.parse(buf) : null; } catch (e) {}
+      if (m && m.error === "pro") { if (typeof proForget === "function") proForget(true); throw new Error(pt().errAi); }
+      if (m && m.error) throw new Error(pt().errAi);
+      break;
+    }
   }
   if (done && done.state) misSetState(done.state);
   if (done && done.error) throw new Error(pt().errAi);
@@ -65,14 +88,43 @@ function misPanel() {
       ${g.now ? `<i class="pm-bar"><i style="width:${Math.max(4, Math.min(100, g.now / g.target * 100))}%"></i></i>` : ""}</div>`
     : m && !m.done ? `<div class="pm-goal pm-none"><div class="pcap">🎯 ${t.goal}</div><span>${esc(t.setGoal)}</span></div>`
     : `<div class="pm-goal pm-none"><div class="pcap">🎯 ${t.goal}</div><span>${esc(t.noGoal)}</span></div>`;
+  const r = misState.road, st = misState.streak, d = misState.daily;
+  const roadHtml = r && g ? `<div class="pm-road"><b>${esc(t.road(r.missing, r.target))}</b>
+      <span>${esc(t.roadNow(r.expected, r.grade))}</span>
+      ${r.steps.slice(0, 3).map(x => `<div class="pm-rs"><span>${esc(x.name)}</span><i>${x.share === null ? t.notTried : x.share + "%"}</i><em>+${x.gain}p</em></div>`).join("")}
+      ${r.rough ? `<small>${esc(t.rough(r.tried))}</small>` : ""}</div>` : "";
+  const goalFull = goal.replace(/<\/div>$/, (st && st.n ? `<span class="pm-streak">${esc(t.streak(st.n))}</span>` : "") + roadHtml + "</div>");
+  const dailyHtml = d && d.total ? `<div class="pm-goal pm-daily"><div class="pcap">📅 ${t.daily}</div>
+      <span>${esc(t.dailyLine(d))}</span>
+      <div class="pm-dact">${d.done ? `<em>${t.dailyDone}</em>` : ""}${!(m && !m.done) ? `<button class="tp-chip" id="pm-daily-go" type="button">▶️ ${d.done ? t.dailyAgain : t.start}</button>` : ""}</div>
+      ${misState.week ? `<details class="pm-week"><summary>${t.week}</summary>${misState.week.map(w => {
+        const day = new Date(w.day + "T12:00:00"); return `<div><b>${t.wd[day.getDay()]}</b><span>${esc(w.chapters.join(" · ") || "—")}</span>${w.reviews ? `<i>${t.redo(w.reviews)}</i>` : ""}</div>`; }).join("")}</details>` : ""}</div>` : "";
   const today = m && !m.done ? `<div class="pm-goal pm-today"><div class="pcap">📍 ${t.today}</div><b>${esc(m.title)}</b>
       <span>${esc(t.step(m.pos + 1, m.total))}</span><i class="pm-bar"><i style="width:${Math.round(m.pos / Math.max(1, m.total) * 100)}%"></i></i></div>` : "";
   const log = (misLive.length ? misLive : (m && m.log) || []).slice(-7);
   const head = "";
-  box.innerHTML = goal + today + `<div class="pm-log"><div class="pcap">${t.journal}</div>${head}
+  box.innerHTML = goalFull + dailyHtml + today + `<div class="pm-log"><div class="pcap">${t.journal}</div>${head}
     ${log.length ? log.map((s, i) => `<div class="pm-step${i === log.length - 1 ? " last" : ""}${s.wait ? " wait" : ""}"><i>${esc(s.icon || "•")}</i>
       <div><b>${esc(s.text || "")}</b>${s.detail ? `<span>${esc(s.detail)}</span>` : ""}</div></div>`).join("") : `<p class="pnone">${esc(t.empty)}</p>`}</div>`;
+  const go = $("pm-daily-go"); if (go) go.onclick = () => misDaily();
 }
+
+// today's mission: one click, then the agent opens everything itself
+async function misDaily() {
+  if (tutorBusy || misBusy) return;
+  misLive = []; misBusy = true; misPanel();
+  try {
+    await misStream("daily", {}, misEvent);
+  } catch (e) { toast(e.message); }
+  misBusy = false; tutorStore(); tutorRender(); misPanel(); misBar();
+}
+// the events of a stream that opens a session (run, daily, sim)
+function misEvent(ev) {
+  if (ev.step) { misLive = misLive.filter(x => !(x.wait && x.text === ev.step.text)); misLive.push(ev.step); misPanel(); misBar(); }
+  if (ev.say) { misSay = ev.say; tutorMsgs.push({ role: "assistant", content: ev.say, ts: Date.now(), agent: true }); tutorRender(); misBar(); }
+  if (ev.open) { if (ev.later) { misPending = ev.open; } else setTimeout(() => misOpen(ev.open), 700); }
+}
+let misPending = null;
 
 // ---------- the bar in the corner while an exercise is open ----------
 function misBar() {
@@ -92,7 +144,7 @@ function misBar() {
   $("pmb-head").innerHTML = `${g ? `<div class="pmb-goal">🎯 ${g.subject === "matematica" ? (lang === "ro" ? "Mate" : "Math") : (lang === "ro" ? "Info" : "CS")} ${esc(String(g.target))}${g.days != null ? " · " + esc(t.days(g.days)) : ""}</div>` : ""}
     ${m && !m.done ? `<div class="pmb-pos">${esc(m.title) + " · " + esc(t.step(m.pos + 1, m.total))}</div>` : ""}
     ${last && !(m && m.done && misSay) ? `<div class="pmb-step">${esc(last.icon || "")} ${esc(last.text || "")}${misBusy ? ' <span class="spinner"></span>' : ""}</div>` : ""}
-    ${misSay ? `<div class="pmb-say">${render(misSay, "pmb", false)}</div>` : ""}`;
+    ${misSay ? `<div class="pmb-say">${misGraphs(misSay, (c) => render(c, "pmb", false))}</div>` : ""}`;
   renderMath($("pmb-head"));
   const ask = $("pmb-ask-btn");                 // talk to the Profesor about this exercise, right here
   ask.innerHTML = misOwns() && !misAskOpen ? `<button class="tp-chip" id="pmb-ask" type="button">💬 ${t.ask}</button>` : "";
@@ -110,11 +162,14 @@ function misChatDraw() {
   if (misQAFor !== misBound) { misQA = []; misQAFor = misBound; misAskOpen = misAskOpen && false; }
   if (!misAskOpen) { box.innerHTML = ""; return; }
   const t = ms();
+  const lastDone = misQA.length && misQA[misQA.length - 1].a !== null;
   box.innerHTML = misQA.map(x => `<div class="q">${esc(x.q)}</div>${x.a === null ? '<div class="a"><span class="spinner"></span></div>'
-    : `<div class="a">${render(x.a, "pmq", false)}</div>`}`).join("") +
+    : `<div class="a">${misGraphs(x.a, (c) => render(c, "pmq", false))}</div>`}`).join("") +
+    (lastDone ? `<button class="tp-chip pmb-again" id="pmb-again" type="button">${t.again}</button>` : "") +
     `<form class="pmb-ask" id="pmb-form"><input id="pmb-in" maxlength="500" placeholder="${esc(t.askPh)}"><button type="submit">➤</button></form>`;
   renderMath(box);
   $("pmb-form").onsubmit = (e) => { e.preventDefault(); misAsk($("pmb-in").value); };
+  if ($("pmb-again")) $("pmb-again").onclick = () => misAsk(t.styles[misStyle++ % 3]);
 }
 async function misAsk(text) {
   text = String(text || "").trim();
@@ -163,7 +218,7 @@ function misCountdown(o, good) {       // the next exercise opens by itself; the
 // ---------- every message in the Profesor mode goes to the agent ----------
 const misChat = tutorSend;                       // the plain chat, for questions and explanations
 function misIsChip(text) {
-  const t = pt(); return [t.explainMissMsg, t.analyzeSimMsg, t.levelMsg].includes(text);
+  const t = pt(); return [t.explainMissMsg, t.analyzeSimMsg, t.levelMsg, ...ms().styles].includes(text);
 }
 tutorSend = async function (text) {
   text = String(text || $("tp-text").value || "").trim();
@@ -198,8 +253,19 @@ tutorSend = async function (text) {
 
 // the confirmation cards (goal, mock exam): the human approval points
 const misMsgHtml = tutorMsgHtml;
+// [[graph:...]] tags are taken out before the Markdown (a "*" in a formula would turn into italics) and drawn after
+function misGraphs(text, draw) {
+  const found = [];
+  const clean = String(text || "").replace(/\[\[graph:[^\]]{1,160}\]\]/g, (m) => { found.push(m); return `GRAPHSLOT${found.length - 1}X`; });
+  let h = draw(clean);
+  found.forEach((g, k) => { h = h.replace(`GRAPHSLOT${k}X`, typeof graphFill === "function" ? graphFill(g) : ""); });
+  return h;
+}
+let misStyle = 0;
 tutorMsgHtml = function (m, i) {
-  let h = misMsgHtml(m, i);
+  let h = misGraphs(m.content, (c) => misMsgHtml({ ...m, content: c }, i));
+  const lastBot = i === tutorMsgs.length - 1 && m.role === "assistant" && !m.err && !m.ask && !m.agent && !tutorBusy;
+  if (lastBot && i > 0) h = h.replace(/<\/div>$/, `<div class="tp-acts"><button class="tp-act pm-again" type="button">${ms().again}</button></div></div>`);
   if (m.steps && m.steps.length) h = h.replace('<div class="body">', `<div class="pm-trace">${m.steps.map(s => `<div class="pm-live">${esc(s.icon)} ${esc(s.text)}${s.detail ? ` <span>${esc(s.detail)}</span>` : ""}</div>`).join("")}</div><div class="body">`);
   if (m.ask && !m.answered) h = h.replace(/<\/div>$/, `<div class="tp-acts"><button class="tp-act pm-yes" data-m="${i}">${ms().yes}</button><button class="tp-act pm-no" data-m="${i}">${ms().no}</button></div></div>`);
   return h;
@@ -207,6 +273,7 @@ tutorMsgHtml = function (m, i) {
 const misRender = tutorRender;
 tutorRender = function () {
   misRender();
+  document.querySelectorAll(".pm-again").forEach(b => b.onclick = () => misChat(ms().styles[misStyle++ % 3]));
   document.querySelectorAll(".pm-yes").forEach(b => b.onclick = () => misAnswer(+b.dataset.m, true));
   document.querySelectorAll(".pm-no").forEach(b => b.onclick = () => misAnswer(+b.dataset.m, false));
 };
@@ -248,6 +315,18 @@ tutorAfterAttempt = async function (r) {
   }
   misBusy = false; misLive = []; tutorStore(); misBar(); misPanel();
   if (open) misCountdown(open, !!(r && (r.good || r.correct || r.solved || r.full || r.pending)));
+};
+
+// ---------- after a mock exam: where the points went, then a repair session ----------
+const misAfterSimOrig = typeof tutorAfterSim === "function" ? tutorAfterSim : null;
+tutorAfterSim = async function (part) {
+  const id = typeof sim !== "undefined" && sim && sim.id;
+  const pro = typeof proKey === "function" && proKey();
+  if (!profOn() || !pro || !id) { if (misAfterSimOrig) misAfterSimOrig(part); return; }
+  misLive = []; misBusy = true; misPending = null; misPanel(); misBar();
+  try { await misStream("sim", { sim_id: id }, misEvent); } catch (e) { if (misAfterSimOrig) misAfterSimOrig(part); }
+  misBusy = false; tutorStore(); tutorRender(); misPanel(); misBar();
+  if (misPending) { const o = misPending; misPending = null; misCountdown(o, false); }   // time to read the result first
 };
 
 // ---------- wiring into the Profesor mode ----------

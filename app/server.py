@@ -464,6 +464,13 @@ async def mission_api(request):
         db.log_event("mission_next", client, country, lang, "", True)
         return StreamingResponse(_threaded(mission.next_step, owner, client, lang, quiz_id, str(body.get("method", ""))[:20]),
                                  media_type="text/event-stream", headers=headers)
+    if action == "sim":
+        return StreamingResponse(_threaded(mission.sim_repair, owner, client, lang, str(body.get("sim_id", ""))[:64]),
+                                 media_type="text/event-stream", headers=headers)
+    if action == "daily":
+        db.log_event("mission_daily", client, country, lang, "", True)
+        return StreamingResponse(_threaded(mission.start_daily, owner, client, lang),
+                                 media_type="text/event-stream", headers=headers)
     if action == "bind":
         return JSONResponse(mission.bind(owner, client, quiz_id))
     if action == "confirm":

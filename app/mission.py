@@ -27,7 +27,7 @@ import re
 import threading
 import time
 
-from app import chapters, db, llm, mailer, rag, simulare, tutor
+from app import chapters, db, llm, mailer, rag, road, simulare, tutor
 from app import quiz as Q
 
 MAX_STEPS = 7
@@ -47,6 +47,10 @@ pick {"subject": s, "chapter": k, "count": 1-3, "level": "easy"|"medium"|"hard"|
                                              graded step by step; if the student asked for a type, use it)
 make {"subject": s, "chapter": k}            ONE new exercise like the official ones (written by AI, checked
                                              by a second AI; slow, at most once)
+reviews {}                                   the student's past mistakes due to be redone today (spaced: 1, 3, 7 days)
+review {"count": 1-3}                        puts the due mistakes in the session (each comes back as a new variant)
+road {"subject": s}                          the road to the goal grade: points missing and the chapters that lose most
+daily {}                                     FINAL: today's mission (due mistakes + the chapter of the road), opened at once
 start {"title": "<6 words>"}                 FINAL: opens the session you prepared (needs pick or make first)
 propose_goal {"subject": s, "target": 5-10, "exam_date": "YYYY-MM-DD", "focus": "<chapter key or empty>"}
                                              FINAL: a new/changed goal; the student confirms it
@@ -72,6 +76,8 @@ then pick (and maybe make) 1-{smax} exercises on the most useful chapter, then s
 that are frequent at the exam; with little history, start with frequent chapters at medium level. \
 If the student already named the subject, the chapter or the kind of exercise, pick at once (at most 2 \
 looks before pick): a short session must open fast. Easy = level easy. Math has no multiple choice.
+- "What do I do today" / "misiunea zilei" / a request with no subject or chapter -> daily. Before \
+another session, if reviews says mistakes are due, put them in first (review), they are worth most.
 - A goal is set or changed ONLY with propose_goal (the student confirms). If they state a target grade or \
 an exam date, propose_goal. If they have no goal yet and ask for a plan, propose a goal first.
 - A full mock exam ONLY with propose_sim.
@@ -103,6 +109,7 @@ TXT = {
            "blocked": tutor.BLOCKED["ro"], "noplan": "N-am reușit să pregătesc sesiunea de data asta. Încearcă din nou.",
            "goal_ask": "Îți propun scopul ăsta. Îl salvez?", "sim_ask": "Pornesc o simulare? Durează și nu poți folosi ajutoare.",
            "pending": "Doi corectori AI n-au fost de acord: am trimis cazul la un profesor și mergem mai departe.",
+           "daily_title": "Misiunea zilei", "review_making": "Îți pregătesc o variantă nouă a greșelii, verificată de doi agenți",
            "done": "Sesiune terminată",
            "refuse": "Asta nu ține de Bacalaureat, așa că nu te pot ajuta aici. Hai înapoi la mate sau info!",
            "made": "exercițiu creat de AI după stilul baremului și rezolvat separat de doi agenți", "none": "n-am găsit exerciții potrivite"},
@@ -110,12 +117,13 @@ TXT = {
            "blocked": tutor.BLOCKED["en"], "noplan": "I couldn't prepare the session this time. Try again.",
            "goal_ask": "I suggest this goal. Shall I save it?", "sim_ask": "Shall I start a mock exam? It takes a while and no help is allowed.",
            "pending": "Two AI graders disagreed: I sent the case to a teacher and we go on.",
+           "daily_title": "Today's mission", "review_making": "Making a new variant of your mistake, checked by two agents",
            "done": "Session finished",
            "refuse": "That's not about the Baccalaureate, so I can't help here. Back to math or CS!",
            "made": "exercise made by AI in the barem's style and solved separately by two agents", "none": "no matching exercises found"},
 }
 
-FINAL = {"start", "propose_goal", "propose_sim", "talk", "refuse"}
+FINAL = {"start", "propose_goal", "propose_sim", "talk", "refuse", "daily"}
 ROMAN = {"I": 1, "II": 2, "III": 3}
 LEVEL = {"easy": 1, "medium": 2, "hard": 3}
 
@@ -161,11 +169,28 @@ def public_state(owner: str, client: str, lang: str) -> dict:
         subj = tutor.profile(owner, lang)["subjects"].get(g["subject"], {}) if owner else {}
         # a guess from a handful of exercises would only discourage: shown once there is enough data
         grade = subj.get("grade_guess") if subj.get("n", 0) >= tutor.MIN_DATA else None
-        out["goal"] = {**g, "days": days, "now": grade, "focus_name": chapters.name(g["focus"], lang) if g.get("focus") else ""}
+        same = g.get("focus", "")[:2] == ("m_" if g.get("subject") == "matematica" else "i_")
+        out["goal"] = {**g, "days": days, "now": grade, "focus_name": chapters.name(g["focus"], lang) if g.get("focus") and same else ""}
     m = s.get("mission")
     if m:
         out["mission"] = {"title": m["title"], "pos": m["pos"], "total": len(m["queue"]), "done": m.get("finished", False),
                           "results": m.get("results", []), "log": m.get("log", [])[-14:]}
+    if owner or client:
+        before = json.dumps({k: s.get(k) for k in ("reviews", "learnt", "daily")}, sort_keys=True, default=str)
+        _sync_reviews(owner, s)
+        subject = (g or {}).get("subject") or "matematica"
+        target = (g or {}).get("target", 8)
+        r = road.road(owner, subject, target, lang)
+        out["road"] = {**r, "subject": subject}
+        d = daily_plan(owner, client, lang, s)
+        out["daily"] = {k: d[k] for k in ("day", "minutes", "reviews", "chapters", "started", "done")} | {"total": len(d["entries"])}
+        st = s.get("streak") or {}
+        alive = st.get("last") in (_today(), (datetime.date.today() - datetime.timedelta(days=1)).isoformat())
+        out["streak"] = {"n": st.get("n", 0) if alive else 0, "best": st.get("best", 0), "today": st.get("last") == _today()}
+        out["reviews_due"] = len(_due(s))
+        out["week"] = road.week(owner, subject, target, list(s.get("reviews", {}).values()), lang)
+        if json.dumps({k: s.get(k) for k in ("reviews", "learnt", "daily")}, sort_keys=True, default=str) != before:
+            _save(owner, client, s)
     return out
 
 
@@ -319,9 +344,153 @@ def _t_make(ctx, args):
     return "Made and checked one new exercise.", TXT[ctx["lang"]]["made"]
 
 
+# ---------------------------------------------------------------- mistakes that come back (1, 3, 7 days)
+
+REVIEW_DAYS = [1, 3, 7]
+DAY = 86400
+
+
+def _sync_reviews(owner: str, s: dict):
+    """Every official exercise missed in the last 45 days (in the Quiz, a session or a mock exam) comes
+    back: due one day later; solved again then, 3 days later; then 7; then it is learnt. Solving the
+    same item again elsewhere also counts."""
+    rv = s.setdefault("reviews", {})
+    learnt = set(s.setdefault("learnt", []))
+    if not owner:
+        return rv
+    now = time.time()
+    for h in sorted(db.history(owner), key=lambda h: h["ts"]):
+        item = h.get("item")
+        if not item or not h.get("max") or now - h["ts"] > 45 * DAY:
+            continue
+        b = Q.BY_ID.get(item) if hasattr(Q, "BY_ID") else next((x for x in Q.BANK if x["id"] == item), None)
+        if not b:
+            continue
+        r = rv.get(item)
+        if h["score"] < h["max"]:
+            if item in learnt or (r and h["ts"] <= r.get("ts", 0)):
+                continue
+            rv[item] = {"subject": b["subject"], "chapter": Q.chapter_of(b), "step": 0, "ts": h["ts"],
+                        "due": h["ts"] + REVIEW_DAYS[0] * DAY,
+                        "label": f"{b['ref'].split('/')[1].split('_', 1)[1].replace('_', ' ')} · {b.get('item', '')}"}
+        elif r and h["ts"] > r.get("ts", 0) and h["ts"] > r.get("ts", 0) + 600:
+            r["ts"] = h["ts"]          # solved again later (outside the reviews): the next step
+            _advance(s, item, True)
+    return rv
+
+
+def _advance(s: dict, item: str, solved: bool):
+    rv = s.setdefault("reviews", {})
+    r = rv.get(item)
+    if not r:
+        return
+    if not solved:
+        r.update(step=0, due=time.time() + REVIEW_DAYS[0] * DAY)
+        return
+    r["step"] += 1
+    if r["step"] >= len(REVIEW_DAYS):
+        rv.pop(item, None)
+        s.setdefault("learnt", []).append(item)
+        s["learnt"] = s["learnt"][-500:]
+    else:
+        r["due"] = time.time() + REVIEW_DAYS[r["step"]] * DAY
+
+
+def _due(s: dict) -> list:
+    now = time.time()
+    return sorted(((k, v) for k, v in s.get("reviews", {}).items() if v["due"] <= now), key=lambda kv: kv[1]["due"])
+
+
+def _t_reviews(ctx, args):
+    due = _due(ctx["state"])
+    ro = ctx["lang"] == "ro"
+    if not due:
+        return "No mistakes are due today.", ("nicio greșeală de reluat azi" if ro else "no mistakes to redo today")
+    names = ", ".join(f"{v['label']} ({chapters.name(v['chapter'], 'en')})" for _, v in due[:5])
+    return f"{len(due)} mistakes due: {names}", (f"{len(due)} greșeli de reluat azi" if ro else f"{len(due)} mistakes to redo today")
+
+
+def _t_review(ctx, args):
+    due = [kv for kv in _due(ctx["state"]) if kv[0] not in {q.get("item") for q in ctx["queue"]}]
+    try:
+        count = max(1, min(3, int(args.get("count") or 2)))
+    except (TypeError, ValueError):
+        count = 2
+    room = SESSION_MAX - len(ctx["queue"])
+    chosen = due[:min(count, room)]
+    if not chosen:
+        return "No mistakes due.", ""
+    for k, v in chosen:
+        ctx["queue"].append({"type": "review", "item": k, "subject": v["subject"], "chapter": v["chapter"],
+                             "label": "🔁 " + v["label"]})
+    labels = [v["label"] for _, v in chosen]
+    return f"Added {len(chosen)} mistakes to redo: " + ", ".join(labels), "🔁 " + ", ".join(labels)
+
+
+def _t_road(ctx, args):
+    g = ctx["state"].get("goal") or {}
+    subject = args.get("subject") if args.get("subject") in ("matematica", "informatica") else g.get("subject", "matematica")
+    r = road.road(ctx.get("owner", ""), subject, g.get("target", 8), ctx["lang"])
+    ro = ctx["lang"] == "ro"
+    steps = "; ".join(f"{x['name']} [key {x['chapter']}] +{x['gain']}p" for x in r["steps"])
+    return (f"{subject}: estimated {r['expected']}/90 points (grade ~{r['grade']}{', rough: few exercises' if r['rough'] else ''}), "
+            f"missing {r['missing']} for {r.get('target')}. Chapters that lose most: {steps}"), (
+        (f"îți lipsesc ~{r['missing']} puncte; cele mai multe se pierd la {r['steps'][0]['name']}" if ro else
+         f"~{r['missing']} points missing; most are lost on {r['steps'][0]['name']}") if r["steps"] else "")
+
+
+# ---------------------------------------------------------------- today's mission and the streak
+
+def _today() -> str:
+    return datetime.date.today().isoformat()
+
+
+def daily_plan(owner: str, client: str, lang: str, s: dict) -> dict:
+    """Today's mission, the same all day: the mistakes due (at most 2) and the chapter of the road that
+    loses most points (2 official exercises, at the student's level). No AI."""
+    d = s.get("daily")
+    if d and d.get("day") == _today() and d.get("lang") == lang:
+        return d
+    g = s.get("goal") or {}
+    subject = g.get("subject") or "matematica"
+    _sync_reviews(owner, s)
+    entries = [{"type": "review", "item": k, "subject": v["subject"], "chapter": v["chapter"], "label": "🔁 " + v["label"]}
+               for k, v in _due(s)[:2]]
+    r = road.road(owner, subject, g.get("target", 8), lang)
+    chs = [x for x in r["steps"]] or [{"chapter": c, "name": chapters.name(c, lang), "share": None} for c, _ in _frequent(subject)[:1]]
+    ctx = {"lang": lang, "queue": [], "seen": set(s.get("learnt", [])), "state": s}
+    want = 4 - len(entries)
+    for x in chs[:2]:
+        if len(ctx["queue"]) >= want:
+            break
+        share = x.get("share")
+        level = "easy" if share is None or share < 40 else "medium" if share < 75 else "hard"
+        _t_pick(ctx, {"subject": subject, "chapter": x["chapter"], "count": min(2, want - len(ctx["queue"])),
+                      "level": level, "_fallback": True})
+    entries += ctx["queue"]
+    names = list(dict.fromkeys(chapters.name(e["chapter"], lang) for e in entries if e["type"] != "review"))
+    d = {"day": _today(), "lang": lang, "subject": subject, "entries": entries, "minutes": 5 * len(entries),
+         "reviews": sum(1 for e in entries if e["type"] == "review"), "chapters": names, "started": False, "done": False}
+    s["daily"] = d
+    return d
+
+
+def _streak_done(s: dict):
+    """A finished session counts for today's streak (once a day)."""
+    st = s.setdefault("streak", {"n": 0, "best": 0, "last": ""})
+    today = datetime.date.today()
+    if st["last"] == today.isoformat():
+        return
+    yesterday = (today - datetime.timedelta(days=1)).isoformat()
+    st["n"] = st["n"] + 1 if st["last"] == yesterday else 1
+    st["best"] = max(st.get("best", 0), st["n"])
+    st["last"] = today.isoformat()
+
+
 TOOLFN = {"history": _t_history, "goal": _t_goal, "frequency": _t_frequency, "search": _t_search,
-          "pick": _t_pick, "make": _t_make}
+          "pick": _t_pick, "make": _t_make, "reviews": _t_reviews, "review": _t_review, "road": _t_road}
 ICON = {"history": "📂", "goal": "🎯", "frequency": "📊", "search": "📚", "pick": "📝", "make": "✍️",
+        "reviews": "🔁", "review": "🔁", "road": "🛣️", "daily": "📅",
         "start": "▶️", "propose_goal": "🎯", "propose_sim": "⏱️", "talk": "💬", "refuse": "🚫", "guide": "🧭",
         "similar": "✍️", "easier": "📝", "harder": "⬆️", "next": "➡️", "finish": "🏁", "unsure": "⏳"}
 
@@ -333,6 +502,15 @@ def _open(entry: dict, lang: str) -> dict:
     if entry["type"] == "made":
         r = tutor.open_exercise(entry["ex"], lang, tries=0)
         return {"given": r, "subject": entry["subject"]}
+    if entry["type"] == "review":            # the same method with new data: two agents check it
+        base = next((x for x in Q.BANK if x["id"] == entry["item"]), None)
+        # a short final answer: a new variant (2 tries, no waiting room: the official item is the safe
+        # fallback); a proof or a long solution: the official item again
+        ex = tutor.make_exercise(entry["subject"], [base], lang, tries=2, escalate=False) \
+            if base and base.get("answer") else None
+        if ex:
+            r = tutor.open_exercise(ex, lang, label=entry["label"], tries=0)
+            return {"given": r, "subject": entry["subject"]}
     return {"item": entry["item"], "subject": entry["subject"]}
 
 
@@ -372,8 +550,9 @@ def run(owner: str, client: str, lang: str, text: str, seen=None, minutes: int =
     if not _use(owner, client, "mission", DAILY_MISSIONS):
         yield _ev(say=t["limit"]); yield _ev(done=True, limit=True); return
     s = state(owner, client)
+    _sync_reviews(owner, s)
     ctx = {"lang": lang, "profile": tutor.profile(owner, lang), "state": s, "queue": [], "made": False,
-           "seen": set(str(x)[:16] for x in (seen or [])[:300]), "hits": []}
+           "seen": set(str(x)[:16] for x in (seen or [])[:300]), "hits": [], "owner": owner}
     language = "English" if lang == "en" else "Romanian"
     system = PLANNER.format(tools=TOOLS.replace("{keys}", tutor.ALL_KEYS), goal=_goal_text(s.get("goal")),
                             today=time.strftime("%Y-%m-%d"), smax=SESSION_MAX, maxs=MAX_STEPS, language=language)
@@ -427,6 +606,8 @@ def run(owner: str, client: str, lang: str, text: str, seen=None, minutes: int =
 
     if tool == "talk":
         yield _ev(talk=True); yield _ev(done=True); return
+    if tool == "daily":
+        yield from start_daily(owner, client, lang, s=s, why=why, log=log); return
     if tool == "refuse":
         yield _ev(step={"icon": ICON["refuse"], "text": why or t["refuse"], "detail": ""})
         yield _ev(say=t["refuse"]); yield _ev(done=True); return
@@ -457,6 +638,144 @@ def run(owner: str, client: str, lang: str, text: str, seen=None, minutes: int =
     _save(owner, client, s)
     yield _ev(step={"icon": ICON["start"], "text": why or title, "detail": f"1/{len(m['queue'])} · {m['queue'][0]['label']}"})
     yield _ev(open=first, pos=1, total=len(m["queue"]))
+    yield _ev(done=True, state=public_state(owner, client, lang))
+
+
+def start_daily(owner: str, client: str, lang: str, s=None, why: str = "", log=None):
+    """Today's mission as a session, its first exercise opened at once."""
+    lang = "en" if lang == "en" else "ro"
+    _LANG.v = lang
+    t = TXT[lang]
+    s = s or state(owner, client)
+    d = daily_plan(owner, client, lang, s)
+    if not d["entries"]:
+        yield _ev(say=t["noplan"]); yield _ev(done=True); return
+    detail = (f"{d['reviews']} {'reluări' if lang == 'ro' else 'to redo'} + " if d["reviews"] else "") + ", ".join(d["chapters"])
+    p = tutor.profile(owner, lang)
+    m = {"title": t["daily_title"], "queue": d["entries"], "pos": 0, "results": [], "log": list(log or []),
+         "before": {c["key"]: round(c["avg"] * 100) for c in p["chapters"]}, "started": time.time(),
+         "finished": False, "daily": True}
+    _log(m, ICON["daily"], why or t["daily_title"], detail)
+    d["started"] = True
+    s["mission"] = m
+    yield _ev(step={"icon": ICON["daily"], "text": why or t["daily_title"], "detail": detail})
+    if d["entries"][0]["type"] == "review":
+        yield _ev(step={"icon": ICON["review"], "text": t["review_making"], "detail": "…", "wait": True})
+    first = _open(m["queue"][0], lang)
+    _save(owner, client, s)
+    yield _ev(open=first, pos=1, total=len(m["queue"]))
+    yield _ev(done=True, state=public_state(owner, client, lang))
+
+
+SIM_PROMPT = """Never shorten the exam's name to "Bac" (nor "BAC", "Bacul"): write "Bacalaureat" in Romanian, "Baccalaureate" in English.
+You are "Profesorul", the BacBuddy AI tutor. A student just finished a mock Baccalaureate exam ({subject}). \
+Below are the items where they lost points: the statement, their answer and the points. For each item say \
+in ONE short sentence (max 16 words, {language}, to the student as tu/you) which method or idea was \
+missing (e.g. "Ți-a lipsit regula lui l'Hospital pentru limita 0/0."). Take the method ONLY from the \
+OFFICIAL answer / barem given with the item; name the method, do NOT write numbers or results of the \
+solution, never guess, never end with a question mark. Then a 2-sentence summary: where they lose most \
+and what to fix first.
+{items}
+Reply with JSON only: {{"items": [{{"slot": "I.3", "method": "..."}}], "summary": "..."}}"""
+
+
+def _official_barem(item: str) -> str:
+    b = next((q for q in Q.BANK if q["id"] == item), None)
+    return tutor._barem_of(b) if b else ""
+
+
+def sim_repair(owner: str, client: str, lang: str, sim_id: str):
+    """After a mock exam: where the points were lost (per Subiect and chapter, exact), the missing method
+    of each lost item (one AI call), the lost items into the reviews, and a repair session opened."""
+    lang = "en" if lang == "en" else "ro"
+    _LANG.v = lang
+    ro = lang == "ro"
+    with simulare._lock:
+        sim = simulare._sims.get(str(sim_id))
+        sim = dict(sim) if sim else None
+    if not sim or sim.get("status") != "done" or not (sim.get("client") == client or (owner and sim.get("owner") == owner)):
+        yield _ev(done=True, error="sim"); return
+    subject, res = sim["subject"], sim["result"]["items"]
+    lost = []
+    for e, r in zip(sim["items"], res):
+        if r.get("detail") == "expired" or r["points"] >= r["max"]:
+            continue
+        with Q._store_lock:
+            q = dict(Q._store.get(e["quiz_id"]) or {})
+        ch = q.get("chapter") or chapters.of(subject, e["slot"], e["problem"])
+        lost.append({"slot": e["slot"], "lost": r["max"] - r["points"], "max": r["max"], "chapter": ch,
+                     "item": e.get("exercise_key", ""), "problem": str(e["problem"])[:600],
+                     "answer": str(r.get("answer") or "")[:400], "blank": r.get("detail") == "empty",
+                     "official": str(q.get("expected") or "")[:200]})
+    if not lost:
+        yield _ev(step={"icon": "🏆", "text": "Ai luat toate punctele: nimic de reparat!" if ro else "Full marks: nothing to repair!", "detail": ""})
+        yield _ev(done=True); return
+    # 1) exact: per Subiect and per chapter
+    parts = {}
+    for x in lost:
+        k = x["slot"].split(".")[0]
+        parts[k] = parts.get(k, 0) + x["lost"]
+    per_ch = {}
+    for x in lost:
+        per_ch[x["chapter"]] = per_ch.get(x["chapter"], 0) + x["lost"]
+    top = sorted(per_ch.items(), key=lambda kv: -kv[1])
+    sub = "Subiectul" if ro else "Part"
+    yield _ev(step={"icon": "📊", "text": ("Unde ai pierdut puncte: " if ro else "Where you lost points: ") +
+                    " · ".join(f"{sub} {k}: −{v}p" for k, v in sorted(parts.items(), key=lambda kv: ROMAN.get(kv[0], 9))),
+                    "detail": ", ".join(f"{chapters.name(c, lang)} −{v}p" for c, v in top[:3])})
+    # 2) the missing method of each lost item (one call, the 6 that cost most)
+    worst = sorted(lost, key=lambda x: -x["lost"])[:6]
+    methods, summary = {}, ""
+    try:
+        items = "\n\n".join(f"[{x['slot']}] ({chapters.name(x['chapter'], 'en')}, {x['max'] - x['lost']}/{x['max']}p)\n"
+                             f"STATEMENT: {x['problem']}\nOFFICIAL ANSWER: {x['official'] or '-'}\n"
+                             f"{_official_barem(x['item'])}STUDENT: {x['answer'] or '(left blank)'}" for x in worst)
+        d = _json(llm.chat([{"role": "user", "content": SIM_PROMPT.format(
+            subject=subject, language="English" if lang == "en" else "Romanian", items=items)}],
+            temperature=0.2, max_tokens=900))
+        methods = {str(i.get("slot")): str(i.get("method", ""))[:200] for i in (d.get("items") or []) if isinstance(i, dict)}
+        summary = str(d.get("summary", ""))[:500]
+    except llm.LLMError as exc:
+        print("[sim repair]", exc)
+    # 3) the lost official items come back tomorrow (the reviews), 4) a repair session
+    s = state(owner, client)
+    rv = s.setdefault("reviews", {})
+    for x in lost:
+        b = next((q for q in Q.BANK if q["id"] == x["item"]), None)
+        if b and x["item"] not in rv:
+            rv[x["item"]] = {"subject": subject, "chapter": x["chapter"], "step": 0, "ts": time.time(),
+                             "due": time.time() + REVIEW_DAYS[0] * DAY,
+                             "label": f"{b['ref'].split('/')[1].split('_', 1)[1].replace('_', ' ')} · {b.get('item', '')}"}
+    ctx = {"lang": lang, "queue": [], "seen": {x["item"] for x in lost} | set(s.get("learnt", [])), "state": s}
+    for c, _ in top[:3]:
+        if len(ctx["queue"]) >= 3:
+            break
+        slot = next(x["slot"] for x in lost if x["chapter"] == c)
+        _t_pick(ctx, {"subject": subject, "chapter": c, "count": 1, "level": {1: "easy", 2: "medium", 3: "hard"}[
+            ROMAN.get(slot.split(".")[0], 2)], "_fallback": True})
+    text = ("**" + ("Analiza simulării" if ro else "Mock exam analysis") + "**\n\n" +
+            "\n".join(f"- **{x['slot']}** (−{x['lost']}p, {chapters.name(x['chapter'], lang)}): "
+                       f"{methods.get(x['slot']) or ('lăsat necompletat' if ro and x['blank'] else 'left blank' if x['blank'] else '…')}"
+                       for x in worst))
+    if summary:
+        text += "\n\n" + summary
+    text += "\n\n" + (f"Am pus cele {len(lost)} exerciții greșite la reluat (de mâine). Acum reparăm: "
+                        f"{len(ctx['queue'])} exerciții din capitolele unde ai pierdut cele mai multe puncte."
+                        if ro else f"I put the {len(lost)} missed items in your reviews (from tomorrow). Now we repair: "
+                        f"{len(ctx['queue'])} exercises from the chapters that cost you most.")
+    yield _ev(say=text)
+    if not ctx["queue"]:
+        _save(owner, client, s); yield _ev(done=True, state=public_state(owner, client, lang)); return
+    p = tutor.profile(owner, lang)
+    title = "Reparăm simularea" if ro else "Repairing the mock exam"
+    m = {"title": title, "queue": ctx["queue"], "pos": 0, "results": [], "log": [], "started": time.time(),
+         "before": {c["key"]: round(c["avg"] * 100) for c in p["chapters"]}, "finished": False}
+    _log(m, "🛠️", title, ", ".join(chapters.name(c, lang) for c, _ in top[:3]))
+    s["mission"] = m
+    first = _open(m["queue"][0], lang)
+    _save(owner, client, s)
+    yield _ev(step={"icon": "🛠️", "text": title, "detail": f"1/{len(m['queue'])} · {m['queue'][0]['label']}"})
+    yield _ev(open=first, pos=1, total=len(m["queue"]), later=True)
     yield _ev(done=True, state=public_state(owner, client, lang))
 
 
@@ -570,6 +889,8 @@ def next_step(owner: str, client: str, lang: str, quiz_id: str, method: str = ""
         yield _ev(done=True, state=public_state(owner, client, lang)); return
 
     # the exercise is over: note the result, then the next one
+    if entry["type"] == "review" and not pending:
+        _advance(s, entry["item"], bool(quiz.get("solved")))
     m.setdefault("results", []).append({"label": entry["label"], "solved": bool(quiz.get("solved")), "pending": pending,
                                         "chapter": entry["chapter"], "points": quiz.get("best"), "max": quiz.get("max_points")})
     added = ""
@@ -590,6 +911,8 @@ def next_step(owner: str, client: str, lang: str, quiz_id: str, method: str = ""
     if decision == "next" and m["pos"] + 1 < len(m["queue"]):
         m["pos"] += 1
         nxt = m["queue"][m["pos"]]
+        if nxt["type"] == "review":
+            yield _ev(step={"icon": ICON["review"], "text": t["review_making"], "detail": "…", "wait": True})
         first = _open(nxt, lang)
         _save(owner, client, s)
         yield _ev(step={"icon": ICON["next"], "text": why or "…", "detail": f"{m['pos'] + 1}/{len(m['queue'])} · {nxt['label']}"})
@@ -600,10 +923,15 @@ def next_step(owner: str, client: str, lang: str, quiz_id: str, method: str = ""
 
     # finish: a before/after report from the real history
     m["finished"] = True
+    if m.get("results"):
+        _streak_done(s)
+    if m.get("daily") and s.get("daily"):
+        s["daily"]["done"] = True
     rep = report(owner, lang, m)
     _log(m, ICON["finish"], t["done"], rep["line"])
-    if rep.get("focus") and s.get("goal"):
-        s["goal"]["focus"] = rep["focus"]
+    g = s.get("goal")
+    if rep.get("focus") and g and rep["focus"][:2] == ("m_" if g.get("subject") == "matematica" else "i_"):
+        g["focus"] = rep["focus"]           # only a chapter of the goal's subject
     _save(owner, client, s)
     yield _ev(step={"icon": ICON["finish"], "text": t["done"], "detail": rep["line"]})
     yield _ev(say=rep["text"] + (("\n\n" + say) if say else ""), report=rep)

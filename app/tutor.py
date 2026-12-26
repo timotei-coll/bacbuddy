@@ -191,6 +191,14 @@ the tag: without the tag nothing happens on the site, so never say it is done wi
 subject = matematica or informatica; chapter key = one of these, ALWAYS from this list (also for a chapter \
 they have not practised yet): {all_keys}
 
+DRAWINGS: to show the graph of a function (monotony, limits, extremes, an area under a curve), put on \
+its own line [[graph:<expression in x>|<x from>|<x to>]], e.g. [[graph:x^3-3*x|-3|3]] or \
+[[graph:ln(x)/x|0.1|8]]. Use only x, numbers, + - * / ^, sqrt, ln, log, exp, sin, cos, tan, abs, pi, e. \
+The page draws only that one curve (no tangents, points or shading: never promise them). At most 2 per reply, and only when a picture really helps.
+EXPLAIN DIFFERENTLY: when the student asks you to explain differently ("Explică-mi altfel ..."), do NOT \
+repeat your last explanation: use the way they ask for (a concrete example with small numbers, smaller \
+steps one at a time, or a drawing), shorter than before, and end by checking they follow.
+
 RULES:
 - Base what you say about their level ONLY on the data above; say when there is too little data.
 - Recommend concretely: which chapter, which action, why. Prefer their weak chapters.
@@ -540,7 +548,7 @@ def _solve(problem: str, options: dict, subject: str, model: str = "") -> dict:
             "status": status[-1] if status and status[-1] in ("ok", "unknown", "off_syllabus") else "ok"}
 
 
-def make_exercise(subject: str, pool: list, lang: str):
+def make_exercise(subject: str, pool: list, lang: str, tries: int = 3, escalate: bool = True):
     """A new exercise like one of `pool`: GEN_MODEL writes it in the style of the official barem, then two
     agents (the site's model and GEN_MODEL, each alone) solve it. It is given only when the author and
     both solvers reach the same answer with syllabus methods. A case none of the tries could settle
@@ -549,7 +557,7 @@ def make_exercise(subject: str, pool: list, lang: str):
     from app import waiting_room
     language = "English" if lang == "en" else "Romanian"
     t0, last = time.time(), None
-    for k in range(3):                 # the exercise is given only when all agree; a third try
+    for k in range(tries):             # the exercise is given only when all agree; a third try
         if k == 2 and time.time() - t0 > 45:      # only while the student has not waited long
             break
         base = Q.random.choice(pool)
@@ -590,7 +598,7 @@ def make_exercise(subject: str, pool: list, lang: str):
                     "problem": problem, "answer": answer, "options": options, "hint": str(ex.get("hint", "")),
                     "solution": str(ex.get("solution", ""))}
         last = (base, problem, answer, options, ex, sols)
-    if last:                              # no try was settled: a person looks at the last one
+    if last and escalate:                 # no try was settled: a person looks at the last one
         base, problem, answer, options, ex, sols = last
         st = [x["status"] for x in sols]
         reason = "off_syllabus" if "off_syllabus" in st else "unknown" if "unknown" in st or not all(x["answer"] for x in sols) else "disagree"
