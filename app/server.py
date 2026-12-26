@@ -16,7 +16,7 @@ import json
 import segno
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response, StreamingResponse, PlainTextResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -757,15 +757,27 @@ async def privacy_page(request):
     return FileResponse(STATIC_DIR / "privacy.html")
 
 
-async def evals_page(request):
-    """The agent's exam (evals/run.py): accuracy, mistakes found and fixed, cost per task."""
-    return FileResponse(STATIC_DIR / "evals.html")
+EVALS_DIR = Path(__file__).resolve().parent.parent / "evals"
+HIDDEN = {"X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer"}
+
+
+async def jury_page(request):
+    """The jury's private page (evals/jury.py): the agent's exam (evals/run.py), reached only by a secret link."""
+    from evals import jury
+    if not jury.ok(request.path_params["token"]):
+        return PlainTextResponse("Not found", status_code=404)
+    if request.path_params.get("file") == "data.json":
+        return FileResponse(EVALS_DIR / "results.json", media_type="application/json", headers=HIDDEN)
+    if request.path_params.get("file"):
+        return PlainTextResponse("Not found", status_code=404)
+    return FileResponse(EVALS_DIR / "page.html", headers=HIDDEN)
 
 
 app = Starlette(routes=[
     Route("/", homepage),
     Route("/privacy", privacy_page),
-    Route("/evals", evals_page),
+    Route("/juriu/{token}", jury_page),
+    Route("/juriu/{token}/{file}", jury_page),
     Route("/review/{pid}", review_page, methods=["GET", "POST"]),
     Route("/api/parents/{action}", parents_api, methods=["POST"]),
     Route("/parinti/{token}", parent_page, methods=["GET", "POST"]),

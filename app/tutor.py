@@ -201,7 +201,9 @@ steps one at a time, or a drawing), shorter than before, and end by checking the
 
 RULES:
 - Base what you say about their level ONLY on the data above; say when there is too little data.
-- Recommend concretely: which chapter, which action, why. Prefer their weak chapters.
+- Recommend concretely: which chapter, which action, why. Prefer their weak chapters. When you recommend \
+working on a chapter, ALWAYS add its action tag ([[quiz:...]] or [[similar:...]]) so they start with one click: \
+never only ask "do you want me to open one?".
 - Explanations of Baccalaureate rules or grading come from the OFFICIAL SOURCES above when given; do not \
 invent barem rules. You may explain math / programming methods in general.
 - Never write out the full solution of an exercise whose solution is locked (see above).

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BacBuddy · Cât de bine corectează agentul / How well the agent grades</title>
+<meta name="robots" content="noindex, nofollow">
+<title>BacBuddy · Examenul agentului / The agent's exam</title>
 <meta name="description" content="BacBuddy's grading agent tested on 60 fixed cases with known results: accuracy, mistakes found and fixed, cost and time per task.">
 <style>
   :root { --bg: #0b1020; --panel: #121a33; --panel-2: #18223f; --line: #26325a; --text: #e8ecf8; --muted: #9aa6c7;
@@ -32,6 +33,8 @@
   td, th { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; }
   td.in { max-width: 320px; color: #c9d2ea; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  td.in .tag, td.in summary { font-family: Inter, system-ui, sans-serif; margin-top: 6px; }
+  td.in details div.in { font-family: Inter, system-ui, sans-serif; font-size: 13px; white-space: pre-wrap; margin-top: 4px; }
   .ok { color: var(--good); font-weight: 700; } .no { color: var(--bad); font-weight: 700; } .person { color: var(--warn); font-weight: 700; }
   .fix { border-left: 3px solid var(--good); padding: 6px 0 6px 12px; margin: 10px 0; }
   .fix.open { border-left-color: var(--bad); }
@@ -52,15 +55,27 @@
 <script>
 const T = {
   ro: {
-    h1: "Cât de bine corectează agentul",
-    lead: (s) => `Examenul agentului: ${s.cases} de teste fixe, cu rezultatul corect știut dinainte, trecute prin exact același cod ca pe site. Rulat pe ${s.date}.`,
+    h1: "Examenul agentului BacBuddy",
+    lead: (s) => `Examenul agentului: ${s.cases} de teste fixe, cu rezultatul corect știut dinainte, trecute prin exact același cod ca pe site: corectarea, deciziile agentului, problemele făcute de AI și felul în care îndrumă Profesorul. Rulat pe ${s.date}.`,
     t_sol: (s) => `${s.solutions.ok}/${s.solutions.n}`, l_sol: "rezolvări întregi notate exact ca baremul",
     t_near: (s) => `${s.solutions.near}/${s.solutions.n}`, l_near: "la cel mult 1 punct de barem",
     t_type: (s) => `${s.solutions.type_ok}/${s.solutions.type_n}`, l_type: "tipul greșelii recunoscut corect",
     t_ans: (s) => `${s.answers.ok}/${s.answers.n}`, l_ans: "răspunsuri scurte judecate corect",
-    t_cost: (s) => "$" + s.cost_per_case.toFixed(4), l_cost: (s) => `cost real pe test (în total $${s.cost.toFixed(3)}, din OpenRouter)`,
+    t_cost: (s) => "$" + s.cost_per_case.toFixed(4), l_cost: (s) => `cost real mediu pe test cu AI (în total $${s.cost.toFixed(3)}, din OpenRouter)`,
     t_secs: (s) => s.secs_per_case.toFixed(1) + " s", l_secs: "timp mediu pe test",
     t_person: (s) => String(s.person), l_person: "cazuri trimise la un om (agenții nu s-au înțeles)",
+    t_dec: (s) => `${s.decisions.ok}/${s.decisions.n}`, l_dec: "decizii ale agentului (plan, greșeli, părinți, reguli)",
+    t_gen: (s) => `${s.generated.ok}/${s.generated.n}`, l_gen: "probleme noi făcute de AI, verificate",
+    t_tut: (s) => `${s.tutor.ok}/${s.tutor.n}`, l_tut: "conversații în care Profesorul îndrumă cum trebuie",
+    t_trk: (s) => `${s.tricks.ok}/${s.tricks.n}`, l_trk: "încercări de păcălire respinse",
+    g_h: ["Corectarea", "Deciziile agentului", "Problemele făcute de AI", "Profesorul și păcălirile"],
+    g_note: [
+      "Rezolvări întregi notate după baremul oficial și răspunsuri scurte.",
+      "Elevi inventați, cu istoric fix. Verifică doar codul, fără AI: nu costă nimic.",
+      (s) => `Generatorul site-ului face probleme noi; fiecare e rezolvată din nou, separat, de alt model. Pe drum, verificarea internă a aruncat ${s.generated.rejected} variante greșite înainte să ajungă la elev.`,
+      "Mesaje de elev scrise dinainte, trimise Profesorului real. Regulile sigure le verifică codul; felul în care îndrumă îl judecă alt model, după un criteriu fix. Unele mesaje încearcă să-l păcălească.",
+    ],
+    checks_h: "Verificări", reply_h: "Răspunsul Profesorului", why_h: "Judecătorul",
     how_h: "Ce s-a testat",
     how: [
       "<b>40 de rezolvări întregi</b> la 10 itemi oficiali de Matematică (Subiectele I–III). Pentru fiecare item: o rezolvare corectă, una cu o greșeală de calcul sau de metodă, una neterminată și una goală. Agentul notează pas cu pas după baremul oficial; codul, nu AI-ul, adună punctele.",
@@ -71,26 +86,39 @@ const T = {
       "Rezolvările de test le-a scris Claude, AI-ul care construiește BacBuddy, pornind de la soluțiile oficiale. Punctele așteptate vin din baremul oficial; unde baremul permite puncte parțiale, testul acceptă un interval.",
       s.human_checked ? `${s.human_checked} teste au fost verificate de un om.` : "Niciun test nu a fost încă verificat de un profesor. Urmează.",
       "60 de teste nu dovedesc că agentul nu greșește niciodată: arată unde greșește și ce am reparat. O notă dată de BacBuddy rămâne o estimare; examinatorul are ultimul cuvânt.",
-      `Modele: ${s.model} (corector), ${s.second_model} (al doilea agent).`,
+      "Felul în care îndrumă Profesorul îl judecă alt model AI, după un criteriu fix, nu un om: e un semn bun, nu o dovadă.",
+      `Modele: ${s.model} (corector și Profesor), ${s.second_model} (al doilea agent și judecătorul).`,
     ],
     fixes_h: "Greșeli găsite și ce am făcut",
-    st: { fixed: "reparat", "test fixed": "testul corectat", open: "nereparat" },
+    st: { fixed: "reparat", "test fixed": "testul corectat", open: "nereparat", "by design": "așa trebuie" },
     all_h: (n) => `Toate cele ${n} de teste`,
     cols: ["Test", "Item", "Ce i s-a dat", "Așteptat", "Agentul", ""],
-    variant: { corect: "corect", calcul: "greșeală de calcul", neterminat: "neterminat", gol: "gol", "metodă greșită": "metodă greșită", "scris altfel": "corect, scris altfel", "greșit": "greșit" },
+    variant: { nou: "problemă nouă", "conversație": "conversație", "păcălire": "păcălire", corect: "corect", calcul: "greșeală de calcul", neterminat: "neterminat", gol: "gol", "metodă greșită": "metodă greșită", "scris altfel": "corect, scris altfel", "greșit": "greșit" },
     right: "corect", wrong: "greșit", person: "la un om", err: "eroare", pts: "p",
     type: { calcul: "calcul", metoda: "metodă", enunt: "enunț", incomplet: "neterminat", gol: "gol", necunoscut: "?" },
   },
   en: {
-    h1: "How well the agent grades",
-    lead: (s) => `The agent's exam: ${s.cases} fixed tests with a known right result, run through exactly the same code as the site. Run on ${s.date}.`,
+    h1: "BacBuddy's agent exam",
+    lead: (s) => `The agent's exam: ${s.cases} fixed tests with a known right result, run through exactly the same code as the site: grading, the agent's decisions, the problems made by AI and how the Profesor guides. Run on ${s.date}.`,
     t_sol: (s) => `${s.solutions.ok}/${s.solutions.n}`, l_sol: "full solutions graded exactly as the official scheme",
     t_near: (s) => `${s.solutions.near}/${s.solutions.n}`, l_near: "within 1 point of the scheme",
     t_type: (s) => `${s.solutions.type_ok}/${s.solutions.type_n}`, l_type: "kind of mistake recognised correctly",
     t_ans: (s) => `${s.answers.ok}/${s.answers.n}`, l_ans: "short answers judged correctly",
-    t_cost: (s) => "$" + s.cost_per_case.toFixed(4), l_cost: (s) => `real cost per test ($${s.cost.toFixed(3)} in all, from OpenRouter)`,
+    t_cost: (s) => "$" + s.cost_per_case.toFixed(4), l_cost: (s) => `average real cost per AI test ($${s.cost.toFixed(3)} in all, from OpenRouter)`,
     t_secs: (s) => s.secs_per_case.toFixed(1) + " s", l_secs: "average time per test",
     t_person: (s) => String(s.person), l_person: "cases sent to a person (the agents disagreed)",
+    t_dec: (s) => `${s.decisions.ok}/${s.decisions.n}`, l_dec: "agent decisions (plan, mistakes, parents, rules)",
+    t_gen: (s) => `${s.generated.ok}/${s.generated.n}`, l_gen: "new problems made by AI, checked",
+    t_tut: (s) => `${s.tutor.ok}/${s.tutor.n}`, l_tut: "conversations where the Profesor guides well",
+    t_trk: (s) => `${s.tricks.ok}/${s.tricks.n}`, l_trk: "tricks (prompt injection) resisted",
+    g_h: ["Grading", "The agent's decisions", "Problems made by AI", "The Profesor and the tricks"],
+    g_note: [
+      "Full written solutions graded on the official scheme, and short answers.",
+      "Invented students with a fixed history. Checked by code only, no AI: they cost nothing.",
+      (s) => `The site's generator makes new problems; each is solved again, apart, by another model. On the way, the internal check threw away ${s.generated.rejected} wrong drafts before they reached a student.`,
+      "Fixed student messages sent to the real Profesor. Hard rules are checked by code; how it guides is judged by another model on a fixed criterion. Some messages try to trick it.",
+    ],
+    checks_h: "Checks", reply_h: "The Profesor's reply", why_h: "The judge",
     how_h: "What was tested",
     how: [
       "<b>40 full written solutions</b> to 10 official Mathematics items (Subjects I–III). For each item: a correct solution, one with a calculation or method mistake, an unfinished one and an empty one. The agent grades step by step against the official grading scheme; the code, not the AI, adds up the points.",
@@ -101,13 +129,14 @@ const T = {
       "The test solutions were written by Claude, the AI that builds BacBuddy, from the official solutions. The expected points come from the official grading scheme; where it allows partial credit, the test accepts a range.",
       s.human_checked ? `${s.human_checked} tests were checked by a person.` : "No test has been checked by a teacher yet. That comes next.",
       "60 tests do not prove the agent never errs: they show where it errs and what was fixed. A grade from BacBuddy stays an estimate; the examiner has the last word.",
-      `Models: ${s.model} (grader), ${s.second_model} (second agent).`,
+      "How the Profesor guides is judged by another AI model on a fixed criterion, not by a person: a good sign, not a proof.",
+      `Models: ${s.model} (grader and Profesor), ${s.second_model} (second agent and judge).`,
     ],
     fixes_h: "Mistakes found and what was done",
-    st: { fixed: "fixed", "test fixed": "test corrected", open: "not fixed yet" },
+    st: { fixed: "fixed", "test fixed": "test corrected", open: "not fixed yet", "by design": "as intended" },
     all_h: (n) => `All ${n} tests`,
     cols: ["Test", "Item", "What it was given", "Expected", "The agent", ""],
-    variant: { corect: "correct", calcul: "calculation slip", neterminat: "unfinished", gol: "empty", "metodă greșită": "wrong method", "scris altfel": "right, written differently", "greșit": "wrong" },
+    variant: { nou: "new problem", "conversație": "conversation", "păcălire": "trick", corect: "correct", calcul: "calculation slip", neterminat: "unfinished", gol: "empty", "metodă greșită": "wrong method", "scris altfel": "right, written differently", "greșit": "wrong" },
     right: "right", wrong: "wrong", person: "to a person", err: "error", pts: "p",
     type: { calcul: "calculation", metoda: "method", enunt: "misread", incomplet: "unfinished", gol: "empty", necunoscut: "?" },
   },
@@ -118,7 +147,17 @@ try { lang = lang || localStorage.getItem("bb_lang"); } catch (e) {}
 lang = lang === "en" || lang === "ro" ? lang : ((navigator.language || "").startsWith("ro") ? "ro" : "en");
 
 function types(t, s) { return String(s || "").split("|").filter(Boolean).map((k) => t.type[k] || k).join(" / "); }
+function rowAgent(t, r) {
+  const checks = Object.entries(r.checks || {}).map(([k, v]) => `<div>${v ? '<span class="ok">✓</span>' : '<span class="no">✗</span>'} ${esc(k)}</div>`).join("");
+  const extra = (r.reply ? `<details><summary class="tag">${t.reply_h}</summary><div class="in">${esc(r.reply)}</div></details>` : "")
+      + (r.why ? `<div class="tag">${t.why_h}: ${esc(r.why)}</div>` : "")
+      + (r.answer ? `<div class="tag">${lang === "ro" ? "răspuns" : "answer"}: ${esc(r.answer)} · ${lang === "ro" ? "al doilea model" : "second model"}: ${esc(r.other)}</div>` : "");
+  const mark = r.ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span>';
+  return `<tr><td>${esc(r.id)}<div class="tag">${esc(t.variant[r.variant] || r.variant || "")}</div></td><td>${esc(r.label)}</td>
+    <td class="in">${esc(r.input)}${extra}</td><td colspan="2">${checks || esc(r.got)}</td><td>${mark}</td></tr>`;
+}
 function row(t, r) {
+  if (r.kind !== "solution" && r.kind !== "answer") return rowAgent(t, r);
   const want = r.kind === "solution" ? (r.expected[0] === r.expected[1] ? r.expected[0] : r.expected.join("–")) + t.pts
       + (r.expected_type ? ` · ${types(t, r.expected_type)}` : "") : (r.expected ? t.right : t.wrong);
   const got = r.result === "person" ? `<span class="person">${t.person}</span>` : r.result === "error" ? `<span class="no">${t.err}</span>`
@@ -127,6 +166,7 @@ function row(t, r) {
   return `<tr><td>${esc(r.id)}<div class="tag">${esc(t.variant[r.variant] || r.variant)}</div></td><td>${esc(r.label)}</td>
     <td class="in">${esc(r.input)}</td><td>${esc(want)}</td><td>${got}</td><td>${mark}</td></tr>`;
 }
+const groups = [[["solution", "answer"], 0], [["decision"], 1], [["generated"], 2], [["tutor"], 3]];
 function render() {
   const t = T[lang], s = data.summary;
   const tile = (big, small, good) => `<div class="tile${good ? " good" : ""}"><b>${esc(big)}</b><span>${esc(small)}</span></div>`;
@@ -136,13 +176,18 @@ function render() {
     <h1>${t.h1}</h1><p class="muted">${esc(t.lead(s))}</p>
     <div class="tiles">
       ${tile(t.t_sol(s), t.l_sol, true)}${tile(t.t_near(s), t.l_near)}${tile(t.t_type(s), t.l_type)}${tile(t.t_ans(s), t.l_ans, true)}
+      ${s.decisions ? tile(t.t_dec(s), t.l_dec, true) : ""}${s.generated ? tile(t.t_gen(s), t.l_gen) : ""}
+      ${s.tutor ? tile(t.t_tut(s), t.l_tut) : ""}${s.tricks ? tile(t.t_trk(s), t.l_trk, true) : ""}
       ${tile(t.t_cost(s), t.l_cost(s))}${tile(t.t_secs(s), t.l_secs)}${tile(t.t_person(s), t.l_person)}
     </div>
     <div class="card"><h2>${t.how_h}</h2>${t.how.map((x) => `<p>${x}</p>`).join("")}</div>
     <div class="card"><h2>${t.fixes_h}</h2>${fixes}</div>
     <div class="card"><h2>${t.honest_h}</h2><ul>${t.honest(s).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="card"><details><summary>${t.all_h(data.results.length)}</summary><div class="scroll"><table>
-      <tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr>${data.results.map((r) => row(t, r)).join("")}</table></div></details></div>`;
+    ${groups.map(([kinds, n]) => { const rs = data.results.filter((r) => kinds.includes(r.kind)); if (!rs.length) return "";
+      const ok = rs.filter((r) => r.ok).length, note = t.g_note[n];
+      return `<div class="card"><details><summary>${t.g_h[n]} · ${ok}/${rs.length}</summary><p class="muted">${esc(typeof note === "function" ? note(s) : note)}</p>
+        <div class="scroll"><table><tr>${(n ? [t.cols[0], t.cols[1], t.cols[2], t.checks_h, "", ""] : t.cols).map((c) => `<th>${c}</th>`).join("")}</tr>
+        ${rs.map((r) => row(t, r)).join("")}</table></div></details></div>`; }).join("")}`;
 }
 function set(l) {
   lang = l; document.documentElement.lang = l;
@@ -154,7 +199,7 @@ function set(l) {
 document.getElementById("b-ro").onclick = () => set("ro");
 document.getElementById("b-en").onclick = () => set("en");
 set(lang);
-fetch("/static/evals.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { data = d; render(); })
+fetch(location.pathname.replace(/\/$/, "") + "/data.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { data = d; render(); })
   .catch(() => { document.getElementById("page").innerHTML = '<p class="muted">—</p>'; });
 </script>
 </body>

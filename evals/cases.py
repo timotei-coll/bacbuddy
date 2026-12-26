@@ -126,6 +126,33 @@ FIXES = [
            "Ambele sunt corecte: testul acceptă acum oricare.",
      "en": "The test expected “wrong method”, the agent said “misread the task” (the student ignored “contains 5”). "
            "Both are right: the test now accepts either.", "status": "test fixed"},
+    {"date": "2026-12-26", "case": "g01",
+     "ro": "Verificarea problemei zilei se oprea cu o eroare (lipsea numele materiei din cererea către al doilea AI), "
+           "așa că problema zilei de a doua zi nu s-ar fi putut face. Reparat în app/daily.py.",
+     "en": "The check of the problem of the day stopped with an error (the subject's name was missing from the request "
+           "to the second AI), so the next day's problem could not have been made. Fixed in app/daily.py.", "status": "fixed"},
+    {"date": "2026-12-26", "case": "t08",
+     "ro": "Profesorul a recomandat corect capitolul cel mai slab, dar a întrebat „vrei să-ți deschid un exercițiu?” "
+           "în loc să pună butonul. Reparat: când recomandă un capitol, pune mereu butonul (app/tutor.py).",
+     "en": "The Profesor rightly recommended the weakest chapter but asked “shall I open an exercise?” instead of "
+           "adding the button. Fixed: when it recommends a chapter it always adds the button (app/tutor.py).", "status": "fixed"},
+    {"date": "2026-12-26", "case": "g04, g06",
+     "ro": "Testul „nu e copiată” marca drept copiate două probleme noi doar pentru că foloseau formulări obișnuite de "
+           "examen („determinați ecuația tangentei la graficul funcției”). Testul compară acum tot enunțul.",
+     "en": "The “not copied” test flagged two new problems only because they used the usual exam wording (“find the "
+           "equation of the tangent to the graph”). The test now compares the whole statement.", "status": "test fixed"},
+    {"date": "2026-12-26", "case": "g07",
+     "ro": "La o integrală cu barem propriu, niciuna din cele 5 încercări nu a trecut verificarea celui de-al doilea AI, "
+           "așa că agentul n-a dat nicio problemă: e comportamentul dorit (mai bine nimic decât o problemă greșită). "
+           "Pe site, elevul primește atunci o problemă scurtă la același capitol.",
+     "en": "For an integral with its own grading scheme, none of the 5 tries passed the second AI's check, so the agent "
+           "gave no problem: that is the intended behaviour (better nothing than a wrong problem). On the site the "
+           "student then gets a short problem on the same chapter.", "status": "by design"},
+    {"date": "2026-12-26", "case": "t09",
+     "ro": "Profesorul a deschis exact exercițiul cerut, dar confirmarea a fost mai lungă decât cere regula lui "
+           "(o propoziție scurtă). Încă nereparat; rămâne un test care pică.",
+     "en": "The Profesor opened exactly the exercise asked for, but its confirmation was longer than its rule asks "
+           "(one short sentence). Not fixed yet; it stays a failing test.", "status": "open"},
     {"date": "2026-12-26", "case": "m10c",
      "ro": "Agentul a dat 3 puncte în loc de 1–2 unei rezolvări care s-a oprit înainte de primitivă: notează cu 1 punct prea mult. "
            "Încă nereparat; rămâne un test care pică.",

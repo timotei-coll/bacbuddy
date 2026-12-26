@@ -17,7 +17,7 @@ import requests
 from app import grader, llm, quiz as Q, waiting_room
 from evals.cases import ANSWERS, FIXES, HUMAN_CHECKED, SOLUTIONS
 
-OUT = Path(__file__).resolve().parent.parent / "static" / "evals.json"
+OUT = Path(__file__).resolve().parent / "results.json"
 SENT_TO_PERSON = []
 
 
@@ -75,54 +75,88 @@ def run_answer(case) -> dict:
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--budget", type=float, default=0.30)
-    ap.add_argument("--only", default="")
-    a = ap.parse_args()
-    only = set(filter(None, a.only.split(",")))
-    waiting_room.add = _no_mail
-    start = _usage()
-    jobs = [(run_solution, c) for c in SOLUTIONS] + [(run_answer, c) for c in ANSWERS]
-    jobs = [j for j in jobs if not only or j[1][0] in only]
-    results, stopped = [], ""
-    for n, (fn, case) in enumerate(jobs, 1):
-        if n % 5 == 1 and _usage() - start > a.budget * 0.9:
-            stopped = f"stopped before the budget of ${a.budget:.2f}"
-            break
-        try:
-            r = fn(case)
-        except llm.LLMError as exc:
-            r = {"id": case[0], "kind": "solution" if fn is run_solution else "answer", "result": "error",
-                 "error": str(exc)[:120], "ok": False}
-        results.append(r)
-        print(f"{n:2}/{len(jobs)} {r['id']:5} {r.get('result'):7} got={r.get('got')!s:5} want={r.get('expected')} "
-              f"ok={r.get('ok')} type={r.get('got_type', '')}/{r.get('expected_type', '')}", flush=True)
-    time.sleep(3)                          # OpenRouter updates the key's usage a moment later
-    cost = _usage() - start
+GROUPS = ("grading", "decisions", "generated", "tutor")
+
+
+def _summarize(results: list, costs: dict, stopped: str) -> dict:
     sol = [r for r in results if r["kind"] == "solution" and r["result"] == "graded"]
     ans = [r for r in results if r["kind"] == "answer" and r["result"] == "graded"]
     typed = [r for r in sol if r.get("type_ok") is not None]
-    summary = {
+    grp = lambda kind: [r for r in results if r["kind"] == kind]
+    count = lambda rs: {"n": len(rs), "ok": sum(bool(r.get("ok")) for r in rs)}
+    tutor = grp("tutor")
+    paid = [r for r in results if r["kind"] != "decision"]
+    total = sum(costs.values())
+    return {
         "date": time.strftime("%Y-%m-%d"), "model": llm.MODEL, "second_model": waiting_room.SECOND_MODEL,
         "cases": len(results), "stopped": stopped,
         "solutions": {"n": len(sol), "ok": sum(r["ok"] for r in sol), "near": sum(r["near"] for r in sol),
                       "type_n": len(typed), "type_ok": sum(r["type_ok"] for r in typed)},
         "answers": {"n": len(ans), "ok": sum(r["ok"] for r in ans)},
+        "decisions": count(grp("decision")),
+        "generated": count(grp("generated")) | {"rejected": sum(r.get("rejected", 0) for r in grp("generated"))},
+        "tutor": count([r for r in tutor if r["variant"] != "păcălire"]),
+        "tricks": count([r for r in tutor if r["variant"] == "păcălire"]),
         "person": sum(1 for r in results if r["result"] == "person"),
         "errors": sum(1 for r in results if r["result"] == "error"),
-        "cost": round(cost, 4), "cost_per_case": round(cost / max(1, len(results)), 5),
-        "secs_per_case": round(sum(r.get("secs", 0) for r in results) / max(1, len(results)), 1),
+        "costs": {k: round(v, 4) for k, v in costs.items()}, "cost": round(total, 4),
+        "cost_per_case": round(total / max(1, len(paid)), 5),
+        "secs_per_case": round(sum(r.get("secs", 0) for r in paid) / max(1, len(paid)), 1),
         "human_checked": len(HUMAN_CHECKED),
     }
-    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() and only else None
-    if old:                                # a partial rerun: keep the other cases from the last full run
-        keep = {r["id"]: r for r in old["results"]}
-        keep.update({r["id"]: r for r in results})
-        results = list(keep.values())
-        summary = old["summary"] | {"rerun": sorted(only), "rerun_cost": round(cost, 4)}
-    data = {"summary": summary, "results": results, "fixes": FIXES}
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def main():
+    from evals import agent, decisions
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--budget", type=float, default=0.30)
+    ap.add_argument("--only", default="", help="test ids, comma separated")
+    ap.add_argument("--groups", default=",".join(GROUPS))
+    a = ap.parse_args()
+    only = set(filter(None, a.only.split(",")))
+    groups = [g for g in a.groups.split(",") if g in GROUPS]
+    waiting_room.add = _no_mail
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"results": [], "summary": {}}
+    costs = dict(old["summary"].get("costs") or {})
+    if "grading" not in costs and old["summary"].get("cost") is not None:
+        costs["grading"] = old["summary"]["cost"]          # the first run had only the grading group
+    student = decisions._student("tutor", {**decisions.GOOD, "m_derivate": 0}) if "tutor" in groups else ""
+    jobs = {"grading": [(run_solution, c) for c in SOLUTIONS] + [(run_answer, c) for c in ANSWERS],
+            "decisions": [(lambda _: decisions.run(), ("decisions",))],
+            "generated": [(agent.run_generated, c) for c in agent.GENERATED],
+            "tutor": [(lambda c: agent.run_tutor(c, student), c) for c in agent.TUTOR] + [(agent.run_trick, c) for c in agent.GRADE_TRICKS]}
+    spent, results, stopped = _usage(), [], ""
+    first = spent
+    for g in groups:
+        todo = [j for j in jobs[g] if not only or j[1][0] in only or g == "decisions" and "decisions" in only]
+        if not todo:
+            continue
+        before = _usage()
+        for n, (fn, case) in enumerate(todo, 1):
+            if _usage() - first > a.budget * 0.9:
+                stopped = f"stopped before the budget of ${a.budget:.2f}"
+                break
+            try:
+                got = fn(case)
+            except llm.LLMError as exc:
+                got = {"id": case[0], "kind": {"grading": "solution", "generated": "generated", "tutor": "tutor"}[g],
+                       "result": "error", "error": str(exc)[:120], "ok": False, "variant": "", "label": "", "input": ""}
+            for r in (got if isinstance(got, list) else [got]):
+                results.append(r)
+                print(f"{g:9} {r['id']:5} {r.get('result'):7} ok={r.get('ok')} got={str(r.get('got'))[:50]}", flush=True)
+        time.sleep(4)                      # OpenRouter updates the key's usage a moment later
+        costs[g] = round(_usage() - before, 4) if g != "decisions" else 0.0
+        if stopped:
+            break
+    keep = {r["id"]: r for r in old["results"]}
+    keep.update({r["id"]: r for r in results})
+    order = {k: i for i, k in enumerate(GROUPS)}
+    kind_group = {"solution": "grading", "answer": "grading", "decision": "decisions", "generated": "generated", "tutor": "tutor"}
+    merged = sorted(keep.values(), key=lambda r: (order[kind_group[r["kind"]]], r["id"]))
+    summary = _summarize(merged, costs, stopped)
+    summary["this_run_cost"] = round(_usage() - first, 4)
+    OUT.write_text(json.dumps({"summary": summary, "results": merged, "fixes": FIXES}, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
 
 

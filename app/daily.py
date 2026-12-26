@@ -151,7 +151,8 @@ def generate(subject: str, chapter: str, lang: str, full: bool, seed: str):
                 continue
         their = ""
         try:
-            solved = llm.chat([{"role": "user", "content": tutor.SOLVE_PROMPT.format(
+            solved = llm.chat([{"role": "user", "content": tutor.SOLVE_PROMPT.format(   # found by the evals (g01)
+                subject_name="Mathematics M_mate-info" if subject == "matematica" else "Computer Science C/C++",
                 problem=problem[:3000], options="\n".join(f"{k}. {v}" for k, v in options.items()),
                 letter=": the letter of the right option" if options else "")}], temperature=0.0, max_tokens=6000,
                 fast=True, think="low")
