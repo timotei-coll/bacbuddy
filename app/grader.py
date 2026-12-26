@@ -101,8 +101,21 @@ def _parse(raw: str, n_steps: int):
     m = re.search(r"\{.*\}", raw or "", flags=re.DOTALL)
     data = json.loads(m.group(0)) if m else {}
     steps = data.get("steps")
-    if not isinstance(steps, list) or len(steps) != n_steps:
+    if not isinstance(steps, list) or not steps or len(steps) > n_steps:
         raise ValueError("bad grading reply")
+    if len(steps) < n_steps:
+        # with an unfinished solution the AI sometimes lists only the steps the student reached (found by
+        # the evals, evals/cases.py m06c): the steps it left out get 0 points, matched by their number "n"
+        by_n = {}
+        for i, s in enumerate(steps, 1):
+            try:
+                k = int(s.get("n", i)) if isinstance(s, dict) else i
+            except (TypeError, ValueError):
+                k = i
+            if not isinstance(s, dict) or not 1 <= k <= n_steps or k in by_n:
+                raise ValueError("bad grading reply")
+            by_n[k] = s
+        data["steps"] = [by_n.get(k, {"n": k, "awarded": 0, "comment": ""}) for k in range(1, n_steps + 1)]
     return data
 
 

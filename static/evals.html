@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BacBuddy · Cât de bine corectează agentul / How well the agent grades</title>
+<meta name="description" content="BacBuddy's grading agent tested on 60 fixed cases with known results: accuracy, mistakes found and fixed, cost and time per task.">
+<style>
+  :root { --bg: #0b1020; --panel: #121a33; --panel-2: #18223f; --line: #26325a; --text: #e8ecf8; --muted: #9aa6c7;
+          --accent: #ffcc33; --accent-ink: #2a2100; --good: #3ccf8e; --bad: #ff6b6b; --warn: #f5b84b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+         background: var(--bg); line-height: 1.6; }
+  a { color: #9db6ff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+  .logo { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { background: none; border: 0; color: var(--muted); padding: 6px 14px; cursor: pointer; font-weight: 600; }
+  .lang button.on { background: var(--panel-2); color: var(--text); }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .tile b { display: block; font-size: 28px; line-height: 1.2; }
+  .tile span { color: var(--muted); font-size: 13.5px; }
+  .tile.good b { color: var(--good); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  td, th { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.in { max-width: 320px; color: #c9d2ea; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .ok { color: var(--good); font-weight: 700; } .no { color: var(--bad); font-weight: 700; } .person { color: var(--warn); font-weight: 700; }
+  .fix { border-left: 3px solid var(--good); padding: 6px 0 6px 12px; margin: 10px 0; }
+  .fix.open { border-left-color: var(--bad); }
+  .fix.test { border-left-color: var(--warn); }
+  .tag { font-size: 12px; color: var(--muted); }
+  details summary { cursor: pointer; font-weight: 700; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="logo">B</span>BacBuddy</a>
+    <div class="lang" role="group" aria-label="Language"><button id="b-ro">RO</button><button id="b-en">EN</button></div>
+  </header>
+  <main id="page"><p class="muted">…</p></main>
+</div>
+<script>
+const T = {
+  ro: {
+    h1: "Cât de bine corectează agentul",
+    lead: (s) => `Examenul agentului: ${s.cases} de teste fixe, cu rezultatul corect știut dinainte, trecute prin exact același cod ca pe site. Rulat pe ${s.date}.`,
+    t_sol: (s) => `${s.solutions.ok}/${s.solutions.n}`, l_sol: "rezolvări întregi notate exact ca baremul",
+    t_near: (s) => `${s.solutions.near}/${s.solutions.n}`, l_near: "la cel mult 1 punct de barem",
+    t_type: (s) => `${s.solutions.type_ok}/${s.solutions.type_n}`, l_type: "tipul greșelii recunoscut corect",
+    t_ans: (s) => `${s.answers.ok}/${s.answers.n}`, l_ans: "răspunsuri scurte judecate corect",
+    t_cost: (s) => "$" + s.cost_per_case.toFixed(4), l_cost: (s) => `cost real pe test (în total $${s.cost.toFixed(3)}, din OpenRouter)`,
+    t_secs: (s) => s.secs_per_case.toFixed(1) + " s", l_secs: "timp mediu pe test",
+    t_person: (s) => String(s.person), l_person: "cazuri trimise la un om (agenții nu s-au înțeles)",
+    how_h: "Ce s-a testat",
+    how: [
+      "<b>40 de rezolvări întregi</b> la 10 itemi oficiali de Matematică (Subiectele I–III). Pentru fiecare item: o rezolvare corectă, una cu o greșeală de calcul sau de metodă, una neterminată și una goală. Agentul notează pas cu pas după baremul oficial; codul, nu AI-ul, adună punctele.",
+      "<b>20 de răspunsuri scurte</b> la 10 itemi oficiali de Informatică (ce afișează algoritmul): un răspuns corect scris altfel și unul greșit. Când răspunsul nu e identic, îl judecă doi agenți (două modele AI diferite); dacă nu se înțeleg, decide un om.",
+    ],
+    honest_h: "Ce trebuie să știți",
+    honest: (s) => [
+      "Rezolvările de test le-a scris Claude, AI-ul care construiește BacBuddy, pornind de la soluțiile oficiale. Punctele așteptate vin din baremul oficial; unde baremul permite puncte parțiale, testul acceptă un interval.",
+      s.human_checked ? `${s.human_checked} teste au fost verificate de un om.` : "Niciun test nu a fost încă verificat de un profesor. Urmează.",
+      "60 de teste nu dovedesc că agentul nu greșește niciodată: arată unde greșește și ce am reparat. O notă dată de BacBuddy rămâne o estimare; examinatorul are ultimul cuvânt.",
+      `Modele: ${s.model} (corector), ${s.second_model} (al doilea agent).`,
+    ],
+    fixes_h: "Greșeli găsite și ce am făcut",
+    st: { fixed: "reparat", "test fixed": "testul corectat", open: "nereparat" },
+    all_h: (n) => `Toate cele ${n} de teste`,
+    cols: ["Test", "Item", "Ce i s-a dat", "Așteptat", "Agentul", ""],
+    variant: { corect: "corect", calcul: "greșeală de calcul", neterminat: "neterminat", gol: "gol", "metodă greșită": "metodă greșită", "scris altfel": "corect, scris altfel", "greșit": "greșit" },
+    right: "corect", wrong: "greșit", person: "la un om", err: "eroare", pts: "p",
+    type: { calcul: "calcul", metoda: "metodă", enunt: "enunț", incomplet: "neterminat", gol: "gol", necunoscut: "?" },
+  },
+  en: {
+    h1: "How well the agent grades",
+    lead: (s) => `The agent's exam: ${s.cases} fixed tests with a known right result, run through exactly the same code as the site. Run on ${s.date}.`,
+    t_sol: (s) => `${s.solutions.ok}/${s.solutions.n}`, l_sol: "full solutions graded exactly as the official scheme",
+    t_near: (s) => `${s.solutions.near}/${s.solutions.n}`, l_near: "within 1 point of the scheme",
+    t_type: (s) => `${s.solutions.type_ok}/${s.solutions.type_n}`, l_type: "kind of mistake recognised correctly",
+    t_ans: (s) => `${s.answers.ok}/${s.answers.n}`, l_ans: "short answers judged correctly",
+    t_cost: (s) => "$" + s.cost_per_case.toFixed(4), l_cost: (s) => `real cost per test ($${s.cost.toFixed(3)} in all, from OpenRouter)`,
+    t_secs: (s) => s.secs_per_case.toFixed(1) + " s", l_secs: "average time per test",
+    t_person: (s) => String(s.person), l_person: "cases sent to a person (the agents disagreed)",
+    how_h: "What was tested",
+    how: [
+      "<b>40 full written solutions</b> to 10 official Mathematics items (Subjects I–III). For each item: a correct solution, one with a calculation or method mistake, an unfinished one and an empty one. The agent grades step by step against the official grading scheme; the code, not the AI, adds up the points.",
+      "<b>20 short answers</b> to 10 official Computer Science items (what the algorithm prints): a right answer written differently and a wrong one. When the answer is not identical, two agents (two different AI models) judge it; if they disagree, a person decides.",
+    ],
+    honest_h: "What you should know",
+    honest: (s) => [
+      "The test solutions were written by Claude, the AI that builds BacBuddy, from the official solutions. The expected points come from the official grading scheme; where it allows partial credit, the test accepts a range.",
+      s.human_checked ? `${s.human_checked} tests were checked by a person.` : "No test has been checked by a teacher yet. That comes next.",
+      "60 tests do not prove the agent never errs: they show where it errs and what was fixed. A grade from BacBuddy stays an estimate; the examiner has the last word.",
+      `Models: ${s.model} (grader), ${s.second_model} (second agent).`,
+    ],
+    fixes_h: "Mistakes found and what was done",
+    st: { fixed: "fixed", "test fixed": "test corrected", open: "not fixed yet" },
+    all_h: (n) => `All ${n} tests`,
+    cols: ["Test", "Item", "What it was given", "Expected", "The agent", ""],
+    variant: { corect: "correct", calcul: "calculation slip", neterminat: "unfinished", gol: "empty", "metodă greșită": "wrong method", "scris altfel": "right, written differently", "greșit": "wrong" },
+    right: "right", wrong: "wrong", person: "to a person", err: "error", pts: "p",
+    type: { calcul: "calculation", metoda: "method", enunt: "misread", incomplet: "unfinished", gol: "empty", necunoscut: "?" },
+  },
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let data = null, lang = new URLSearchParams(location.search).get("lang");
+try { lang = lang || localStorage.getItem("bb_lang"); } catch (e) {}
+lang = lang === "en" || lang === "ro" ? lang : ((navigator.language || "").startsWith("ro") ? "ro" : "en");
+
+function types(t, s) { return String(s || "").split("|").filter(Boolean).map((k) => t.type[k] || k).join(" / "); }
+function row(t, r) {
+  const want = r.kind === "solution" ? (r.expected[0] === r.expected[1] ? r.expected[0] : r.expected.join("–")) + t.pts
+      + (r.expected_type ? ` · ${types(t, r.expected_type)}` : "") : (r.expected ? t.right : t.wrong);
+  const got = r.result === "person" ? `<span class="person">${t.person}</span>` : r.result === "error" ? `<span class="no">${t.err}</span>`
+      : r.kind === "solution" ? `${r.got}${t.pts}` + (r.got_type ? ` · ${types(t, r.got_type)}` : "") : (r.got ? t.right : t.wrong);
+  const mark = r.ok ? '<span class="ok">✓</span>' : r.result === "person" ? '<span class="person">?</span>' : '<span class="no">✗</span>';
+  return `<tr><td>${esc(r.id)}<div class="tag">${esc(t.variant[r.variant] || r.variant)}</div></td><td>${esc(r.label)}</td>
+    <td class="in">${esc(r.input)}</td><td>${esc(want)}</td><td>${got}</td><td>${mark}</td></tr>`;
+}
+function render() {
+  const t = T[lang], s = data.summary;
+  const tile = (big, small, good) => `<div class="tile${good ? " good" : ""}"><b>${esc(big)}</b><span>${esc(small)}</span></div>`;
+  const fixes = data.fixes.map((f) => `<div class="fix ${f.status === "open" ? "open" : f.status === "test fixed" ? "test" : ""}">
+      <div class="tag">${esc(f.date)} · ${esc(f.case)} · <b>${esc(t.st[f.status] || f.status)}</b></div>${esc(f[lang])}</div>`).join("");
+  document.getElementById("page").innerHTML = `
+    <h1>${t.h1}</h1><p class="muted">${esc(t.lead(s))}</p>
+    <div class="tiles">
+      ${tile(t.t_sol(s), t.l_sol, true)}${tile(t.t_near(s), t.l_near)}${tile(t.t_type(s), t.l_type)}${tile(t.t_ans(s), t.l_ans, true)}
+      ${tile(t.t_cost(s), t.l_cost(s))}${tile(t.t_secs(s), t.l_secs)}${tile(t.t_person(s), t.l_person)}
+    </div>
+    <div class="card"><h2>${t.how_h}</h2>${t.how.map((x) => `<p>${x}</p>`).join("")}</div>
+    <div class="card"><h2>${t.fixes_h}</h2>${fixes}</div>
+    <div class="card"><h2>${t.honest_h}</h2><ul>${t.honest(s).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="card"><details><summary>${t.all_h(data.results.length)}</summary><div class="scroll"><table>
+      <tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr>${data.results.map((r) => row(t, r)).join("")}</table></div></details></div>`;
+}
+function set(l) {
+  lang = l; document.documentElement.lang = l;
+  document.getElementById("b-ro").classList.toggle("on", l === "ro");
+  document.getElementById("b-en").classList.toggle("on", l === "en");
+  try { localStorage.setItem("bb_lang", l); } catch (e) {}
+  if (data) render();
+}
+document.getElementById("b-ro").onclick = () => set("ro");
+document.getElementById("b-en").onclick = () => set("en");
+set(lang);
+fetch("/static/evals.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { data = d; render(); })
+  .catch(() => { document.getElementById("page").innerHTML = '<p class="muted">—</p>'; });
+</script>
+</body>
+</html>

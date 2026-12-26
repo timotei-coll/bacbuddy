@@ -757,9 +757,15 @@ async def privacy_page(request):
     return FileResponse(STATIC_DIR / "privacy.html")
 
 
+async def evals_page(request):
+    """The agent's exam (evals/run.py): accuracy, mistakes found and fixed, cost per task."""
+    return FileResponse(STATIC_DIR / "evals.html")
+
+
 app = Starlette(routes=[
     Route("/", homepage),
     Route("/privacy", privacy_page),
+    Route("/evals", evals_page),
     Route("/review/{pid}", review_page, methods=["GET", "POST"]),
     Route("/api/parents/{action}", parents_api, methods=["POST"]),
     Route("/parinti/{token}", parent_page, methods=["GET", "POST"]),
