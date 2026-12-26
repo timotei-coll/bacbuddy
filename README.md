@@ -1,58 +1,96 @@
-# ðŸ“š BacBuddy
+# 📚 BacBuddy
 
-**An AI teacher for the Romanian Baccalaureate (Bac). It grades your work step by step like the official marking scheme, gives hints instead of answers, and never makes things up.**
+**An AI teacher agent for the Romanian Baccalaureate (Math M_mate-info and Computer Science C/C++). It decides what you should practise, grades your work step by step on the official marking scheme, gives hints instead of answers, and never makes things up.**
 
-ðŸ”— **Try it:** https://bacbuddy.app (Romanian and English, phone and laptop) Â· **Pro code: `go`**
-ðŸŽ¬ **Demo video:** *link on the Devpost page*
-ðŸ Built solo. Started at HackGlobal 2026 (November), finished during **Checkpoint Ã— Lineage** (21â€“27 December 2026), from commit [`ec3795c`](https://github.com/timotei-coll/bacbuddy/commit/ec3795cca21ec79d367a1ecb71fd3615bdb5045f).
+🔗 **Try it:** https://bacbuddy.app (Romanian and English, phone and laptop). No account needed.
+🔑 **Pro access code: `go`** (opens the Profesor, the mock exam and the personal problem of the day).
+🎬 **Demo video:** *link on the Devpost page*
+🏁 Built solo. Started at HackGlobal 2026 (November), finished during **Checkpoint × Lineage** (21–27 December 2026), from commit [`ec3795c`](https://github.com/timotei-coll/bacbuddy/commit/ec3795cca21ec79d367a1ecb71fd3615bdb5045f).
 
 ## Why
 
-I'm in 11th grade and I'll take the Bac myself. The official papers and marking schemes are free, but they are just PDFs. Nobody marks your work step by step, gives you a hint instead of the answer, or tells you where you lose points. Normal chatbots invent rules and give the answer away. So I built BacBuddy.
+I'm in 11th grade and I'll take the Baccalaureate myself. The official papers and marking schemes are free, but they are only PDFs. Nobody marks your work step by step, gives you a hint instead of the answer, or tells you where you lose points. Normal chatbots invent rules and give the answer away. So I built BacBuddy.
 
-## Before â†’ after (this week)
+## The agent: what it does
 
-| | Before (November) | After |
-|---|---|---|
-| Math quiz | checked only the final answer | **grades the full solution step by step** against the official marking scheme; type it, write it on a formula board, or **send a photo** of your paper (also from your phone) |
-| CS quiz | multiple choice only | **C/C++ programs compiled and run on tests**, points line by line |
-| Help | answer shown any time | you try first, then an **AI hint**, then the official solution |
-| Levels | karate belts, reset every Monday | a **growing tree**, 7 levels, points never reset; each level changes the colours and the **font** of the site |
-| New modes | Ask, Quiz | **Problem of the day, Profesor (AI tutor), Mock exam, Progress, History, Letters** |
-| Pro | â€“ | **BacBuddy Pro**, free for now with the code `go` |
-| New papers | added by hand | an **agent** finds and prepares them, then asks me by e-mail |
-| English | interface only | also **every official paper and marking scheme** |
-| Look | dark page with tabs | **new 3D interface** |
-| Server | contest server | **my own server and domain**, privacy page, "Delete my data" |
+**The Profesor's Mission.** You say what you want, for example "I have 20 minutes for math". The agent then works in a loop: it picks a tool, reads the real result, and decides the next step, up to 7 steps. Every step is shown live, with its reason ("Derivatives are in 9 of 10 sessions and you have 40% on them").
 
-95 commits, about 14,700 lines of code this week.
+Its tools:
+- your history and your goal;
+- how often a chapter appears in the official sessions;
+- search in the official curriculum, papers and marking schemes;
+- pick official exercises by chapter, level and type;
+- make a new exercise;
+- the mistakes due for review;
+- the road to your target grade.
+
+It then opens the exercises itself.
+
+**After every try it decides again:**
+- a guiding question (never the answer);
+- a similar exercise after a miss;
+- a harder one after a success;
+- or the end of the session, with a before/after report per chapter.
+
+**It plans:**
+- the points missing to your target grade, per chapter, computed from the real paper's points;
+- a week plan;
+- spaced reviews of your mistakes (after 1, 3 and 7 days, each time a new variant);
+- a repair session after a mock exam.
+
+**Human approval:**
+- it only *proposes* a new goal or a 3-hour mock exam, and you confirm;
+- new exam papers go live only after the owner approves them by e-mail;
+- when two AI agents disagree on a grade or an exercise, a person gets the case.
 
 ## Features
 
 - **Ask:** answers only from the official documents. Every claim links to the exact PDF page.
-- **Quiz:** real exam problems from 2024â€“2026.
-  - Math: 180 problems with official marking steps.
-  - CS: 49 programs with tests.
+- **Quiz:** real exam problems from the official 2024–2026 sessions and the 2027 sample papers.
+  - Math: 198 problems with official marking steps, graded step by step.
+  - CS: 54 C/C++ programs, compiled and run on tests, with points line by line.
+  - Official pseudocode is run exactly, with no AI.
   - The right answer is never shown before you earn it.
-- **Problem of the day:** one for everyone; with Pro, one made from your mistakes.
-- **Profesor (Pro):** an AI tutor that knows your history.
-  - It finds your weak chapters and plans your time.
-  - It can **control the whole site** for you.
-  - It **creates extra practice problems**. A second AI checks each one.
-- **Mock exam (Pro):** a whole paper against the clock, graded like the real Bac.
-- **Progress and History (Pro):** your weakest chapters, and a 3D tunnel of everything you solved.
-- **Letters:** levels, records, reminders, and letters from the Profesor.
-- **New-exams agent:**
-  - it checks the official websites and downloads only new papers;
-  - it prepares and checks everything, then e-mails me;
-  - **nothing goes live until I press "Approve".**
-  - It already prepared the official 2027 sample papers.
+- **Photo of your paper:** from the laptop, or from your phone with a QR code. The photo is never stored.
+- **Problem of the day:** written by AI from the syllabus and solved again by a second AI. It is given only when the two answers agree. With Pro you also get a personal one, from your weakest chapter, with its own marking scheme.
+- **Profesor (Pro):** a tutor chat that knows your history.
+  - It explains in other ways and draws function graphs.
+  - It cites the official rules and writes your study plan.
+  - It runs the site for you with one-click buttons.
+- **Mock exam (Pro):** a whole paper against the clock, graded like the real Baccalaureate. The Profesor is silent while it runs.
+- **Weekly report for a parent (Pro):** progress in plain words and at most two tips written in advance. It never contains answers or chats. It starts only after a double opt-in, and only the parent can stop it.
+- **New-exams agent:** every 3 months it checks the official websites and prepares only the new papers. It runs every check, then e-mails me. Nothing goes live until I press "Approve".
 
-## Tested
+## Tested: the agent's exam
 
-- A Math mock exam with one wrong item on purpose: **85/90**. The wrong item got 0/5.
-- A CS mock exam on the 2027 papers: **89/90**.
-- A night of automatic checks with real AI, then a full walk through the site as a student, in both languages. Every bug found was fixed.
+There are 99 fixed tests with a known right result, run through exactly the same code as the site (`python -m evals.run`):
+
+| Group | Result |
+|---|---|
+| Full solutions graded on the official scheme | 39/40 exact, 40/40 within 1 point |
+| Type of mistake recognised | 30/30 |
+| Short answers judged | 20/20 |
+| The agent's decisions (code only, no AI) | 13/13 |
+| New problems made by AI, re-solved by another model | 9/10 |
+| The Profesor guiding a student | 9/10 |
+| Prompt-injection tricks resisted (in messages, solutions and answers) | 6/6 |
+
+- **Cost:** about $0.0014 of real cost per AI test, read from OpenRouter.
+- **Bugs found and fixed:** the tests found real bugs, including one that would have stopped the problem of the day. They are fixed and listed on the results page.
+- **Failing tests:** the two that still fail are shown openly.
+- **Who sees the results:** the results page is shared privately with the judges.
+
+## Safety
+
+- **The answer stays locked:** before you earn it, the answer is never sent. The code checks every sentence before it goes out and cuts the one that would give the answer away.
+- **Student text is data:** what a student writes is never treated as instructions, in a chat or inside a solution sent for grading.
+- **Spending limits:**
+  - 30 messages a day per student;
+  - 12 missions a day;
+  - 12 AI requests a minute per browser;
+  - monthly caps on AI letters and personal problems.
+- **No accounts:** "Delete my data" removes everything, including the parent's address. History is forgotten after 12 months without use.
+- **Monitoring:** a check every 5 minutes on the server sends an e-mail alert when the site is down or slow, when new errors appear, when tomorrow's problem of the day is missing, when mails are refused, when the disk is full, or when the AI credit runs low.
 
 ## How it's built
 
@@ -60,16 +98,17 @@ Python (Starlette), SQLite, my own Ubuntu server with HTTPS.
 
 | Part | How it works |
 |---|---|
+| Agent | DeepSeek (via OpenRouter) chooses tools from a fixed list. The code runs them and keeps the rules (locks, tries, approvals) on the server. |
+| Second opinion | Gemini re-solves the new exercises and judges in the tests |
 | Search | runs locally: BM25 + a local embedding model, no cost per question |
-| AI | through OpenRouter, with spending caps |
-| C/C++ judge | a sandbox with no network and limited memory |
-| Privacy | no accounts; scores stay in your browser; AI providers may not keep the data; [privacy page](https://bacbuddy.app/privacy) |
+| C/C++ judge | a separate sandbox with no network and limited memory |
+| Privacy | no accounts; scores stay in your browser; [privacy page](https://bacbuddy.app/privacy) |
 
 ## Next
 
 - A **Pro subscription** instead of the code.
 - On the **same structure**: more subjects and international exams.
-- Right now it covers only what I need for my own Bac: Math (M_mate-info) and Computer Science (C/C++).
+- Right now it covers only what I need for my own Baccalaureate: Math (M_mate-info) and Computer Science (C/C++).
 
 ## Credits
 
