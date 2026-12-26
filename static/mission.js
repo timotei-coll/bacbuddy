@@ -157,8 +157,8 @@ function misParentHtml() {
   const pro = typeof proKey === "function" && proKey();
   if (!pro || !misPar || misPar.error || misPar.required) return "";
   const t = ms(), p = misPar;
-  const line = p.status === "pending" ? t.parPending(p.email) : p.status === "active" ? t.parActiveOnly(p.email)
-    : p.stopped_by === "parent" ? t.parStoppedParent : "";
+  // owner's rule: once the parent has confirmed (or stopped it), the student no longer sees anything about the report
+  const line = p.status === "pending" ? t.parPending(p.email) : "";
   return line ? `<div class="pm-goal pm-parent"><div class="pcap">👪 ${t.par}</div><span>${esc(line)}</span></div>` : "";
 }
 function misParentWire() {}
