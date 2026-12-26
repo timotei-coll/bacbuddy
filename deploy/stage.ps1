@@ -27,7 +27,7 @@ $live = (ssh $Server "cat $AppDir/LIVE_COMMIT 2>/dev/null")
 if ($live) { $live = "$live".Trim() } else { $live = $Base }
 if (-not $live) { throw "The server has no LIVE_COMMIT yet: pass -Base <the commit live on the site>" }
 git merge-base --is-ancestor $live HEAD
-if ($LASTEXITCODE -ne 0) { throw "HEAD does not contain the live commit $live: rebase the branch on it first" }
+if ($LASTEXITCODE -ne 0) { throw "HEAD does not contain the live commit ${live}: rebase the branch on it first" }
 $live = (git rev-parse --short=7 $live)
 $dest = "$AppDir/staging/$Id"
 $tmp = Join-Path $env:TEMP "bacbuddy-stage-$Id"
