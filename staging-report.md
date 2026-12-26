@@ -38,3 +38,8 @@ Verificat: e M_mate-info / informatică MI C/C++, baremul e al aceleiași varian
 
 ## Cost AI
 ~0,02 $ (verificarea independentă a răspunsurilor).
+
+## De știut înainte de „Aprob”
+- Pachetul conține tot site-ul de la commit-ul `c6979ed` (live acum) + materialul nou. Dacă se urcă altceva pe site înainte de aprobare, pachetul trebuie refăcut (altfel ar da înapoi acele schimbări).
+- „Aprob” repornește serverul (simulările/quiz-urile deschise în acel moment se pierd), ca la orice actualizare.
+- Căutare: 353 de bucăți de text (316 acum), 33 din documentele 2027; întrebările despre „parcele”, „bac.txt”, „II.2 model 2027” găsesc paginile noi.
