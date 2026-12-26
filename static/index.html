@@ -294,6 +294,13 @@
                    --prgb: 236, 206, 128; --pbg1: #133629; --pbg2: #0b2219; overflow: hidden;
                    background: radial-gradient(ellipse at 50% 38%, var(--pbg1), var(--pbg2) 72%); color: #efe6d2; transition: opacity .45s; }
   body.prof.pmini-on .pst { display: none; }
+  /* the three columns never grow past the screen: the right margin scrolls instead of pushing the chat down */
+  @media (min-width: 761px) {
+    body.prof .pst { grid-template-rows: minmax(0, 1fr); }
+    body.prof .pprops { justify-content: safe center; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(236,206,128,.3) transparent;
+                        overscroll-behavior: contain; padding-right: 4px; }
+    body.prof .pprops .pm-log { max-height: none; overflow: visible; }
+  }
   #pst-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
   .pcol { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
   .pcap { font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #8fa596; margin-bottom: 2px; }
