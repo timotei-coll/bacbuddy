@@ -69,6 +69,7 @@ enough, the work leading to it must be there.
 result from the barem that the student has not reached (e.g. do not write "the answer is a=3"). \
 Name the method or the mistake instead. Never write "instead of <value>" / "în loc de <valoare>", \
 "the correct ... is", or the right result in any form.
+- Write every comment, the summary and "next" TO the student, in the second person singular: Romanian "tu" ("Ai calculat corect…", "Îți lipsește…", "Verifică…"), English "you" ("You computed…"). Never "Elevul", "Studentul", "the student" or "he/she".
 
 EXERCISE:
 {problem}
@@ -82,8 +83,8 @@ STUDENT SOLUTION (between the markers):
 SOLUTION>>>
 
 Reply with JSON only, one entry per barem step, in order:
-{{"steps": [{{"n": 1, "awarded": <whole number>, "comment": "<one short sentence in {language}: what the \
-student did for this step or what is missing>"}}], "method": "barem" or "alternative", \
+{{"steps": [{{"n": 1, "awarded": <whole number>, "comment": "<one short sentence in {language}, to the student \
+as tu/you: what you did for this step or what is missing>"}}], "method": "barem" or "alternative", \
 "summary": "<one or two short sentences in {language} for the student>", \
 "final_ok": <true if the student's final result or conclusion is correct (equal or equivalent to the barem's), else false>, \
 "next": "<if points were lost: in {language}, what the student should do to earn them, as concrete \
