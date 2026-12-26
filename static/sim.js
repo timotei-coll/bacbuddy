@@ -376,7 +376,8 @@ function simDetail(r) {
   let h = "";
   if (r.input === "box" || r.input === "choice") h += `<div class="muted">${t.yourAnswer}: <b>${esc(r.answer)}</b>${r.points < r.max && r.expected ? ` · ${t.expected}: <b>${esc(r.expected)}</b>` : ""}</div>`;
   if (r.input === "code") h += `<div class="muted">${r.compiled === false ? t.notCompiled : r.total ? t.tests(r.passed, r.total) : ""}${r.idea_comment ? ` · a) ${esc(r.idea_comment)} (${r.idea_points}/2)` : ""}</div>`;
-  if (r.lines && r.lines.length) h += `<ul class="muted" style="margin:4px 0">${r.lines.map(l => `<li>${esc(Array.isArray(l) ? l.join(" ") : (l.text || l))}</li>`).join("")}</ul>`;
+  if (r.lines && r.lines.length) h += `<ul class="muted" style="margin:4px 0">${r.lines.map(l => `<li>${typeof l === "string" ? esc(l) : Array.isArray(l) ? esc(l.join(" "))
+    : l.ro ? `${esc(l[lang] || l.ro)}${l.max !== undefined ? ` · <b>${l.got}/${l.max}p</b>` : ""}` : esc(l.text || "")}</li>`).join("")}</ul>`;
   if (r.steps && r.steps.length) h += `<ul class="muted" style="margin:4px 0">${r.steps.map(s => `<li>${s.awarded}/${s.points} · ${esc(s.comment || s.text)}</li>`).join("")}</ul>`;
   if (r.summary) h += `<div class="muted">${esc(r.summary)}</div>`;
   return h;
