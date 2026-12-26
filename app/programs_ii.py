@@ -70,6 +70,22 @@ ITEMS = {
               "en": "Look at the parity of i and j: both odd → 2, both even → 0, otherwise 3."},
         starter="for(i=1;i<=5;i++)\n  for(j=1;j<=5;j++)\n    ",
         model="for(i=1;i<=5;i++)\n  for(j=1;j<=5;j++)\n    if(i%2==1 && j%2==1) a[i][j]=2;\n    else if(i%2==0 && j%2==0) a[i][j]=0;\n    else a[i][j]=3;\n"),
+    "11_2027_model": dict(
+        mode="snippet", pre="int i, j, a[8][8];\nfor (int bb_x = 0; bb_x < 8; bb_x++) for (int bb_y = 0; bb_y < 8; bb_y++) a[bb_x][bb_y] = -1;",
+        post=_row(8), tests=[str(k) for k in range(8)], max_assign=3, page=2, rubric=MATRIX_RUBRIC,
+        problem={"ro": "Variabilele `i` și `j` sunt de tip întreg, iar variabila `a` memorează un tablou bidimensional cu 8 linii și 8 "
+                       "coloane, numerotate de la 0, având inițial toate elementele egale cu -1. Scrieți secvența de instrucțiuni "
+                       "C/C++ de mai jos, înlocuind punctele de suspensie cu instrucțiuni adecvate, dintre care cel mult trei de "
+                       "atribuire, astfel încât, în urma executării secvenței obținute, variabila `a` să memoreze tabloul de mai jos.\n\n"
+                       "```\nfor(i=0;i<8;i++)\n  for(j=0;j<8;j++)\n    ..................\n```\n\n```\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n```",
+                 "en": "The variables `i` and `j` are integers, and `a` stores a two-dimensional array with 8 rows and 8 columns, "
+                       "numbered from 0, with all elements initially equal to -1. Write the C/C++ code below, replacing the dots with "
+                       "suitable instructions, of which at most three assignments, so that after it runs `a` stores the array below.\n\n"
+                       "```\nfor(i=0;i<8;i++)\n  for(j=0;j<8;j++)\n    ..................\n```\n\n```\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n2 2 0 0 2 2 7 7\n```"},
+        hint={"ro": "Toate liniile sunt la fel: valoarea depinde doar de coloana j, în perechi de câte două coloane.",
+              "en": "All the rows are the same: the value depends only on the column j, in pairs of two columns."},
+        starter="for(i=0;i<8;i++)\n  for(j=0;j<8;j++)\n    ",
+        model="for(i=0;i<8;i++)\n  for(j=0;j<8;j++)\n    if(j==2 || j==3) a[i][j]=0;\n    else if(j<6) a[i][j]=2;\n    else a[i][j]=7;\n"),
     "09_2024_iulie": dict(
         mode="snippet", pre="int i, j, a[9][9] = {0};", post=_row(9), tests=[str(k) for k in range(9)], max_assign=4, page=2,
         rubric=MATRIX_RUBRIC,

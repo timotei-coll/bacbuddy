@@ -304,6 +304,101 @@ ITEMS = {
                         "by bit, remember how many 1s were before the last 0 (`before`) and how many came after it (`after`); at each "
                         "new 0, the message of the previous 0 has length `before + 1 + after`."}),
     },
+    "informatica/11_2027_model": {
+        "III.1": dict(
+            mode="function", func="parcele", params=2, compare="semicolon",
+            harness="int main(){ int x,y; cin>>x>>y; parcele(x,y); return 0; }",
+            problem={
+                "ro": "Un grădinar are un teren dreptunghiular pe care îl împarte în parcele pătrate, toate de latură egală, număr "
+                      "natural. Subprogramul `parcele` are doi parametri, `x` și `y`, prin care primește câte un număr natural din "
+                      "intervalul [1,10⁴], reprezentând lățimea, respectiv lungimea terenului, măsurate în metri. Subprogramul afișează "
+                      "pe ecran, pentru fiecare variantă de împărțire a terenului, o pereche formată din numărul de parcele obținute și "
+                      "latura unei astfel de parcele, în această ordine. Valorile din pereche sunt separate prin expresia `cu latura`, "
+                      "iar fiecare pereche este urmată de simbolul punct și virgulă (`;`), ca în exemplu. Scrieți definiția completă a "
+                      "subprogramului C/C++.\n\nExemplu: pentru x=18 și y=24, se afișează pe ecran, cu perechile nu neapărat în "
+                      "această ordine:\n`432 cu latura 1;108 cu latura 2;48 cu latura 3;12 cu latura 6;`",
+                "en": "A gardener has a rectangular field that he divides into square plots, all with the same side, a natural number. "
+                      "The subprogram `parcele` has two parameters, `x` and `y`, through which it receives two natural numbers from "
+                      "[1,10⁴], the width and the length of the field, in metres. The subprogram prints, for each way of dividing the "
+                      "field, a pair made of the number of plots obtained and the side of such a plot, in this order. The two values "
+                      "of a pair are separated by the words `cu latura` (\"with side\"), and each pair is followed by a semicolon "
+                      "(`;`), as in the example. Write the complete definition of the C/C++ subprogram.\n\nExample: for x=18 and "
+                      "y=24 the screen shows, with the pairs not necessarily in this order:\n"
+                      "`432 cu latura 1;108 cu latura 2;48 cu latura 3;12 cu latura 6;`"},
+            ref="void parcele(int x,int y){ for(int d=1;d<=x&&d<=y;d++) if(x%d==0&&y%d==0) cout<<(x/d)*(y/d)<<\" cu latura \"<<d<<';'; }",
+            examples=[("18 24\n", "432 cu latura 1;108 cu latura 2;48 cu latura 3;12 cu latura 6;")],
+            tests=["1 1\n", "7 5\n", "10000 10000\n", "12 18\n", "9999 3\n", "1 10000\n", "64 48\n", "97 97\n"],
+            hint={"ro": "Latura unei parcele trebuie să dividă și lățimea, și lungimea: încearcă pe rând toate numerele d de la 1 la "
+                        "cel mai mic dintre x și y. Pentru fiecare d bun, numărul de parcele e (x/d)·(y/d).",
+                  "en": "The side of a plot must divide both the width and the length: try every number d from 1 to the smaller of "
+                        "x and y. For each good d, the number of plots is (x/d)·(y/d)."}),
+        "III.2": dict(
+            data="string",
+            problem={
+                "ro": "Într-un text de cel mult 200 de caractere, cuvintele sunt separate prin câte un spațiu și sunt formate din "
+                      "litere mici ale alfabetului englez, cifre și simboluri din mulțimea parantezelor: `(`, `)`, `[`, `]`, `{`, `}`."
+                      "\n\nScrieţi un program C/C++ care citeşte de la tastatură un text de tipul precizat și afișează pe ecran "
+                      "numărul cuvintelor care conțin atât paranteze, cât și litere, în număr egal.\n\nExemplu: pentru textul\n"
+                      "`a(b5) xyz [x1]y2 (x) {a6bc} 27 pq {ba}a)`\nse afișează pe ecran `3`",
+                "en": "In a text of at most 200 characters, the words are separated by one space and are made of lowercase English "
+                      "letters, digits and symbols from the set of brackets: `(`, `)`, `[`, `]`, `{`, `}`.\n\nWrite a C/C++ "
+                      "program that reads such a text from the keyboard and prints the number of words that contain both brackets "
+                      "and letters, in equal numbers.\n\nExample: for the text\n`a(b5) xyz [x1]y2 (x) {a6bc} 27 pq {ba}a)`\n"
+                      "the screen shows `3`"},
+            ref=INC + "int main(){ string w; int k=0; while(cin>>w){ int l=0,p=0; for(char c:w){ if(c>='a'&&c<='z') l++; "
+                "else if(strchr(\"()[]{}\",c)) p++; } if(l>0&&l==p) k++; } cout<<k; }",
+            examples=[("a(b5) xyz [x1]y2 (x) {a6bc} 27 pq {ba}a)\n", "3")],
+            tests=["abc\n", "(a)\n", "()ab 12 ][ x{y}z\n", "{a} [b] (c) 9\n", "a( b) (ab)) [[x]] {}{}\n",
+                   "q1w2e3(r)t[y]u{i}o)p( 12345 ((((zzzz)))) a\n"],
+            hint={"ro": "Pentru fiecare cuvânt, numără literele și parantezele cu două contoare. Cuvântul se numără dacă are cel "
+                        "puțin o literă și cele două contoare sunt egale. `strtok` sau citirea cu `cin>>` îți dau cuvintele pe rând.",
+                  "en": "For each word, count the letters and the brackets with two counters. The word counts if it has at least one "
+                        "letter and the two counters are equal. `strtok` or reading with `cin>>` gives you the words one by one."}),
+        "III.3": dict(
+            infile="bac.txt",
+            problem={
+                "ro": "La un concurs, fiecare echipă are câte un indicativ, număr natural din intervalul [10,99]; indicativele sunt "
+                      "acordate la rând, în ordinea înscrierii. Fiecare echipă are de rezolvat câte trei probleme și fiecare problemă "
+                      "este evaluată cel mult o dată și notată cu un punctaj, număr natural din intervalul [0,99]. Rezultatul pentru "
+                      "fiecare problemă trimisă spre evaluare este înregistrat sub forma unui număr natural, format prin concatenarea, "
+                      "în această ordine, a numărului problemei (1, 2 sau 3), a punctajului obținut și a indicativului echipei. "
+                      "Problemele pentru care nu se trimit rezolvări spre evaluare sunt notate implicit cu câte 0 puncte. Clasamentul "
+                      "se face în funcție de punctajul total obținut, în ordine descrescătoare, la punctaj egal departajarea fiind în "
+                      "funcție de numărul de probleme cu punctaj 99, iar în caz de egalitate în funcție de ordinea înscrierii.\n\n"
+                      "Fișierul `bac.txt` conține cel mult 10⁶ numere naturale din intervalul [10³,10⁵), reprezentând rezultatele "
+                      "obținute la problemele evaluate. Numerele sunt separate prin câte un spațiu. Se cere să se afișeze pe ecran "
+                      "indicativul primei echipe din clasament. Proiectați un algoritm eficient din punctul de vedere al timpului de "
+                      "executare.\n\nExemplu: dacă fișierul conține\n`19912 19910 28012 38012 29011 3010 19015 38011 37015 22030 "
+                      "29915 29910 18911`\nse afișează pe ecran `12` (primele cinci echipe din clasament sunt, în această ordine, "
+                      "12, 15, 11, 10, 30, primele trei obținând câte 259 de puncte, primele două cu câte o problemă de punctaj 99 și "
+                      "prima echipă fiind înscrisă înaintea celei de a doua).\n\na. Descrieți în limbaj natural algoritmul "
+                      "proiectat, justificând eficiența acestuia. (2p.)\nb. Scrieți programul C/C++ corespunzător algoritmului "
+                      "proiectat. (8p.)",
+                "en": "In a contest, each team has a code, a natural number in [10,99]; the codes are given in turn, in the order the "
+                      "teams register. Each team has three problems to solve and each problem is graded at most once, with a score, "
+                      "a natural number in [0,99]. The result of each problem sent for grading is recorded as a natural number made "
+                      "by joining, in this order, the problem number (1, 2 or 3), the score and the team code. Problems not sent for "
+                      "grading count 0 points. The ranking is by total score, from highest to lowest; at equal scores the team with "
+                      "more problems scored 99 comes first, and if still equal, the team that registered first.\n\nThe file "
+                      "`bac.txt` contains at most 10⁶ natural numbers in [10³,10⁵), the results of the graded problems, separated by "
+                      "spaces. Print on the screen the code of the first team in the ranking. Design an algorithm that is efficient "
+                      "in execution time.\n\nExample: if the file contains\n`19912 19910 28012 38012 29011 3010 19015 38011 37015 "
+                      "22030 29915 29910 18911`\nthe screen shows `12` (the first five teams of the ranking are, in this order, 12, "
+                      "15, 11, 10, 30; the first three have 259 points each, the first two have one problem scored 99 each, and the "
+                      "first team registered before the second).\n\na. Describe the algorithm in natural language and justify its "
+                      "efficiency. (2p.)\nb. Write the corresponding C/C++ program. (8p.)"},
+            ref=INC + "int p[100],nr[100];\nint main(){ ifstream f(\"bac.txt\"); long long x;\n"
+                " while(f>>x){ int i=x%100; int t=x/100; int pct=(t>99)?t%100:t%10; p[i]+=pct; if(pct==99) nr[i]++; }\n"
+                " int em=10; for(int i=11;i<=99;i++) if(p[i]>p[em]||(p[i]==p[em]&&nr[i]>nr[em])) em=i; cout<<em; }",
+            examples=[("19912 19910 28012 38012 29011 3010 19015 38011 37015 22030 29915 29910 18911\n", "12")],
+            tests=["10990 20010 30010 19911 29911\n", "19910 19911\n", "15010 24910 19911\n", "18011 19912 28012\n", "19920 25021 36021\n", "19930 19931 28031 28030 39931\n", "15050 15051 25051 25050\n", "1050 1051 29951 39950 29950\n", "38165 39867 19999 13287 27082 33742 3582 19972 3558 39910 1044 1067 39073 29858 24827 16373 2944 19065 19927 22399 14259 38072 29970 18058 3022 17782 31218 15318 29022 25067 38025 29036 3993 39927 27118 11013 29059 17893 25213 34770 16670\n", "39974 39950 3079 31288 21017 28070 39076 19989 12588 3051 32431 2556 38485 29867 2958 11039 25291 1787 39961 25071 34293 36071 2521 16417 28039 11090 29831 34248 24357 37717 19837 29975 39030 19992 29948 39090 29953 2068 28024 38921 29097 18048 19251 22084 34838 33839 27725 21045 25061 35062 3991 1013 3033 19057 2544 2536 28093 19076 14953 38711 31558 18058 29465 39936 19893 2047 2535 38068 2585 39965 3569 18065 29943 3057 3942 13130 25089 1979 18138 23083 1214 1981 12974 19891 39945 29930 24038 19747 39989 11331 18096 33244 19875 25069 15569 15071 28088 31037 31056 19966 19225 27732 2511 27881 3075 37720 19044 29849 15073 11098 3547 16684 15035 29851 33725 18718 16750 27960 38073 3598\n", "29824 21086 1081 31075 19082 29928 1596 21916 19964 17794 28072 38070 2434 31031 26960 29971 28099 18680 19922 19985 2043 27768 19056 19884 28636 24887 35233 17766 15115 1010 39078 21817 12763 31086 27611 35098 21092 14950 19955 18059 12033 2564 21073 39992 29988 22739 15083 1943 39955 3918 39881 25412 39883 29915 18891 2218 18012 15073 29030 21094 25074 12668 18067 2437 19871 38793 39041 28519 13941 35016 29920 19828 19947 2941 3979 37256 37237 18090 39013 1551 3573 29983 19988 14725 19870 29921 35076 26748 38045 21045 3534 34871 22180 19920 29898 29014 29095 3097 38719 29953 39062 15532 18060 25090 19848 35582 39094 29993 39920 3967 3990 2049 1995 29979 19958 2977 35064 29961 35680 29957 37035 1537 18026 37859 36910 15013 39977 27769 29884 3529 21054 15165 2067 39843 19034 34357 39869 19961 28051 39660 39942 19930 29982 19977 39817 21942 29889 29050 3947 39049 15040 11652 38063 29513 39046 38295 18236 19092 1038 29847 18087 3536 13629 39965 3551 11744 39844 3526 2027 39021 19942 2059 25023 19917 37784 2922 3961\n"],
+            hint={"ro": "Ai doar 90 de echipe posibile: păstrează pentru fiecare indicativ i punctajul total p[i] și câte probleme de "
+                        "99 are, nr[i]. Din fiecare număr x: i = x%100, iar punctajul e restul lui x/100 fără prima cifră (atenție: "
+                        "punctajul poate avea o cifră sau două). La final parcurgi indicativele de la 10 la 99.",
+                  "en": "There are only 90 possible teams: keep for each code i the total score p[i] and how many 99s it has, nr[i]. "
+                        "From each number x: i = x%100, and the score is x/100 without its first digit (careful: the score can have "
+                        "one or two digits). At the end go through the codes from 10 to 99."}),
+    },
     # ------------------------------------------------------------------ 2026 specială
     "informatica/04_2026_speciala": {
         "III.1": dict(
@@ -956,6 +1051,22 @@ ITEMS = {
 # (iostream/fstream/cstring, char arrays, strtok), checked on all the tests like the reference.
 # Items not listed here show their reference solution (it is already in that style).
 MODELS = {
+    ("informatica/11_2027_model", "III.2"): """#include <iostream>
+#include <cstring>
+using namespace std;
+int main(){ char s[201],*p; int k=0,l,np; cin.getline(s,201); p=strtok(s," ");
+ while(p!=NULL){ l=0; np=0;
+   for(int i=0;p[i]!='\\0';i++){ if(p[i]>='a'&&p[i]<='z') l++; else if(strchr("()[]{}",p[i])!=NULL) np++; }
+   if(l>0&&l==np) k++; p=strtok(NULL," "); }
+ cout<<k; return 0; }""",
+    ("informatica/11_2027_model", "III.3"): """#include <iostream>
+#include <fstream>
+using namespace std;
+int p[100],nr[100];
+int main(){ ifstream f("bac.txt"); int x,i,pct,em=10;
+ while(f>>x){ i=x%100; if(x/100>99) pct=(x/100)%100; else pct=(x/100)%10; p[i]=p[i]+pct; if(pct==99) nr[i]=nr[i]+1; }
+ for(i=11;i<=99;i++) if(p[i]>p[em]||(p[i]==p[em]&&nr[i]>nr[em])) em=i;
+ cout<<em; return 0; }""",
     ("informatica/01_2026_iunie", "III.2"): """#include <iostream>
 #include <cstring>
 using namespace std;
@@ -1070,6 +1181,20 @@ def model_source(session: str, key: str, ref: str) -> str:
 
 # The idea of the solution of III.3 as the official barem gives it ("O soluție posibilă ..."), and in English.
 OFFICIAL_IDEA = {
+    "informatica/11_2027_model": (
+        "O soluție posibilă utilizează doi vectori de frecvență, p și nr, unde p_i memorează punctajul total obținut de echipa i, "
+        "iar nr_i memorează numărul de probleme pentru care echipa i a primit 99 de puncte. Pe măsura citirii datelor din fișier se "
+        "completează corespunzător cei doi vectori: pentru fiecare valoare x citită, se determină indicativul echipei i=x%100, "
+        "punctajul obținut pentru problema curentă pct=(x/100)%100 (dacă x/100>99) sau pct=(x/100)%10 (dacă x/100<100), apoi se "
+        "actualizează punctajul total al echipei i (p_i←p_i+pct), precum și, după caz, numărul de probleme de punctaj 99 (dacă "
+        "pct=99, atunci nr_i←nr_i+1). După citirea tuturor datelor se parcurge vectorul p, de la stânga la dreapta, pentru "
+        "determinarea echipei cerute (em), actualizându-se, după caz, echipa em (dacă p_i>p_em, respectiv dacă p_i=p_em și nr_i>nr_em).",
+        "A possible solution uses two frequency arrays, p and nr: p_i is the total score of team i and nr_i the number of problems "
+        "for which team i got 99 points. While reading the file both arrays are filled: for each value x read, the team code is "
+        "i=x%100 and the score of the current problem is pct=(x/100)%100 (if x/100>99) or pct=(x/100)%10 (if x/100<100); then the "
+        "total of team i grows (p_i←p_i+pct) and, if pct=99, so does the number of 99s (nr_i←nr_i+1). After reading all the data, "
+        "the array p is gone through from left to right to find the team asked (em), changing em when p_i>p_em, or when p_i=p_em "
+        "and nr_i>nr_em."),
     "informatica/01_2026_iunie": (
         "O soluţie posibilă determină, pe măsura citirii datelor, cele două numere cerute (ns și ng), și memorează poziția în "
         "clasamentul ultimului concurs de șah (ups, inițializată cu -1), respectiv de go (upg, inițializată cu -1); la fiecare pas se "

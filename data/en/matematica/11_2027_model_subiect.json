@@ -1,0 +1,162 @@
+{
+ "kind": "subiect",
+ "source": "matematica/11_2027_model_subiect.pdf",
+ "header": [
+  "Ministry of Education and Research",
+  "National Centre for Curriculum and Assessment"
+ ],
+ "variant": "Sample paper",
+ "tracks": [
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "title": [
+  "National Baccalaureate Exam 2027",
+  "Test E. c)",
+  "Mathematics M_mate-info"
+ ],
+ "rules": [
+  "All subjects are compulsory. Ten points are given ex officio.",
+  "The actual working time is three hours."
+ ],
+ "footer": [
+  "Written test in mathematics M_mate-info",
+  "Theoretical track, science profile, mathematics-informatics specialisation",
+  "Vocational track, military profile, mathematics-informatics specialisation"
+ ],
+ "sections": [
+  {
+   "name": "SUBJECT I",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "5p",
+     "n": "1.",
+     "text": "Consider the complex numbers $z_1=1+i$, $z_2=3-2i$ and the real number $a$ such that the number $z_3=az_1+iz_2$ is real. Determine $z_3$."
+    },
+    {
+     "p": "5p",
+     "n": "2.",
+     "text": "Consider the invertible function $f:\\mathbb{R}\\to(3,+\\infty)$, $f(x)=2^x+3$. Determine $t\\in(3,+\\infty)$ such that $f^{-1}(t)=0$, where $f^{-1}$ is the inverse of $f$."
+    },
+    {
+     "p": "5p",
+     "n": "3.",
+     "text": "Solve in the set of real numbers the equation $x\\sqrt{2}-\\sqrt{2}=\\sqrt{x^2+2}$."
+    },
+    {
+     "p": "5p",
+     "n": "4.",
+     "text": "Determine how many nonempty subsets with at most two elements the set $A=\\{1,3,5,7\\}$ has."
+    },
+    {
+     "p": "5p",
+     "n": "5.",
+     "text": "Consider the triangle $ABC$, with centroid $G$, and the point $D$ such that $\\overrightarrow{AD}=\\frac{2}{3}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$. Prove that the quadrilateral $CGBD$ is a parallelogram."
+    },
+    {
+     "p": "5p",
+     "n": "6.",
+     "text": "Consider the triangle $ABC$, with $AB=AC$, $A=\\frac{2\\pi}{3}$ and $R=2$, where $R$ is the radius of the circumcircle of triangle $ABC$. Determine the distance from point $B$ to the line $AC$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT II",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ and $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, where $x$ is a real number."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\det\\left(A(3)\\right)=4$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $A(x)\\cdot A(y)-A(x)+2A(y)=2I_3$, for all real numbers $x$ and $y$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the real numbers $a$ and $b$ for which $A(x)\\cdot A(x)\\cdot A(x)=aA(x)+bI_3$, for every real number $x$."
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "On the set of real numbers the composition law $x*y=2(x-1)(y-2)+2$ is defined."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $3*4=10$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Determine the real number $a$ for which $a*x=x$, for every real number $x$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Determine the triples $(m,n,p)$ of nonzero natural numbers, with $m\\le n\\le p$, for which $m*(n*p)=26$."
+    }
+   ]
+  },
+  {
+   "name": "SUBJECT III",
+   "points": "(30 points)",
+   "items": [
+    {
+     "p": "",
+     "n": "1.",
+     "stem": true,
+     "text": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $f'(x)=\\frac{\\sqrt{x}(x-1)(x-3)}{2x^3}$, $x\\in(0,+\\infty)$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Determine the numbers $a\\in(0,+\\infty)$ for which the tangent to the graph of $f$ at the point $A(a,f(a))$ is parallel to the axis $Ox$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "Prove that $f(x)-4f\\left(\\frac{1}{4x}\\right)\\le2$, for every $x\\in(0,1]$.",
+     "page_break": true
+    },
+    {
+     "p": "",
+     "n": "2.",
+     "stem": true,
+     "text": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$."
+    },
+    {
+     "p": "5p",
+     "n": "a)",
+     "text": "Show that $\\int_0^2\\left(f(x)-x\\right)dx=6$."
+    },
+    {
+     "p": "5p",
+     "n": "b)",
+     "text": "Show that $\\int_0^1\\left(f(x)-x^3\\right)e^{-x}dx=2-\\frac{3}{e}$."
+    },
+    {
+     "p": "5p",
+     "n": "c)",
+     "text": "For every nonzero natural number $n$ consider the number $I_n=\\int_0^1\\frac{x^n}{f(x)+x^2}dx$. Prove that $I_n-I_{n+4}=\\frac{1}{(n+1)(n+2)}$, for every nonzero natural number $n$."
+    }
+   ]
+  }
+ ]
+}

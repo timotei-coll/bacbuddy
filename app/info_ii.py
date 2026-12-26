@@ -151,6 +151,16 @@ B = {
            "prints the value 11111."),
         ex="111, 1111 (sau 11011)", ex_en="111, 1111 (or 11011)",
         hint=("Încearcă numere scrise doar cu cifra 1.", "Try numbers written only with the digit 1.")),
+    "11_2027_model": dict(page=2, fill="3 {v}", lo=1, hi=10, ok=lambda o: o.isdigit() and 27 <= int(o) <= 127,
+        valid=lambda v: v >= 0,
+        q=("Dacă primul număr citit este 3, scrieți două numere din intervalul [1,10] care pot fi citite pentru variabila y "
+           "astfel încât, în urma executării algoritmului, pentru fiecare dintre acestea, numărul afișat să fie din intervalul "
+           "[27,127].",
+           "If the first number read is 3, write two numbers from the interval [1,10] that can be read for the variable y so "
+           "that, for each of them, the number printed by the algorithm is in the interval [27,127]."),
+        ex="3, 4 (oricare două dintre 3, 4, 5)", ex_en="3, 4 (any two of 3, 4, 5)",
+        hint=("Rulează algoritmul pentru x=3: ce calculează el, de fapt, din x și y?",
+              "Run the algorithm for x=3: what does it actually compute from x and y?")),
 }
 
 B_TEXT = {
@@ -386,6 +396,27 @@ dacă n > 9 atunci
 dacă x < y atunci n ← (n*100+x)*100+y
 altfel n ← (n*100+y)*100+x
 scrie n"""),
+    "11_2027_model": dict(replace=(0, "post"), hint="post",
+        q=("Scrieți în pseudocod un algoritm echivalent cu cel dat, înlocuind adecvat prima structură cât timp...execută cu "
+           "o structură repetitivă cu test final.",
+           "Write in pseudocode an algorithm equivalent to the given one, replacing the first while...do structure "
+           "appropriately with a post-test loop (repeat...until)."),
+        tests=["11 2", "0 5", "1 7", "3 3", "10 3", "5 0", "6 1", "2 9"],
+        gen=lambda r: [r.randint(0, 25), r.randint(0, 9)],
+        model="""citește x,y
+   (numere naturale)
+n ← 1
+dacă x>0 atunci
+   repetă
+      ok ← 1
+      cât timp ok=1 execută
+         dacă x%2=0 atunci
+            y ← y*y; x ← [x/2]
+         altfel
+            x ← x-1; ok ← 0
+      n ← n*y
+   până când x≤0
+scrie n"""),
 }
 
 D_HINT = {
@@ -578,18 +609,40 @@ EXACT = {
         ans=("(crin, gerbera, iris) (crin, iris, orhidee)", "(lily, gerbera, iris) (lily, iris, orchid)"),
         hint=("Cu crinul nu merg eustoma și zambila, deci după gerbera vin iris și orhidee.",
               "The lily can't go with eustoma or hyacinth, so after gerbera come iris and orchid.")),
+    "11_2027_model/II.2": dict(page=2, check="digraph",
+        q=("Un graf orientat are 5 vârfuri, numerotate de la 1 la 5, și arcele (4,5), (2,1), (3,1), (1,4), (1,2), (5,3). "
+           "Scrieți un drum cu lungimea minimum 3 și un circuit care nu este elementar.",
+           "A directed graph has 5 vertices, numbered from 1 to 5, and the arcs (4,5), (2,1), (3,1), (1,4), (1,2), (5,3). "
+           "Write a path of length at least 3 and a circuit that is not elementary."),
+        ans=("de exemplu drumul 2, 1, 4, 5 și circuitul 1, 2, 1, 4, 5, 3, 1",
+             "for example the path 2, 1, 4, 5 and the circuit 1, 2, 1, 4, 5, 3, 1"),
+        hint=("Lungimea unui drum = numărul de arce. Un circuit neelementar trece de două ori printr-un vârf: lipește două "
+              "circuite care au un vârf comun.",
+              "The length of a path = its number of arcs. A circuit that is not elementary goes twice through a vertex: join two "
+              "circuits that share a vertex.")),
 }
 
 EDGES = {(1, 2), (1, 3), (1, 4), (1, 6), (2, 3), (2, 5), (3, 5), (4, 5), (4, 6), (5, 6)}
+ARCS_2027 = {(4, 5), (2, 1), (3, 1), (1, 4), (1, 2), (5, 3)}
 CHECK_TEXT = {
     "ro": {"points": "Punctaj estimat după barem: {p}/6p.", "found": "{v} ✓", "missing": "valoarea {k} lipsește sau e greșită ✗",
            "nodes": "mulțimea nodurilor, fără noduri izolate", "edges": "muchiile există în graf și au capetele printre noduri",
            "euler": "graful e eulerian (conex, toate gradele pare)", "root": "rădăcina {v}: nodul 4 are aceiași frați ✓",
-           "noroot": "rădăcina {v}: frații lui 4 se schimbă ✗"},
+           "noroot": "rădăcina {v}: frații lui 4 se schimbă ✗",
+           "path": "drum de lungime {n} ✓", "short": "drum corect, dar de lungime {n} (trebuie minimum 3)",
+           "nopath": "primul șir nu e un drum în graf ✗", "circ": "circuit neelementar ✓",
+           "elem": "circuit corect, dar elementar (trebuie să treacă de două ori printr-un vârf)",
+           "nocirc": "al doilea șir nu e un circuit în graf (arce distincte, se întoarce în primul vârf) ✗",
+           "two": "Scrie două șiruri de vârfuri: întâi drumul, apoi circuitul."},
     "en": {"points": "Estimated points from the grading scheme: {p}/6p.", "found": "{v} ✓", "missing": "value {k} is missing or wrong ✗",
            "nodes": "the set of nodes, with no isolated node", "edges": "the edges exist in the graph and their ends are among the nodes",
            "euler": "the graph is Eulerian (connected, all degrees even)", "root": "root {v}: node 4 has the same siblings ✓",
-           "noroot": "root {v}: the siblings of 4 change ✗"},
+           "noroot": "root {v}: the siblings of 4 change ✗",
+           "path": "a path of length {n} ✓", "short": "a right path, but of length {n} (it must be at least 3)",
+           "nopath": "the first sequence is not a path in the graph ✗", "circ": "a circuit that is not elementary ✓",
+           "elem": "a right circuit, but elementary (it must go twice through a vertex)",
+           "nocirc": "the second sequence is not a circuit in the graph (distinct arcs, back to the first vertex) ✗",
+           "two": "Write two sequences of vertices: first the path, then the circuit."},
 }
 
 
@@ -610,8 +663,35 @@ def _siblings(root: int) -> set:
     return {v for v in up if v != 4 and up[4] and up[v] == up[4]}
 
 
+def _digraph(answer: str, t: dict) -> dict:
+    """2027 model II.2: a path of length ≥3 (3p; 2p if shorter) and a circuit that is not elementary (3p; 2p if elementary)."""
+    seqs = [list(map(int, g)) for g in (re.findall(r"\d", part) for part in re.split(r"[;\n]|\bsi\b|\band\b|și|circuit",
+                                                                                   str(answer).lower())) if len(g) >= 2]
+    if len(seqs) < 2:
+        return {"points": 0, "lines": [t["two"]]}
+    path, circ = seqs[0], seqs[1]
+    arcs = lambda v: list(zip(v, v[1:]))
+    pts, lines = 0, []
+    if all(a in ARCS_2027 for a in arcs(path)):
+        n = len(path) - 1
+        pts += 3 if n >= 3 else 2
+        lines.append(t["path" if n >= 3 else "short"].format(n=n))
+    else:
+        lines.append(t["nopath"])
+    ca = arcs(circ)
+    if len(circ) >= 3 and circ[0] == circ[-1] and all(a in ARCS_2027 for a in ca) and len(set(ca)) == len(ca):
+        elementary = len(set(circ[:-1])) == len(circ) - 1
+        pts += 2 if elementary else 3
+        lines.append(t["elem" if elementary else "circ"])
+    else:
+        lines.append(t["nocirc"])
+    return {"points": pts, "lines": lines}
+
+
 def check_exact(key: str, answer: str, lang: str) -> dict:
     spec, t = EXACT[key], CHECK_TEXT[lang]
+    if spec.get("check") == "digraph":
+        return _digraph(answer, t)
     if spec.get("check") == "euler":
         text = str(answer)
         pairs = re.findall(r"[\[(]\s*(\d)\s*[,; ]\s*(\d)\s*[\])]", text) + re.findall(r"\b(\d)\s*-\s*(\d)\b", text)

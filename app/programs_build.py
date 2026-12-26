@@ -34,6 +34,9 @@ REF = {
     "informatica/03_2026_august": (H + """ long long n,s=0,i=1,j,nr; cin>>n;
  while(s<n){ j=i; nr=0; while(j!=0){ nr=nr+j%2; j=j/2; } if(nr==1) s=s+i; i=i+1; }
  cout<<s; }""", ["1", "2", "7", "100", "1000", "64"]),
+    "informatica/11_2027_model": (H + """ long long x,y,n=1; int ok; cin>>x>>y;
+ while(x>0){ ok=1; while(ok==1){ if(x%2==0){ y=y*y; x=x/2; } else { x=x-1; ok=0; } } n=n*y; }
+ cout<<n; }""", ["0 5", "1 7", "3 3", "10 3", "5 2", "6 1", "2 9", "13 2"]),
     "informatica/04_2026_speciala": (H + """ long long n,nr=0,d=2,p; cin>>n;
  while(d*d<=n){ p=0; while(n%d==0){ p=1; n=n/d; } nr=nr+p; d=d+1; }
  if(n!=1) nr=nr+1; cout<<nr; }""", ["2", "12", "97", "1024", "30030", "999999"]),

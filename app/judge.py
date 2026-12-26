@@ -51,6 +51,9 @@ def _ask(source: str, inputs: list, time_limit: float, infile: str = "", outfile
 
 
 def same_output(got: str, expected: str, compare: str = "tokens") -> bool:
+    if compare == "semicolon":          # pieces ending in ';', in any order (2027 model III.1)
+        pieces = lambda x: sorted(" ".join(p.split()) for p in x.split(";") if p.strip())
+        return pieces(got) == pieces(expected) and got.strip().endswith(";") == expected.strip().endswith(";")
     if compare == "lines":
         lines = lambda x: sorted(" ".join(l.split()) for l in x.splitlines() if l.strip())
         return lines(got) == lines(expected)

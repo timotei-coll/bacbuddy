@@ -5303,6 +5303,519 @@
      "en": "A $\\frac{0}{0}$ case: apply l'Hôpital; the derivative of the integral is $f(2x)-f(x)$."
     }
    }
+  },
+  "14118926e1b3": {
+   "ref": "matematica/11_2027_model/I.1",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$z_3=a+ai+3i-2i^2=a+2+(a+3)i$",
+     "en": "$z_3=a+ai+3i-2i^2=a+2+(a+3)i$"
+    },
+    {
+     "points": 2,
+     "ro": "$a+3=0$, deci $a=-3$, de unde obținem $z_3=-1$",
+     "en": "$a+3=0$, so $a=-3$, which gives $z_3=-1$"
+    }
+   ]
+  },
+  "22037b7df731": {
+   "ref": "matematica/11_2027_model/I.2",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f(0)=t$",
+     "en": "$f(0)=t$"
+    },
+    {
+     "points": 2,
+     "ro": "$t=2^0+3$, deci $t=4$",
+     "en": "$t=2^0+3$, so $t=4$"
+    }
+   ]
+  },
+  "5e8140e2a4f6": {
+   "ref": "matematica/11_2027_model/I.3",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$2x^2-4x+2=x^2+2$, de unde obținem $x^2-4x=0$",
+     "en": "$2x^2-4x+2=x^2+2$, which gives $x^2-4x=0$"
+    },
+    {
+     "points": 3,
+     "ro": "$x=0$, care nu convine sau $x=4$, care convine",
+     "en": "$x=0$, which does not fit, or $x=4$, which fits"
+    }
+   ]
+  },
+  "f3b095673a11": {
+   "ref": "matematica/11_2027_model/I.4",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Mulțimea $A$ are $4$ submulțimi cu câte un element",
+     "en": "The set $A$ has $4$ subsets with one element"
+    },
+    {
+     "points": 3,
+     "ro": "Mulțimea $A$ are $6$ submulțimi cu câte două elemente, deci sunt $4+6=10$ submulțimi nevide cu cel mult două elemente",
+     "en": "The set $A$ has $6$ subsets with two elements, so there are $4+6=10$ nonempty subsets with at most two elements"
+    }
+   ]
+  },
+  "3025f2370043": {
+   "ref": "matematica/11_2027_model/I.5",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$\\overrightarrow{GM}=\\frac{1}{3}\\overrightarrow{AM}=\\frac{1}{6}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$, unde $M$ este mijlocul segmentului $BC$",
+     "en": "$\\overrightarrow{GM}=\\frac{1}{3}\\overrightarrow{AM}=\\frac{1}{6}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$, where $M$ is the midpoint of segment $BC$"
+    },
+    {
+     "points": 3,
+     "ro": "$\\overrightarrow{MD}=\\overrightarrow{AD}-\\overrightarrow{AM}=\\frac{1}{6}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$, deci $M$ este mijlocul segmentului $GD$, de unde obținem că patrulaterul $CGBD$ este paralelogram",
+     "en": "$\\overrightarrow{MD}=\\overrightarrow{AD}-\\overrightarrow{AM}=\\frac{1}{6}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$, so $M$ is the midpoint of segment $GD$, hence the quadrilateral $CGBD$ is a parallelogram"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 1,
+    "item": "I.5",
+    "problem": {
+     "ro": "Se consideră triunghiul $ABC$, cu centrul de greutate $G$ și punctul $D$ astfel încât $\\overrightarrow{AD}=\\frac{2}{3}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$. Demonstrați că patrulaterul $CGBD$ este paralelogram.",
+     "en": "Consider the triangle $ABC$, with centroid $G$, and the point $D$ such that $\\overrightarrow{AD}=\\frac{2}{3}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$. Prove that the quadrilateral $CGBD$ is a parallelogram."
+    },
+    "hint": {
+     "ro": "Fie $M$ mijlocul lui $BC$: arată că $M$ este și mijlocul lui $GD$ (diagonalele se înjumătățesc).",
+     "en": "Let $M$ be the midpoint of $BC$: show that $M$ is also the midpoint of $GD$ (the diagonals bisect each other)."
+    }
+   }
+  },
+  "9e9f414cfeb9": {
+   "ref": "matematica/11_2027_model/I.6",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$BC=2\\cdot2\\cdot\\sin\\frac{2\\pi}{3}$, deci $BC=2\\sqrt{3}$",
+     "en": "$BC=2\\cdot2\\cdot\\sin\\frac{2\\pi}{3}$, so $BC=2\\sqrt{3}$"
+    },
+    {
+     "points": 3,
+     "ro": "Triunghiul $BCD$ este dreptunghic în $D$, unde punctul $D$ este proiecția lui $B$ pe $AC$ și, cum $C=\\frac{\\pi}{6}$, obținem $BD=\\frac{BC}{2}=\\sqrt{3}$",
+     "en": "Triangle $BCD$ is right-angled at $D$, where $D$ is the projection of $B$ on $AC$, and since $C=\\frac{\\pi}{6}$ we get $BD=\\frac{BC}{2}=\\sqrt{3}$"
+    }
+   ]
+  },
+  "57fb9d3f02f8": {
+   "ref": "matematica/11_2027_model/II.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(3)=\\begin{pmatrix}-2&3&0\\\\0&1&0\\\\0&11&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(3)\\right)=\\begin{vmatrix}-2&3&0\\\\0&1&0\\\\0&11&-2\\end{vmatrix}=$",
+     "en": "$A(3)=\\begin{pmatrix}-2&3&0\\\\0&1&0\\\\0&11&-2\\end{pmatrix}\\Rightarrow\\det\\left(A(3)\\right)=\\begin{vmatrix}-2&3&0\\\\0&1&0\\\\0&11&-2\\end{vmatrix}=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=4+0+0-0-0-0=4$",
+     "en": "$=4+0+0-0-0-0=4$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 1,
+    "item": "II.1.a",
+    "problem": {
+     "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ și $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, unde $x$ este număr real. Arătați că $\\det\\left(A(3)\\right)=4$.",
+     "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ and $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, where $x$ is a real number. Show that $\\det\\left(A(3)\\right)=4$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=3$ și calculează determinantul de ordinul 3 (regula lui Sarrus).",
+     "en": "Put $x=3$ and compute the 3×3 determinant (rule of Sarrus)."
+    }
+   }
+  },
+  "1176bd18f9cb": {
+   "ref": "matematica/11_2027_model/II.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$A(x)\\cdot A(y)-A(x)+2A(y)=\\begin{pmatrix}4&x-2y&0\\\\0&1&0\\\\0&3x-6y-2&4\\end{pmatrix}-\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}+\\begin{pmatrix}-4&2y&0\\\\0&2&0\\\\0&6y+4&-4\\end{pmatrix}=$",
+     "en": "$A(x)\\cdot A(y)-A(x)+2A(y)=\\begin{pmatrix}4&x-2y&0\\\\0&1&0\\\\0&3x-6y-2&4\\end{pmatrix}-\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}+\\begin{pmatrix}-4&2y&0\\\\0&2&0\\\\0&6y+4&-4\\end{pmatrix}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\begin{pmatrix}2&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix}=2I_3$, pentru orice numere reale $x$ și $y$",
+     "en": "$=\\begin{pmatrix}2&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix}=2I_3$, for all real numbers $x$ and $y$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 1,
+    "item": "II.1.b",
+    "problem": {
+     "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ și $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, unde $x$ este număr real. Arătați că $A(x)\\cdot A(y)-A(x)+2A(y)=2I_3$, pentru orice numere reale $x$ și $y$.",
+     "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ and $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, where $x$ is a real number. Show that $A(x)\\cdot A(y)-A(x)+2A(y)=2I_3$, for all real numbers $x$ and $y$."
+    },
+    "hint": {
+     "ro": "Calculează întâi produsul $A(x)\\cdot A(y)$, apoi adună matricele element cu element.",
+     "en": "First compute the product $A(x)\\cdot A(y)$, then add the matrices entry by entry."
+    }
+   }
+  },
+  "abadddda28e4": {
+   "ref": "matematica/11_2027_model/II.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 1
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$A(x)\\cdot A(x)=2I_3-A(x)$, $A(x)\\cdot A(x)\\cdot A(x)=3A(x)-2I_3$, pentru orice număr real $x$",
+     "en": "$A(x)\\cdot A(x)=2I_3-A(x)$, $A(x)\\cdot A(x)\\cdot A(x)=3A(x)-2I_3$, for every real number $x$"
+    },
+    {
+     "points": 3,
+     "ro": "$3A(x)-2I_3=aA(x)+bI_3$, deci $(3-a)A(x)=(b+2)I_3$, pentru orice număr real $x$, de unde obținem $a=3$ și $b=-2$",
+     "en": "$3A(x)-2I_3=aA(x)+bI_3$, so $(3-a)A(x)=(b+2)I_3$, for every real number $x$, which gives $a=3$ and $b=-2$"
+    }
+   ]
+  },
+  "83de12a7178f": {
+   "ref": "matematica/11_2027_model/II.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$3*4=2(3-1)(4-2)+2=$",
+     "en": "$3*4=2(3-1)(4-2)+2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=8+2=10$",
+     "en": "$=8+2=10$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 1,
+    "item": "II.2.a",
+    "problem": {
+     "ro": "Pe mulțimea numerelor reale se definește legea de compoziție $x*y=2(x-1)(y-2)+2$. Arătați că $3*4=10$.",
+     "en": "On the set of real numbers the composition law $x*y=2(x-1)(y-2)+2$ is defined. Show that $3*4=10$."
+    },
+    "hint": {
+     "ro": "Înlocuiește $x=3$ și $y=4$ în formula legii.",
+     "en": "Put $x=3$ and $y=4$ in the formula of the law."
+    }
+   }
+  },
+  "eef7fc55680f": {
+   "ref": "matematica/11_2027_model/II.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$a*x=2(a-1)(x-2)+2$, deci $2(a-1)(x-2)+2=x$",
+     "en": "$a*x=2(a-1)(x-2)+2$, so $2(a-1)(x-2)+2=x$"
+    },
+    {
+     "points": 3,
+     "ro": "$x(2a-3)-4a+6=0$, pentru orice număr real $x$, de unde obținem $a=\\frac{3}{2}$",
+     "en": "$x(2a-3)-4a+6=0$, for every real number $x$, which gives $a=\\frac{3}{2}$"
+    }
+   ]
+  },
+  "b9f484c31382": {
+   "ref": "matematica/11_2027_model/II.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$n*p=2(n-1)(p-2)+2$, $m*(n*p)=4(m-1)(n-1)(p-2)+2$, pentru orice numere naturale $m$, $n$ și $p$",
+     "en": "$n*p=2(n-1)(p-2)+2$, $m*(n*p)=4(m-1)(n-1)(p-2)+2$, for all natural numbers $m$, $n$ and $p$"
+    },
+    {
+     "points": 3,
+     "ro": "$4(m-1)(n-1)(p-2)+2=26$, deci $(m-1)(n-1)(p-2)=6$ și, cum $m$, $n$ și $p$ sunt numere naturale nenule, cu $m\\le n\\le p$, obținem tripletele $(2,2,8)$, $(2,3,5)$ și $(2,4,4)$",
+     "en": "$4(m-1)(n-1)(p-2)+2=26$, so $(m-1)(n-1)(p-2)=6$ and, since $m$, $n$ and $p$ are nonzero natural numbers with $m\\le n\\le p$, we get the triples $(2,2,8)$, $(2,3,5)$ and $(2,4,4)$"
+    }
+   ]
+  },
+  "7bcc66af885a": {
+   "ref": "matematica/11_2027_model/III.1.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$f'(x)=\\frac{(2x+4)x\\sqrt{x}-\\left(x^2+4x-1\\right)\\cdot\\frac{3\\sqrt{x}}{2}}{x^3}=$",
+     "en": "$f'(x)=\\frac{(2x+4)x\\sqrt{x}-\\left(x^2+4x-1\\right)\\cdot\\frac{3\\sqrt{x}}{2}}{x^3}=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=\\frac{\\sqrt{x}\\left(x^2-4x+3\\right)}{2x^3}=\\frac{\\sqrt{x}(x-1)(x-3)}{2x^3}$, $x\\in(0,+\\infty)$",
+     "en": "$=\\frac{\\sqrt{x}\\left(x^2-4x+3\\right)}{2x^3}=\\frac{\\sqrt{x}(x-1)(x-3)}{2x^3}$, $x\\in(0,+\\infty)$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 1,
+    "item": "III.1.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$. Arătați că $f'(x)=\\frac{\\sqrt{x}(x-1)(x-3)}{2x^3}$, $x\\in(0,+\\infty)$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$. Show that $f'(x)=\\frac{\\sqrt{x}(x-1)(x-3)}{2x^3}$, $x\\in(0,+\\infty)$."
+    },
+    "hint": {
+     "ro": "Folosește regula câtului, cu $\\left(x\\sqrt{x}\\right)'=\\frac{3\\sqrt{x}}{2}$.",
+     "en": "Use the quotient rule, with $\\left(x\\sqrt{x}\\right)'=\\frac{3\\sqrt{x}}{2}$."
+    }
+   }
+  },
+  "dbb0debfb90d": {
+   "ref": "matematica/11_2027_model/III.1.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "Tangenta la graficul funcției $f$ în punctul $A(a,f(a))$ este paralelă cu axa $Ox\\Leftrightarrow f'(a)=0$",
+     "en": "The tangent to the graph of $f$ at the point $A(a,f(a))$ is parallel to the axis $Ox\\Leftrightarrow f'(a)=0$"
+    },
+    {
+     "points": 2,
+     "ro": "$\\frac{\\sqrt{a}(a-1)(a-3)}{2a^3}=0$ și, cum $a\\in(0,+\\infty)$, obținem $a=1$ sau $a=3$",
+     "en": "$\\frac{\\sqrt{a}(a-1)(a-3)}{2a^3}=0$ and, since $a\\in(0,+\\infty)$, we get $a=1$ or $a=3$"
+    }
+   ]
+  },
+  "d781cc3e5b67": {
+   "ref": "matematica/11_2027_model/III.1.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "Pentru orice $x\\in(0,1]$, $f'(x)\\ge0$, deci $f$ este crescătoare pe $(0,1]$; pentru orice $x\\in[1,3]$, $f'(x)\\le0$, deci $f$ este descrescătoare pe $[1,3]$; pentru orice $x\\in[3,+\\infty)$, $f'(x)\\ge0$, deci $f$ este crescătoare pe $[3,+\\infty)$",
+     "en": "For every $x\\in(0,1]$, $f'(x)\\ge0$, so $f$ is increasing on $(0,1]$; for every $x\\in[1,3]$, $f'(x)\\le0$, so $f$ is decreasing on $[1,3]$; for every $x\\in[3,+\\infty)$, $f'(x)\\ge0$, so $f$ is increasing on $[3,+\\infty)$"
+    },
+    {
+     "points": 3,
+     "ro": "$x\\in(0,1]\\Rightarrow\\frac{1}{4x}\\in\\left[\\frac{1}{4},+\\infty\\right)$ și, cum $f(1)=4$, $f\\left(\\frac{1}{4}\\right)=\\frac{1}{2}$, $f(3)=\\frac{20}{3\\sqrt{3}}>\\frac{1}{2}$, obținem $f(x)\\le4$ și $f\\left(\\frac{1}{4x}\\right)\\ge\\frac{1}{2}$, de unde rezultă că $f(x)-4f\\left(\\frac{1}{4x}\\right)\\le2$, pentru orice $x\\in(0,1]$",
+     "en": "$x\\in(0,1]\\Rightarrow\\frac{1}{4x}\\in\\left[\\frac{1}{4},+\\infty\\right)$ and, since $f(1)=4$, $f\\left(\\frac{1}{4}\\right)=\\frac{1}{2}$, $f(3)=\\frac{20}{3\\sqrt{3}}>\\frac{1}{2}$, we get $f(x)\\le4$ and $f\\left(\\frac{1}{4x}\\right)\\ge\\frac{1}{2}$, hence $f(x)-4f\\left(\\frac{1}{4x}\\right)\\le2$, for every $x\\in(0,1]$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 2,
+    "item": "III.1.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$. Demonstrați că $f(x)-4f\\left(\\frac{1}{4x}\\right)\\le2$, pentru orice $x\\in(0,1]$.",
+     "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$. Prove that $f(x)-4f\\left(\\frac{1}{4x}\\right)\\le2$, for every $x\\in(0,1]$."
+    },
+    "hint": {
+     "ro": "Din semnul lui $f'$ află monotonia lui $f$; arată că $f(x)\\le4$ pe $(0,1]$ și $f\\ge\\frac{1}{2}$ pe $\\left[\\frac{1}{4},+\\infty\\right)$.",
+     "en": "From the sign of $f'$ find where $f$ increases and decreases; show $f(x)\\le4$ on $(0,1]$ and $f\\ge\\frac{1}{2}$ on $\\left[\\frac{1}{4},+\\infty\\right)$."
+    }
+   }
+  },
+  "515ce0e31b37": {
+   "ref": "matematica/11_2027_model/III.2.a",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^2\\left(f(x)-x\\right)dx=\\int_0^2\\left(x^3+1\\right)dx=\\left.\\left(\\frac{x^4}{4}+x\\right)\\right|_0^2=$",
+     "en": "$\\int_0^2\\left(f(x)-x\\right)dx=\\int_0^2\\left(x^3+1\\right)dx=\\left.\\left(\\frac{x^4}{4}+x\\right)\\right|_0^2=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=4+2=6$",
+     "en": "$=4+2=6$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 2,
+    "item": "III.2.a",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$. Arătați că $\\int_0^2\\left(f(x)-x\\right)dx=6$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$. Show that $\\int_0^2\\left(f(x)-x\\right)dx=6$."
+    },
+    "hint": {
+     "ro": "$f(x)-x=x^3+1$; folosește o primitivă a acestei funcții.",
+     "en": "$f(x)-x=x^3+1$; use an antiderivative of this function."
+    }
+   }
+  },
+  "bf5deadf25f1": {
+   "ref": "matematica/11_2027_model/III.2.b",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 3,
+     "ro": "$\\int_0^1\\left(f(x)-x^3\\right)e^{-x}dx=\\int_0^1(x+1)\\left(-e^{-x}\\right)'dx=\\left.(x+1)\\left(-e^{-x}\\right)\\right|_0^1-\\left.e^{-x}\\right|_0^1=$",
+     "en": "$\\int_0^1\\left(f(x)-x^3\\right)e^{-x}dx=\\int_0^1(x+1)\\left(-e^{-x}\\right)'dx=\\left.(x+1)\\left(-e^{-x}\\right)\\right|_0^1-\\left.e^{-x}\\right|_0^1=$"
+    },
+    {
+     "points": 2,
+     "ro": "$=-\\frac{2}{e}+1-\\frac{1}{e}+1=2-\\frac{3}{e}$",
+     "en": "$=-\\frac{2}{e}+1-\\frac{1}{e}+1=2-\\frac{3}{e}$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 2,
+    "item": "III.2.b",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$. Arătați că $\\int_0^1\\left(f(x)-x^3\\right)e^{-x}dx=2-\\frac{3}{e}$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$. Show that $\\int_0^1\\left(f(x)-x^3\\right)e^{-x}dx=2-\\frac{3}{e}$."
+    },
+    "hint": {
+     "ro": "$f(x)-x^3=x+1$; integrează prin părți, cu $e^{-x}=\\left(-e^{-x}\\right)'$.",
+     "en": "$f(x)-x^3=x+1$; integrate by parts, with $e^{-x}=\\left(-e^{-x}\\right)'$."
+    }
+   }
+  },
+  "f9ed72ed0a32": {
+   "ref": "matematica/11_2027_model/III.2.c",
+   "points": 5,
+   "barem": {
+    "file": "matematica/11_2027_model_barem.pdf",
+    "page": 2
+   },
+   "verified": false,
+   "steps": [
+    {
+     "points": 2,
+     "ro": "$I_n-I_{n+4}=\\int_0^1\\frac{x^n-x^{n+4}}{x^3+x^2+x+1}dx=\\int_0^1\\frac{x^n\\left(1-x^4\\right)}{(x+1)\\left(x^2+1\\right)}dx=$",
+     "en": "$I_n-I_{n+4}=\\int_0^1\\frac{x^n-x^{n+4}}{x^3+x^2+x+1}dx=\\int_0^1\\frac{x^n\\left(1-x^4\\right)}{(x+1)\\left(x^2+1\\right)}dx=$"
+    },
+    {
+     "points": 3,
+     "ro": "$=\\int_0^1x^n(1-x)dx=\\left.\\frac{x^{n+1}}{n+1}\\right|_0^1-\\left.\\frac{x^{n+2}}{n+2}\\right|_0^1=\\frac{1}{(n+1)(n+2)}$, pentru orice număr natural nenul $n$",
+     "en": "$=\\int_0^1x^n(1-x)dx=\\left.\\frac{x^{n+1}}{n+1}\\right|_0^1-\\left.\\frac{x^{n+2}}{n+2}\\right|_0^1=\\frac{1}{(n+1)(n+2)}$, for every nonzero natural number $n$"
+    }
+   ],
+   "kind": "proof",
+   "problem_data": {
+    "subject": "matematica",
+    "file": "matematica/11_2027_model_subiect.pdf",
+    "page": 2,
+    "item": "III.2.c",
+    "problem": {
+     "ro": "Se consideră funcția $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$. Pentru fiecare număr natural nenul $n$ se consideră numărul $I_n=\\int_0^1\\frac{x^n}{f(x)+x^2}dx$. Demonstrați că $I_n-I_{n+4}=\\frac{1}{(n+1)(n+2)}$, pentru orice număr natural nenul $n$.",
+     "en": "Consider the function $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3+x+1$. For every nonzero natural number $n$ consider the number $I_n=\\int_0^1\\frac{x^n}{f(x)+x^2}dx$. Prove that $I_n-I_{n+4}=\\frac{1}{(n+1)(n+2)}$, for every nonzero natural number $n$."
+    },
+    "hint": {
+     "ro": "$f(x)+x^2=x^3+x^2+x+1=(x+1)\\left(x^2+1\\right)$ și $1-x^4=(1-x)(1+x)\\left(1+x^2\\right)$: simplifică fracția.",
+     "en": "$f(x)+x^2=x^3+x^2+x+1=(x+1)\\left(x^2+1\\right)$ and $1-x^4=(1-x)(1+x)\\left(1+x^2\\right)$: simplify the fraction."
+    }
+   }
   }
  }
 }

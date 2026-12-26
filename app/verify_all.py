@@ -43,6 +43,9 @@ def main() -> int:
             counts["grila"] = counts.get("grila", 0) + 1
             m = re.search(r"SUBIECTUL I\b.*?\(\s*\d+ de puncte\)(.*?)\d+x\d+p", _barem(sub, sess))
             key = dict(re.findall(r"(\d)\s*([abcd])\b", m.group(1))) if m else {}
+            if not key:                   # 2027 layout: "1. Răspuns corect: A 4p." on each row
+                m = re.search(r"SUBIECTUL I\b(.*?)SUBIECTUL al II", _barem(sub, sess))
+                key = {n: x.lower() for n, x in re.findall(r"(\d)\.\s*R\s?ăspuns corect:\s*([A-D])\b", m.group(1) if m else "")}
             if key.get(item.split(".")[1]) != b["answer"]:
                 bad(f"grila {b['ref']}: bank {b['answer']} vs barem {key.get(item.split('.')[1])}")
         elif sub == "informatica" and item == "II.1.a":

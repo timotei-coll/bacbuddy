@@ -2884,5 +2884,315 @@
   "answer": "[-e^2, +∞)",
   "options": {},
   "ordered": false
+ },
+ {
+  "id": "14118926e1b3",
+  "ref": "matematica/11_2027_model/I.1",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.1",
+  "problem": {
+   "ro": "Se consideră numerele complexe $z_1=1+i$, $z_2=3-2i$ și numărul real $a$ astfel încât numărul $z_3=az_1+iz_2$ este real. Determinați $z_3$.",
+   "en": "Consider the complex numbers $z_1=1+i$, $z_2=3-2i$ and the real number $a$ such that the number $z_3=az_1+iz_2$ is real. Determine $z_3$."
+  },
+  "hint": {
+   "ro": "Scrie $z_3$ în forma $x+yi$ și pune partea imaginară egală cu $0$.",
+   "en": "Write $z_3$ as $x+yi$ and set the imaginary part equal to $0$."
+  },
+  "answer": "-1",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "22037b7df731",
+  "ref": "matematica/11_2027_model/I.2",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.2",
+  "problem": {
+   "ro": "Se consideră funcția inversabilă $f:\\mathbb{R}\\to(3,+\\infty)$, $f(x)=2^x+3$. Determinați $t\\in(3,+\\infty)$ astfel încât $f^{-1}(t)=0$, unde $f^{-1}$ este inversa funcției $f$.",
+   "en": "Consider the invertible function $f:\\mathbb{R}\\to(3,+\\infty)$, $f(x)=2^x+3$. Determine $t\\in(3,+\\infty)$ such that $f^{-1}(t)=0$, where $f^{-1}$ is the inverse of $f$."
+  },
+  "hint": {
+   "ro": "$f^{-1}(t)=0$ înseamnă $f(0)=t$.",
+   "en": "$f^{-1}(t)=0$ means $f(0)=t$."
+  },
+  "answer": "t=4",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "5e8140e2a4f6",
+  "ref": "matematica/11_2027_model/I.3",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.3",
+  "problem": {
+   "ro": "Rezolvați în mulțimea numerelor reale ecuația $x\\sqrt{2}-\\sqrt{2}=\\sqrt{x^2+2}$.",
+   "en": "Solve in the set of real numbers the equation $x\\sqrt{2}-\\sqrt{2}=\\sqrt{x^2+2}$."
+  },
+  "hint": {
+   "ro": "Ridică la pătrat ambii membri, apoi verifică soluțiile în ecuația inițială (membrul stâng trebuie să fie $\\ge0$).",
+   "en": "Square both sides, then check the solutions in the original equation (the left side must be $\\ge0$)."
+  },
+  "answer": "x=4",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "f3b095673a11",
+  "ref": "matematica/11_2027_model/I.4",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.4",
+  "problem": {
+   "ro": "Determinați câte submulțimi nevide, cu cel mult două elemente, are mulțimea $A=\\{1,3,5,7\\}$.",
+   "en": "Determine how many nonempty subsets with at most two elements the set $A=\\{1,3,5,7\\}$ has."
+  },
+  "hint": {
+   "ro": "Numără separat submulțimile cu un element și pe cele cu două elemente ($C_4^2$).",
+   "en": "Count the one-element subsets and the two-element subsets ($C_4^2$) separately."
+  },
+  "answer": "10",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "9e9f414cfeb9",
+  "ref": "matematica/11_2027_model/I.6",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.6",
+  "problem": {
+   "ro": "Se consideră triunghiul $ABC$, cu $AB=AC$, $A=\\frac{2\\pi}{3}$ și $R=2$, unde $R$ este raza cercului circumscris triunghiului $ABC$. Determinați distanța de la punctul $B$ la dreapta $AC$.",
+   "en": "Consider the triangle $ABC$, with $AB=AC$, $A=\\frac{2\\pi}{3}$ and $R=2$, where $R$ is the radius of the circumcircle of triangle $ABC$. Determine the distance from point $B$ to the line $AC$."
+  },
+  "hint": {
+   "ro": "Teorema sinusurilor dă $BC=2R\\sin A$; triunghiul e isoscel, deci $C=\\frac{\\pi}{6}$.",
+   "en": "The law of sines gives $BC=2R\\sin A$; the triangle is isosceles, so $C=\\frac{\\pi}{6}$."
+  },
+  "answer": "√3",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "abadddda28e4",
+  "ref": "matematica/11_2027_model/II.1.c",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "II.1.c",
+  "problem": {
+   "ro": "Se consideră matricele $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ și $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, unde $x$ este număr real. Determinați numerele reale $a$ și $b$ pentru care $A(x)\\cdot A(x)\\cdot A(x)=aA(x)+bI_3$, pentru orice număr real $x$.",
+   "en": "Consider the matrices $I_3=\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$ and $A(x)=\\begin{pmatrix}-2&x&0\\\\0&1&0\\\\0&3x+2&-2\\end{pmatrix}$, where $x$ is a real number. Determine the real numbers $a$ and $b$ for which $A(x)\\cdot A(x)\\cdot A(x)=aA(x)+bI_3$, for every real number $x$."
+  },
+  "hint": {
+   "ro": "Pune $y=x$ în relația de la b): $A(x)\\cdot A(x)=2I_3-A(x)$, apoi înmulțește încă o dată cu $A(x)$.",
+   "en": "Put $y=x$ in the relation from b): $A(x)\\cdot A(x)=2I_3-A(x)$, then multiply once more by $A(x)$."
+  },
+  "answer": "a=3 și b=-2",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "eef7fc55680f",
+  "ref": "matematica/11_2027_model/II.2.b",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "II.2.b",
+  "problem": {
+   "ro": "Pe mulțimea numerelor reale se definește legea de compoziție $x*y=2(x-1)(y-2)+2$. Determinați numărul real $a$ pentru care $a*x=x$, pentru orice număr real $x$.",
+   "en": "On the set of real numbers the composition law $x*y=2(x-1)(y-2)+2$ is defined. Determine the real number $a$ for which $a*x=x$, for every real number $x$."
+  },
+  "hint": {
+   "ro": "Scrie $a*x=x$ ca o egalitate de polinoame în $x$ și egalează coeficienții.",
+   "en": "Write $a*x=x$ as an equality of polynomials in $x$ and match the coefficients."
+  },
+  "answer": "a=3/2",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "b9f484c31382",
+  "ref": "matematica/11_2027_model/II.2.c",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "II.2.c",
+  "problem": {
+   "ro": "Pe mulțimea numerelor reale se definește legea de compoziție $x*y=2(x-1)(y-2)+2$. Determinați tripletele $(m,n,p)$ de numere naturale nenule, cu $m\\le n\\le p$, pentru care $m*(n*p)=26$.",
+   "en": "On the set of real numbers the composition law $x*y=2(x-1)(y-2)+2$ is defined. Determine the triples $(m,n,p)$ of nonzero natural numbers, with $m\\le n\\le p$, for which $m*(n*p)=26$."
+  },
+  "hint": {
+   "ro": "Calculează întâi $n*p$, apoi $m*(n*p)$; ajungi la un produs de trei factori naturali egal cu $6$.",
+   "en": "First compute $n*p$, then $m*(n*p)$; you reach a product of three natural factors equal to $6$."
+  },
+  "answer": "(2,2,8), (2,3,5) și (2,4,4)",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "dbb0debfb90d",
+  "ref": "matematica/11_2027_model/III.1.b",
+  "subject": "matematica",
+  "file": "matematica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "III.1.b",
+  "problem": {
+   "ro": "Se consideră funcția $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$. Determinați numerele $a\\in(0,+\\infty)$ pentru care tangenta la graficul funcției $f$ în punctul $A(a,f(a))$ este paralelă cu axa $Ox$.",
+   "en": "Consider the function $f:(0,+\\infty)\\to\\mathbb{R}$, $f(x)=\\frac{x^2+4x-1}{x\\sqrt{x}}$. Determine the numbers $a\\in(0,+\\infty)$ for which the tangent to the graph of $f$ at the point $A(a,f(a))$ is parallel to the axis $Ox$."
+  },
+  "hint": {
+   "ro": "Tangenta e paralelă cu $Ox$ exact când panta ei, $f'(a)$, este $0$.",
+   "en": "The tangent is parallel to $Ox$ exactly when its slope, $f'(a)$, is $0$."
+  },
+  "answer": "a=1 sau a=3",
+  "options": {},
+  "ordered": false
+ },
+ {
+  "id": "f7720c7fc895",
+  "ref": "informatica/11_2027_model/I.1",
+  "subject": "informatica",
+  "file": "informatica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.1",
+  "problem": {
+   "ro": "Indicați expresia C/C++ a cărei valoare este `0`.\n\na. `27==27/(3*3*3)`\nb. `27==(27+1)/3*3`\nc. `27==27/3+27/3+27/3`\nd. `27==(27+2)/3+(27+1)/3+27/3`",
+   "en": "Indicate the C/C++ expression whose value is `0`.\n\na. `27==27/(3*3*3)`\nb. `27==(27+1)/3*3`\nc. `27==27/3+27/3+27/3`\nd. `27==(27+2)/3+(27+1)/3+27/3`"
+  },
+  "hint": {
+   "ro": "Împărțirea `/` între întregi păstrează doar câtul. Calculează pe rând partea din dreapta a lui `==`.",
+   "en": "Integer division `/` keeps only the quotient. Work out the right side of `==` for each one."
+  },
+  "answer": "a",
+  "options": {
+   "a": "`27==27/(3*3*3)`",
+   "b": "`27==(27+1)/3*3`",
+   "c": "`27==27/3+27/3+27/3`",
+   "d": "`27==(27+2)/3+(27+1)/3+27/3`"
+  },
+  "ordered": false
+ },
+ {
+  "id": "94affde17751",
+  "ref": "informatica/11_2027_model/I.2",
+  "subject": "informatica",
+  "file": "informatica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.2",
+  "problem": {
+   "ro": "Variabila `p`, declarată mai jos, memorează mărimea și prețul pentru fiecare dintre cele `100` de perechi de pantofi dintr-un magazin. Indicați expresia C/C++ prin care se accesează prețul celei de a treia perechi.\n\n```\nstruct pantof\n{ int marime;\n  float pret;\n}p[100];\n```\n\na. `pret[2].p`\nb. `pret.p[2]`\nc. `p.pret[2]`\nd. `p[2].pret`",
+   "en": "The variable `p`, declared below, stores the size and the price of each of the `100` pairs of shoes in a shop. Indicate the C/C++ expression that accesses the price of the third pair.\n\n```\nstruct pantof\n{ int marime;\n  float pret;\n}p[100];\n```\n\na. `pret[2].p`\nb. `pret.p[2]`\nc. `p.pret[2]`\nd. `p[2].pret`"
+  },
+  "hint": {
+   "ro": "`p` e tabloul: întâi alegi elementul (indicii încep de la 0), apoi câmpul cu punct.",
+   "en": "`p` is the array: first pick the element (indices start at 0), then the field with a dot."
+  },
+  "answer": "d",
+  "options": {
+   "a": "`pret[2].p`",
+   "b": "`pret.p[2]`",
+   "c": "`p.pret[2]`",
+   "d": "`p[2].pret`"
+  },
+  "ordered": false
+ },
+ {
+  "id": "ef99de20dbe3",
+  "ref": "informatica/11_2027_model/I.3",
+  "subject": "informatica",
+  "file": "informatica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.3",
+  "problem": {
+   "ro": "Subprogramul `f` este definit mai jos. Indicați valoarea `f(97,0)`.\n\n```\nint f(int n, int k)\n{ if(n==0) return 0;\n  else if(k*k<=n) return k+f(n/2,k+1);\n       else return k+f(n/2,n);\n}\n```\n\na. `10`\nb. `16`\nc. `19`\nd. `30`",
+   "en": "The subprogram `f` is defined below. Indicate the value of `f(97,0)`.\n\n```\nint f(int n, int k)\n{ if(n==0) return 0;\n  else if(k*k<=n) return k+f(n/2,k+1);\n       else return k+f(n/2,n);\n}\n```\n\na. `10`\nb. `16`\nc. `19`\nd. `30`"
+  },
+  "hint": {
+   "ro": "Scrie apelurile unul sub altul: `f(97,0)`, `f(48,1)`, `f(24,2)`, ... Atenție: pe ramura `else`, al doilea parametru devine `n`.",
+   "en": "Write the calls one under the other: `f(97,0)`, `f(48,1)`, `f(24,2)`, ... Careful: on the `else` branch the second parameter becomes `n`."
+  },
+  "answer": "c",
+  "options": {
+   "a": "`10`",
+   "b": "`16`",
+   "c": "`19`",
+   "d": "`30`"
+  },
+  "ordered": false
+ },
+ {
+  "id": "f10891f06cf3",
+  "ref": "informatica/11_2027_model/I.4",
+  "subject": "informatica",
+  "file": "informatica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.4",
+  "problem": {
+   "ro": "Utilizând metoda backtracking se generează toate seturile de echipamente pentru drumeție din mulțimea ordonată astfel: {rucsac (100 de lei), bocanci (200 de lei), lanternă (50 de lei), bidon (20 de lei), pelerină (100 de lei), busolă (50 de lei), hartă (30 de lei)}. Într-un set, echipamentele sunt distincte și costă, în total, 200 de lei. Două soluții diferă prin cel puțin un echipament. Primele trei soluții generate sunt, în această ordine: (rucsac, lanternă, bidon, hartă), (rucsac, lanternă, busolă), (rucsac, bidon, busolă, hartă). Indicați a șasea soluție.\n\na. (bocanci)\nb. (rucsac, pelerină)\nc. (lanternă, pelerină, busolă)\nd. (lanternă, bidon, pelerină, hartă)",
+   "en": "Using the backtracking method, all the sets of hiking equipment from the ordered set {backpack (100 lei), boots (200 lei), torch (50 lei), water bottle (20 lei), raincoat (100 lei), compass (50 lei), map (30 lei)} are generated. In a set the items are distinct and cost 200 lei in total. Two solutions differ by at least one item. The first three solutions generated are, in this order: (backpack, torch, water bottle, map), (backpack, torch, compass), (backpack, water bottle, compass, map). Indicate the sixth solution.\n\na. (boots)\nb. (backpack, raincoat)\nc. (torch, raincoat, compass)\nd. (torch, water bottle, raincoat, map)"
+  },
+  "hint": {
+   "ro": "Continuă lista în ordinea generării: după cele cu rucsac vin cele care încep cu bocanci, apoi cu lanternă.",
+   "en": "Continue the list in the order generated: after those with the backpack come those starting with the boots, then the torch."
+  },
+  "answer": "d",
+  "options": {
+   "a": "(bocanci)",
+   "b": "(rucsac, pelerină)",
+   "c": "(lanternă, pelerină, busolă)",
+   "d": "(lanternă, bidon, pelerină, hartă)"
+  },
+  "ordered": false
+ },
+ {
+  "id": "bf468d1d0b46",
+  "ref": "informatica/11_2027_model/I.5",
+  "subject": "informatica",
+  "file": "informatica/11_2027_model_subiect.pdf",
+  "page": 1,
+  "item": "I.5",
+  "problem": {
+   "ro": "Într-un arbore cu rădăcină considerăm că un nod se află pe nivelul `x`, dacă lanțul elementar care are o extremitate în nodul respectiv și cealaltă extremitate în rădăcina arborelui are lungimea `x`. Pe nivelul `0` se află un singur nod (rădăcina).\n\nUn arbore cu rădăcină are cinci niveluri. Nodurile de pe nivelul `2` au câte patru descendenți direcți („fii”), toate nodurile de pe același nivel au același număr de descendenți direcți și oricare două noduri aflate pe niveluri diferite au număr diferit de descendenți direcți. Indicați numărul de noduri de pe ultimul nivel, astfel încât numărul total de noduri ale arborelui să fie minim.\n\na. `16`\nb. `24`\nc. `32`\nd. `40`",
+   "en": "In a rooted tree, a node is on level `x` if the elementary chain from that node to the root has length `x`. Level `0` has a single node (the root).\n\nA rooted tree has five levels. The nodes on level `2` have four direct descendants (\"children\") each, all the nodes on the same level have the same number of children, and any two nodes on different levels have different numbers of children. Indicate the number of nodes on the last level so that the total number of nodes of the tree is minimal.\n\na. `16`\nb. `24`\nc. `32`\nd. `40`"
+  },
+  "hint": {
+   "ro": "Nodurile de pe ultimul nivel au 0 fii; nivelurile 0, 1 și 3 au alte numere de fii decât 0 și 4. Alege-le cât mai mici.",
+   "en": "The nodes on the last level have 0 children; levels 0, 1 and 3 have numbers of children other than 0 and 4. Pick them as small as you can."
+  },
+  "answer": "b",
+  "options": {
+   "a": "`16`",
+   "b": "`24`",
+   "c": "`32`",
+   "d": "`40`"
+  },
+  "ordered": false
+ },
+ {
+  "id": "4fc9c02dc4a8",
+  "ref": "informatica/11_2027_model/II.1.a",
+  "subject": "informatica",
+  "file": "informatica/11_2027_model_subiect.pdf",
+  "page": 2,
+  "item": "II.1.a",
+  "problem": {
+   "ro": "Se consideră algoritmul de mai jos, reprezentat în pseudocod. S-a notat cu `a%b` restul împărțirii numărului natural `a` la numărul natural nenul `b` și cu `[c]` partea întreagă a numărului real `c`. Scrieți valoarea afișată în urma executării algoritmului dacă se citesc, în această ordine, numerele `11`, `2`.\n\n```\ncitește x,y\n   (numere naturale)\nn ← 1\ncât timp x>0 execută\n   ok ← 1\n   cât timp ok=1 execută\n      dacă x%2=0 atunci\n         y ← y*y; x ← [x/2]\n      altfel\n         x ← x-1; ok ← 0\n   n ← n*y\nscrie n\n```",
+   "en": "Consider the algorithm below, in pseudocode. `a%b` is the remainder of dividing `a` by `b`, and `[c]` is the integer part of `c`. Write the value printed if the numbers `11`, `2` are read, in this order.\n\n```\ncitește x,y\n   (numere naturale)\nn ← 1\ncât timp x>0 execută\n   ok ← 1\n   cât timp ok=1 execută\n      dacă x%2=0 atunci\n         y ← y*y; x ← [x/2]\n      altfel\n         x ← x-1; ok ← 0\n   n ← n*y\nscrie n\n```"
+  },
+  "hint": {
+   "ro": "Urmărește x și y pe hârtie: când x e par, y se ridică la pătrat și x se înjumătățește; când e impar, n se înmulțește cu y.",
+   "en": "Follow x and y on paper: when x is even, y is squared and x halved; when it is odd, n is multiplied by y."
+  },
+  "answer": "2048",
+  "options": {},
+  "ordered": false
  }
 ]
